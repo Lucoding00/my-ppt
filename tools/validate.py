@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-validate.py —— prompt-v2 合规校验器（现行 9 个组件：A B C I J K N P T）
+validate.py —— prompt-v2 合规校验器（现行 14 个组件：A B C G H I J K N P T V X Y）
 
 用法：
     python3 validate.py 页面.html
@@ -23,8 +23,8 @@ except ImportError:
     sys.exit("需要 beautifulsoup4：pip install beautifulsoup4")
 
 # ================================================================ 组件定义
-ACTIVE = list("ABCIJKNPT")          # 现行 9 类；C 为 SVG 内嵌梯形托板，M 漏斗保持下线
-STRUCT_LETTERS = set("BIJKNP")      # 主结构组件，每页 ≤2
+ACTIVE = list("ABCGHIJKNPTVXY")    # 现行 14 类；C 为 SVG 内嵌梯形托板，M 漏斗、W 泳道保持下线
+STRUCT_LETTERS = set("BGHIJKNPVXY")  # 主结构组件，每页 ≤2
 DATA_LETTERS = {"A"}
 AUX_LETTERS = set("CT")             # C 视觉承托 + T 结论条
 MAX_TOTAL = 3                       # 数据 / 结构 / 辅助合计 ≤3 类
@@ -33,12 +33,17 @@ COMPONENT_MAP = {
     "A": ["ppt-metric-ring"],
     "B": ["ppt-data-timeline"],
     "C": ["ppt-tray"],
+    "G": ["ppt-cards"],
+    "H": ["ppt-sequence"],
     "I": ["ppt-flow"],
     "J": ["ppt-arch"],
     "K": ["ppt-matrix"],
     "N": ["ppt-tree"],
     "P": ["ppt-compare"],
     "T": ["ppt-insight-bar"],
+    "V": ["ppt-cycle"],
+    "X": ["ppt-pyramid"],
+    "Y": ["ppt-gantt"],
 }
 
 # 已下线：出现即 ERROR。按类名前缀匹配，最长前缀优先。
@@ -78,8 +83,10 @@ BASE_CLASSES = {
 
 COMPONENT_PREFIXES = (
     "ppt-metric-ring",
-    "ppt-data-timeline", "ppt-tray", "ppt-flow", "ppt-arch", "ppt-matrix",
+    "ppt-data-timeline", "ppt-tray", "ppt-cards", "ppt-sequence",
+    "ppt-flow", "ppt-arch", "ppt-matrix",
     "ppt-tree", "ppt-compare", "ppt-insight-bar",
+    "ppt-cycle", "ppt-pyramid", "ppt-gantt",
 )
 
 # 图元层：不占组件名额，用来填组件之外的信息
@@ -87,6 +94,9 @@ PRIMITIVE_PREFIXES = (
     "ppt-numwall", "ppt-rankbar", "ppt-numlist", "ppt-deflist",
     "ppt-callout", "ppt-note", "ppt-quote",
 )
+
+# 装饰件：不占组件名额，必须靠图形类名出图；遮罩 / 折角只能放在 .card 内
+DECO_PREFIXES = ("ppt-icon", "ppt-mask", "ppt-fold")
 
 
 RING_PREFIX = "ppt-metric-ring"
@@ -97,10 +107,11 @@ RING_CLASSES = {RING_PREFIX, *(RING_PREFIX + "--" + x for x in ("up", "down")),
 # 环只表示"当前值 + 方向"，不存在占比弧，--ratio / --ring-progress 已下线
 
 TRAY_PREFIX = "ppt-tray"
-TRAY_VARIANTS = {TRAY_PREFIX + "--" + x for x in ("standard", "full", "double")}
+TRAY_VARIANTS = {TRAY_PREFIX + "--" + x for x in ("standard", "full", "double", "oval")}
 TRAY_ROLES = {TRAY_PREFIX + "--panel", TRAY_PREFIX + "--rule"}
 # C 的三种角色：默认承托 / --panel 容器 / --rule 分隔带（与三种外观正交）
-TRAY_CLASSES = {TRAY_PREFIX, *TRAY_ROLES, TRAY_PREFIX + "__label", TRAY_PREFIX + "__content", *TRAY_VARIANTS}
+TRAY_CLASSES = {TRAY_PREFIX, *TRAY_ROLES, TRAY_PREFIX + "__label", TRAY_PREFIX + "__content",
+                TRAY_PREFIX + "__stat", TRAY_PREFIX + "__num", TRAY_PREFIX + "__cap", *TRAY_VARIANTS}
 # C 的 3 个原始 SVG 均内嵌在 components-v2.css；页面只写固定标签骨架
 
 
@@ -565,6 +576,11 @@ def check(html: str) -> Report:
         r.ok("R25", f"{len(rings)} 个指标趋势环的方向与 4 行骨架合规" if rings else "无指标趋势环，跳过")
 
     # ------------------------------------------------ R28 梯形托板（C）
+    def tray_label_too_long(text):
+        """标签是红底上的单行短语：汉字 ≤8 个，非空白字符 ≤12 个。"""
+        han = sum(1 for ch in text if "一" <= ch <= "鿿")
+        return han > 8 or len(text.replace(" ", "")) > 12
+
     trays = scope.select(".ppt-tray")
     if len(trays) > 3:
         r.err("R28", f"梯形托板 {len(trays)} 个实例（每页最多 3 个）")
@@ -577,7 +593,7 @@ def check(html: str) -> Report:
         cl = set(tray.get("class") or [])
         variants = cl & TRAY_VARIANTS
         if len(variants) != 1:
-            r.err("R28", prefix + "--standard / --full / --double 必须且只能选一个")
+            r.err("R28", prefix + "--standard / --full / --double / --oval 必须且只能选一个")
         else:
             used_variants.update(variants)
         if tray.name != "div":
@@ -599,11 +615,13 @@ def check(html: str) -> Report:
                 r.err("R28", prefix + f"重复 style 属性 {k}")
             styles[k] = v
         allowed_styles = {"--tray-width", "--tray-label-w", "--tray-gap", "--tray-plate-h",
+                          "--tray-num-size", "--tray-arrow-w",
                           "margin", "margin-top",
                           "margin-right", "margin-bottom", "margin-left"}
         for k in styles.keys() - allowed_styles:
-            r.err("R28", prefix + f"不允许覆盖 {k}，只能调托板 / 标签宽度与外边距")
-        for key, low, high in (("--tray-width", 180, 300), ("--tray-label-w", 72, 144)):
+            r.err("R28", prefix + f"不允许覆盖 {k}，只能调托板尺寸 / 数字字号 / 箭头宽度与外边距")
+        for key, low, high in (("--tray-width", 180, 300), ("--tray-label-w", 72, 144),
+                               ("--tray-num-size", 18, 30), ("--tray-arrow-w", 14, 28)):
             if key in styles:
                 msize = re.fullmatch(r"(\d+(?:\.\d+)?)(pt|px)", styles[key])
                 amount_pt = (float(msize.group(1)) if msize and msize.group(2) == "pt"
@@ -615,6 +633,8 @@ def check(html: str) -> Report:
         is_rule = TRAY_PREFIX + "--rule" in cl
         if len(roles) > 1:
             r.err("R28", prefix + "--panel / --rule 不能同时使用（角色只能选一个）")
+        if TRAY_PREFIX + "--oval" in cl and roles:
+            r.err("R28", prefix + "--oval 只用于承托角色，不能配 --panel / --rule")
 
         kids = tray.find_all(recursive=False)
         if is_rule:
@@ -638,7 +658,7 @@ def check(html: str) -> Report:
                 text = label.get_text(strip=True)
                 if not text:
                     r.err("R28", prefix + "__label 不可为空")
-                elif len(text) > 12 or sum(1 if ord(c) > 127 else .6 for c in text) > 8.1:
+                elif tray_label_too_long(text):
                     r.warn("R28", prefix + "标签可能过长（建议 ≤8 个汉字 / ≤12 个拉丁字符）")
                 if label.get("style") or label.find(True):
                     r.err("R28", prefix + "__label 只放纯文本，不加样式或嵌套标签")
@@ -647,16 +667,67 @@ def check(html: str) -> Report:
                 if not 1 <= len(slot) <= 3:
                     r.err("R28", prefix + f"__content 槽内有 {len(slot)} 个子元素（允许 1~3 个）")
                 ok_label = TRAY_PREFIX + "__label"
+                ok_stat = TRAY_PREFIX + "__stat"
+                ok_from = TRAY_PREFIX + "__stat--from"
+                ok_arrow = TRAY_PREFIX + "__arrow"
+                ok_arrow_down = TRAY_PREFIX + "__arrow--down"
+                stat_cls = {ok_stat, ok_from}
+                stats = [c for c in slot if stat_cls & set(c.get("class") or [])]
+                arrows = [c for c in slot if ok_arrow in (c.get("class") or [])]
                 for c in slot:
                     ccls = c.get("class") or []
                     if ccls == [ok_label]:
-                        if not c.get_text(strip=True):
+                        ltext = c.get_text(strip=True)
+                        if not ltext:
                             r.err("R28", prefix + "__content 内的 __label 不可为空")
+                        elif tray_label_too_long(ltext):
+                            r.warn("R28", prefix + "__content 内的 __label 可能过长"
+                                           "（建议 ≤8 个汉字 / ≤12 个拉丁字符）")
+                    elif c in stats:
+                        if not set(ccls) <= stat_cls:
+                            r.err("R28", prefix + "__stat 只允许加 --from 修饰（" + " ".join(ccls) + "）")
+                        nums = [x for x in c.find_all(recursive=False)
+                                if TRAY_PREFIX + "__num" in (x.get("class") or [])]
+                        caps = [x for x in c.find_all(recursive=False)
+                                if TRAY_PREFIX + "__cap" in (x.get("class") or [])]
+                        others = [x for x in c.find_all(recursive=False) if x not in nums + caps]
+                        if len(nums) != 1 or len(caps) != 1:
+                            r.err("R28", prefix + "每个 __stat 必须恰有 1 个 __num + 1 个 __cap")
+                        if others:
+                            r.err("R28", prefix + "__stat 内只能放 __num / __cap")
+                        for x in nums + caps:
+                            if not x.get_text(strip=True):
+                                r.err("R28", prefix + "__stat 的 __num / __cap 不可为空")
+                            if x.get("style") or x.find(True):
+                                r.err("R28", prefix + "__num / __cap 只放纯文本，不加样式或嵌套标签")
+                        if nums and len(nums[0].get_text(strip=True)) > 14:
+                            r.warn("R28", prefix + "数字偏长（建议 ≤14 个字符）")
+                    elif ok_arrow in ccls:
+                        if not set(ccls) <= {ok_arrow, ok_arrow_down}:
+                            r.err("R28", prefix + "__arrow 只允许加 --down 修饰（" + " ".join(ccls) + "）")
+                        if c.get_text(strip=True) or c.find(True):
+                            r.err("R28", prefix + "__arrow 必须为空元素（图形由 CSS 绘制）")
+                        if c.get("style"):
+                            r.err("R28", prefix + "__arrow 不写 style，箭头尺寸走 --tray-arrow-w")
                     elif "card" in ccls:
                         pass          # 02 卡片货架 / 05 双层基座：板上放 .card 合法
                     else:
-                        r.err("R28", prefix + "__content 内只能放 ppt-tray__label 或 .card（"
-                                       + " ".join(ccls) + "）")
+                        r.err("R28", prefix + "__content 内只能放 ppt-tray__label / .card / "
+                                       "__stat / __arrow（" + " ".join(ccls) + "）")
+                if stats:
+                    if len(stats) + len(arrows) != len(slot):
+                        r.err("R28", prefix + "__content 里 __stat 不能与 __label / .card 混放")
+                    if not 2 <= len(stats) <= 3:
+                        r.err("R28", prefix + f"数字对比需要 2~3 个 __stat（当前 {len(stats)} 个）")
+                    if len(arrows) > 1:
+                        r.err("R28", prefix + "A→B 箭头最多 1 个")
+                    if arrows:
+                        if len(stats) != 2:
+                            r.err("R28", prefix + "用了 __arrow 就必须正好 2 个 __stat（A → B）")
+                        if slot.index(arrows[0]) not in (1, len(slot) - 2):
+                            r.err("R28", prefix + "__arrow 必须夹在两个 __stat 中间")
+                        if sum(1 for s in stats if ok_from in (s.get("class") or [])) > 1:
+                            r.err("R28", prefix + "__stat--from 最多 1 个")
                 if only.find(class_=TRAY_PREFIX):
                     r.err("R28", prefix + "__content 内不得再放 ppt-tray（托板套托板）")
                 if slot and any(f"{TRAY_PREFIX}__content" in (c.get("class") or []) for c in slot):
@@ -686,6 +757,183 @@ def check(html: str) -> Report:
             r.err("R28", "2~3 个承托角色的托板必须放在同一个 class=\"row\" 容器中横排")
     if not any(i["rule"] == "R28" and i["level"] in ("WARN", "ERROR") for i in r.items):
         r.ok("R28", f"{len(trays)} 个梯形托板的外观与固定骨架合规" if trays else "无梯形托板，跳过")
+
+    # ------------------------------------------------ R32 结构组件 G / H / V / X / Y
+    def direct(el, cls_name):
+        """直接子元素中带指定类名（整词）的节点。"""
+        return [c for c in el.find_all(recursive=False)
+                if cls_name in (c.get("class") or [])]
+
+    def has(el, cls_name):
+        return cls_name in (el.get("class") or [])
+
+    def style_var(el, name):
+        m = re.search(rf"{re.escape(name)}\s*:\s*([^;]+)", el.get("style", "") or "")
+        return m.group(1).strip() if m else None
+
+    r32_bad, r32_warn = [], []
+
+    cycles = scope.select(".ppt-cycle")
+    for idx, cy in enumerate(cycles, 1):
+        nodes = direct(cy, "ppt-cycle__node")
+        if len(nodes) != 4:
+            r32_bad.append(f"第 {idx} 个闭环图有 {len(nodes)} 个 __node（必须 4 个）")
+        dirs = Counter()
+        for n in nodes:
+            for d in ("top", "right", "bottom", "left"):
+                if has(n, f"ppt-cycle__node--{d}"):
+                    dirs[d] += 1
+        missing = [d for d in ("top", "right", "bottom", "left") if dirs[d] == 0]
+        dup = [d for d in dirs if dirs[d] > 1]
+        if missing:
+            r32_bad.append(f"第 {idx} 个闭环图缺少方位修饰类：{'、'.join('--' + d for d in missing)}")
+        if dup:
+            r32_bad.append(f"第 {idx} 个闭环图方位重复：{'、'.join('--' + d for d in dup)}")
+        if len(direct(cy, "ppt-cycle__hub")) > 1:
+            r32_bad.append(f"第 {idx} 个闭环图 __hub 超过 1 个")
+        arrows = direct(cy, "ppt-cycle__arrow")
+        if arrows and len(arrows) != 4:
+            r32_bad.append(f"第 {idx} 个闭环图 __arrow 有 {len(arrows)} 个（应为 0 或 4 个）")
+
+    pyramids = scope.select(".ppt-pyramid")
+    for idx, py in enumerate(pyramids, 1):
+        levels = direct(py, "ppt-pyramid__level")
+        if not 3 <= len(levels) <= 5:
+            r32_bad.append(f"第 {idx} 个金字塔有 {len(levels)} 层（只允许 3~5 层）")
+        widths = []
+        for li, lv in enumerate(levels, 1):
+            w = style_var(lv, "--w")
+            mw = re.fullmatch(r"(\d+(?:\.\d+)?)%", w or "")
+            if not mw:
+                r32_bad.append(f"第 {idx} 个金字塔第 {li} 层缺少 --w（百分比）")
+            else:
+                widths.append(float(mw.group(1)))
+        if len(widths) == len(levels) and any(
+                widths[i] >= widths[i + 1] for i in range(len(widths) - 1)):
+            r32_warn.append(f"第 {idx} 个金字塔的 --w 未自上而下递增，看不出逐级收窄")
+
+    gantts = scope.select(".ppt-gantt")
+    for idx, gt in enumerate(gantts, 1):
+        ticks = gt.select(".ppt-gantt__tick")
+        if len(ticks) < 2:
+            r32_bad.append(f"第 {idx} 张甘特图只有 {len(ticks)} 个 __tick（至少 2 个）")
+        cols = style_var(gt, "--gantt-cols")
+        if cols and cols.isdigit() and int(cols) != len(ticks):
+            r32_warn.append(f"第 {idx} 张甘特图 --gantt-cols={cols}，但 __tick 有 {len(ticks)} 个")
+        rows = direct(gt, "ppt-gantt__rows")
+        if len(rows) != 1:
+            r32_bad.append(f"第 {idx} 张甘特图应有且只有 1 个 __rows")
+        else:
+            for ri, row in enumerate(direct(rows[0], "ppt-gantt__row"), 1):
+                if not direct(row, "ppt-gantt__task"):
+                    r32_bad.append(f"第 {idx} 张甘特图第 {ri} 行缺少 __task")
+                track = direct(row, "ppt-gantt__track")
+                if len(track) != 1:
+                    r32_bad.append(f"第 {idx} 张甘特图第 {ri} 行应有且只有 1 个 __track")
+                    continue
+                for bar in direct(track[0], "ppt-gantt__bar"):
+                    start, span = style_var(bar, "--start"), style_var(bar, "--span")
+                    ms = re.fullmatch(r"(\d+(?:\.\d+)?)%", start or "")
+                    mw = re.fullmatch(r"(\d+(?:\.\d+)?)%", span or "")
+                    if not (ms and mw):
+                        r32_bad.append(f"第 {idx} 张甘特图第 {ri} 行的条带必须写 --start / --span（百分比）")
+                    elif float(mw.group(1)) <= 0 or float(ms.group(1)) + float(mw.group(1)) > 100.5:
+                        r32_bad.append(f"第 {idx} 张甘特图第 {ri} 行条带越界："
+                                       f"start={start}, span={span}")
+
+    card_groups = scope.select(".ppt-cards")
+    for idx, cg in enumerate(card_groups, 1):
+        cards = direct(cg, "ppt-cards__card")
+        if not 3 <= len(cards) <= 4:
+            r32_bad.append(f"第 {idx} 个并列卡组有 {len(cards)} 张 __card（只允许 3~4 张）")
+        hi_cards = sum(1 for c in cards if has(c, "ppt-cards__card--hi"))
+        if hi_cards > 1:
+            r32_bad.append(f"第 {idx} 个并列卡组有 {hi_cards} 张 --hi（至多 1 张）")
+        for ci, c in enumerate(cards, 1):
+            if len(direct(c, "ppt-cards__title")) != 1:
+                r32_bad.append(f"第 {idx} 个并列卡组第 {ci} 张卡应有且只有 1 个 __title")
+            if len(direct(c, "ppt-cards__text")) != 1:
+                r32_bad.append(f"第 {idx} 个并列卡组第 {ci} 张卡应有且只有 1 个 __text")
+            if len(direct(c, "ppt-cards__item")) > 3:
+                r32_bad.append(f"第 {idx} 个并列卡组第 {ci} 张卡的 __item 超过 3 条")
+        if cg.find_parent(class_="card") is not None:
+            r32_bad.append(f"第 {idx} 个并列卡组被套进了 .card（卡内并列请用等宽分栏）")
+
+    sequences = scope.select(".ppt-sequence")
+    for idx, sq in enumerate(sequences, 1):
+        steps = direct(sq, "ppt-sequence__step")
+        if not 3 <= len(steps) <= 5:
+            r32_bad.append(f"第 {idx} 个交互序列有 {len(steps)} 行（只允许 3~5 行）")
+        hi_steps = sum(1 for st in steps if has(st, "ppt-sequence__step--hi"))
+        if hi_steps > 2:
+            r32_bad.append(f"第 {idx} 个交互序列有 {hi_steps} 行 --hi（至多 2 行）")
+        for si, st in enumerate(steps, 1):
+            for part in ("no", "from", "arrow", "to", "text"):
+                if len(direct(st, f"ppt-sequence__{part}")) != 1:
+                    r32_bad.append(f"第 {idx} 个交互序列第 {si} 行应有且只有 1 个 __{part}")
+        chip = style_var(sq, "--seq-chip")
+        if chip:
+            m = re.fullmatch(r"(\d+(?:\.\d+)?)pt", chip)
+            if not m:
+                r32_warn.append(f"第 {idx} 个交互序列的 --seq-chip 必须是 pt 值")
+            elif not 80 <= float(m.group(1)) <= 96:
+                r32_warn.append(f"第 {idx} 个交互序列的 --seq-chip={chip}，建议 80~96pt")
+
+    if r32_bad:
+        r.err("R32", f"新结构组件骨架不合规（{len(r32_bad)} 处）", r32_bad[:6])
+    for w in r32_warn[:4]:
+        r.warn("R32", w)
+    if not r32_bad and not r32_warn:
+        used = [n for n, e in (("G 并列卡组", card_groups), ("H 交互序列", sequences),
+                               ("V 闭环", cycles), ("X 金字塔", pyramids),
+                               ("Y 甘特", gantts)) if e]
+        r.ok("R32", f"{'、'.join(used)} 骨架合规" if used else "无 G/H/V/X/Y 组件，跳过")
+
+    # ------------------------------------------------ R33 装饰件（icon / mask / fold）
+    icon_variants = {"realtime", "resource", "device", "tune",
+                     "analysis", "monitor", "scan"}
+    r33_bad, r33_warn = [], []
+
+    icons = scope.select(".ppt-icon")
+    for idx, ic in enumerate(icons, 1):
+        picked = {v for v in icon_variants if f"ppt-icon--{v}" in (ic.get("class") or [])}
+        if len(picked) != 1:
+            r33_bad.append(f"第 {idx} 个 ppt-icon 有 {len(picked)} 个图标变体（必须且只能 1 个）")
+    if len(icons) > 4:
+        r33_warn.append(f"本页有 {len(icons)} 个图标（建议 ≤4 个）")
+
+    masks = scope.select(".ppt-mask")
+    for idx, mk in enumerate(masks, 1):
+        parent = mk.parent
+        if not has(parent, "card"):
+            r33_bad.append(f"第 {idx} 个 ppt-mask 的父元素不是 .card（需要 .card 的定位与裁切）")
+        elif len(direct(parent, "ppt-mask")) > 1:
+            r33_bad.append(f"第 {idx} 个 ppt-mask 所在的 .card 里遮罩超过 1 个")
+
+    folds = scope.select(".ppt-fold")
+    fold_by_parent = {}
+    for fld in folds:
+        parent = fld.parent
+        if not has(parent, "card"):
+            r33_bad.append("ppt-fold 的父元素不是 .card（需要 .card 的定位与裁切）")
+        fold_by_parent.setdefault(id(parent), []).append(fld)
+    for group in fold_by_parent.values():
+        if len(group) > 2:
+            r33_bad.append(f"同一张 .card 里有 {len(group)} 个折角（至多 2 个）")
+        if sum(1 for f in group if has(f, "ppt-fold--bl")) > 1:
+            r33_bad.append("同一张 .card 里有 2 个左下折角（--bl 至多 1 个）")
+
+    kinds = sum(1 for pre in DECO_PREFIXES if scope.select(f".{pre}"))
+    if kinds > 2:
+        r33_warn.append(f"本页用了 {kinds} 类装饰件（建议 ≤2 类）")
+
+    if r33_bad:
+        r.err("R33", f"装饰件用法不合规（{len(r33_bad)} 处）", r33_bad[:6])
+    for w in r33_warn[:4]:
+        r.warn("R33", w)
+    if not r33_bad and not r33_warn:
+        used_deco = [n for n, e in (("图标", icons), ("遮罩", masks), ("折角", folds)) if e]
+        r.ok("R33", f"装饰件合规：{'、'.join(used_deco)}" if used_deco else "无装饰件，跳过")
 
     # ------------------------------------------------ R29 页面禁止手写 z-index（§3.9）
     zi_hits = []

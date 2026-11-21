@@ -1,12 +1,14 @@
 /* =========================================================================
-   components-v2.css  ·  幻灯片组件库（现行 9 个组件）
+   components-v2.css  ·  幻灯片组件库（现行 14 个组件）
    数据层：A ppt-metric-ring 指标趋势环（SVG 内嵌于 CSS；上升 / 下降二选一，无占比弧）
-   结构层：B ppt-data-timeline 时间轴 · I ppt-flow 流程 · J ppt-arch 架构
-           K ppt-matrix 矩阵 · N ppt-tree 树状 · P ppt-compare 对比
-   视觉层：C ppt-tray 3D 承托板（标准 / 全渐变 / 双层 × 承托 / 容器 / 分隔；SVG 内嵌于 CSS）
+   结构层：B ppt-data-timeline 时间轴 · G ppt-cards 并列卡组 · H ppt-sequence 交互序列
+           I ppt-flow 流程 · J ppt-arch 架构 · K ppt-matrix 矩阵 · N ppt-tree 树状
+           P ppt-compare 对比 · V ppt-cycle 闭环循环 · X ppt-pyramid 金字塔 · Y ppt-gantt 甘特
+   视觉层：C ppt-tray 3D 承托板（标准 / 全渐变 / 双层 × 承托 / 数字对比 / 容器 / 分隔；SVG 内嵌于 CSS）
    辅助层：T ppt-insight-bar 结论条
+   装饰层：ppt-icon 线性图标 / ppt-mask 渐隐遮罩 / ppt-fold 卡片折角（文件末尾 deco 段，不占组件名额）
    文本类：slide-kicker / slide-subtitle（不计组件数）
-   组件仅此 9 个，白名单外的类名由校验器 R09 拦截
+   组件仅此 14 个，白名单外的类名由校验器 R09 拦截
    规则：
    1) 本文件由系统注入；页面 HTML 禁止内联 height / max-height / overflow，
       min-height 只允许 0；组件内部尺寸（环直径、徽标、连接线）在本文件中定义。
@@ -352,9 +354,12 @@
      --full     ← 遮罩层一 337×46：正面 #E0E0E0 0.6→0 渐变（y 33→67，reflect），
                    顶面 #F2F2F2 0.6→0，描边同步渐变，整块向下淡出
      --double   ← 遮罩层三 336×25：只有两层错位梯形（无正面），先画下层后画上层
+     --oval     ← 公司胶片 slide 6 的椭圆托板：浅灰底盘 + 白色顶面，薄边压线
+                  （原图是位图，按轮廓重绘为 336×27 矢量；只用于承托角色）
    机制：root 是纵向 flex，板子由 ::after 贴在最后（按原图 viewBox 定宽高比），
    前面放多少内容都行，内容永远站在板子顶面上。
-   三种用法：标签底座（__label）/ 卡片货架（__content 内 2~3 个 .card）/
+   四种用法：标签底座（__label）/ 卡片货架（__content 内 2~3 个 .card）/
+             数字对比（__content 内 2~3 个 __stat：__num + __cap）/
              双层基座（--double + 单张 .card）。
    #E0E0E0 / #C2C2C2 / #F2F2F2 只存在于下方 data URI，页面仍受 7 色色板约束。
    ------------------------------------------------------------------------- */
@@ -388,6 +393,8 @@
 .ppt-tray--standard::after { background-image: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio=%22xMidYMid%20meet%22%20version=%221.1%22%20xmlns=%22http://www.w3.org/2000/svg%22%20xmlns:xlink=%22http://www.w3.org/1999/xlink%22%20viewBox=%220%200%20336%2047%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_60_16290%22%20x1=%220%22%20y1=%22-7%22%20x2=%220%22%20y2=%22-18%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220.6%22%20/%3E%3Cstop%20offset=%220.9625%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_00c2c2c2_c2c2c2_90_20_16290%22%20x1=%220%22%20y1=%222%22%20x2=%220%22%20y2=%2213%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220.04%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C2C2C2%22%20/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20text-rendering=%22geometricPrecision%22%20transform=%22scale(1,%201)%22%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-357)%22%3E%3Cpath%20fill=%22%23F2F2F2%22%20d=%22M585.01%20368.42L919.5%20368.42%20919.5%20402.44%20585.01%20402.44z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22%23C2C2C2%22%20fill=%22none%22%20d=%22M585.01%20368.42L919.5%20368.42%20919.5%20402.44%20585.01%20402.44z%22%20/%3E%3C/g%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-357)%22%3E%3Cpath%20fill=%22url(%23lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_60_16290)%22%20d=%22M585.01%20368.42L607.22%20357.34%20897.29%20357.34%20919.5%20368.42z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22url(%23lg_00c2c2c2_c2c2c2_90_20_16290)%22%20fill=%22none%22%20d=%22M585.01%20368.42L607.22%20357.34%20897.29%20357.34%20919.5%20368.42z%22%20/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
 .ppt-tray--full { --tray-svg-w: 337; --tray-svg-h: 46; --tray-face: 86.7%; }
 .ppt-tray--full::after { background-image: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio=%22xMidYMid%20meet%22%20version=%221.1%22%20xmlns=%22http://www.w3.org/2000/svg%22%20xmlns:xlink=%22http://www.w3.org/1999/xlink%22%20viewBox=%220%200%20337%2046%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22lg_99e0e0e0_Y700e0e0e0_00e0e0e0_90_7e_44081%22%20x1=%220%22%20y1=%2233%22%20x2=%220%22%20y2=%2267%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23E0E0E0%22%20stop-opacity=%220.6%22%20/%3E%3Cstop%20offset=%220.95%22%20stop-color=%22%23E0E0E0%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23E0E0E0%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_c2c2c2_Y700c2c2c2_00c2c2c2_90_7e_44081%22%20x1=%220%22%20y1=%2233%22%20x2=%220%22%20y2=%2267%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23C2C2C2%22%20/%3E%3Cstop%20offset=%220.95%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_36_16290%22%20x1=%220%22%20y1=%22-3%22%20x2=%220%22%20y2=%22-14%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220.6%22%20/%3E%3Cstop%20offset=%220.9625%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_00c2c2c2_c2c2c2_90_4a_16290%22%20x1=%220%22%20y1=%226%22%20x2=%220%22%20y2=%2217%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220.04%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C2C2C2%22%20/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20text-rendering=%22geometricPrecision%22%20transform=%22scale(1,%201)%22%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-295)%22%3E%3Cpath%20fill=%22url(%23lg_99e0e0e0_Y700e0e0e0_00e0e0e0_90_7e_44081)%22%20d=%22M585.01%20305.58L919.5%20305.58%20919.5%20339.6%20585.01%20339.6z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22url(%23lg_c2c2c2_Y700c2c2c2_00c2c2c2_90_7e_44081)%22%20fill=%22none%22%20d=%22M585.01%20305.58L919.5%20305.58%20919.5%20339.6%20585.01%20339.6z%22%20/%3E%3C/g%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-295)%22%3E%3Cpath%20fill=%22url(%23lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_36_16290)%22%20d=%22M585.01%20305.58L607.22%20294.5%20897.29%20294.5%20919.5%20305.58z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22url(%23lg_00c2c2c2_c2c2c2_90_4a_16290)%22%20fill=%22none%22%20d=%22M585.01%20305.58L607.22%20294.5%20897.29%20294.5%20919.5%20305.58z%22%20/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.ppt-tray--oval { --tray-svg-w: 336; --tray-svg-h: 27; --tray-face: 94%; }
+.ppt-tray--oval::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20336%2027%22%20preserveAspectRatio%3D%22xMidYMid%20meet%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rim%22%20x1%3D%220%22%20y1%3D%224%22%20x2%3D%220%22%20y2%3D%2227%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F2F2F2%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23F2F2F2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E0E0E0%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22top%22%20x1%3D%220%22%20y1%3D%224%22%20x2%3D%220%22%20y2%3D%2220%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FBFBFB%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22168%22%20cy%3D%2215.5%22%20rx%3D%22167%22%20ry%3D%2211.5%22%20fill%3D%22url(%23rim)%22%20stroke%3D%22%23E0E0E0%22%20stroke-width%3D%22.5%22%2F%3E%3Cellipse%20cx%3D%22168%22%20cy%3D%2212%22%20rx%3D%22158%22%20ry%3D%228%22%20fill%3D%22url(%23top)%22%20stroke%3D%22%23C2C2C2%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%22.6%22%2F%3E%3C%2Fsvg%3E"); }
 .ppt-tray--double { --tray-svg-w: 336; --tray-svg-h: 25; --tray-face: 79.7%; }
 .ppt-tray--double::after { background-image: url("data:image/svg+xml,%3Csvg%20preserveAspectRatio=%22xMidYMid%20meet%22%20version=%221.1%22%20xmlns=%22http://www.w3.org/2000/svg%22%20xmlns:xlink=%22http://www.w3.org/1999/xlink%22%20viewBox=%220%200%20336%2025%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_f1_22040%22%20x1=%220%22%20y1=%22-31%22%20x2=%220%22%20y2=%22-48%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220.6%22%20/%3E%3Cstop%20offset=%220.9625%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_00c2c2c2_c2c2c2_90_8f_22040%22%20x1=%220%22%20y1=%2219%22%20x2=%220%22%20y2=%2236%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220.04%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C2C2C2%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_20_22040%22%20x1=%220%22%20y1=%22-3%22%20x2=%220%22%20y2=%22-20%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220.6%22%20/%3E%3Cstop%20offset=%220.9625%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23F2F2F2%22%20stop-opacity=%220%22%20/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22lg_00c2c2c2_c2c2c2_90_60_22040%22%20x1=%220%22%20y1=%2212%22%20x2=%220%22%20y2=%2229%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%3Cstop%20offset=%220.04%22%20stop-color=%22%23C2C2C2%22%20stop-opacity=%220%22%20/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23C2C2C2%22%20/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20text-rendering=%22geometricPrecision%22%20transform=%22scale(1,%201)%22%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-455)%22%3E%3Cpath%20fill=%22url(%23lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_f1_22040)%22%20d=%22M585.01%20478.2L619.1%20461.19%20885.41%20461.19%20919.5%20478.2z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22url(%23lg_00c2c2c2_c2c2c2_90_8f_22040)%22%20fill=%22none%22%20d=%22M585.01%20478.2L619.1%20461.19%20885.41%20461.19%20919.5%20478.2z%22%20/%3E%3C/g%3E%3Cg%20transform=%22matrix(1,%200,%200,%201,%20-585,%20-455)%22%3E%3Cpath%20fill=%22url(%23lg_99f2f2f2_YN00f2f2f2_00f2f2f2_270_20_22040)%22%20d=%22M585.01%20471.95L619.1%20454.94%20885.41%20454.94%20919.5%20471.95z%22%20/%3E%3Cpath%20stroke-width=%220.5%22%20stroke=%22url(%23lg_00c2c2c2_c2c2c2_90_60_22040)%22%20fill=%22none%22%20d=%22M585.01%20471.95L619.1%20454.94%20885.41%20454.94%20919.5%20471.95z%22%20/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
 
@@ -426,6 +433,62 @@
 .ppt-tray > .ppt-tray__label {
   align-self: center;
   width: min(72%, var(--tray-label-w));
+}
+
+/* C-4 数字对比：__content 里放 2~3 个 __stat（大数字 + 小说明），等分站在板面上 */
+.ppt-tray__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1 1 0;
+  gap: 2pt;
+  min-width: 0;
+  text-align: center;
+}
+/* 相邻统计之间加一条极细竖线，读出「对比」关系（中间夹了 __arrow 时不加） */
+.ppt-tray__stat + .ppt-tray__stat {
+  border-left: 1px solid #F2F2F2;
+}
+/* C-5 A→B 方向箭头：夹在两个 __stat 之间。默认向上（提升），--down 向下（下降）。
+   图形直接裁自 A 指标趋势环的原始箭头 SVG（渐变尾翼 + 实心箭头），
+   按包围盒 13.85×28.6 裁切后内嵌，随 --tray-arrow-w 等比缩放，任何尺寸都不糊。 */
+.ppt-tray__arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 3pt;
+  width: var(--tray-arrow-w, 20pt);
+  aspect-ratio: 13.85 / 28.6;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'55.3%2021.4%2013.85%2028.6'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'lg_00c00000_LLc00000_c00000_0_36_3879e'%20x1%3D'11'%20y1%3D'0'%20x2%3D'39'%20y2%3D'0'%20spreadMethod%3D'reflect'%20gradientUnits%3D'userSpaceOnUse'%3E%20%3Cstop%20offset%3D'0'%20stop-color%3D'%23C00000'%20stop-opacity%3D'0'%20%2F%3E%20%3Cstop%20offset%3D'0.6'%20stop-color%3D'%23C00000'%20%2F%3E%20%3Cstop%20offset%3D'1'%20stop-color%3D'%23C00000'%20%2F%3E%20%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D'matrix(-0%2C%20-1%2C%201%2C%200%2C%20-183.47882%2C%20682.9008)'%3E%20%3Cpath%20fill%3D'url(%23lg_00c00000_LLc00000_c00000_0_36_3879e)'%20d%3D'M654.68%20250.44L652.95%20250.29%20651.25%20250.03%20649.61%20249.66%20648.03%20249.17%20646.48%20248.61%20645.02%20248%20643.59%20247.3%20642.25%20246.54%20640.96%20245.75%20639.74%20244.94%20638.58%20244.1%20637.48%20243.28%20636.46%20242.47%20636.07%20242.12%20635.66%20241.73%20635.27%20241.33%20634.43%20240.49%20634.08%20240.1%20633.78%20239.72%20633.51%20239.42%20633.3%20239.17%20633.18%20239%20633.09%20238.96%20633.18%20239%20633.33%20239.1%20633.57%20239.26%20633.84%20239.47%20634.17%20239.7%20634.52%20239.96%20635.24%20240.42%20635.51%20240.63%20636.76%20241.47%20638.16%20242.28%20639.65%20243.07%20641.23%20243.79%20642.96%20244.49%20644.78%20245.08%20646.63%20245.63%20648.57%20246.03%20650.6%20246.37%20652.65%20246.58%20654.68%20246.65%20654.68%20244.65%20661.33%20248.51%20654.68%20252.42%20654.68%20250.44z'%20%2F%3E%20%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+/* 下降：同一张 SVG 垂直翻转，保证两个方向的笔画、比例完全一致 */
+.ppt-tray__arrow--down {
+  transform: scaleY(-1);
+}
+/* C-6 高低错位：上升时右侧抬高、下降时左侧抬高，抬升量随数字字号联动；
+   两个数字在同一条托板上形成「低 → 高」或「高 → 低」的落差 */
+.ppt-tray__content:has(> .ppt-tray__arrow:not(.ppt-tray__arrow--down)) > .ppt-tray__stat:last-child,
+.ppt-tray__content:has(> .ppt-tray__arrow--down) > .ppt-tray__stat:first-child {
+  margin-bottom: calc(var(--tray-num-size, 24pt) * 0.42);
+}
+/* 「提升前」一侧降为灰字，把红色留给提升后的数字 */
+.ppt-tray__stat--from .ppt-tray__num {
+  color: #666666;
+}
+.ppt-tray__num {
+  font-size: var(--tray-num-size, 24pt);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.5pt;
+  color: #C00000;
+  white-space: nowrap;
+}
+.ppt-tray__cap {
+  font-size: 10.5pt;
+  line-height: 1.25;
+  font-weight: 500;
+  color: #666666;
+  white-space: nowrap;
 }
 
 /* === C 的三种角色（与三种外观正交；外观仍是同页三选一）==========================
@@ -909,6 +972,387 @@
 .ppt-insight-bar__text  { color: #1D1D1A; }
 
 /* -------------------------------------------------------------------------
+   V. ppt-cycle  闭环循环图（固定 4 节点 + 可选中心）
+   触发：PDCA、管理闭环、迭代机制 —— 节点首尾相接、循环往复
+   规则：4 个 __node 各带一个方位修饰类（--top / --right / --bottom / --left）；
+         __hub 可省略；__arrow 0 或 4 个，用 --tr / --br / --bl / --tl 定位
+   尺寸：--cycle-size（默认 260pt，正方形画布）；节点宽度固定为画布的 36%
+   ------------------------------------------------------------------------- */
+.ppt-cycle {
+  --cycle-size: 260pt;
+  --cycle-node-w: 36%;
+  position: relative;
+  flex: 0 0 auto;
+  align-self: center;
+  width: min(100%, var(--cycle-size));
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+/* 环路虚线：给 4 个节点一条共同的轨道 */
+.ppt-cycle::before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border: 1.5px dashed #C2C2C2;
+  border-radius: 50%;
+}
+.ppt-cycle__node {
+  position: absolute;
+  z-index: 1;
+  width: var(--cycle-node-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2pt;
+  padding: 7pt 9pt;
+  text-align: center;
+  border: 1px solid #C2C2C2;
+  border-radius: 4px;
+  background: #FFFFFF;
+}
+.ppt-cycle__node--top    { top: 0;    left: 50%;  transform: translateX(-50%); }
+.ppt-cycle__node--right  { right: 0;  top: 50%;   transform: translateY(-50%); }
+.ppt-cycle__node--bottom { bottom: 0; left: 50%;  transform: translateX(-50%); }
+.ppt-cycle__node--left   { left: 0;   top: 50%;   transform: translateY(-50%); }
+.ppt-cycle__node--hi {
+  border-color: #C00000;
+  background: #FFF5F3;
+}
+.ppt-cycle__title { color: #1D1D1A; font-weight: 700; }
+.ppt-cycle__desc  { color: #666666; }
+.ppt-cycle__node--hi .ppt-cycle__desc { color: #C00000; }
+
+/* 中心枢纽：红底白字圆，可写闭环名 / 目标 */
+.ppt-cycle__hub {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  aspect-ratio: 1 / 1;
+  padding: 0 4pt;
+  border-radius: 50%;
+  background: #C00000;
+  color: #FFFFFF;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* 顺时针箭头：两条边画 > 形，按四个对角方位旋转 */
+.ppt-cycle__arrow {
+  position: absolute;
+  z-index: 2;
+  width: 7pt;
+  height: 7pt;
+  border-top: 2px solid #C00000;
+  border-right: 2px solid #C00000;
+}
+.ppt-cycle__arrow--tr { top: 13%;    right: 9%; transform: rotate(135deg); }
+.ppt-cycle__arrow--br { bottom: 13%; right: 9%; transform: rotate(225deg); }
+.ppt-cycle__arrow--bl { bottom: 13%; left: 9%;  transform: rotate(315deg); }
+.ppt-cycle__arrow--tl { top: 13%;    left: 9%;  transform: rotate(45deg);  }
+
+/* -------------------------------------------------------------------------
+   X. ppt-pyramid  金字塔（逐级收窄的层级）
+   触发：战略→战术→执行、认知→认同→行动等「越往上越少」的层级
+   规则：3~5 个 __level，每个必须写 --w（宽度百分比），自上而下递增；
+         顶层用 __level--top（红底白字），重点层用 __level--hi
+   ------------------------------------------------------------------------- */
+.ppt-pyramid {
+  --pyr-w: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3pt;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, var(--pyr-w));
+  margin: 0 auto;
+}
+.ppt-pyramid__level {
+  flex: 1 1 0;
+  min-height: 0;
+  width: var(--w, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10pt;
+  padding: 0 7%;
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  background: #F2F2F2;
+  color: #1D1D1A;
+  text-align: center;
+  line-height: 1.35;
+}
+.ppt-pyramid__level--top { background: #C00000; color: #FFFFFF; }
+.ppt-pyramid__level--hi  { background: #FFF5F3; color: #C00000; }
+.ppt-pyramid__name { font-weight: 700; }
+.ppt-pyramid__desc { color: #666666; }
+.ppt-pyramid__level--top .ppt-pyramid__desc { color: #FFFFFF; opacity: .85; }
+.ppt-pyramid__level--hi  .ppt-pyramid__desc { color: #C00000; opacity: .8; }
+
+/* -------------------------------------------------------------------------
+   Y. ppt-gantt  甘特图（任务 × 时间，带起止的并行计划）
+   触发：实施计划、项目排期、上线路线图 —— 与 B 时间轴的区别是「任务并行 + 持续区间」
+   规则：__tick 数量 = --gantt-cols；每行一条 __task + 一个 __track；
+         条带写 --start 与 --span（相对轨道的百分比），--hi 关键任务 / --plan 计划中
+   ------------------------------------------------------------------------- */
+.ppt-gantt {
+  --gantt-label-w: 104pt;
+  --gantt-cols: 4;
+  --gantt-row-gap: 4pt;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.ppt-gantt__head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+.ppt-gantt__corner { flex: 0 0 var(--gantt-label-w); }
+.ppt-gantt__ticks {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  border-left: 1px solid #C2C2C2;
+}
+.ppt-gantt__tick {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3pt 4pt;
+  text-align: center;
+  color: #666666;
+  font-weight: 700;
+  line-height: 1.3;
+  border-bottom: 1px solid #C2C2C2;
+}
+.ppt-gantt__tick + .ppt-gantt__tick { border-left: 1px solid #F2F2F2; }
+.ppt-gantt__rows {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gantt-row-gap);
+  padding-top: 4pt;
+}
+.ppt-gantt__row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+.ppt-gantt__task {
+  flex: 0 0 var(--gantt-label-w);
+  display: flex;
+  align-items: center;
+  padding-right: 8pt;
+  color: #1D1D1A;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ppt-gantt__track {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  background: repeating-linear-gradient(
+    90deg,
+    #F2F2F2 0,
+    #F2F2F2 1px,
+    transparent 1px,
+    transparent calc(100% / var(--gantt-cols, 4))
+  );
+  border-left: 1px solid #F2F2F2;
+}
+.ppt-gantt__bar {
+  margin-left: var(--start, 0%);
+  width: var(--span, 25%);
+  align-self: stretch;
+  margin-top: 2pt;
+  margin-bottom: 2pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6pt;
+  border-radius: 2px;
+  background: #F2F2F2;
+  color: #1D1D1A;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ppt-gantt__bar--hi { background: #C00000; color: #FFFFFF; }
+.ppt-gantt__bar--plan {
+  background: transparent;
+  border: 1px dashed #C2C2C2;
+  color: #666666;
+}
+
+/* -------------------------------------------------------------------------
+   G. ppt-cards  并列要点卡组（3~4 个并列要点，各自一块）
+   触发：三段/四段并列陈述，每项都有自己的标题与说明 —— 与 K 矩阵的区别是「无行列交叉」
+   规则：3~4 张 __card；每张 1 个 __title + 1 个 __text，可选 0~3 个 __item；
+         __card--hi 至多 1 张；下箭头由 CSS 绘制，页面不写图形
+   ------------------------------------------------------------------------- */
+.ppt-cards {
+  display: flex;
+  gap: 10pt;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.ppt-cards__card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6pt;
+  padding: 12pt 12pt 14pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4px;
+  text-align: center;
+}
+.ppt-cards__card--hi {
+  border-color: #C00000;
+  background: #FFF5F3;
+}
+.ppt-cards__title {
+  color: #C00000;
+  font-weight: 700;
+  font-size: 12pt;
+  line-height: 1.3;
+}
+.ppt-cards__title::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 6pt auto 0;
+  border-left: 5pt solid transparent;
+  border-right: 5pt solid transparent;
+  border-top: 6pt solid #C00000;
+}
+.ppt-cards__text {
+  color: #1D1D1A;
+  line-height: 1.5;
+}
+.ppt-cards__item {
+  align-self: stretch;
+  color: #666666;
+  font-size: 9.5pt;
+  line-height: 1.45;
+  text-align: left;
+}
+.ppt-cards__item::before {
+  content: '·';
+  color: #C00000;
+  font-weight: 700;
+  margin-right: 3pt;
+}
+
+/* -------------------------------------------------------------------------
+   H. ppt-sequence  交互序列（多个角色之间按编号往来）
+   触发：客户—平台—伙伴之间的请求/响应、派单/回传等「谁 → 谁」的往来 —— 
+         与 I 流程的区别是每一步都有明确的发出方与接收方，且可以来回折返
+   规则：3~6 个 __step；每步 1 个 __no + 1 个 __from + 1 个 __arrow + 1 个 __to + 1 个 __text；
+         from 永远在左、to 永远在右，方向不写修饰类；__step--hi 至多 1 步
+   ------------------------------------------------------------------------- */
+.ppt-sequence {
+  --seq-chip: 84pt;
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.ppt-sequence__step {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  padding: 6pt 10pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4px;
+}
+.ppt-sequence__step--hi {
+  border-color: #C00000;
+  background: #FFF5F3;
+}
+.ppt-sequence__no {
+  flex: 0 0 auto;
+  width: 18pt;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #C00000;
+  color: #FFFFFF;
+  font-size: 9.5pt;
+  font-weight: 700;
+  line-height: 1;
+}
+.ppt-sequence__from,
+.ppt-sequence__to {
+  flex: 0 0 var(--seq-chip);
+  min-width: 0;
+  padding: 3pt 6pt;
+  border-radius: 2pt;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ppt-sequence__from {
+  background: #F2F2F2;
+  color: #1D1D1A;
+}
+.ppt-sequence__to {
+  background: #FFF5F3;
+  color: #C00000;
+}
+.ppt-sequence__arrow {
+  position: relative;
+  flex: 0 0 36pt;
+  height: 2pt;
+  background: #C00000;
+}
+.ppt-sequence__arrow::after {
+  content: '';
+  position: absolute;
+  right: -2pt;
+  top: -4pt;
+  width: 0;
+  height: 0;
+  border-left: 7pt solid #C00000;
+  border-top: 5pt solid transparent;
+  border-bottom: 5pt solid transparent;
+}
+.ppt-sequence__text {
+  flex: 1 1 0;
+  min-width: 0;
+  color: #1D1D1A;
+  line-height: 1.45;
+}
+
+/* -------------------------------------------------------------------------
    文本类：页眉 kicker / 副标题（不计组件数）
    ------------------------------------------------------------------------- */
 .slide-kicker { color: #C00000; font-weight: 700; letter-spacing: 1px; }
@@ -1001,3 +1445,122 @@
 .ppt-quote { display: flex; flex-direction: column; gap: 6px; padding-left: 13px; border-left: 3px solid #C2C2C2; }
 .ppt-quote__text { font-size: 13px; line-height: 1.65; color: #1D1D1A; }
 .ppt-quote__by { font-size: 12px; color: #666666; }
+
+/* =========================================================================
+   装饰件 deco（不占组件名额，每页 ≤2 类）
+   来源：公司胶片 pptx 的原生矢量图元，已逐个存到 assets/deco/ 并内嵌为 data URI。
+   页面只写类名，仍然禁止写 <svg> / 渐变 / 阴影。
+   - ppt-icon  7 个灰色线性图标（mask 上色，颜色只取 7 色板）
+   - ppt-mask  渐隐遮罩条（白→透明，四方向），必须放进 .card
+   - ppt-fold  卡片折角（右上 / 左下），必须放进 .card
+   ========================================================================= */
+
+/* ---- 1. ppt-icon 线性图标 ----
+   结构：单个空 div，图标由 ::before 的 mask 画出；改色只改 --icon-color。
+   --frame 给外圈加虚线圆环（图标自动缩到 52%），对应胶片里的圆形图标位。
+   用法：<div class="ppt-icon ppt-icon--device"></div>
+        <div class="ppt-icon ppt-icon--scan ppt-icon--frame ppt-icon--red"></div>
+   变量：--icon-size（默认 26pt）；--icon-color（默认 #666666） */
+.ppt-icon {
+  --icon-size: 26pt;
+  --icon-color: #666666;
+  --icon-svg: none;
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--icon-size);
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  border-radius: 50%;
+}
+.ppt-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--icon-color);
+  -webkit-mask: var(--icon-svg) center / contain no-repeat;
+  mask: var(--icon-svg) center / contain no-repeat;
+}
+.ppt-icon--frame { border: 1pt dashed #C2C2C2; }
+.ppt-icon--frame::before { inset: 24%; }
+.ppt-icon--red { --icon-color: #C00000; }
+.ppt-icon--soft { --icon-color: #C2C2C2; }
+.ppt-icon--ink { --icon-color: #1D1D1A; }
+/* 实时感知（时钟 + 闪电） · 源文件 assets/deco/icons/realtime.svg */
+.ppt-icon--realtime { --icon-svg: url("data:image/svg+xml,%3Csvg version=%221.1%22 width=%22716%22 height=%22712.8%22 viewBox=%220 0 716 712.8%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 overflow=%22hidden%22%3E%3Cstyle%3E.MsftOfcThm_Background1_lumMod_60_lumOff_40_Fill_v2 { fill:%23A3A3A3; }.MsftOfcThm_Background1_lumMod_20_lumOff_80_Fill { fill:%23E0E0E0; }%3C/style%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cg%3E%3Cdefs%3E%3Crect x=%220.12%22 y=%220%22 width=%22715.88%22 height=%22712.8%22 id=%22SVGID_1_%22 class=%22MsftOfcThm_Background1_lumMod_20_lumOff_80_Fill%22 stroke=%22none%22 stroke-width=%221%22 stroke-dasharray=%22%22 stroke-dashoffset=%221%22 fill=%22%23E0E0E0%22 fill-opacity=%221%22/%3E%3C/defs%3E%3CclipPath id=%22SVGID_2_%22%3E%3Cuse width=%22100%25%22 height=%22100%25%22 xlink:href=%22%23SVGID_1_%22 overflow=%22visible%22%3E%3C/use%3E%3C/clipPath%3E%3Cpath d=%22 M 264.67 254.24 L 0 513.11 L 146.21 532.91 L 49.23 711.84 L 304.1 456.98 L 182.46 432.12 L 264.67 254.24 Z M 366.04 108.41 C 351.18 108.41 339.13 120.47 339.13 135.32 L 339.13 350.63 C 339.13 365.49 351.18 377.54 366.04 377.54 L 527.52 377.54 C 542.37 377.54 554.43 365.48 554.43 350.63 C 554.43 335.77 542.37 323.72 527.52 323.72 L 392.95 323.72 L 392.95 135.32 C 392.95 120.47 380.89 108.41 366.04 108.41 L 366.04 108.41 Z M 392.95 0.76 C 214.73 0.76 69.99 145.55 69.99 323.72 L 123.82 323.72 C 123.82 175.16 244.39 54.59 392.95 54.59 C 541.51 54.59 662.09 175.16 662.09 323.72 C 662.09 472.28 541.52 592.85 392.96 592.85 C 347.54 592.85 304.75 581.55 267.21 561.65 L 232.32 603.85 C 279.65 631.08 334.5 646.67 392.96 646.67 C 571.18 646.67 715.92 501.93 715.92 323.71 C 715.91 145.55 571.17 0.76 392.95 0.76 L 392.95 0.76 Z%22 class=%22MsftOfcThm_Background1_lumMod_20_lumOff_80_Fill%22 stroke=%22none%22 stroke-width=%221%22 stroke-dasharray=%22%22 stroke-dashoffset=%221%22 fill=%22%23E0E0E0%22 fill-opacity=%221%22 clip-path=%22url(%23SVGID_2_)%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+/* 资源 / 对象（立方体组） · 源文件 assets/deco/icons/resource.svg */
+.ppt-icon--resource { --icon-svg: url("data:image/svg+xml,%3Csvg version=%221.1%22 width=%22819.96%22 height=%22820.72%22 viewBox=%220 0 819.96 820.72%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 overflow=%22hidden%22%3E%3Cstyle%3E.MsftOfcThm_Background1_lumMod_60_lumOff_40_Fill_v2 { fill:%23A3A3A3; }.MsftOfcThm_Background1_lumMod_40_lumOff_60_Fill { fill:%23C2C2C2; }%3C/style%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cg%3E%3Cdefs%3E%3Crect x=%220.12%22 y=%220%22 width=%22819.84%22 height=%22820.72%22 id=%22SVGID_1_%22 class=%22MsftOfcThm_Background1_lumMod_40_lumOff_60_Fill%22 stroke=%22none%22 stroke-width=%221%22 stroke-dasharray=%22%22 stroke-dashoffset=%221%22 fill=%22%23C2C2C2%22 fill-opacity=%221%22/%3E%3C/defs%3E%3CclipPath id=%22SVGID_2_%22%3E%3Cuse width=%22100%25%22 height=%22100%25%22 xlink:href=%22%23SVGID_1_%22 overflow=%22visible%22%3E%3C/use%3E%3C/clipPath%3E%3Cpath d=%22 M 629.03 340.58 L 629.03 124.26 L 409.6 0.52 L 190.17 124.26 L 190.17 340.58 L 0 447.81 L 0 696 L 219.43 819.71 L 409.6 712.51 L 599.77 819.71 L 819.2 696 L 819.2 447.8 L 629.03 340.58 Z M 599.77 538.58 L 468.63 464.64 L 599.77 390.73 L 730.91 464.64 L 599.77 538.58 Z M 248.69 190.95 L 380.35 265.18 L 380.35 413.07 L 248.69 338.84 L 248.69 190.95 Z M 438.86 413.06 L 438.86 265.18 L 570.52 190.95 L 570.52 338.84 L 438.86 413.06 Z M 350.57 464.63 L 219.43 538.57 L 88.28 464.63 L 219.43 390.72 L 350.57 464.63 Z M 248.69 588.75 L 380.35 514.52 L 380.35 662.37 L 248.69 736.57 L 248.69 588.75 Z M 540.72 141.12 L 409.6 215.04 L 278.48 141.13 L 409.6 67.18 L 540.72 141.12 Z M 58.52 514.52 L 190.18 588.75 L 190.18 736.58 L 58.52 662.38 L 58.52 514.52 Z M 438.86 514.52 L 570.52 588.75 L 570.52 736.58 L 438.86 662.38 L 438.86 514.52 Z M 629.03 736.58 L 629.03 588.75 L 760.69 514.52 L 760.69 662.37 L 629.03 736.58 Z%22 class=%22MsftOfcThm_Background1_lumMod_40_lumOff_60_Fill%22 stroke=%22none%22 stroke-width=%221%22 stroke-dasharray=%22%22 stroke-dashoffset=%221%22 fill=%22%23C2C2C2%22 fill-opacity=%221%22 clip-path=%22url(%23SVGID_2_)%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+/* 设备 / 服务器（设备柜） · 源文件 assets/deco/icons/device.svg */
+.ppt-icon--device { --icon-svg: url("data:image/svg+xml,%3Csvg width=%22768%22 height=%22691.2%22 viewBox=%220 0 768 691.2%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 xml:space=%22preserve%22 overflow=%22hidden%22%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M128 588.8 640 588.8C654.14 588.8 665.6 577.34 665.6 563.2 665.6 549.06 654.13 537.6 640 537.6L128 537.6C113.86 537.6 102.4 549.06 102.4 563.2 102.4 577.34 113.86 588.8 128 588.8L128 588.8Z%22 stroke-width=%220.540438%22 fill=%22%23666666%22/%3E%3Cpath d=%22M766.62 426.37 674.61 39.37C669.13 16.29 648.52 0 624.79 0L142.67 0C118.94 0 98.3 16.31 92.82 39.43L1.38 426.4C0.46 430.26 0 434.22 0 438.2L0 640C0 668.28 22.92 691.2 51.2 691.2L716.8 691.2C745.08 691.2 768 668.28 768 640L768 438.2C768 434.2 767.54 430.23 766.62 426.37L766.62 426.37ZM624.79 51.2 716.08 435.2 408.11 435.2C408.83 432.84 409.6 430.47 409.6 427.88L409.6 358.4C409.6 355.33 408.83 352.46 407.86 349.73 494.24 341.89 563.2 292.31 563.2 226.67 563.2 161.47 495.16 112.14 409.6 103.79L409.6 51.2 624.79 51.2ZM384 153.6C456.45 153.6 512 189.28 512 226.66 512 264.03 456.45 299.72 384 299.72 311.55 299.72 256 264.03 256 226.66 256 189.29 311.55 153.6 384 153.6L384 153.6ZM142.67 51.2 358.4 51.2 358.4 103.78C272.85 112.1 204.8 161.46 204.8 226.66 204.8 292.3 273.76 341.91 360.14 349.72 359.06 352.49 358.48 355.43 358.4 358.39L358.4 427.87C358.4 430.46 359.17 432.84 359.89 435.19L51.92 435.19 142.67 51.2ZM716.8 640 51.2 640 51.2 486.4 716.8 486.4 716.8 640Z%22 stroke-width=%220.540438%22 fill=%22%23666666%22/%3E%3C/g%3E%3C/svg%3E"); }
+/* 调优 / 配置（滑块） · 源文件 assets/deco/icons/tune.svg */
+.ppt-icon--tune { --icon-svg: url("data:image/svg+xml,%3Csvg width=%22694.72%22 height=%22662.32%22 viewBox=%220 0 694.72 662.32%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 xml:space=%22preserve%22 overflow=%22hidden%22%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M127.68 108.48C140.32 108.48 152.24 110.88 163.6 115.52L163.6 36C163.6 16.24 147.44 0 127.6 0 117.84 0.08 108.8 4.08 102.24 10.64 95.76 17.12 91.68 26.16 91.68 36L91.68 116.24C102.88 110.56 114.88 108 127.68 108.48L127.68 108.48ZM127.68 299.52C115.04 299.52 103.04 297.12 91.68 292.48L91.68 626.24C91.68 646 107.84 662.24 127.68 662.24 137.6 662.24 146.56 658.16 153.04 651.68 159.52 645.2 163.6 636.16 163.6 626.32L163.6 291.76C152.48 297.44 140.48 300 127.68 299.52L127.68 299.52ZM348.48 550.72C335.6 550.64 323.28 548.24 311.68 543.36L311.68 626.24C311.68 646 327.84 662.24 347.68 662.24 357.6 662.24 366.56 658.16 373.04 651.68 379.52 645.2 383.6 636.16 383.6 626.32L383.6 543.36C372.72 548.72 360.96 551.2 348.48 550.72L348.48 550.72ZM348.48 359.68C360.8 359.68 372.48 361.92 383.6 366.4L383.6 36C383.6 16.24 367.44 0 347.6 0 337.84 0.08 328.8 4.08 322.24 10.64 315.76 17.12 311.68 26.16 311.68 36L311.68 367.84C323.04 361.92 335.36 359.12 348.48 359.68L348.48 359.68ZM566.08 111.68C579.28 111.76 591.76 114.32 603.6 119.36L603.6 36C603.6 16.24 587.44 0 567.6 0 557.84 0.08 548.8 4.08 542.24 10.64 535.76 17.12 531.68 26.16 531.68 36L531.68 118.64C542.4 113.52 553.84 111.2 566.08 111.68L566.08 111.68ZM602.88 294.56C591.52 300.56 579.2 303.28 566.08 302.8 554.08 302.8 542.56 300.64 531.68 296.4L531.68 626.32C531.68 646.08 547.84 662.32 567.68 662.32 577.6 662.32 586.56 658.24 593.04 651.76 599.52 645.28 603.6 636.24 603.6 626.4L603.6 294.24C603.36 294.32 603.12 294.48 602.88 294.56L602.88 294.56Z%22 stroke-width=%220.532222%22 fill=%22%23666666%22/%3E%3Cpath d=%22M128.16 131.92C167.92 131.92 200.32 164.32 200.32 204.08 200.32 243.84 167.92 276.24 128.16 276.24 88.4 276.24 56 243.84 56 204.08 56 164.32 88.32 131.92 128.16 131.92M128.16 75.92C57.36 75.92 0 133.28 0 204.08 0 274.88 57.36 332.24 128.16 332.24 198.96 332.24 256.32 274.88 256.32 204.08 256.32 133.28 198.96 75.92 128.16 75.92L128.16 75.92ZM566.56 131.92C606.32 131.92 638.72 164.32 638.72 204.08 638.72 243.84 606.32 276.24 566.56 276.24 526.8 276.24 494.4 243.84 494.4 204.08 494.4 164.32 526.72 131.92 566.56 131.92M566.56 75.92C495.76 75.92 438.4 133.28 438.4 204.08 438.4 274.88 495.76 332.24 566.56 332.24 637.36 332.24 694.72 274.88 694.72 204.08 694.72 133.28 637.36 75.92 566.56 75.92L566.56 75.92ZM347.36 387.12C387.12 387.12 419.52 419.52 419.52 459.28 419.52 499.04 387.12 531.44 347.36 531.44 307.6 531.44 275.2 499.04 275.2 459.28 275.2 419.52 307.52 387.12 347.36 387.12M347.36 331.12C276.56 331.12 219.2 388.48 219.2 459.28 219.2 530.08 276.56 587.44 347.36 587.44 418.16 587.44 475.52 530.08 475.52 459.28 475.52 388.48 418.16 331.12 347.36 331.12L347.36 331.12Z%22 stroke-width=%220.532222%22 fill=%22%23666666%22/%3E%3C/g%3E%3C/svg%3E"); }
+/* 分析 / 诊断（饼图） · 源文件 assets/deco/icons/analysis.svg */
+.ppt-icon--analysis { --icon-svg: url("data:image/svg+xml,%3Csvg width=%22848.9%22 height=%22819.2%22 viewBox=%220 0 848.9 819.2%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 xml:space=%22preserve%22 overflow=%22hidden%22%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cg%3E%3Cpath d=%22M722.94 716.8 413.36 409.6 848.9 409.6 848.9 435.2C849.14 533.4 810.19 627.63 740.7 697L722.94 716.8ZM538.28 462.16 721.92 643.41C765.48 592.45 791.77 529 797.01 462.16L538.28 462.16ZM848.9 394.92 421.55 394.92 421.55 0 447.15 0C661.16 0 848.9 172.38 848.9 369.32L848.9 394.92ZM473.43 343.72 797.36 343.72C781.99 195.24 637.27 64.85 473.43 52.22L473.43 343.72Z%22 stroke-width=%220.669942%22 fill=%22%23666666%22/%3E%3Cpath d=%22M372.05 819.2C166.57 819.2 0 652.63 0 447.14 0 241.67 166.57 75.09 372.05 75.09L397.65 75.09 397.65 436.22 654.33 691.54 636.24 709.63C566.36 779.99 471.22 819.45 372.05 819.2L372.05 819.2ZM346.45 126.98C207.75 137.55 91.66 236.29 58.97 371.5 26.28 506.71 84.44 647.58 202.99 720.35 321.54 793.12 473.48 781.21 579.24 690.86L346.45 457.39 346.45 126.98Z%22 stroke-width=%220.669942%22 fill=%22%23666666%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+/* 监控 / 看板（显示器趋势） · 源文件 assets/deco/icons/monitor.svg */
+.ppt-icon--monitor { --icon-svg: url("data:image/svg+xml,%3Csvg width=%22769.45%22 height=%22500.12%22 viewBox=%220 0 769.45 500.12%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 xml:space=%22preserve%22 overflow=%22hidden%22%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M710.1 444.56 709.57 0 61.11 0.8 60.52 444.29 60.52 444.71 0 444.67 0 500.12 769.4 500.12 769.45 444.69 710.1 444.56ZM651.03 444.8 647.44 444.78 118.31 444.78 118.96 55.26 651.05 55.83 651.03 444.8 651.03 444.8Z%22 stroke-width=%220.606814%22 fill=%22%23666666%22/%3E%3Cpath d=%22M297.09 257.66 416.49 364.95 582.64 217.64 544.97 179.97 417.17 298.36 295.92 191.57 196.03 284.4 228.82 320.22 297.09 257.66 297.09 257.66Z%22 stroke-width=%220.606814%22 fill=%22%23666666%22/%3E%3C/g%3E%3C/svg%3E"); }
+/* 巡检 / 发现（扫描框） · 源文件 assets/deco/icons/scan.svg */
+.ppt-icon--scan { --icon-svg: url("data:image/svg+xml,%3Csvg width=%22704.24%22 height=%22724%22 viewBox=%220 0 704.24 724%22 xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 xml:space=%22preserve%22 overflow=%22hidden%22%3E%3Cstyle%3E.MsftOfcThm_Background1_Fill_v2 { fill:%23666666; }%3C/style%3E%3Cdefs%3E%3C/defs%3E%3Cg%3E%3Cpath d=%22M676.16 0 512.4 0C496.96 0 484.4 12.56 484.4 28 484.4 43.44 496.96 56 512.4 56L648.24 56 648.24 191.84C648.24 207.28 660.8 219.84 676.24 219.84 691.68 219.84 704.24 207.28 704.24 191.84L704.24 28C704.16 12.56 691.68 0 676.16 0L676.16 0ZM28 219.84C43.44 219.84 56 207.28 56 191.84L56 56 191.84 56C207.28 56 219.84 43.44 219.84 28 219.84 12.56 207.28 0 191.84 0L28 0C12.56 0 0 12.56 0 28L0 191.84C0 207.28 12.48 219.84 28 219.84L28 219.84ZM191.76 668 56 668 56 532.16C56 516.72 43.44 504.16 28 504.16 12.56 504.16 0 516.72 0 532.16L0 696C0 711.44 12.56 724 28 724L191.84 724C207.28 724 219.84 711.44 219.84 696 219.84 680.56 207.28 668 191.76 668L191.76 668ZM676.16 504.16C660.72 504.16 648.16 516.72 648.16 532.16L648.16 668 512.4 668C496.96 668 484.4 680.56 484.4 696 484.4 711.44 496.96 724 512.4 724L676.24 724C691.68 724 704.24 711.44 704.24 696L704.24 532.16C704.16 516.72 691.68 504.16 676.16 504.16L676.16 504.16ZM557.76 588.16C565.12 588.16 572.48 585.28 578 579.52 588.64 568.32 588.24 550.64 577.04 539.92L506.48 472.56C527.52 442.56 540.88 406.64 543.28 367.36 550.48 254.08 464.32 156.4 351.04 149.28 346.64 149.04 342.32 148.88 338 148.88 230.32 148.88 139.84 232.72 132.96 341.68 125.84 455.04 212 552.64 325.28 559.76 329.68 560 334 560.16 338.32 560.16 387.36 560.16 432.8 542.8 468.4 513.6L538.4 580.4C543.84 585.6 550.8 588.16 557.76 588.16L557.76 588.16ZM487.44 363.92C485.04 402.16 468.32 437.6 440.4 463.76 412.56 489.84 376.32 504.16 338.32 504.16 335.12 504.16 331.92 504.08 328.72 503.84 288.8 501.36 252.32 483.44 225.84 453.44 199.44 423.44 186.24 384.96 188.72 345.12 191.12 306.88 207.84 271.44 235.76 245.28 263.6 219.2 299.84 204.88 337.84 204.88 341.04 204.88 344.24 204.96 347.36 205.2 387.28 207.68 423.76 225.6 450.24 255.6 476.8 285.52 490 324 487.44 363.92L487.44 363.92Z%22 class=%22MsftOfcThm_Background1_Fill_v2%22 stroke-width=%220.977896%22 fill=%22%23666666%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* ---- 2. ppt-mask 渐隐遮罩条 ----
+   贴在 .card 内部，把内容朝指定方向渐隐到白色（.card 已 position:relative + overflow:hidden）。
+   默认向下渐白；--up / --left / --right 换方向。变量：--mask-h（厚度，默认 44pt）。
+   用法：<div class="card"> …内容… <div class="ppt-mask"></div></div>
+        <div class="card"> …内容… <div class="ppt-mask ppt-mask--up"></div></div> */
+.ppt-mask {
+  --mask-h: 44pt;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--mask-h);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #FFFFFF);
+}
+.ppt-mask--up {
+  top: 0;
+  bottom: auto;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0), #FFFFFF);
+}
+.ppt-mask--right {
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: 0;
+  width: var(--mask-h);
+  height: auto;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #FFFFFF);
+}
+.ppt-mask--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: var(--mask-h);
+  height: auto;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), #FFFFFF);
+}
+
+/* ---- 3. ppt-fold 卡片折角 ----
+   右上角是默认；--bl 换到左下角。渐变灰只存在于本组件内。
+   用法：<div class="card"><div class="ppt-fold"></div> …内容… </div>
+        <div class="card"><div class="ppt-fold ppt-fold--bl"></div> …内容… </div>
+   变量：--fold-size（折角边长，默认 18pt）。 */
+.ppt-fold {
+  --fold-size: 18pt;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--fold-size);
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, #C2C2C2 0%, #666666 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.ppt-fold--bl {
+  top: auto;
+  right: auto;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(315deg, #C2C2C2 0%, #666666 100%);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}

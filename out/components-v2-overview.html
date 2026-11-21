@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>CSS v2 组件库总览 · 9 个组件全变体</title>
+<title>CSS v2 组件库总览 · 基础组件全变体</title>
 <link rel="stylesheet" href="../assets/components-v2.css">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -297,7 +297,7 @@ body {
 
 <div class="header">
   <h1>CSS v2 组件库总览</h1>
-  <p>幻灯片组件库（现行 9 个组件） · 所有样式来自 components-v2.css · 颜色严格遵循 7 色色板</p>
+  <p>基础 9 个组件（A/B/C/I/J/K/N/P/T）· G/H/V/X/Y 与装饰件见 components-v2-new.html / deco-preview.html</p>
   <p style="font-size:12px;color:#666666;margin-top:8px;">提示：请用浏览器打开本文件，确保同目录下的 assets/components-v2.css 能被正常加载。</p>
 </div>
 
@@ -452,22 +452,22 @@ body {
 <div class="card">
   <h2><span class="tag">C</span> ppt-tray 3D 承托板</h2>
   <div class="variants">
-    <div class="variant-row">
-      <div class="preview" style="flex-direction:column;">
+    <div class="variant-row" style="flex-direction: column; align-items: stretch;">
+      <div class="preview" style="flex-direction:column; min-height: 96px;">
         <div class="ppt-tray ppt-tray--standard" style="--tray-width: 180pt;">
           <div class="ppt-tray__content">
-            <div class="ppt-tray__label">一部 · 三中心 · 一公司 · 一研究院</div>
+            <div class="ppt-tray__label">一部 · 三中心</div>
           </div>
         </div>
       </div>
-      <div class="preview" style="flex-direction:column;">
+      <div class="preview" style="flex-direction:column; min-height: 96px;">
         <div class="ppt-tray ppt-tray--full" style="--tray-width: 180pt;">
           <div class="ppt-tray__content">
-            <div class="ppt-tray__label">资源禀赋 · 行业角色 · 社会声誉</div>
+            <div class="ppt-tray__label">资源禀赋 · 行业角色</div>
           </div>
         </div>
       </div>
-      <div class="preview" style="flex-direction:column;">
+      <div class="preview" style="flex-direction:column; min-height: 96px;">
         <div class="ppt-tray ppt-tray--double" style="--tray-width: 180pt;">
           <div class="ppt-tray__content">
             <div class="ppt-tray__label">双层基座</div>
@@ -475,9 +475,41 @@ body {
         </div>
       </div>
     </div>
-    <h3 class="sub">变体：--standard 标准 / --full 全渐变 / --double 双层</h3>
+    <div class="variant-row" style="align-items: stretch;">
+      <div class="preview" style="flex-direction:column; flex:1 1 0; min-width:0; min-height:170px;">
+        <div class="ppt-tray ppt-tray--oval" style="--tray-width: 200pt;">
+          <div class="ppt-tray__content">
+            <div class="ppt-tray__stat ppt-tray__stat--from">
+              <div class="ppt-tray__num">37%</div>
+              <div class="ppt-tray__cap">改造前</div>
+            </div>
+            <div class="ppt-tray__arrow"></div>
+            <div class="ppt-tray__stat">
+              <div class="ppt-tray__num">92%</div>
+              <div class="ppt-tray__cap">改造后</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview" style="flex-direction:column; flex:1 1 0; min-width:0; min-height:170px;">
+        <div class="ppt-tray ppt-tray--oval" style="--tray-width: 200pt;">
+          <div class="ppt-tray__content">
+            <div class="ppt-tray__stat ppt-tray__stat--from">
+              <div class="ppt-tray__num">4.2h</div>
+              <div class="ppt-tray__cap">改造前</div>
+            </div>
+            <div class="ppt-tray__arrow ppt-tray__arrow--down"></div>
+            <div class="ppt-tray__stat">
+              <div class="ppt-tray__num">0.9h</div>
+              <div class="ppt-tray__cap">改造后</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：--standard 标准 / --full 全渐变 / --double 双层 / --oval 椭圆；内容：标签 / 卡片 / A→B 数字对比（↑ 默认，↓ 加 --down；两侧按方向自动错位）</h3>
   </div>
-  <p class="desc">3D 承托板，板子由 ::after 贴在最后，内容永远站在板子顶面上。支持 --standard / --full / --double 三种规格。</p>
+  <p class="desc">3D 承托板，板子由 ::after 贴在最后，内容永远站在板子顶面上。外观四选一（--standard / --full / --double / --oval），角色三选一（承托 / --panel / --rule）。</p>
 </div>
 
 <!-- ================= I. ppt-flow ================= -->

@@ -43,7 +43,7 @@
 |---|---|---|
 | 1 | **读结构**：判断大纲是并列 / 递进 / 结构 / 对比 / 聚合 | 一个结构标签 |
 | 2 | **提要素**：圈出数值、类别名、阶段名、动作链、层级关系 | 四张清单 |
-| 3 | **选组件**：走 §4.0 决策树，得到组件组合，做 §4.2 冲突裁决 | 组件清单（A/B/C/I/J/K/N/P/T） |
+| 3 | **选组件**：走 §4.0 决策树，得到组件组合，做 §4.2 冲突裁决 | 组件清单（A/B/C/G/H/I/J/K/N/P/T/V/X/Y） |
 | 4 | **排版面**：先定骨架（几行几栏、每块 flex 比例），再往里填 | 骨架草图（脑内） |
 | 5 | **写字**：先标题（结论式）→ 区块标题 → 要点 → 数字 → 末行数据来源 | HTML |
 | 6 | **自检**：跑 §7 清单，不通过就返工，不允许"差不多" | 通过/返工 |
@@ -103,15 +103,16 @@
 
 **骨架**：`slide-container` `content-wrapper` `slide-header` `row` `row-main` `col` `card` `flex-1`
 **文本**：`main-title` `section-title` `text-sm` `text-xs` `metric-num` `label-primary` `list-item` `slide-kicker` `slide-subtitle`
-**图元**：`ppt-numwall` `ppt-rankbar` `ppt-numlist` `ppt-deflist` `ppt-callout` `ppt-note` `ppt-quote`（见 §4.6，不占组件名额）
+**图元**：`ppt-numwall` `ppt-rankbar` `ppt-numlist` `ppt-deflist` `ppt-callout` `ppt-note` `ppt-quote`（见 §4.5，不占组件名额）
+**装饰件**：`ppt-icon`（7 个变体见 §4.6）、`ppt-mask`、`ppt-fold`（不占组件名额，每页合计 ≤2 类）
 **图表**：（沿用 §5 容器约定 `chart-box` / `chart-dom`）
 **数据组件**：`ppt-metric-ring`（A；修饰类 `--up` / `--down` 二选一；子类见 §4.4 A）
-**承托层组件**：`ppt-tray`（C；容器，外观 `--standard` / `--full` / `--double` 三选一 **×** 角色 承托（默认）/ `--panel` 容器 / `--rule` 分隔 三选一；见 §4.4 C）
-**结构组件**：`ppt-data-timeline` `ppt-flow` `ppt-arch` `ppt-matrix` `ppt-tree` `ppt-compare`（B I J K N P）
+**承托层组件**：`ppt-tray`（C；容器，外观 `--standard` / `--full` / `--double` / `--oval` 四选一 **×** 角色 承托（默认）/ `--panel` 容器 / `--rule` 分隔 三选一；见 §4.4 C）
+**结构组件**：`ppt-data-timeline` `ppt-cards` `ppt-sequence` `ppt-flow` `ppt-arch` `ppt-matrix` `ppt-tree` `ppt-compare` `ppt-cycle` `ppt-pyramid` `ppt-gantt`（B G H I J K N P V X Y）
 **辅助组件**：`ppt-insight-bar`（T，每页 ≤1）
 
-> 现行组件共 **9 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签或 2~3 张卡片；它不计入结构组件名额。
-> 类名**只用上面这 9 个及其子类 / 修饰类**，白名单以外一律 ERROR。**禁止原生 `<table>`**：数值对照改用 §5 图表或拆页。
+> 现行组件共 **14 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · G `ppt-cards` · H `ppt-sequence` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar` · V `ppt-cycle` · X `ppt-pyramid` · Y `ppt-gantt`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签、2~3 张卡片或 A→B 数字对比；它不计入结构组件名额。
+> 类名**只用上面这 14 个及其子类 / 修饰类**，白名单以外一律 ERROR。**禁止原生 `<table>`**：数值对照改用 §5 图表或拆页。
 
 ## 2.2 色板（唯一合法色值）
 
@@ -125,18 +126,18 @@
 | 极浅灰 | `#FBFBFB` | 次级卡片底色 |
 | 浅红橙 | `#FFF5F3` | 强调卡片底色 |
 
-禁止页面自行写渐变、阴影、自创色值、以 `#333`/`#666`/`#1D1D1A` 作填充色。C 梯形托板的原始灰色渐变仅允许存在于 `components-v2.css` 的 SVG data URI 中，不开放给页面复写。深底反白**仅允许**出现在组件既有外观（架构层标签、流程节点徽标、对比栏表头）上。
+禁止页面自行写渐变、阴影、自创色值、以 `#333`/`#666`/`#1D1D1A` 作填充色。C 梯形托板与 deco 装饰件（图标遮罩、渐隐条、折角）的原始渐变仅允许存在于 `components-v2.css` 的组件声明 / SVG data URI 中，不开放给页面复写。深底反白**仅允许**出现在组件既有外观（架构层标签、流程节点徽标、对比栏表头）上。
 
 ## 2.3 尺寸书写口径（区分"页面作者写的"与"组件 CSS 内部的"）
 
 - **页面 HTML（inline style 与页面级 class）禁止写**：`height` `max-height`；`overflow`（任何值）。
 - **`min-height` 只允许取值 `0`**：`flex: 1` 的容器**必须**写 `min-height: 0`（这是伸缩链路的约束，不是硬编码高度）；禁止任何非 0 值（如 `min-height: 150px`）。
 - **例外**：`.content-wrapper` 与 `.chart-dom` 由系统 CSS 声明 `height:100%`，页面里**不要**再写 `height`。
-- **组件 CSS 内部的固定尺寸不受此限**（徽标直径、连接线粗细写死在 `components-v2.css` 里），页面只通过 CSS 变量控制：`--ring-size` `--tray-width` `--tray-label-w` `--tl-gap` `--tl-node` `--tl-line` `--tl-cols` `--tl-curve-gap` `--flow-gap` `--arch-label-w` `--arch-rail-w` `--mh-w` `--stem`。
+- **组件 CSS 内部的固定尺寸不受此限**（徽标直径、连接线粗细写死在 `components-v2.css` 里），页面只通过 CSS 变量控制：`--ring-size` `--tray-width` `--tray-label-w` `--tray-num-size` `--tray-arrow-w` `--tl-gap` `--tl-node` `--tl-line` `--tl-cols` `--tl-curve-gap` `--flow-gap` `--arch-label-w` `--arch-rail-w` `--mh-w` `--stem` `--cycle-size` `--pyr-w` `--gantt-label-w` `--gantt-cols` `--start` `--span` `--seq-chip` `--icon-size` `--icon-color` `--mask-h` `--fold-size`。
 
 ## 2.4 SVG 使用边界（页面一律不写）
 
-- **页面任何位置都不输出 `<svg>`**。A 指标趋势环与 C 梯形托板的图形均已以 SVG data URI 内嵌在 `components-v2.css`，写类名即出图；B 时间轴和 I 流程图由 CSS 自带连线。
+- **页面任何位置都不输出 `<svg>`**。A 指标趋势环、C 梯形托板与 deco 装饰件（`ppt-icon` / `ppt-mask` / `ppt-fold`）的图形均已以 SVG data URI / 组件声明内嵌在 `components-v2.css`，写类名即出图；B 时间轴和 I 流程图由 CSS 自带连线。
 - 禁止 `use`、`image`、`foreignObject`、事件属性、外链图标、滤镜、自由路径。**不准临场计算圆周长或重画下降路径**；方向只用 `--up` / `--down` 切换。
 
 # 3 布局铁律
@@ -194,6 +195,7 @@
 | 结构组件 | `ppt-data-timeline__node` / `ppt-flow__node` / `ppt-arch__cell` / `ppt-arch__label` / `ppt-matrix__cell` / `ppt-tree__box` / `ppt-compare__side` |
 | 数据组件 | `ppt-metric-ring` 的圆环与箭头（SVG 内嵌于 CSS，页面不写图形；无卡片底框） |
 | 视觉组件 | `ppt-tray` 的原始梯形、渐变与双层托板（SVG 内嵌于 CSS；页面只填标签或卡片） |
+| 新增结构 | `ppt-cycle__node` / `ppt-pyramid__level` / `ppt-gantt__bar` |
 | 辅助组件 | `ppt-insight-bar` |
 | 通用 | 表头底纹、编号徽标 |
 
@@ -229,7 +231,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 
 # 4 组件库
 
-组件共 **9 个**，分四层：数据 **1 个**（A 指标趋势环）+ 承托 **1 个**（C 梯形托板，容器）+ 结构 **6 个**（B 时间轴 · I 流程 · J 架构 · K 矩阵 · N 树状 · P 对比）+ 辅助 **1 个**（T 结论条）。C 承托**并列的同等项**（标签或 2~3 张轻量卡片）或**被托起的单一底座**（`--double` + 1 张卡片），不承担层级递减关系。
+组件共 **14 个**，分四层：数据 **1 个**（A 指标趋势环）+ 承托 **1 个**（C 梯形托板，容器）+ 结构 **11 个**（B 时间轴 · G 并列卡组 · H 交互序列 · I 流程 · J 架构 · K 矩阵 · N 树状 · P 对比 · V 闭环 · X 金字塔 · Y 甘特）+ 辅助 **1 个**（T 结论条）。C 承托**并列的同等项**（标签、2~3 张轻量卡片或 A→B 数字对比）或**被托起的单一底座**（`--double` + 1 张卡片），不承担层级递减关系。
 
 ## 4.0 选型决策树（先走这棵树，再用 §4.1 核数量上限）
 
@@ -238,14 +240,19 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 | 内容形态 | 必须用 | 别退回 |
 |---|---|---|
 | 动作链 / 阶段 / 路径 | I `ppt-flow` | 三条并列陈述 |
+| 3~4 个并列要点（各有标题 + 说明） | G `ppt-cards` | 四段缩进文字 |
+| 多角色按编号往来（谁 → 谁） | H `ppt-sequence` | 两列角色名 |
 | 层级 / 组织 / 归属 | J `ppt-arch`、N `ppt-tree` | 缩进项目符号 |
 | 两方对照 / 现状 vs 目标 | P `ppt-compare` | 两张卡 |
-| 二维分类 | K `ppt-matrix` | 四段文字 |
+| 二维分类（有行列标题） | K `ppt-matrix` | 四段文字 |
 | 阶段演进 / 里程碑 | B `ppt-data-timeline` | 三个年份 bullet |
 | 单指标涨跌 | A `ppt-metric-ring` | 一句"同比上升" |
+| 闭环 / 循环机制 | V `ppt-cycle` | 四个箭头围一段文字 |
+| 逐级收窄的层级 | X `ppt-pyramid` | 缩进列表 |
+| 有起止的并行计划 | Y `ppt-gantt` | 只列几个时间点 |
 | 一句总结论 | T `ppt-insight-bar` | 加粗一段话 |
 
-**组件之外的一切信息用图元承载（§4.6）**，不要用 `.card + list-item` 硬铺。
+**组件之外的一切信息用图元承载（§4.5）**，不要用 `.card + list-item` 硬铺。图标、渐隐、折角是装饰件（§4.6），只做点缀，不能替代组件。
 
 ### Q1 本页有可入图数值吗？
 
@@ -281,8 +288,13 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 结构
 ├─ 分层系统（平台 / 中台 / 应用 / 数据）─ J  ppt-arch
 ├─ 一主多从（目标→举措；总行→分行）──── N  ppt-tree
-├─ 两维度交叉出 4~6 格 ─────────────── K  ppt-matrix
+├─ 两维度交叉出 4~6 格（有行列标题）─── K  ppt-matrix
 ├─ 两方对照（现状 vs 目标；我方 vs 对手）─ P  ppt-compare
+├─ 闭环 / 迭代（PDCA，首尾相接）────── V  ppt-cycle
+├─ 逐级收窄的层级（战略→战术→执行）── X  ppt-pyramid
+├─ 任务并行 + 起止区间（排期）──────── Y  ppt-gantt
+├─ 3~4 个并列要点（各有标题 + 说明）── G  ppt-cards（整页并列卡组；无行列交叉）
+├─ 多角色按编号往来（谁 → 谁）─────── H  ppt-sequence（每行一个动作）
 ├─ 卡内 2~4 个并列类别 ─────────────── 等宽分栏 + 二级小标题（不加边框，见 §3.6）
 └─ 多对象多指标精确比对 ─────────────── 不设表格：§5 分组柱状图，或拆页
 ```
@@ -297,24 +309,28 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 | 有数据来源 | 主内容末行 `text-xs`「数据来源：……」（见 §4.5） |
 | 需要编号并列条目 | `ppt-flow__step` 徽标 + `ppt-flow--v` 纵向链 |
 | 需要分区但不想加边框 | `section-title` + 加大 `gap` |
-| 需要用鲜明底座承托 1~3 个同等项 | C `ppt-tray`（承托层）；多个标签或多个 `.card` 都走 `__content` 槽；三种外观只选一种 |
+| 需要图标点缀（能力 / 步骤 / 角色） | `ppt-icon`（§4.6；每页 ≤4 个，必须带变体类） |
+| 需要在卡片底边做渐隐 / 加折角 | `ppt-mask` / `ppt-fold`（§4.6；必须放进 `.card`） |
+| 需要用鲜明底座承托 1~3 个同等项 | C `ppt-tray`（承托层）；多个标签或多个 `.card` 都走 `__content` 槽；四种外观只选一种 |
 | 需要表达「有一个底座托着上层」 | C `ppt-tray--double` + `__content` 里放 1 张 `.card`（自动收窄居中） |
+| 需要对比两个数字的升降（A → B） | C `ppt-tray` + `__content > __stat--from + __arrow + __stat`：A 在左、B 在右，中间一支上升箭头，整体站在托板上（§4.4 C） |
 
 ## 4.0.1 结构性硬约束
 
-- 类名**只用 §2.1 列出的 9 个组件**及其 `__` 子类 / `--` 修饰类；白名单以外一律判不合格（校验器 R09 会列出越界类名）。
+- 类名**只用 §2.1 列出的 14 个组件**及其 `__` 子类 / `--` 修饰类；白名单以外一律判不合格（校验器 R09 会列出越界类名）。
 - **禁止原生 `<table>`**：数值对照改用 §5 图表，或拆成两页。
 - **禁止自创类名**解决排版问题：缺什么就用既有组件 + `flex` 比例 + `gap` 表达。
 
 ## 4.1 数量上限与优先级
 
 - **每页组件 ≤3 类**，其中：
-  - **主结构组件**（B / I / J / K / N / P）**最多 2 类**，且必须讲**不同**的内容；
+  - **主结构组件**（B / G / H / I / J / K / N / P / V / X / Y）**最多 2 类**，且必须讲**不同**的内容；
   - **数据组件**（A 趋势环）**最多 2 个实例**，同类只计 1 类；两个实例必须横排，不得并排成组当看板用；
-  - **承托层**（C 梯形托板）**最多 3 个实例**、同类只计 1 类，且**不占结构组件名额**；同一页三种外观只能选一种；
+  - **承托层**（C 梯形托板）**最多 3 个实例**、同类只计 1 类，且**不占结构组件名额**；同一页四种外观只能选一种；
   - **辅助组件**（T 结论条）**最多 1 个**。
 - A、C、主结构、T **合计仍 ≤3 类**，不是「2 类结构 + A + C + T」五类全上。常用 `A + B + T` / `C + J + T`；没有明确承托对象时不硬塞 C。
-- 命中数超限时按优先级裁剪：`B > I > P > J > K > N > A > C > T`。
+- 命中数超限时按优先级裁剪：`B > G > H > I > P > J > K > N > A > C > T`。
+- **装饰件**（`ppt-icon` / `ppt-mask` / `ppt-fold`）不计入组件名额，但每页合计 ≤2 类、图标 ≤4 个；不得用装饰件替代结构组件。
 - **密度期望**：单页 1 类 = 及格线，**2 类为常态**，3 类为上限。
 
 ## 4.2 冲突裁决（只用于"重复表达同一批内容"）
@@ -332,7 +348,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 <!-- components: B=yes T=yes -->
 ```
 
-- **只列本页实际用到的组件**，格式 `字母=yes`，空格分隔，字母按字典序升序（合法字母仅 A B C I J K N P T）。
+- **只列本页实际用到的组件**，格式 `字母=yes`，空格分隔，字母按字典序升序（合法字母仅 A B C G H I J K N P T V X Y）。
 - `no` 的一律不写。**一个组件都没用到**时写：
   `<!-- components: none -->`
 - 用到了某个组件的类名，就必须在这行出现；反过来，这行出现的组件必须真的在页面里。
@@ -343,7 +359,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 - 声明了却没出现对应组件类名 = 不合格。
 - 出现了组件类名却没声明 = 不合格。
 
-## 4.4 组件骨架（A / B / C / I / J / K / N / P / T，照抄，只换文字与数值）
+## 4.4 组件骨架（A / B / C / G / H / I / J / K / N / P / T / V / X / Y，照抄，只换文字与数值）
 
 > 对应 CSS 见 `components-v2.css`。页面只填文字与 `style` 里的 CSS 变量，不改结构。
 
@@ -494,16 +510,115 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 
 C 有两个互相独立的维度，别混为一谈：
 
-- **外观**（板子长什么样）：`--standard` / `--full` / `--double`，**同页只能用一种**。
+- **外观**（板子长什么样）：`--standard` / `--full` / `--double` / `--oval`，**同页只能用一种**。
 - **角色**（板子干什么活）：承托（默认）/ `--panel` 容器 / `--rule` 分隔，**每个实例选一个**，同页可以混。
 
 | 角色 | 加什么类 | 骨架 | 一句话 |
 |---|---|---|---|
-| 承托 | —（默认） | `root > __label` 或 `root > __content > __label/.card ×1~3` | 板比内容窄一圈，内容"站"在上面 |
+| 承托 | —（默认） | `root > __label` 或 `root > __content > __label/.card/__stat ×1~3` | 板比内容窄一圈，内容"站"在上面 |
 | 容器 | `--panel` | `root > __content > .card ×1~3` | `__content` 变浅灰底板，整块"坐"在板面上 |
 | 分隔 | `--rule` | `root`（空） | 只剩板子，当带透视的分节带 |
 
-三个外观均**逐字取自用户提供的原始 SVG**（完整 3D 板：顶面梯形 + 正面矩形，渐变与 0.5px 描边一并照搬），已作为 data URI 内嵌在 `components-v2.css`；页面**不得手写 `<svg>`、渐变或 `clip-path`**。一页只选一种外观。
+四种外观：`--standard` / `--full` / `--double` **逐字取自用户提供的原始 SVG**（完整 3D 板：顶面梯形 + 正面矩形，渐变与 0.5px 描边一并照搬）；`--oval` 是按公司胶片 slide 6 的椭圆托板轮廓重绘的两层椭圆（浅灰底盘 + 白色顶面）。全部已作为 data URI 内嵌在 `components-v2.css`；页面**不得手写 `<svg>`、渐变或 `clip-path`**。一页只选一种外观；`--oval` 只用于承托角色，不能配 `--panel` / `--rule`。
+
+承托角色（默认）的槽里按「要托什么」三选一：
+
+| 内容 | 骨架 | 用途 |
+|---|---|---|
+| 标签 | `__content > __label` | 一条短语 / 一组并列词 |
+| 卡片 | `__content > .card ×2~3` | 轻量卡片货架 |
+| 数字对比 | `__content > __stat ×2 + __arrow?` | A → B 的提升 / 增长 |
+
+标签是**一条短语**，不是一句话：**≤8 个汉字 / ≤12 个拉丁字符**（分隔符也算），超长会把红底撑破、文字溢出到白底上。要放多个并列词就写 2~3 个 `__label`，等分站在板面上，不要塞进一个标签里。
+
+数字对比骨架（A 上升到 B，两个数字都站在托板上）：
+
+```html
+<div class="ppt-tray ppt-tray--oval" style="--tray-width: 260pt;">
+  <div class="ppt-tray__content">
+    <div class="ppt-tray__stat ppt-tray__stat--from">
+      <div class="ppt-tray__num">37%</div>
+      <div class="ppt-tray__cap">改造前</div>
+    </div>
+    <div class="ppt-tray__arrow"></div>
+    <div class="ppt-tray__stat">
+      <div class="ppt-tray__num">92%</div>
+      <div class="ppt-tray__cap">改造后</div>
+    </div>
+  </div>
+</div>
+```
+
+类名：`__stat`、`__num`、`__cap`、`__arrow`；修饰 `__stat--from`（至多 1 个，数字转灰，红色留给变化后的数字）、`__arrow--down`（箭头朝下，表示下降；默认朝上＝提升）。
+约束：`__stat` 2~3 个；每个恰有 1 个 `__num` + 1 个 `__cap`；`__arrow` 0 或 1 个，用了箭头就必须正好 2 个 `__stat` 且箭头夹在中间；数字 ≤14 个字符、说明 ≤8 字。
+变量：`--tray-num-size`（数字字号，默认 24pt，18~30pt）、`--tray-arrow-w`（箭头宽度，默认 20pt，14~28pt；高度按 1.5 倍自动）。两个 `__stat` 相邻且不放箭头时，中间自动出现一条细分隔线。
+
+箭头是 CSS 内嵌的矢量 SVG，**直接裁自 A 指标趋势环的原始箭头**（渐变尾翼 + 实心箭头，裁到包围盒 13.85×28.6），与趋势环视觉完全一致；**页面里不写 `<svg>`**。要表示下降就把 `__arrow` 换成 `__arrow--down`（同一张 SVG 垂直翻转），不要自己旋转或另画图形。
+
+两个数字会自动错位：**上升时右侧抬高、下降时左侧抬高**（抬升量随 `--tray-num-size` 联动），形成「低 → 高」或「高 → 低」的落差。这是 CSS 自动做的，页面**不要**再给 `__stat` 写 margin / transform 去手动调高低。
+
+### G. 并列要点卡组 —— 3~4 个并列要点，各自一块
+
+**适用**：整页讲 3~4 个**并列**要点，每个都有独立标题与说明，彼此**没有行列交叉、没有先后顺序**。与 K 矩阵的区别：K 必须有行标题 + 列标题；G 只有一排卡。与 §3.6 的区别：§3.6 是**卡内**并列用小标题分栏，G 是**整页**并列、每项独立成卡。
+
+```html
+<div class="ppt-cards">
+  <div class="ppt-cards__card">
+    <div class="ppt-cards__title">被动式运维</div>
+    <div class="ppt-cards__text">故障发生后才感知，业务已经受到影响。</div>
+    <div class="ppt-cards__item">依赖告警，响应滞后</div>
+    <div class="ppt-cards__item">跨域定位，周期长</div>
+  </div>
+  <div class="ppt-cards__card ppt-cards__card--hi">
+    <div class="ppt-cards__title">主动式运维</div>
+    <div class="ppt-cards__text">提前识别风险，在故障发生前完成处置。</div>
+    <div class="ppt-cards__item">健康度评估</div>
+    <div class="ppt-cards__item">风险主动预防</div>
+  </div>
+  <div class="ppt-cards__card">
+    <div class="ppt-cards__title">智能化运维</div>
+    <div class="ppt-cards__text">规则库 + 故障树辅助定位，缩短闭环时间。</div>
+    <div class="ppt-cards__item">自动建单</div>
+    <div class="ppt-cards__item">远程协助</div>
+  </div>
+</div>
+```
+
+类名：`ppt-cards`、`__card`、`__title`、`__text`、`__item`；修饰 `__card--hi`（至多 1 张）。
+约束：3~4 张；每张 1 个 `__title` + 1 个 `__text`，`__item` 0~3 条；标题 ≤8 字、说明 ≤40 字、条目 ≤14 字。**G 直接放进 `row-main`，不要再套 `.card`**（卡内并列请回到 §3.6 的等宽分栏）。
+
+### H. 交互序列 —— 多角色按编号往来（谁 → 谁）
+
+**适用**：每行都是一次**角色之间的交互**（客户 → 伙伴、设备 → 云端），行与行按编号推进。与 I 流程的区别：I 是单主角动作链（A→B→C），H 每行都写清 from 与 to。
+
+```html
+<div class="ppt-sequence">
+  <div class="ppt-sequence__step">
+    <div class="ppt-sequence__no">1</div>
+    <div class="ppt-sequence__from">客户</div>
+    <div class="ppt-sequence__arrow"></div>
+    <div class="ppt-sequence__to">伙伴</div>
+    <div class="ppt-sequence__text">发现问题后建单，伙伴到场处理。</div>
+  </div>
+  <div class="ppt-sequence__step ppt-sequence__step--hi">
+    <div class="ppt-sequence__no">2</div>
+    <div class="ppt-sequence__from">伙伴</div>
+    <div class="ppt-sequence__arrow"></div>
+    <div class="ppt-sequence__to">原厂</div>
+    <div class="ppt-sequence__text">复杂问题升级原厂，联合定位。</div>
+  </div>
+  <div class="ppt-sequence__step">
+    <div class="ppt-sequence__no">3</div>
+    <div class="ppt-sequence__from">原厂</div>
+    <div class="ppt-sequence__arrow"></div>
+    <div class="ppt-sequence__to">客户</div>
+    <div class="ppt-sequence__text">方案回传客户，完成闭环。</div>
+  </div>
+</div>
+```
+
+类名：`ppt-sequence`、`__step`、`__no`、`__from`、`__arrow`、`__to`、`__text`；修饰 `__step--hi`（至多 2 行）。
+约束：3~5 行；每行 1 个 `__no` + 1 个 `__from` + 1 个 `__arrow` + 1 个 `__to` + 1 个 `__text`；角色名 ≤6 字、说明 ≤30 字。变量 `--seq-chip`（角色块宽，默认 84pt，80~96pt 之间）。
 
 ### I. 流程图 —— 无阶段含义的动作链（横向 / 纵向）
 
@@ -656,6 +771,114 @@ C 有两个互相独立的维度，别混为一谈：
 - 只能作为 `content-wrapper` 的**直接子元素**（§0.1 顺序），不能放进 `row-main` 里。
 - 类名：`ppt-insight-bar`、`__label`、`__text`。样式由 CSS 固定，**不要写 style**。
 
+### V. 闭环循环图 —— 固定 4 节点的 PDCA / 迭代机制
+
+**适用前提**：素材讲的是「首尾相接、循环往复」的机制（计划→执行→检查→改进），不是单向流程。单向动作链仍用 I。
+
+```html
+<div class="ppt-cycle">
+  <div class="ppt-cycle__hub">闭环</div>
+  <div class="ppt-cycle__node ppt-cycle__node--top">
+    <div class="ppt-cycle__title">计划</div>
+    <div class="ppt-cycle__desc">定目标与指标口径</div>
+  </div>
+  <div class="ppt-cycle__node ppt-cycle__node--right">
+    <div class="ppt-cycle__title">执行</div>
+    <div class="ppt-cycle__desc">按计划落地试点</div>
+  </div>
+  <div class="ppt-cycle__node ppt-cycle__node--bottom">
+    <div class="ppt-cycle__title">检查</div>
+    <div class="ppt-cycle__desc">复盘数据与偏差</div>
+  </div>
+  <div class="ppt-cycle__node ppt-cycle__node--left">
+    <div class="ppt-cycle__title">改进</div>
+    <div class="ppt-cycle__desc">固化标准再迭代</div>
+  </div>
+  <span class="ppt-cycle__arrow ppt-cycle__arrow--tr"></span>
+  <span class="ppt-cycle__arrow ppt-cycle__arrow--br"></span>
+  <span class="ppt-cycle__arrow ppt-cycle__arrow--bl"></span>
+  <span class="ppt-cycle__arrow ppt-cycle__arrow--tl"></span>
+</div>
+```
+
+- 类名：`ppt-cycle`、`__hub`、`__node`、`__title`、`__desc`、`__arrow`；修饰：`__node--top/right/bottom/left`（**4 个方位各一个，必写**）、`__node--hi`（强调节点，≤1）、`__arrow--tr/br/bl/tl`。
+- **固定 4 个节点**，不增不减；节点标题 ≤6 字、说明 ≤14 字，写长了会顶到相邻节点。
+- `__hub` 可省略；`__arrow` 要么不写、要么 4 个全写（缺一个环路会断）。
+- 变量 `--cycle-size`（画布边长，默认 260pt，建议 220pt~300pt）。环路虚线、箭头位置由 CSS 绘制，**不要手写 SVG**。
+
+### X. 金字塔 —— 逐级收窄的层级
+
+**适用前提**：层级数量自下而上递减，例如战略→战术→执行、认知→认同→行动、总目标→分目标→举措。各层数量相同或需要横向对齐时改用 J / K。
+
+```html
+<div class="ppt-pyramid">
+  <div class="ppt-pyramid__level ppt-pyramid__level--top" style="--w: 46%;">
+    <span class="ppt-pyramid__name">战略层</span>
+    <span class="ppt-pyramid__desc">定方向与资源配置</span>
+  </div>
+  <div class="ppt-pyramid__level" style="--w: 64%;">
+    <span class="ppt-pyramid__name">战术层</span>
+    <span class="ppt-pyramid__desc">拆解年度重点战役</span>
+  </div>
+  <div class="ppt-pyramid__level ppt-pyramid__level--hi" style="--w: 82%;">
+    <span class="ppt-pyramid__name">执行层</span>
+    <span class="ppt-pyramid__desc">落地到部门与岗位</span>
+  </div>
+  <div class="ppt-pyramid__level" style="--w: 100%;">
+    <span class="ppt-pyramid__name">支撑层</span>
+    <span class="ppt-pyramid__desc">数据、科技与运营保障</span>
+  </div>
+</div>
+```
+
+- 类名：`ppt-pyramid`、`__level`、`__name`、`__desc`；修饰：`__level--top`（顶层红底白字，**必写在第一层**）、`__level--hi`（重点层，≤1）。
+- **3~5 层**；每个 `__level` 必须写 `--w`，且自上而下递增（如 46% → 64% → 82% → 100%），否则看不出金字塔。
+- 变量 `--pyr-w`（整体宽度，默认 100%）。梯形由 `clip-path` 在 CSS 内绘制，页面不写图形。
+
+### Y. 甘特图 —— 任务并行 + 起止区间
+
+**适用前提**：素材给出多个任务的**起止时间 / 持续区间**（Q1~Q4、1~6 月），需要看并行关系与排期。只有先后、没有区间用 B 时间轴；只有动作流转用 I。
+
+```html
+<div class="ppt-gantt" style="--gantt-cols: 4; --gantt-label-w: 104pt;">
+  <div class="ppt-gantt__head">
+    <div class="ppt-gantt__corner"></div>
+    <div class="ppt-gantt__ticks">
+      <div class="ppt-gantt__tick">Q1</div>
+      <div class="ppt-gantt__tick">Q2</div>
+      <div class="ppt-gantt__tick">Q3</div>
+      <div class="ppt-gantt__tick">Q4</div>
+    </div>
+  </div>
+  <div class="ppt-gantt__rows">
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__task">需求与立项</div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar" style="--start: 0%; --span: 25%;">立项</div>
+      </div>
+    </div>
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__task">平台建设</div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar ppt-gantt__bar--hi" style="--start: 25%; --span: 50%;">一期上线</div>
+      </div>
+    </div>
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__task">全域推广</div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar ppt-gantt__bar--plan" style="--start: 75%; --span: 25%;">推广</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-gantt`、`__head`、`__corner`、`__ticks`、`__tick`、`__rows`、`__row`、`__task`、`__track`、`__bar`；修饰：`__bar--hi`（关键任务 / 当前阶段，每页 ≤2）、`__bar--plan`（计划中，灰色虚线框）。
+- **`__tick` 数量必须等于 `--gantt-cols`**（写 4 个季度就把 `--gantt-cols` 写 4）。
+- 每行一个 `__task` + 一个 `__track`；条带**必须写 `--start` 与 `--span`**（相对整条轨道的百分比，`start + span ≤ 100%`）。
+- 任务 3~6 行；条带内文字 ≤8 字，写不下就把说明放到任务名里。
+- 变量 `--gantt-label-w`（左侧任务列宽，默认 104pt）、`--gantt-cols`（时间列数）。
+
 ## 4.5 图元骨架（7 个，不占组件名额，照抄类名）
 
 > 图元用于承载组件之外的信息（§4.0 已说明）。**类名逐字照抄，不得自创子类**；图元可直接放进 `.card`、`.row` 或 `row-main`。
@@ -764,3 +987,47 @@ C 有两个互相独立的维度，别混为一谈：
 ```
 
 类名：`ppt-quote`、`__text`、`__by`。
+
+## 4.6 装饰件骨架（3 个，不占组件名额）
+
+> 装饰件只做点缀：图标给能力 / 步骤 / 角色加视觉锚点，遮罩与折角用来软化卡片边缘。
+> **不得用装饰件替代结构组件**；每页装饰件合计 ≤2 类，图标 ≤4 个。
+> 图形全部已内嵌在 `components-v2.css`，页面仍然**不写 `<svg>` / 渐变 / `clip-path`**。
+
+### 4.6.1 `ppt-icon` 线性图标
+
+```html
+<div class="ppt-icon ppt-icon--device"></div>
+<div class="ppt-icon ppt-icon--scan ppt-icon--frame ppt-icon--red"></div>
+```
+
+变体（必须选且只选 1 个）：`--realtime` 实时感知 · `--resource` 资源 / 对象 · `--device` 设备 / 服务器 · `--tune` 调优 / 配置 · `--analysis` 分析 / 诊断 · `--monitor` 监控 / 看板 · `--scan` 巡检 / 发现。
+修饰（可选）：`--frame` 虚线圆环（图标自动缩到 52%）；`--red` 主红 / `--soft` 浅灰 / `--ink` 深墨（默认 `#666666`）。
+变量：`--icon-size`（默认 26pt）。图标是独立 flex 元素，放在 `row` / `col` / 卡片的行首，和文字横排对齐。
+
+### 4.6.2 `ppt-mask` 渐隐遮罩条
+
+```html
+<div class="card">
+  <div class="section-title">客户现状</div>
+  <div class="text-sm">……</div>
+  <div class="ppt-mask"></div>
+</div>
+```
+
+方向：默认**向下渐白**（底部不透明白）；`--up` 向上渐白；`--left` 向左渐白；`--right` 向右渐白。
+变量：`--mask-h`（遮罩厚度，默认 44pt，36~64pt）。
+约束：**必须是 `.card` 的直接子元素**（`.card` 已 `position:relative` + `overflow:hidden`）；每张卡最多 1 个；遮罩会盖住该厚度内的内容，正文不要贴着底边写满。
+
+### 4.6.3 `ppt-fold` 卡片折角
+
+```html
+<div class="card">
+  <div class="ppt-fold"></div>
+  <div class="section-title">案例</div>
+  <div class="text-sm">……</div>
+</div>
+```
+
+位置：默认右上角；`--bl` 左下角。变量：`--fold-size`（折角边长，默认 18pt）。
+约束：**必须是 `.card` 的直接子元素**；每张卡最多 2 个（右上 + 左下各 1）；折角会盖住角上的内容，标题与正文留出内边距。
