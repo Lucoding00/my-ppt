@@ -34,4 +34,8 @@ body {
 .row { display: flex; align-items: stretch; }
 .row-main { display: flex; flex-direction: column; }
 .flex-1 { flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; min-width: 0; }
+.label-primary { font-size: 13px; font-weight: 600; color: #1D1D1A; }
+.chart-box { display: flex; flex-direction: column; min-height: 0; }
+.chart-dom { flex: 1; min-height: 0; height: 100%; }
 

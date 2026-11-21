@@ -14,7 +14,7 @@
         <div class="slide-header">
             <div class="main-title">页面标题</div>
         </div>
-        <div class="row row-main"> ... 业务区块 ... </div>
+        <div class="row row-main" style="flex: 1; min-height: 0;"> ... 业务区块 ... </div>   ← flex:1 必须写在 style 里，否则底部留白
         <script> echarts.init(...) </script>                    ← 图表 JS 紧跟容器
     </div>
 </div>
@@ -504,3 +504,263 @@ C 有两个互相独立的维度，别混为一谈：
 | 分隔 | `--rule` | `root`（空） | 只剩板子，当带透视的分节带 |
 
 三个外观均**逐字取自用户提供的原始 SVG**（完整 3D 板：顶面梯形 + 正面矩形，渐变与 0.5px 描边一并照搬），已作为 data URI 内嵌在 `components-v2.css`；页面**不得手写 `<svg>`、渐变或 `clip-path`**。一页只选一种外观。
+
+### I. 流程图 —— 无阶段含义的动作链（横向 / 纵向）
+
+**适用前提**：输入是「A→B→C」的动作流转、审批链、投放到成交等，节点之间只有先后关系，**没有时间阶段含义**。有阶段含义改用 B。
+
+```html
+<div class="ppt-flow">
+  <div class="ppt-flow__node">
+    <span class="ppt-flow__step">1</span>
+    <div class="ppt-flow__title">需求分析</div>
+    <div class="ppt-flow__desc">明确业务需求与目标</div>
+  </div>
+  <div class="ppt-flow__node ppt-flow__node--accent">
+    <span class="ppt-flow__step">2</span>
+    <div class="ppt-flow__title">关键阶段</div>
+    <div class="ppt-flow__desc">核心功能开发</div>
+  </div>
+  <div class="ppt-flow__node">
+    <span class="ppt-flow__step">3</span>
+    <div class="ppt-flow__title">开发实现</div>
+    <div class="ppt-flow__desc">代码编写与单元测试</div>
+  </div>
+</div>
+```
+
+- 类名只有：`ppt-flow`、`__node`、`__step`、`__title`、`__desc`；修饰类：`--v`（纵向）、`__node--accent`（强调节点）、`__node--cut`（断点 / 虚线节点）。**不得自创子类。**
+- 节点数 3~5 个；箭头由 CSS 的 `::before` / `::after` 自动绘制，**页面不写箭头、不写 SVG**。
+- 变量 `--flow-gap` 控节点间距（横向默认 30pt，纵向 16pt）。
+- `__step` 可省略；写了就按 1、2、3 顺序编号。
+
+### J. 架构分层图 —— 分层 + 每层多模块
+
+```html
+<div class="ppt-arch">
+  <div class="ppt-arch__main">
+    <div class="ppt-arch__layer">
+      <div class="ppt-arch__label">管控层</div>
+      <div class="ppt-arch__cells">
+        <div class="ppt-arch__cell">
+          <div class="ppt-arch__name">金融科技部</div>
+          <div class="ppt-arch__desc">IT 战略规划</div>
+        </div>
+        <div class="ppt-arch__cell">
+          <div class="ppt-arch__name">风险管理部</div>
+          <div class="ppt-arch__desc">全面风险管控</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ppt-arch__rail">安全合规 贯穿全层</div>
+</div>
+```
+
+- 类名：`ppt-arch`、`__main`、`__layer`、`__label`、`__cells`、`__cell`、`__name`、`__desc`、`__rail`；修饰：`__label--soft`（浅灰标签）、`__cell--hi`（高亮格）。
+- 层级结构是 `__main` 里纵向排 `__layer`；**`__cells` 是横排**，每层挂几个 `__cell` 就是几个模块（多实例）。
+- `__rail` 是与 `__main` **平级的兄弟节点**（右侧贯通栏），不能把 `__label` / `__cells` 塞进 `__rail` 里。
+- 变量：`--arch-label-w`（层标签宽，默认 88pt）、`--arch-rail-w`（贯通栏宽，默认 58pt）。
+
+### K. 矩阵 / 四象限 —— 两个维度交叉
+
+```html
+<div class="ppt-matrix">
+  <div class="ppt-matrix__cols">
+    <div class="ppt-matrix__colhead">金融科技</div>
+    <div class="ppt-matrix__colhead">渠道建设</div>
+  </div>
+  <div class="ppt-matrix__body">
+    <div class="ppt-matrix__row">
+      <div class="ppt-matrix__cell ppt-matrix__cell--hi">
+        <div class="ppt-matrix__tag">最大项</div>
+        <div class="ppt-matrix__text">近半 · 科技建设投资</div>
+      </div>
+      <div class="ppt-matrix__cell">
+        <div class="ppt-matrix__tag">次大项</div>
+        <div class="ppt-matrix__text">网点布局优化</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-matrix`、`__cols`、`__colhead`、`__body`、`__row`、`__rowhead`、`__cell`、`__tag`、`__text`；修饰：`__cell--hi`（最大项高亮）、`__colhead--now`（当前阶段列，每页 ≤1）、`__rowhead--v`（竖排行标签）、`--panel`（整块浅灰底板）。
+- 有行标签时，每个 `__row` 的第一个子元素写 `__rowhead`；列标题放 `__cols`，与 `__body` 平级。
+- `--panel` 的列标题必须放在 `__body` 之外，才能与单元格对齐。
+- 变量：`--mh-w`（行标签宽，默认 66pt）、`--mx-pad`（`--panel` 内边距，默认 12pt）。
+
+### N. 树状 / 组织图 —— 一主多从
+
+```html
+<div class="ppt-tree">
+  <div class="ppt-tree__root">总行</div>
+  <div class="ppt-tree__stem"></div>
+  <div class="ppt-tree__branches">
+    <div class="ppt-tree__leaf">
+      <div class="ppt-tree__box ppt-tree__box--hi">
+        <div class="ppt-tree__name">公司金融部</div>
+        <div class="ppt-tree__desc">对公客户经营</div>
+      </div>
+    </div>
+    <div class="ppt-tree__leaf">
+      <div class="ppt-tree__box">
+        <div class="ppt-tree__name">个人金融业务部</div>
+        <div class="ppt-tree__desc">零售客户经营</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-tree`、`__root`、`__stem`、`__branches`、`__leaf`、`__box`、`__name`、`__desc`；修饰：`__box--hi`。
+- `__stem` 必须是 **`__root` 与 `__branches` 之间的空 div**，连接线由它和 `__leaf::before` / `::after` 自动绘制，页面不写竖线、不写 SVG。
+- 只有一层叶子；需要两层请拆页或改用 J。
+- 变量 `--stem` 控连接段长度（默认 10pt）。
+
+### P. 对比双栏 —— 现状 vs 目标 / 我方 vs 对手
+
+```html
+<div class="ppt-compare">
+  <div class="ppt-compare__side">
+    <div class="ppt-compare__head">2025 年末</div>
+    <div class="ppt-compare__body">
+      <div class="label-primary">1,500 万户</div>
+      <div class="text-xs">对公客户规模</div>
+    </div>
+  </div>
+  <div class="ppt-compare__badge">VS</div>
+  <div class="ppt-compare__side ppt-compare__side--hi">
+    <div class="ppt-compare__head">2026 年 6 月末</div>
+    <div class="ppt-compare__body">
+      <div class="label-primary">1,560 万户</div>
+      <div class="text-xs">对公客户规模</div>
+    </div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-compare`、`__side`、`__head`、`__body`、`__badge`；修饰：`__side--hi`（高亮侧，每页 ≤1）。
+- `__badge` 由 CSS 绝对定位在两栏中间，**不要给它写 position / 背景 / 颜色**（覆盖后会隐形）。
+- 两侧结构必须对称：都是 `__head` + `__body`。
+
+### T. 结论条 —— 每页 ≤1 条
+
+```html
+<div class="ppt-insight-bar">
+  <span class="ppt-insight-bar__label">核心结论</span>
+  <span class="ppt-insight-bar__text">1,560 万对公 + 7.8 亿个人客户构成护城河，支撑世界一流现代金融机构建设。</span>
+</div>
+```
+
+- 只能作为 `content-wrapper` 的**直接子元素**（§0.1 顺序），不能放进 `row-main` 里。
+- 类名：`ppt-insight-bar`、`__label`、`__text`。样式由 CSS 固定，**不要写 style**。
+
+## 4.5 图元骨架（7 个，不占组件名额，照抄类名）
+
+> 图元用于承载组件之外的信息（§4.0 已说明）。**类名逐字照抄，不得自创子类**；图元可直接放进 `.card`、`.row` 或 `row-main`。
+> 子类名以本节为准——`__row` / `__k` / `__v` 这类缩写是 CSS 的真实类名，不要改写成 `__item` / `__label` / `__value`。
+
+### 4.5.1 `ppt-numwall` 数字墙 —— 一组数字并排，主数字更大
+
+```html
+<div class="ppt-numwall">
+  <div class="ppt-numwall__item ppt-numwall__item--main">
+    <div class="ppt-numwall__num">1,560<span class="ppt-numwall__unit">万户</span></div>
+    <div class="ppt-numwall__label">对公客户</div>
+  </div>
+  <div class="ppt-numwall__item">
+    <div class="ppt-numwall__num">7.8<span class="ppt-numwall__unit">亿</span></div>
+    <div class="ppt-numwall__label">个人客户</div>
+  </div>
+</div>
+```
+
+类名：`ppt-numwall`、`__item`、`__num`、`__unit`、`__label`；修饰 `__item--main`。变量 `--stat-num`（基准字号，默认 32px；主数字 ×1.32）。
+
+### 4.5.2 `ppt-rankbar` 序位条 —— 只表序位，不表数值
+
+```html
+<div class="ppt-rankbar">
+  <div class="ppt-rankbar__row ppt-rankbar__row--max">
+    <div class="ppt-rankbar__label">对公存款</div>
+    <div class="ppt-rankbar__track">
+      <div class="ppt-rankbar__bar" style="--w: 82%;"><span class="ppt-rankbar__tag">第一</span></div>
+    </div>
+    <div class="ppt-rankbar__note">规模与增量双第一</div>
+  </div>
+  <div class="ppt-rankbar__row">
+    <div class="ppt-rankbar__label">个人存款</div>
+    <div class="ppt-rankbar__track">
+      <div class="ppt-rankbar__bar" style="--w: 58%;"><span class="ppt-rankbar__tag">第三</span></div>
+    </div>
+    <div class="ppt-rankbar__note">较上年提升一位</div>
+  </div>
+</div>
+```
+
+类名：`ppt-rankbar`、`__row`、`__label`、`__track`、`__bar`、`__tag`、`__note`；修饰 `__row--max`（首位，红底白字）。变量 `--w`（条长百分比，**每行必写**）、`--rank-label`（标签宽）、`--rank-note`（说明宽）。
+
+### 4.5.3 `ppt-numlist` 编号清单 —— 并列条目
+
+```html
+<div class="ppt-numlist">
+  <div class="ppt-numlist__item">
+    <div class="ppt-numlist__no">1</div>
+    <div class="ppt-numlist__body">
+      <div class="ppt-numlist__name">数字化经营</div>
+      <div class="ppt-numlist__desc">以数据中台支撑全行客户经营与风险决策。</div>
+    </div>
+  </div>
+</div>
+```
+
+类名：`ppt-numlist`、`__item`、`__no`、`__body`、`__name`、`__desc`；修饰 `--cols`（两列混排）。
+
+### 4.5.4 `ppt-deflist` 名称—值列表 —— 指标名 + 大数字
+
+```html
+<div class="ppt-deflist">
+  <div class="ppt-deflist__row">
+    <div class="ppt-deflist__k">营业收入</div>
+    <div class="ppt-deflist__v">7,280<span class="ppt-deflist__u">亿元</span></div>
+  </div>
+  <div class="ppt-deflist__row">
+    <div class="ppt-deflist__k">净利润</div>
+    <div class="ppt-deflist__v">3,180<span class="ppt-deflist__u">亿元</span></div>
+  </div>
+</div>
+```
+
+类名：`ppt-deflist`、`__row`、`__k`、`__v`、`__u`。变量 `--def-num`（数值字号，默认 22px）。
+**注意：是 `__row` / `__k` / `__v` / `__u`，不存在 `__item` / `__label` / `__value`。**
+
+### 4.5.5 `ppt-callout` 强调块 —— 一句判断，左侧红条
+
+```html
+<div class="ppt-callout">
+  <span class="ppt-callout__mark">◆</span>
+  <span>判断：客户结构升级是未来三年最确定的增长来源。</span>
+</div>
+```
+
+类名：`ppt-callout`、`__mark`；修饰 `--strong`（浅红底）。整页 ≤2 处。
+
+### 4.5.6 `ppt-note` 边注 —— 口径 / 来源 / 限定条件
+
+```html
+<div class="ppt-note">注：数据口径为集团合并报表，单位为人民币，统计截至 2026 年 6 月末。</div>
+```
+
+单一样式，无子类。通常放在卡片或区块底部。
+
+### 4.5.7 `ppt-quote` 引述 —— 原话 + 署名
+
+```html
+<div class="ppt-quote">
+  <div class="ppt-quote__text">“把金融服务嵌入产业场景，比单纯扩表更可持续。”</div>
+  <div class="ppt-quote__by">—— 某分行行长，2026 年经营分析会</div>
+</div>
+```
+
+类名：`ppt-quote`、`__text`、`__by`。

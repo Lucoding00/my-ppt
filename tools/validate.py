@@ -15,6 +15,7 @@ import sys
 import re
 import json
 from collections import Counter
+from pathlib import Path
 
 try:
     from bs4 import BeautifulSoup
@@ -112,7 +113,40 @@ def match_deprecated(tok):
     return None
 
 
+def _read_css_classes(path) -> set:
+    """从一份 CSS 里解析真实类名；先去掉注释与 url(...) 数据，避免误抓。"""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"url\([^)]*\)", "", text)
+    return set(re.findall(r"\.([A-Za-z][\w-]*)", text))
+
+
+_CSS_CLASSES = None
+
+
+def css_classes() -> set:
+    """assets/base-shell.css + components-v2.css 里实际定义的类名集合。
+
+    只有这里存在的类名才放行；CSS 读不到时退回前缀规则，避免校验器整体失效。
+    """
+    global _CSS_CLASSES
+    if _CSS_CLASSES is None:
+        root = Path(__file__).resolve().parent.parent
+        names = set()
+        for name in ("base-shell.css", "components-v2.css"):
+            names |= _read_css_classes(root / "assets" / name)
+        _CSS_CLASSES = names
+    return _CSS_CLASSES
+
+
 def is_allowed_class(token: str) -> bool:
+    real = css_classes()
+    if real:                        # 以 CSS 为准：拼错的子类直接判死
+        return token in real
+    # ---- 以下为 CSS 缺失时的兜底（旧行为） ----
     if token.startswith(RING_PREFIX):
         return token in RING_CLASSES
     if token.startswith(TRAY_PREFIX):

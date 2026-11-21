@@ -156,6 +156,12 @@ def parse_args(argv: list[str]) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows 控制台默认 GBK，打印 ✗ 之类字符会直接崩；统一改 UTF-8。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     opts = parse_args(list(sys.argv[1:] if argv is None else argv))
     if not opts["paths"]:
         print("没有输入文件。例：python -m myppt.pipeline inputs/p01.md", file=sys.stderr)
