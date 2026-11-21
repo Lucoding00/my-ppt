@@ -7,8 +7,9 @@
 
 ```
 assets/prompt-v2.md      系统提示词（贴进 system message）
-assets/components-v2.css 组件 + 图元样式（注入 <style>）
-tools/validate.py        结构校验器 R01~R31
+assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
+assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
+tools/validate.py        结构校验器 R01~R33
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）

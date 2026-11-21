@@ -10,3 +10,9 @@ dist/
 
 # 生成产物
 out/
+
+# 临时调试产物（截图、body-*.html 片段）
+.tmp/
+
+# IDE
+.idea/
