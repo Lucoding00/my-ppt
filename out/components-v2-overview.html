@@ -97,16 +97,36 @@ body {
 }
 
 /* flow 竖向辅助 */
-.ppt-flow--v { flex-direction: column; align-items: center; }
-.ppt-flow--v .ppt-flow__node:not(:last-child)::after {
+.ppt-flow__node { position: relative; }
+.ppt-flow--v,
+.ppt-flow--f { flex-direction: column; align-items: center; }
+.ppt-flow--v .ppt-flow__node:not(:last-child)::after,
+.ppt-flow--f .ppt-flow__node:not(:last-child)::after {
   top: auto; bottom: calc(var(--flow-gap, 16pt) * -1); right: auto; left: 50%;
   width: 1.5px; height: var(--flow-gap, 16pt); margin: 0 0 0 -0.75px; background: #C00000;
 }
-.ppt-flow--v .ppt-flow__node:not(:last-child)::before {
-  top: auto; bottom: calc(var(--flow-gap, 16pt) * -1 + 3pt); right: auto; left: 50%;
+.ppt-flow--v .ppt-flow__node:not(:last-child)::before,
+.ppt-flow--f .ppt-flow__node:not(:last-child)::before {
+  top: auto; bottom: calc(var(--flow-gap, 16pt) * -1); right: auto; left: 50%;
   transform: translateX(-50%); width: 0; height: 0;
   border-left: 4.5pt solid transparent; border-right: 4.5pt solid transparent;
   border-top: 6pt solid #C00000; border-bottom: 0; content: ''; position: absolute;
+}
+/* flow 水平连接线，箭头靠向下一个节点 */
+.ppt-flow__node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%; right: calc(var(--flow-gap, 10pt) * -1);
+  width: var(--flow-gap, 10pt); height: 1.5px;
+  margin-top: -0.75px; background: #C00000;
+}
+.ppt-flow__node:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 50%; right: calc(var(--flow-gap, 10pt) * -1);
+  transform: translateY(-50%); width: 0; height: 0;
+  border-top: 4pt solid transparent; border-bottom: 4pt solid transparent;
+  border-left: 6pt solid #C00000; border-right: 0;
 }
 </style>
 </head>
@@ -301,24 +321,87 @@ body {
 <div class="card">
   <h2><span class="tag">I</span> ppt-flow 流程</h2>
   <div class="variants">
-    <div class="variant-row">
-      <div class="preview" style="flex-direction:row;">
-        <div class="ppt-flow" style="--flow-gap: 10pt;">
-          <div class="ppt-flow__node">
-            <span class="ppt-flow__step">1</span>
-            <div class="ppt-flow__title">示范分行以点带面</div>
-            <div class="ppt-flow__desc">围绕国家区域协调发展战略</div>
-          </div>
-          <div class="ppt-flow__node">
-            <span class="ppt-flow__step">2</span>
-            <div class="ppt-flow__title">数据中台运营中心</div>
-            <div class="ppt-flow__desc">组建金融科技生态拓展团队</div>
-          </div>
-          <div class="ppt-flow__node">
-            <span class="ppt-flow__step">3</span>
-            <div class="ppt-flow__title">生态拓展团队</div>
-            <div class="ppt-flow__desc">支撑业务拓展</div>
-          </div>
+    <!-- 水平流程 -->
+    <div class="preview" style="flex-direction:column; min-height: 120px;">
+      <h3 class="sub" style="margin-bottom:6px;">水平(default)</h3>
+      <div class="ppt-flow" style="--flow-gap: 10pt;">
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">1</span>
+          <div class="ppt-flow__title">示范分行以点带面</div>
+          <div class="ppt-flow__desc">围绕国家区域协调发展战略</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">2</span>
+          <div class="ppt-flow__title">数据中台运营中心</div>
+          <div class="ppt-flow__desc">组建金融科技生态拓展团队</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">3</span>
+          <div class="ppt-flow__title">生态拓展团队</div>
+          <div class="ppt-flow__desc">支撑业务拓展</div>
+        </div>
+      </div>
+    </div>
+    <!-- 垂直流程 -->
+    <div class="preview" style="flex-direction:column; min-height: 220px;">
+      <h3 class="sub" style="margin-bottom:6px;">--f 垂直</h3>
+      <div class="ppt-flow ppt-flow--f" style="--flow-gap: 16pt;">
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">1</span>
+          <div class="ppt-flow__title">需求分析</div>
+          <div class="ppt-flow__desc">明确业务需求与目标</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">2</span>
+          <div class="ppt-flow__title">系统设计</div>
+          <div class="ppt-flow__desc">架构与接口设计</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">3</span>
+          <div class="ppt-flow__title">开发实现</div>
+          <div class="ppt-flow__desc">代码编写与单元测试</div>
+        </div>
+      </div>
+    </div>
+    <!-- 强调节点 -->
+    <div class="preview" style="flex-direction:row; min-height: 120px;">
+      <h3 class="sub" style="margin-bottom:6px;">__node--accent 强调节点</h3>
+      <div class="ppt-flow" style="--flow-gap: 10pt;">
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">1</span>
+          <div class="ppt-flow__title">初始阶段</div>
+          <div class="ppt-flow__desc">项目启动</div>
+        </div>
+        <div class="ppt-flow__node ppt-flow__node--accent">
+          <span class="ppt-flow__step">2</span>
+          <div class="ppt-flow__title">关键阶段</div>
+          <div class="ppt-flow__desc">核心功能开发</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">3</span>
+          <div class="ppt-flow__title">完成阶段</div>
+          <div class="ppt-flow__desc">验收上线</div>
+        </div>
+      </div>
+    </div>
+    <!-- 断开节点 -->
+    <div class="preview" style="flex-direction:row; min-height: 120px;">
+      <h3 class="sub" style="margin-bottom:6px;">__node--cut 断开节点</h3>
+      <div class="ppt-flow" style="--flow-gap: 10pt;">
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">1</span>
+          <div class="ppt-flow__title">第一步</div>
+          <div class="ppt-flow__desc">准备工作</div>
+        </div>
+        <div class="ppt-flow__node ppt-flow__node--cut">
+          <span class="ppt-flow__step">2</span>
+          <div class="ppt-flow__title">中断点</div>
+          <div class="ppt-flow__desc">等待审批</div>
+        </div>
+        <div class="ppt-flow__node">
+          <span class="ppt-flow__step">3</span>
+          <div class="ppt-flow__title">继续</div>
+          <div class="ppt-flow__desc">恢复执行</div>
         </div>
       </div>
     </div>
@@ -331,36 +414,71 @@ body {
 <div class="card">
   <h2><span class="tag">J</span> ppt-arch 架构</h2>
   <div class="variants">
-    <div class="variant-row">
-      <div class="preview" style="flex-direction:column;">
-        <div class="ppt-arch" style="--arch-label-w: 70pt;">
-          <div class="ppt-arch__main">
-            <div class="ppt-arch__layer">
-              <div class="ppt-arch__label">决策层</div>
-              <div class="ppt-arch__cells">
-                <div class="ppt-arch__cell">
-                  <div class="ppt-arch__name">数字金融委员会</div>
-                  <div class="ppt-arch__desc">行长任主任委员，全行顶层决策机构</div>
-                </div>
+    <!-- 分层架构（__layer） -->
+    <div class="preview" style="flex-direction:column; min-height: 220px;">
+      <h3 class="sub" style="margin-bottom:6px;">__layer 分层架构</h3>
+      <div class="ppt-arch" style="--arch-label-w: 70pt;">
+        <div class="ppt-arch__main">
+          <div class="ppt-arch__layer">
+            <div class="ppt-arch__label">决策层</div>
+            <div class="ppt-arch__cells">
+              <div class="ppt-arch__cell">
+                <div class="ppt-arch__name">数字金融委员会</div>
+                <div class="ppt-arch__desc">行长任主任委员，全行顶层决策机构</div>
               </div>
             </div>
-            <div class="ppt-arch__layer">
-              <div class="ppt-arch__label">管控层</div>
-              <div class="ppt-arch__cells">
-                <div class="ppt-arch__cell">
-                  <div class="ppt-arch__name">金融科技部</div>
-                  <div class="ppt-arch__desc">IT 战略规划 / 技术架构管理</div>
-                </div>
+          </div>
+          <div class="ppt-arch__layer">
+            <div class="ppt-arch__label">管控层</div>
+            <div class="ppt-arch__cells">
+              <div class="ppt-arch__cell">
+                <div class="ppt-arch__name">金融科技部</div>
+                <div class="ppt-arch__desc">IT 战略规划 / 技术架构管理</div>
               </div>
             </div>
-            <div class="ppt-arch__layer">
-              <div class="ppt-arch__label">执行层</div>
-              <div class="ppt-arch__cells">
-                <div class="ppt-arch__cell">
-                  <div class="ppt-arch__name">软件开发中心</div>
-                  <div class="ppt-arch__desc">七地办公，员工 7,300 余人</div>
-                </div>
+          </div>
+          <div class="ppt-arch__layer">
+            <div class="ppt-arch__label">执行层</div>
+            <div class="ppt-arch__cells">
+              <div class="ppt-arch__cell">
+                <div class="ppt-arch__name">软件开发中心</div>
+                <div class="ppt-arch__desc">七地办公，员工 7,300 余人</div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 单列单元格（__cell） -->
+    <div class="preview" style="flex-direction:column; min-height: 140px;">
+      <h3 class="sub" style="margin-bottom:6px;">__cell 单列单元格</h3>
+      <div class="ppt-arch" style="--arch-label-w: 90pt;">
+        <div class="ppt-arch__main">
+          <div class="ppt-arch__cell">
+            <div class="ppt-arch__name">数字金融委员会</div>
+            <div class="ppt-arch__desc">行长任主任委员，全行顶层决策机构</div>
+          </div>
+          <div class="ppt-arch__cell">
+            <div class="ppt-arch__name">金融科技部</div>
+            <div class="ppt-arch__desc">IT 战略规划 / 技术架构管理</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 垂直轨道（__rail） -->
+    <div class="preview" style="flex-direction:column; min-height: 180px;">
+      <h3 class="sub" style="margin-bottom:6px;">__rail 垂直轨道</h3>
+      <div class="ppt-arch" style="--arch-label-w: 70pt;">
+        <div class="ppt-arch__rail">
+          <div class="ppt-arch__label">数据流轨道</div>
+          <div class="ppt-arch__cells">
+            <div class="ppt-arch__cell">
+              <div class="ppt-arch__name">数据采集</div>
+              <div class="ppt-arch__desc">多渠道实时采集</div>
+            </div>
+            <div class="ppt-arch__cell">
+              <div class="ppt-arch__name">数据清洗</div>
+              <div class="ppt-arch__desc">数据质量检查与清洗</div>
             </div>
           </div>
         </div>
@@ -375,33 +493,89 @@ body {
 <div class="card">
   <h2><span class="tag">K</span> ppt-matrix 矩阵</h2>
   <div class="variants">
-    <div class="variant-row">
-      <div class="preview" style="flex-direction:column;">
-        <div class="ppt-matrix">
-          <div class="ppt-matrix__cols">
-            <div class="ppt-matrix__colhead">金融科技</div>
-            <div class="ppt-matrix__colhead">渠道建设</div>
-          </div>
-          <div class="ppt-matrix__body">
-            <div class="ppt-matrix__row">
-              <div class="ppt-matrix__cell ppt-matrix__cell--hi">
-                <div class="ppt-matrix__tag">最大项</div>
-                <div class="ppt-matrix__text">近半 · 科技建设投资</div>
-              </div>
-              <div class="ppt-matrix__cell">
-                <div class="ppt-matrix__tag">次大项</div>
-                <div class="ppt-matrix__text">网点布局优化</div>
-              </div>
+    <!-- 2x2 矩阵（__colhead + __cell--hi） -->
+    <div class="preview" style="flex-direction:column; min-height: 180px;">
+      <h3 class="sub" style="margin-bottom:6px;">__colhead 列头 / __cell--hi 最大项高亮</h3>
+      <div class="ppt-matrix">
+        <div class="ppt-matrix__cols">
+          <div class="ppt-matrix__colhead">金融科技</div>
+          <div class="ppt-matrix__colhead">渠道建设</div>
+        </div>
+        <div class="ppt-matrix__body">
+          <div class="ppt-matrix__row">
+            <div class="ppt-matrix__cell ppt-matrix__cell--hi">
+              <div class="ppt-matrix__tag">最大项</div>
+              <div class="ppt-matrix__text">近半 · 科技建设投资</div>
             </div>
-            <div class="ppt-matrix__row">
-              <div class="ppt-matrix__cell">
-                <div class="ppt-matrix__tag">中等项</div>
-                <div class="ppt-matrix__text">基础设施 · 用房迁址</div>
-              </div>
-              <div class="ppt-matrix__cell">
-                <div class="ppt-matrix__tag">较小项</div>
-                <div class="ppt-matrix__text">专项预算 · 西部数据中心</div>
-              </div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">次大项</div>
+              <div class="ppt-matrix__text">网点布局优化</div>
+            </div>
+          </div>
+          <div class="ppt-matrix__row">
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">中等项</div>
+              <div class="ppt-matrix__text">基础设施 · 用房迁址</div>
+            </div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">较小项</div>
+              <div class="ppt-matrix__text">专项预算 · 西部数据中心</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 整体卡片（--panel） -->
+    <div class="preview" style="flex-direction:column; min-height: 160px;">
+      <h3 class="sub" style="margin-bottom:6px;">--panel 整体卡片</h3>
+      <div class="ppt-matrix ppt-matrix--panel">
+        <div class="ppt-matrix__cols">
+          <div class="ppt-matrix__colhead">安全合规</div>
+          <div class="ppt-matrix__colhead">风险控制</div>
+        </div>
+        <div class="ppt-matrix__body">
+          <div class="ppt-matrix__row">
+            <div class="ppt-matrix__cell ppt-matrix__cell--hi">
+              <div class="ppt-matrix__tag">核心项</div>
+              <div class="ppt-matrix__text">数据安全防护</div>
+            </div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">一般项</div>
+              <div class="ppt-matrix__text">操作风险控制</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 行头（__rowhead） -->
+    <div class="preview" style="flex-direction:column; min-height: 160px;">
+      <h3 class="sub" style="margin-bottom:6px;">__rowhead 行头</h3>
+      <div class="ppt-matrix">
+        <div class="ppt-matrix__cols">
+          <div class="ppt-matrix__colhead">Q1</div>
+          <div class="ppt-matrix__colhead">Q2</div>
+        </div>
+        <div class="ppt-matrix__body">
+          <div class="ppt-matrix__row">
+            <div class="ppt-matrix__rowhead">对公业务</div>
+            <div class="ppt-matrix__cell ppt-matrix__cell--hi">
+              <div class="ppt-matrix__tag">1,500万</div>
+              <div class="ppt-matrix__text">对公客户规模</div>
+            </div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">1,560万</div>
+              <div class="ppt-matrix__text">对公客户规模</div>
+            </div>
+          </div>
+          <div class="ppt-matrix__row">
+            <div class="ppt-matrix__rowhead">个人业务</div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">7.8亿</div>
+              <div class="ppt-matrix__text">个人客户规模</div>
+            </div>
+            <div class="ppt-matrix__cell">
+              <div class="ppt-matrix__tag">8.2亿</div>
+              <div class="ppt-matrix__text">个人客户规模</div>
             </div>
           </div>
         </div>
