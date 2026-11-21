@@ -230,17 +230,30 @@ body {
   border-radius: 4pt;
   min-width: 140pt;
 }
-.ppt-compare__side--hi {
-  border-color: #C00000;
-}
 .ppt-compare__head {
   font-size: 11pt;
   font-weight: 700;
   color: #1D1D1A;
+  padding: 4pt 8pt;
+  background: #F2F2F2;
+  border-radius: 2pt;
+  width: fit-content;
 }
 .ppt-compare__body {
   font-size: 10pt;
   color: #666666;
+}
+.ppt-compare__side--hi {
+  background: #C00000;
+  border-color: #C00000;
+  color: #FFFFFF;
+}
+.ppt-compare__side--hi .ppt-compare__head {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.15);
+}
+.ppt-compare__side--hi .ppt-compare__body {
+  color: #FFFFFF;
 }
 .ppt-compare__badge {
   display: flex;
