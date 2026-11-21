@@ -1,0 +1,6 @@
+{
+  "original_prompt_len": 19828,
+  "method": "MIPROv2",
+  "model": "deepseek/deepseek-chat",
+  "training_cases": 10
+}

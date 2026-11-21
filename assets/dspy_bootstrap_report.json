@@ -1,0 +1,7 @@
+{
+  "original_prompt_len": 19828,
+  "optimized_prompt_len": 652,
+  "training_cases": 10,
+  "method": "BootstrapFewShot",
+  "model": "deepseek/deepseek-chat"
+}

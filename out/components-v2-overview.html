@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>CSS v2 组件库总览 · 9 个组件全变体</title>
+<link rel="stylesheet" href="../assets/components-v2.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  background: #EDEDED; color: #1D1D1A; font-weight: 500;
+  padding: 24px;
+}
+.header {
+  max-width: 1200px; margin: 0 auto 32px;
+  text-align: center;
+}
+.header h1 {
+  font-size: 26px; font-weight: 700; color: #1D1D1A; margin-bottom: 8px;
+}
+.header p {
+  font-size: 14px; color: #666666; line-height: 1.5;
+}
+.grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: 28px;
+}
+.card {
+  background: #FFFFFF; border: 1px solid #C2C2C2; border-radius: 8px;
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  min-height: 380px;
+}
+.card h2 {
+  font-size: 17px; font-weight: 700; color: #C00000; display: flex; align-items: center; gap: 8px;
+}
+.card .tag {
+  font-size: 11px; background: #F2F2F2; color: #1D1D1A;
+  padding: 2px 8px; border-radius: 3px; font-weight: 600;
+}
+.card h3.sub {
+  font-size: 13px; font-weight: 700; color: #1D1D1A; margin-top: 10px;
+}
+.card .variants {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card .variant-row {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start;
+}
+.card .preview {
+  border: 1px dashed #C2C2C2; border-radius: 4px;
+  padding: 12px; background: #FBFBFB;
+  min-height: 120px; display: flex; align-items: center; justify-content: center;
+}
+.card p.desc {
+  font-size: 12.5px; color: #666666; line-height: 1.5;
+}
+.text-sm { font-size: 13px; line-height: 1.55; color: #1D1D1A; }
+.text-xs { font-size: 12px; line-height: 1.5; color: #666666; }
+.label-primary { font-size: 13px; font-weight: 600; color: #1D1D1A; }
+.metric-num { font-size: 25px; font-weight: 700; color: #C00000; line-height: 1.15; }
+
+/* 覆盖修复：ppt-metric-ring 字体与定位 */
+.ppt-metric-ring { position: relative; }
+.ppt-metric-ring__dial { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+.ppt-metric-ring__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #C00000;
+  font-size: calc(var(--ring-size, 100pt) * 0.22);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 圆环下方文字说明 */
+.ring-caption {
+  text-align: center;
+  margin-top: 8px;
+}
+.ring-label {
+  font-size: 11pt;
+  color: #1D1D1A;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ring-desc {
+  font-size: 10pt;
+  color: #666666;
+  line-height: 1.4;
+}
+
+/* flow 竖向辅助 */
+.ppt-flow--v { flex-direction: column; align-items: center; }
+.ppt-flow--v .ppt-flow__node:not(:last-child)::after {
+  top: auto; bottom: calc(var(--flow-gap, 16pt) * -1); right: auto; left: 50%;
+  width: 1.5px; height: var(--flow-gap, 16pt); margin: 0 0 0 -0.75px; background: #C00000;
+}
+.ppt-flow--v .ppt-flow__node:not(:last-child)::before {
+  top: auto; bottom: calc(var(--flow-gap, 16pt) * -1 + 3pt); right: auto; left: 50%;
+  transform: translateX(-50%); width: 0; height: 0;
+  border-left: 4.5pt solid transparent; border-right: 4.5pt solid transparent;
+  border-top: 6pt solid #C00000; border-bottom: 0; content: ''; position: absolute;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CSS v2 组件库总览</h1>
+  <p>幻灯片组件库（现行 9 个组件） · 所有样式来自 components-v2.css · 颜色严格遵循 7 色色板</p>
+  <p style="font-size:12px;color:#666666;margin-top:8px;">提示：请用浏览器打开本文件，确保同目录下的 assets/components-v2.css 能被正常加载。</p>
+</div>
+
+<div class="grid">
+
+<!-- ================= A. ppt-metric-ring ================= -->
+<div class="card">
+  <h2><span class="tag">A</span> ppt-metric-ring 指标趋势环</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:column; align-items:center;">
+        <div class="ppt-metric-ring" style="--ring-size: 100pt; --ring-arrow: none;">
+          <div class="ppt-metric-ring__dial"></div>
+          <span class="ppt-metric-ring__value">1,560万户</span>
+        </div>
+        <div class="ring-caption">
+          <div class="ring-label">对公客户</div>
+          <div class="ring-desc">较 2025 年末上升 60 万户</div>
+        </div>
+      </div>
+      <div class="preview" style="flex-direction:column; align-items:center;">
+        <div class="ppt-metric-ring" style="--ring-size: 100pt; --ring-arrow: none;">
+          <div class="ppt-metric-ring__dial"></div>
+          <span class="ppt-metric-ring__value">1.3%</span>
+        </div>
+        <div class="ring-caption">
+          <div class="ring-label">不良贷款率</div>
+          <div class="ring-desc">较年初下降 0.2 个百分点</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="desc">指标趋势环，SVG 内嵌于 CSS，页面只写核心数字。圆环内只显示数值，圆环下方可配套标签与说明。作为纯显示元素使用，不带趋势箭头。</p>
+</div>
+
+<!-- ================= B. ppt-data-timeline ================= -->
+<div class="card">
+  <h2><span class="tag">B</span> ppt-data-timeline 时间轴</h2>
+  <div class="variants">
+    <!-- 纵向 -->
+    <div class="preview" style="flex-direction:column; min-height: 220px;">
+      <h3 class="sub" style="margin-bottom:6px;">纵向（默认）</h3>
+      <div class="ppt-data-timeline" style="--tl-gap: 14pt;">
+        <div class="ppt-data-timeline__item" data-state="done">
+          <span class="ppt-data-timeline__node">1</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">e-ICBC</div>
+            <div class="ppt-data-timeline__title">信息化</div>
+            <div class="ppt-data-timeline__desc">渠道与系统线上化</div>
+          </div>
+        </div>
+        <div class="ppt-data-timeline__item" data-state="done">
+          <span class="ppt-data-timeline__node">2</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">d-ICBC</div>
+            <div class="ppt-data-timeline__title">数字化</div>
+            <div class="ppt-data-timeline__desc">数字工行生态体系</div>
+          </div>
+        </div>
+        <div class="ppt-data-timeline__item" data-state="current">
+          <span class="ppt-data-timeline__node">3</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">AI-ICBC</div>
+            <div class="ppt-data-timeline__title">智能化</div>
+            <div class="ppt-data-timeline__desc">企业级千亿金融大模型</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 横向 -->
+    <div class="preview" style="flex-direction:column; min-height: 180px;">
+      <h3 class="sub" style="margin-bottom:6px;">--h 横向</h3>
+      <div class="ppt-data-timeline ppt-data-timeline--h" style="--tl-gap: 14pt;">
+        <div class="ppt-data-timeline__item" data-state="done">
+          <span class="ppt-data-timeline__node">1</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">e-ICBC</div>
+            <div class="ppt-data-timeline__title">信息化</div>
+            <div class="ppt-data-timeline__desc">渠道线上化</div>
+          </div>
+        </div>
+        <div class="ppt-data-timeline__item" data-state="done">
+          <span class="ppt-data-timeline__node">2</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">d-ICBC</div>
+            <div class="ppt-data-timeline__title">数字化</div>
+            <div class="ppt-data-timeline__desc">生态体系</div>
+          </div>
+        </div>
+        <div class="ppt-data-timeline__item" data-state="current">
+          <span class="ppt-data-timeline__node">3</span>
+          <div class="ppt-data-timeline__body">
+            <div class="ppt-data-timeline__time">AI-ICBC</div>
+            <div class="ppt-data-timeline__title">智能化</div>
+            <div class="ppt-data-timeline__desc">千亿大模型</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 曲线 -->
+    <div class="preview" style="flex-direction:column; min-height: 240px;">
+      <h3 class="sub" style="margin-bottom:6px;">--curve 曲线</h3>
+      <div class="ppt-data-timeline ppt-data-timeline--curve" style="--tl-cols: 3;">
+        <div class="ppt-data-timeline__row">
+          <div class="ppt-data-timeline__item" data-state="done">
+            <span class="ppt-data-timeline__node">1</span>
+            <div class="ppt-data-timeline__body">
+              <div class="ppt-data-timeline__time">2024</div>
+              <div class="ppt-data-timeline__title">第一阶段</div>
+            </div>
+          </div>
+          <div class="ppt-data-timeline__item" data-state="done">
+            <span class="ppt-data-timeline__node">2</span>
+            <div class="ppt-data-timeline__body">
+              <div class="ppt-data-timeline__time">2025</div>
+              <div class="ppt-data-timeline__title">第二阶段</div>
+            </div>
+          </div>
+          <div class="ppt-data-timeline__item" data-state="current">
+            <span class="ppt-data-timeline__node">3</span>
+            <div class="ppt-data-timeline__body">
+              <div class="ppt-data-timeline__time">2026</div>
+              <div class="ppt-data-timeline__title">第三阶段</div>
+            </div>
+          </div>
+        </div>
+        <div class="ppt-data-timeline__row ppt-data-timeline__row--reverse">
+          <div class="ppt-data-timeline__item" data-state="todo">
+            <span class="ppt-data-timeline__node">4</span>
+            <div class="ppt-data-timeline__body">
+              <div class="ppt-data-timeline__time">2027</div>
+              <div class="ppt-data-timeline__title">第四阶段</div>
+            </div>
+          </div>
+          <div class="ppt-data-timeline__item" data-state="todo">
+            <span class="ppt-data-timeline__node">5</span>
+            <div class="ppt-data-timeline__body">
+              <div class="ppt-data-timeline__time">2028</div>
+              <div class="ppt-data-timeline__title">第五阶段</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：纵向(default) / --h 横向 / --curve 曲线；状态：done / current / todo</h3>
+    <p class="desc" style="font-size:11.5px;">曲线用法：每行 3~5 个节点，第 1、3 行左→右，第 2、4 行加 __row--reverse，DOM 仍按时间顺序写。</p>
+  </div>
+  <p class="desc">双向时间轴，支持纵向默认、--h 横向、--curve S 形弯曲。状态：done / current / todo。</p>
+</div>
+
+<!-- ================= C. ppt-tray ================= -->
+<div class="card">
+  <h2><span class="tag">C</span> ppt-tray 3D 承托板</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:column;">
+        <div class="ppt-tray ppt-tray--standard" style="--tray-width: 180pt;">
+          <div class="ppt-tray__content">
+            <div class="ppt-tray__label">一部 · 三中心 · 一公司 · 一研究院</div>
+          </div>
+        </div>
+      </div>
+      <div class="preview" style="flex-direction:column;">
+        <div class="ppt-tray ppt-tray--full" style="--tray-width: 180pt;">
+          <div class="ppt-tray__content">
+            <div class="ppt-tray__label">资源禀赋 · 行业角色 · 社会声誉</div>
+          </div>
+        </div>
+      </div>
+      <div class="preview" style="flex-direction:column;">
+        <div class="ppt-tray ppt-tray--double" style="--tray-width: 180pt;">
+          <div class="ppt-tray__content">
+            <div class="ppt-tray__label">双层基座</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：--standard 标准 / --full 全渐变 / --double 双层</h3>
+  </div>
+  <p class="desc">3D 承托板，板子由 ::after 贴在最后，内容永远站在板子顶面上。支持 --standard / --full / --double 三种规格。</p>
+</div>
+
+<!-- ================= I. ppt-flow ================= -->
+<div class="card">
+  <h2><span class="tag">I</span> ppt-flow 流程</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:row;">
+        <div class="ppt-flow" style="--flow-gap: 10pt;">
+          <div class="ppt-flow__node">
+            <span class="ppt-flow__step">1</span>
+            <div class="ppt-flow__title">示范分行以点带面</div>
+            <div class="ppt-flow__desc">围绕国家区域协调发展战略</div>
+          </div>
+          <div class="ppt-flow__node">
+            <span class="ppt-flow__step">2</span>
+            <div class="ppt-flow__title">数据中台运营中心</div>
+            <div class="ppt-flow__desc">组建金融科技生态拓展团队</div>
+          </div>
+          <div class="ppt-flow__node">
+            <span class="ppt-flow__step">3</span>
+            <div class="ppt-flow__title">生态拓展团队</div>
+            <div class="ppt-flow__desc">支撑业务拓展</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：水平(default) / --f 垂直；节点：__node(default) / __node--accent / __node--cut</h3>
+  </div>
+  <p class="desc">动作流转，适合展示步骤演进。节点带步骤号、标题和说明，节点间自动绘制连接线与箭头。</p>
+</div>
+
+<!-- ================= J. ppt-arch ================= -->
+<div class="card">
+  <h2><span class="tag">J</span> ppt-arch 架构</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:column;">
+        <div class="ppt-arch" style="--arch-label-w: 70pt;">
+          <div class="ppt-arch__main">
+            <div class="ppt-arch__layer">
+              <div class="ppt-arch__label">决策层</div>
+              <div class="ppt-arch__cells">
+                <div class="ppt-arch__cell">
+                  <div class="ppt-arch__name">数字金融委员会</div>
+                  <div class="ppt-arch__desc">行长任主任委员，全行顶层决策机构</div>
+                </div>
+              </div>
+            </div>
+            <div class="ppt-arch__layer">
+              <div class="ppt-arch__label">管控层</div>
+              <div class="ppt-arch__cells">
+                <div class="ppt-arch__cell">
+                  <div class="ppt-arch__name">金融科技部</div>
+                  <div class="ppt-arch__desc">IT 战略规划 / 技术架构管理</div>
+                </div>
+              </div>
+            </div>
+            <div class="ppt-arch__layer">
+              <div class="ppt-arch__label">执行层</div>
+              <div class="ppt-arch__cells">
+                <div class="ppt-arch__cell">
+                  <div class="ppt-arch__name">软件开发中心</div>
+                  <div class="ppt-arch__desc">七地办公，员工 7,300 余人</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：__cell 单列 / __layer 分层 / __label--soft / __rail 垂直轨道</h3>
+  </div>
+  <p class="desc">架构图，支持分层标签（--arch-label-w）和单元格（__cell / __layer / __cells / __rail）。</p>
+</div>
+
+<!-- ================= K. ppt-matrix ================= -->
+<div class="card">
+  <h2><span class="tag">K</span> ppt-matrix 矩阵</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:column;">
+        <div class="ppt-matrix">
+          <div class="ppt-matrix__cols">
+            <div class="ppt-matrix__colhead">金融科技</div>
+            <div class="ppt-matrix__colhead">渠道建设</div>
+          </div>
+          <div class="ppt-matrix__body">
+            <div class="ppt-matrix__row">
+              <div class="ppt-matrix__cell ppt-matrix__cell--hi">
+                <div class="ppt-matrix__tag">最大项</div>
+                <div class="ppt-matrix__text">近半 · 科技建设投资</div>
+              </div>
+              <div class="ppt-matrix__cell">
+                <div class="ppt-matrix__tag">次大项</div>
+                <div class="ppt-matrix__text">网点布局优化</div>
+              </div>
+            </div>
+            <div class="ppt-matrix__row">
+              <div class="ppt-matrix__cell">
+                <div class="ppt-matrix__tag">中等项</div>
+                <div class="ppt-matrix__text">基础设施 · 用房迁址</div>
+              </div>
+              <div class="ppt-matrix__cell">
+                <div class="ppt-matrix__tag">较小项</div>
+                <div class="ppt-matrix__text">专项预算 · 西部数据中心</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：__cell--hi 最大项高亮 / --panel 整体卡片 / __rowhead / __colhead</h3>
+  </div>
+  <p class="desc">预算/资源矩阵，按序位呈现四项。--hi 标记最大项，支持列头和行头。</p>
+</div>
+
+<!-- ================= N. ppt-tree ================= -->
+<div class="card">
+  <h2><span class="tag">N</span> ppt-tree 树状</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:column; min-height: 200px;">
+        <div class="ppt-tree">
+          <div class="ppt-tree__root">总行</div>
+          <div class="ppt-tree__stem"></div>
+          <div class="ppt-tree__branches">
+            <div class="ppt-tree__leaf">
+              <div class="ppt-tree__box ppt-tree__box--hi">
+                <div class="ppt-tree__name">公司金融部</div>
+              </div>
+            </div>
+            <div class="ppt-tree__leaf">
+              <div class="ppt-tree__box">
+                <div class="ppt-tree__name">个人金融业务部</div>
+              </div>
+            </div>
+            <div class="ppt-tree__leaf">
+              <div class="ppt-tree__box">
+                <div class="ppt-tree__name">普惠金融事业部</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：__root 根节点 / __stem 连线 / __branches 分支 / __leaf 叶子 / __box 节点框 / __box--hi 高亮</h3>
+  </div>
+  <p class="desc">树状结构，适合展示组织层级或分类体系。__stem 调节连线粗细。</p>
+</div>
+
+<!-- ================= P. ppt-compare ================= -->
+<div class="card">
+  <h2><span class="tag">P</span> ppt-compare 对比</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:row;">
+        <div class="ppt-compare">
+          <div class="ppt-compare__side">
+            <div class="ppt-compare__head">2025 年末</div>
+            <div class="ppt-compare__body">
+              <div class="text-sm" style="font-weight:600;">1,500 万户</div>
+              <div class="text-xs">对公客户规模</div>
+            </div>
+          </div>
+          <div class="ppt-compare__badge">→</div>
+          <div class="ppt-compare__side ppt-compare__side--hi">
+            <div class="ppt-compare__head">2026 年 6 月末</div>
+            <div class="ppt-compare__body">
+              <div class="text-sm" style="font-weight:600;color:#C00000;">1,560 万户</div>
+              <div class="text-xs">对公客户规模</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：__side 对比列 / __head 标题 / __body 内容 / __badge 中间徽章 / __side--hi 高亮侧</h3>
+  </div>
+  <p class="desc">对比组件，适合展示两个维度差异。</p>
+</div>
+
+<!-- ================= T. ppt-insight-bar ================= -->
+<div class="card">
+  <h2><span class="tag">T</span> ppt-insight-bar 结论条</h2>
+  <div class="variants">
+    <div class="variant-row">
+      <div class="preview" style="flex-direction:row; min-height: 80px;">
+        <div class="ppt-insight-bar">
+          <span class="ppt-insight-bar__label">核心结论</span>
+          <span class="ppt-insight-bar__text">1,560 万对公 + 7.8 亿个人客户构成护城河，支撑世界一流现代金融机构建设。</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="sub">变体：单一样式（左侧红色竖条 + 标签 + 正文）</h3>
+  </div>
+  <p class="desc">辅助层结论条，用于页面底部展示核心结论或洞察。</p>
+</div>
+
+</div>
+
+</body>
+</html>
