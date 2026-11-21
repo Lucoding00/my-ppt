@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+
+# 密钥：只在本机存在
+.env
+.env.local
+
+# 生成产物
+out/
