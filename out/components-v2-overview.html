@@ -128,6 +128,255 @@ body {
   border-top: 4pt solid transparent; border-bottom: 4pt solid transparent;
   border-left: 6pt solid #C00000; border-right: 0;
 }
+
+/* T. ppt-insight-bar 结论条 */
+.ppt-insight-bar {
+  display: flex;
+  align-items: center;
+  gap: 12pt;
+  padding: 10pt 16pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+  min-height: 60pt;
+  position: relative;
+}
+.ppt-insight-bar::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4pt;
+  background: #C00000;
+  border-radius: 4pt 0 0 4pt;
+}
+.ppt-insight-bar__label {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1A;
+  white-space: nowrap;
+}
+.ppt-insight-bar__text {
+  font-size: 11pt;
+  color: #1D1D1A;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* N. ppt-tree 树状 */
+.ppt-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8pt;
+}
+.ppt-tree__root {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #1D1D1A;
+  padding: 6pt 12pt;
+  background: #FBFBFB;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+}
+.ppt-tree__stem {
+  width: 1.5px;
+  height: 20pt;
+  background: #C00000;
+}
+.ppt-tree__branches {
+  display: flex;
+  gap: 16pt;
+  justify-content: center;
+}
+.ppt-tree__leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ppt-tree__box {
+  padding: 6pt 12pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+  min-width: 100pt;
+  text-align: center;
+}
+.ppt-tree__box--hi {
+  border-color: #C00000;
+  background: #FFF5F3;
+}
+.ppt-tree__box--hi .ppt-tree__name {
+  color: #C00000;
+  font-weight: 700;
+}
+.ppt-tree__name {
+  font-size: 11pt;
+  color: #1D1D1A;
+}
+
+/* P. ppt-compare 对比 */
+.ppt-compare {
+  display: flex;
+  align-items: center;
+  gap: 12pt;
+}
+.ppt-compare__side {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+  padding: 12pt 16pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+  min-width: 140pt;
+}
+.ppt-compare__side--hi {
+  border-color: #C00000;
+}
+.ppt-compare__head {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1A;
+}
+.ppt-compare__body {
+  font-size: 10pt;
+  color: #666666;
+}
+.ppt-compare__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20pt;
+  font-weight: 900;
+  color: #C00000;
+}
+
+/* J. ppt-arch 架构 */
+.ppt-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 10pt;
+}
+.ppt-arch__main {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+.ppt-arch__layer {
+  display: flex;
+  gap: 10pt;
+}
+.ppt-arch__label {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1A;
+  padding: 4pt 10pt;
+  background: #F2F2F2;
+  border-radius: 3pt;
+  min-width: 70pt;
+  text-align: center;
+}
+.ppt-arch__cells {
+  display: flex;
+  flex-direction: column;
+  gap: 6pt;
+  flex: 1;
+}
+.ppt-arch__cell {
+  padding: 8pt 10pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+}
+.ppt-arch__name {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1A;
+}
+.ppt-arch__desc {
+  font-size: 9.5pt;
+  color: #666666;
+  margin-top: 2pt;
+}
+.ppt-arch__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+}
+
+/* K. ppt-matrix 矩阵 */
+.ppt-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 8pt;
+  width: 100%;
+}
+.ppt-matrix__cols {
+  display: flex;
+  gap: 4pt;
+  border-bottom: 1px solid #C2C2C2;
+  padding-bottom: 6pt;
+}
+.ppt-matrix__colhead {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1A;
+  padding: 6pt 10pt;
+  min-width: 100pt;
+  text-align: center;
+}
+.ppt-matrix__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+}
+.ppt-matrix__row {
+  display: flex;
+  gap: 4pt;
+}
+.ppt-matrix__rowhead {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #1D1D1A;
+  padding: 6pt 10pt;
+  background: #F2F2F2;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+  min-width: 80pt;
+  text-align: center;
+}
+.ppt-matrix__cell {
+  padding: 8pt 10pt;
+  background: #FFFFFF;
+  border: 1px solid #C2C2C2;
+  border-radius: 4pt;
+  flex: 1;
+  min-width: 100pt;
+}
+.ppt-matrix__cell--hi {
+  border-color: #C00000;
+  background: #FFF5F3;
+}
+.ppt-matrix__cell--hi .ppt-matrix__tag {
+  color: #C00000;
+  font-weight: 700;
+}
+.ppt-matrix__tag {
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #1D1D1A;
+}
+.ppt-matrix__text {
+  font-size: 10pt;
+  color: #666666;
+  margin-top: 2pt;
+}
+.ppt-matrix--panel {
+  background: #FBFBFB;
+  border: 1px solid #C2C2C2;
+  border-radius: 8pt;
+  padding: 12pt;
+}
 </style>
 </head>
 <body>
