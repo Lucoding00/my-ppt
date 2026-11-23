@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255.56 18.46" preserveAspectRatio="xMidYMid meet">
+  <!-- 灰色双层地板：取自公司胶片 slide 3「组合 39」的两层梯形
+       外层 255.56×17.65（相对组内 y 0.81），内层 238.74×15.96（左右各内缩 8.41）
+       两层均为 #666666、上淡下浓：填充自下而上 8% → 0，描边自上而下 0 → 40%
+       图形只存在于 SVG / CSS data URI，页面写 .ppt-tray--floor 即可 -->
+  <defs>
+    <linearGradient id="floor-fill-outer" x1="0" y1="18.46" x2="0" y2="0.81" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#666666" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#666666" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor-rim-outer" x1="0" y1="0.81" x2="0" y2="18.46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#666666" stop-opacity="0"/>
+      <stop offset="1" stop-color="#666666" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="floor-fill-inner" x1="0" y1="15.96" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#666666" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#666666" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor-rim-inner" x1="0" y1="0" x2="0" y2="15.96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#666666" stop-opacity="0"/>
+      <stop offset="1" stop-color="#666666" stop-opacity=".4"/>
+    </linearGradient>
+  </defs>
+  <!-- 外层：更宽、更靠下，露出左右与下沿的一圈薄边 -->
+  <path fill="url(#floor-fill-outer)" stroke="url(#floor-rim-outer)" stroke-width=".5"
+        d="M0 18.46 L18.44 .81 L237.12 .81 L255.56 18.46 Z"/>
+  <!-- 内层：上表面，压在外层之上 -->
+  <path fill="url(#floor-fill-inner)" stroke="url(#floor-rim-inner)" stroke-width=".5"
+        d="M8.41 15.96 L25.09 0 L230.47 0 L247.15 15.96 Z"/>
+</svg>

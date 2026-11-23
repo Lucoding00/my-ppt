@@ -107,11 +107,11 @@
 **装饰件**：`ppt-icon`（7 个变体见 §4.6）、`ppt-mask`、`ppt-fold`（不占组件名额，每页合计 ≤2 类）
 **图表**：（沿用 §5 容器约定 `chart-box` / `chart-dom`）
 **数据组件**：`ppt-metric-ring`（A；修饰类 `--up` / `--down` 二选一；子类见 §4.4 A）
-**承托层组件**：`ppt-tray`（C；容器，外观 `--standard` / `--full` / `--double` / `--oval` 四选一 **×** 角色 承托（默认）/ `--panel` 容器 / `--rule` 分隔 三选一；见 §4.4 C）
+**承托层组件**：`ppt-tray`（C；容器，外观 `--standard` / `--full` / `--double` / `--floor` / `--oval` 五选一 **×** 角色 承托（默认）/ `--panel` 容器 / `--rule` 分隔 三选一；见 §4.4 C）
 **结构组件**：`ppt-data-timeline` `ppt-cards` `ppt-sequence` `ppt-flow` `ppt-arch` `ppt-matrix` `ppt-tree` `ppt-compare` `ppt-cycle` `ppt-pyramid` `ppt-gantt`（B G H I J K N P V X Y）
 **辅助组件**：`ppt-insight-bar`（T，每页 ≤1）
 
-> 现行组件共 **14 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · G `ppt-cards` · H `ppt-sequence` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar` · V `ppt-cycle` · X `ppt-pyramid` · Y `ppt-gantt`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签、2~3 张卡片或 A→B 数字对比；它不计入结构组件名额。
+> 现行组件共 **14 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · G `ppt-cards` · H `ppt-sequence` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar` · V `ppt-cycle` · X `ppt-pyramid` · Y `ppt-gantt`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签、2~3 张卡片、A→B 数字对比或元素块陈列；它不计入结构组件名额。
 > 类名**只用上面这 14 个及其子类 / 修饰类**，白名单以外一律 ERROR。**禁止原生 `<table>`**：数值对照改用 §5 图表或拆页。
 
 ## 2.2 色板（唯一合法色值）
@@ -311,7 +311,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 | 需要分区但不想加边框 | `section-title` + 加大 `gap` |
 | 需要图标点缀（能力 / 步骤 / 角色） | `ppt-icon`（§4.6；每页 ≤4 个，必须带变体类） |
 | 需要在卡片底边做渐隐 / 加折角 | `ppt-mask` / `ppt-fold`（§4.6；必须放进 `.card`） |
-| 需要用鲜明底座承托 1~3 个同等项 | C `ppt-tray`（承托层）；多个标签或多个 `.card` 都走 `__content` 槽；四种外观只选一种 |
+| 需要用鲜明底座承托 1~3 个同等项 | C `ppt-tray`（承托层）；多个标签或多个 `.card` 都走 `__content` 槽；五种外观只选一种 |
 | 需要表达「有一个底座托着上层」 | C `ppt-tray--double` + `__content` 里放 1 张 `.card`（自动收窄居中） |
 | 需要对比两个数字的升降（A → B） | C `ppt-tray` + `__content > __stat--from + __arrow + __stat`：A 在左、B 在右，中间一支上升箭头，整体站在托板上（§4.4 C） |
 
@@ -326,7 +326,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 - **每页组件 ≤3 类**，其中：
   - **主结构组件**（B / G / H / I / J / K / N / P / V / X / Y）**最多 2 类**，且必须讲**不同**的内容；
   - **数据组件**（A 趋势环）**最多 2 个实例**，同类只计 1 类；两个实例必须横排，不得并排成组当看板用；
-  - **承托层**（C 梯形托板）**最多 3 个实例**、同类只计 1 类，且**不占结构组件名额**；同一页四种外观只能选一种；
+  - **承托层**（C 梯形托板）**最多 3 个实例**、同类只计 1 类，且**不占结构组件名额**；同一页五种外观只能选一种；
   - **辅助组件**（T 结论条）**最多 1 个**。
 - A、C、主结构、T **合计仍 ≤3 类**，不是「2 类结构 + A + C + T」五类全上。常用 `A + B + T` / `C + J + T`；没有明确承托对象时不硬塞 C。
 - 命中数超限时按优先级裁剪：`B > G > H > I > P > J > K > N > A > C > T`。
@@ -510,7 +510,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 
 C 有两个互相独立的维度，别混为一谈：
 
-- **外观**（板子长什么样）：`--standard` / `--full` / `--double` / `--oval`，**同页只能用一种**。
+- **外观**（板子长什么样）：`--standard` / `--full` / `--double` / `--floor` / `--oval`，**同页只能用一种**。
 - **角色**（板子干什么活）：承托（默认）/ `--panel` 容器 / `--rule` 分隔，**每个实例选一个**，同页可以混。
 
 | 角色 | 加什么类 | 骨架 | 一句话 |
@@ -519,7 +519,20 @@ C 有两个互相独立的维度，别混为一谈：
 | 容器 | `--panel` | `root > __content > .card ×1~3` | `__content` 变浅灰底板，整块"坐"在板面上 |
 | 分隔 | `--rule` | `root`（空） | 只剩板子，当带透视的分节带 |
 
-四种外观：`--standard` / `--full` / `--double` **逐字取自用户提供的原始 SVG**（完整 3D 板：顶面梯形 + 正面矩形，渐变与 0.5px 描边一并照搬）；`--oval` 是按公司胶片 slide 6 的椭圆托板轮廓重绘的两层椭圆（浅灰底盘 + 白色顶面）。全部已作为 data URI 内嵌在 `components-v2.css`；页面**不得手写 `<svg>`、渐变或 `clip-path`**。一页只选一种外观；`--oval` 只用于承托角色，不能配 `--panel` / `--rule`。
+五种外观：`--standard` / `--full` / `--double` **逐字取自用户提供的原始 SVG**（完整 3D 板：顶面梯形 + 正面矩形，渐变与 0.5px 描边一并照搬）；`--floor` 是按公司胶片 slide 3 的灰色双层地板提取的两层梯形（外层更宽更靠下，内层压在上面，露出左右与下沿的薄边；填充下浓上淡、描边下沿最重），专门用来在板面上**陈列元素块**；`--oval` 是按公司胶片 slide 6 的椭圆托板轮廓重绘的两层椭圆（浅灰底盘 + 白色顶面）。全部已作为 data URI 内嵌在 `components-v2.css`；页面**不得手写 `<svg>`、渐变或 `clip-path`**。一页只选一种外观；`--oval` / `--floor` 只用于承托角色，不能配 `--panel` / `--rule`。
+
+`--floor` 的典型用法：`__content` 里并排放 1~3 个轻量 `.card`（或 2~3 个 `__label`），元素"站"在地板顶面上；**元素自身不要再画底板、阴影或渐变**，地板已经承担了承托关系。宽度仍由 `--tray-width` 控制（180~300pt），地板厚度按原图比例自动缩放。
+
+```html
+<!-- 元素块陈列：1~3 个轻量块并排站在灰色地板上 -->
+<div class="ppt-tray ppt-tray--floor" style="--tray-width: 280pt;">
+  <div class="ppt-tray__content">
+    <div class="card">…</div>
+    <div class="card">…</div>
+    <div class="card">…</div>
+  </div>
+</div>
+```
 
 承托角色（默认）的槽里按「要托什么」三选一：
 

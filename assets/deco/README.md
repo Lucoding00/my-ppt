@@ -19,7 +19,7 @@
 文件保持 PPTX 内原样（含 Office 生成的 `<style>` 类名）。CSS 用 `mask-image` 引用它们，
 因此页面可以通过 `--icon-color` 改色，而不受原始 `#666666` / `#A3A3A3` / `#E0E0E0` 限制。
 
-## 遮罩与折角
+## 遮罩、折角与地板
 
 运行时由 CSS 直接绘制（`ppt-mask` / `ppt-fold`），不需要读取文件。这里额外保留了三份参考 SVG，
 方便在其它工具里复用或核对：
@@ -29,6 +29,7 @@
 | `mask-down.svg` | `ppt-mask`（默认方向） | 白 → 透明 的纵向渐隐层 | slide 3 / 9 / 14 的 `gradFill` + `alpha` |
 | `fold-tr.svg` | `ppt-fold`（默认右上） | 17×17 渐变灰直角三角形 | slide 12 / 14 案例卡折角 |
 | `fold-bl.svg` | `ppt-fold--bl`（左下） | 17×17 镜像折角 | slide 12 / 14 案例卡折角 |
+| `floor.svg` | `ppt-tray--floor` | 255.56×18.46 灰色双层地板（外层更宽更靠下，内层压在上面） | slide 3 / `组合 39` |
 
 原始参数（供核对）：
 

@@ -107,7 +107,7 @@ RING_CLASSES = {RING_PREFIX, *(RING_PREFIX + "--" + x for x in ("up", "down")),
 # 环只表示"当前值 + 方向"，不存在占比弧，--ratio / --ring-progress 已下线
 
 TRAY_PREFIX = "ppt-tray"
-TRAY_VARIANTS = {TRAY_PREFIX + "--" + x for x in ("standard", "full", "double", "oval")}
+TRAY_VARIANTS = {TRAY_PREFIX + "--" + x for x in ("standard", "full", "double", "floor", "oval")}
 TRAY_ROLES = {TRAY_PREFIX + "--panel", TRAY_PREFIX + "--rule"}
 # C 的三种角色：默认承托 / --panel 容器 / --rule 分隔带（与三种外观正交）
 TRAY_CLASSES = {TRAY_PREFIX, *TRAY_ROLES, TRAY_PREFIX + "__label", TRAY_PREFIX + "__content",
@@ -593,7 +593,7 @@ def check(html: str) -> Report:
         cl = set(tray.get("class") or [])
         variants = cl & TRAY_VARIANTS
         if len(variants) != 1:
-            r.err("R28", prefix + "--standard / --full / --double / --oval 必须且只能选一个")
+            r.err("R28", prefix + "--standard / --full / --double / --floor / --oval 必须且只能选一个")
         else:
             used_variants.update(variants)
         if tray.name != "div":
@@ -633,8 +633,8 @@ def check(html: str) -> Report:
         is_rule = TRAY_PREFIX + "--rule" in cl
         if len(roles) > 1:
             r.err("R28", prefix + "--panel / --rule 不能同时使用（角色只能选一个）")
-        if TRAY_PREFIX + "--oval" in cl and roles:
-            r.err("R28", prefix + "--oval 只用于承托角色，不能配 --panel / --rule")
+        if (TRAY_PREFIX + "--oval" in cl or TRAY_PREFIX + "--floor" in cl) and roles:
+            r.err("R28", prefix + "--oval / --floor 只用于承托角色，不能配 --panel / --rule")
 
         kids = tray.find_all(recursive=False)
         if is_rule:
@@ -747,7 +747,7 @@ def check(html: str) -> Report:
     if len(rules) > 1:
         r.err("R28", f"--rule 分隔带 {len(rules)} 条（每页最多 1 条）")
     if len(used_variants) > 1:
-        r.err("R28", "同一页混用了多种托板外观；--standard / --full / --double 只选一种")
+        r.err("R28", "同一页混用了多种托板外观；--standard / --full / --double / --floor / --oval 只选一种")
     laid = [t for t in trays if TRAY_PREFIX + "--rule" not in (t.get("class") or [])
             and TRAY_PREFIX + "--panel" not in (t.get("class") or [])]
     if len(laid) > 1:
