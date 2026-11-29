@@ -3,32 +3,14 @@ from bs4 import BeautifulSoup, Comment, Tag
 
 # 每行包含 (槽位名, 相对宽度)。一列里的槽位名元组表示纵向分区。
 LAYOUTS = {
-    "layer-cutaway": ("上方通栏用 AV 拆解支撑层次，下方两栏说明运行条件与应用", 
+    "layer-cutaway": ("上方通栏用 AV 拆解支撑层次，下方两栏说明运行条件与应用",
                       ((("cutaway", 1),), (("foundation", 1), ("application", 1)))),
-    "share-study": ("左侧 AW 百点占比配统计口径，右栏展示人数与独立事实",
-                    (((("share", "basis"), 3), ("profile", 2)),)),
     "exchange-brief": ("上方是 AX 双向交换，下方三列分别交代输入要求、处理条件和验收",
                        ((("exchange", 1),), (("entry", 1), ("handling", 1), ("acceptance", 1)))),
     "scope-atlas": ("左侧为阅读索引，右侧 AY 嵌套范围图，下方通栏注明适用边界",
                     ((("index", 2), ("boundaries", 3)), (("limit", 1),))),
-    "range-review": ("左侧宽区放 AR 区间对照，右侧指出超出区间的项目，底部通栏解释比较口径",
-                     ((("ranges", 5), ("readout", 2)), (("scope", 1),))),
     "dependency-review": ("顶部交代启动条件，中部通栏展示 AS 分流与合流，下方宽窄两区分别解释合流门槛和异常处理",
                           ((("trigger", 1),), (("dependencies", 1),), (("gate", 3), ("fallback", 2)))),
-    "evidence-review": ("顶部提出待判断的问题，下方中间宽栏放 AT 证据图，两侧分别交代来源与行动",
-                        ((("question", 1),), (("sources", 2), ("argument", 6), ("decision", 2)))),
-    "transition-review": ("宽栏展示 AU 状态迁移矩阵，右侧上下两区分别解读重点迁移和变化原因，底部说明统计边界",
-                          ((("migration", 7), (("highlights", "method"), 3)), (("scope", 1),))),
-    "process-audit": ("用于多角色分阶段流程：左侧通高窄栏给读图提示，右侧上方放 AQ 泳道图，下方放独立的交接或复核说明",
-                      ((("guide", 1), (("process", "checks"), 4)),)),
-    "ledger": ("宽幅期初至期末增量桥，下接一行服务范围与统计口径；主图优先 AH",
-               ((("movement", 1),), (("scope", 3), ("basis", 2)))),
-    "dossier": ("左侧两段解释与出处，右侧跨行展示资产或人员构成；主图优先 AI",
-                (((("finding", "basis"), 2), ("portrait", 3)),)),
-    "register": ("宽区列示投资序位，窄区纵向分列预算与口径；宽区优先 AJ",
-                 ((("ranking", 7), (("budget", "basis"), 3)),)),
-    "monitor": ("上行按一比二展示读数和依据，下行通栏解释处置；依据区优先 AK",
-                ((("reading", 1), ("signals", 2)), (("response", 1),))),
     "focus": ("单个主视觉：流程、时间轴、架构或矩阵", ((("main", 1),),)),
     "compare": ("两组并列内容，等宽对照", ((("left", 1), ("right", 1)),)),
     "sidebar": ("主区展示证据或过程，窄栏补充指标、定义或解释",
@@ -57,18 +39,14 @@ LAYOUTS = {
 
 MAIN_COMPONENTS = {
     "layer-cutaway": ("cutaway", "ppt-cutaway", "AV 分层拆解图"),
-    "share-study": ("share", "ppt-unitfield", "AW 百点占比"),
     "exchange-brief": ("exchange", "ppt-exchange", "AX 双向交换图"),
     "scope-atlas": ("boundaries", "ppt-enclosure", "AY 嵌套范围图"),
-    "process-audit": ("process", "ppt-swimlanes", "AQ 泳道图"),
-    "range-review": ("ranges", "ppt-rangeplot", "AR 区间对照图"),
     "dependency-review": ("dependencies", "ppt-dependency-map", "AS 并行依赖图"),
-    "evidence-review": ("argument", "ppt-evidence-map", "AT 证据与边界图"),
-    "transition-review": ("migration", "ppt-transition-grid", "AU 状态迁移矩阵"),
 }
 
-COMPACT_ROWS = {("layer-cutaway", 1), ("exchange-brief", 1), ("scope-atlas", 1), ("briefing", 0), ("evidence", 1), ("range-review", 1),
-                ("dependency-review", 0), ("evidence-review", 0), ("transition-review", 1)}
+COMPACT_ROWS = {("layer-cutaway", 1), ("exchange-brief", 1), ("scope-atlas", 1),
+                ("briefing", 0), ("evidence", 1), ("dependency-review", 0)}
+
 
 def slot_names(rows):
     return [name for row in rows for cell, _ in row
@@ -95,8 +73,6 @@ def layout_contract(requested: str) -> str:
 不要让两行短文独占半页或用 flex:1 把脚注推到卡底。短内容随内容取高，
 把剩余空间留给数据与多条目组件。用字号、分组和层级改善可读性，禁止编造素材填空。
 briefing 版式的 metrics 放 ppt-numwall ppt-numwall--strip（保留原有子类）；
-detail 用 ppt-cards ppt-cards--catalog 展开并列分类，或用 ppt-numlist ppt-numlist--rail
-逐行展开原稿中的要点。若素材同时含产品矩阵、客户分层、服务理念，detail 优先选 AC ppt-coverage；也可按语义选 AB ppt-profile 或 AA ppt-assessment。有对应素材时可在 detail 使用诊断链、兼容矩阵、案例成效或双路径接入。context 可用纵向时间轴并提供简短小标题。
 主区里只放槽位，跨槽的行列由程序创建。完成单页所需的脚本仍放到主区外的 content-wrapper 内。
 """ + "\n".join(lines)
 
@@ -131,9 +107,6 @@ def compose(body: str, requested: str) -> tuple[str, str]:
     if layout == "briefing":
         if not slots["metrics"].select_one(".ppt-numwall.ppt-numwall--strip"):
             raise ValueError("briefing 的 metrics 需要 ppt-numwall ppt-numwall--strip")
-        if not slots["detail"].select_one(".ppt-cards.ppt-cards--catalog, .ppt-numlist.ppt-numlist--rail, .ppt-assessment, .ppt-profile, .ppt-coverage, "
-                                           ".ppt-diagnosis, .ppt-compat, .ppt-outcomes, .ppt-ingress"):
-            raise ValueError("briefing 的 detail 需要分类栏目、条目清单或 AA 到 AG 中适合素材的组件")
     main.clear()
     main["class"] = ["row", "row-main"]
     main["style"] = "flex: 1; min-height: 0; gap: 14px;"

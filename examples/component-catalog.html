@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML PPT 组件选型册</title>
 <link rel="stylesheet" href="../assets/components-v2.css">
-<link rel="stylesheet" href="component-candidates.css">
+
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f3f1ee; color: #272321; font: 16px/1.5 "Microsoft YaHei", sans-serif; }
@@ -31,9 +31,7 @@
   .pick { font-size: 14px; white-space: nowrap; }
   .sample { display: grid; padding: 16px 0 4px; min-width: 0; overflow-x: auto; }
   .sample > * { min-width: 460px; }
-  .sample > :is(.ppt-metric-ring, .ppt-tray, .ppt-cycle) { min-width: 0; justify-self: center; }
-  .sample > .ppt-portion { min-height: 240px; }
-  .sample > .ppt-unitfield {max-width:700px}
+  .sample > :is(.ppt-metric-ring, .ppt-cycle) { min-width: 0; justify-self: center; }
   .sample > .ppt-enclosure {min-height:260px;max-width:650px}
   .sample .text-sm { font-size: 16px; }
   .sample .text-xs { font-size: 14px; }
@@ -42,7 +40,7 @@
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">43 个已入库组件和 70 个候选组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
+  <p class="description">已选定 16 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
@@ -52,12 +50,7 @@
       <option>对照与结构</option>
       <option>辅助说明</option>
     </select>
-    <select id="stage" aria-label="按组件状态筛选">
-      <option value="">全部状态</option>
-      <option value="new">本批新增</option>
-      <option value="registered">已入库</option>
-      <option value="candidate">候选</option>
-    </select>
+
     <label><input id="selected-only" type="checkbox">仅看已选</label>
     <input id="selection" type="text" aria-label="已选组件代号" placeholder="勾选组件后在此汇总代号" readonly>
     <button id="copy" type="button" disabled>复制代号</button>
@@ -65,18 +58,7 @@
   <p id="count" class="count" aria-live="polite"></p>
   <nav aria-label="组件跳转"></nav>
   <div id="entries">
-    <section id="AZ" class="entry" data-category="流程与决策" data-stage="new">
-      <div class="heading"><h2><b>AZ</b> 同日时间窗</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AZ 同日时间窗">选中</label></div>
-      <p class="description">同一把 24 小时刻度对齐各任务，直接读出并行时段。 <a href="../out/component-reuse/az-focus.html">通栏</a> · <a href="../out/component-reuse/az-sidebar.html">主图加侧栏</a></p>
-      <div class="sample"><div class="ppt-window-ruler" style=""><div class="ppt-window-ruler__scale" style="">同日时间<span><i>00:00</i><i>06:00</i><i>12:00</i><i>18:00</i><i>24:00</i></span></div><div class="ppt-window-ruler__row" style=""><div><b><i class="ppt-icon ppt-icon--appgrid" aria-hidden="true"></i>核心应用</b><small>08:30–14:30</small></div><span data-start="8.5" data-end="14.5" data-overlap-start="11" data-overlap-end="14.5"></span></div><div class="ppt-window-ruler__row" style=""><div><b><i class="ppt-icon ppt-icon--datastore" aria-hidden="true"></i>数据平台</b><small>11:00–16:30</small></div><span data-start="11" data-end="16.5" data-overlap-start="11" data-overlap-end="14.5"></span></div><div class="ppt-window-ruler__row" style=""><div><b><i class="ppt-icon ppt-icon--console" aria-hidden="true"></i>管理后台</b><small>16:00–18:00</small></div><span data-start="16" data-end="18"></span></div></div></div>
-    </section>
-    <section id="BA" class="entry" data-category="流程与决策" data-stage="new">
-      <div class="heading"><h2><b>BA</b> 验收状态链</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 BA 验收状态链">选中</label></div>
-      <p class="description">沿竖向检查点读当前状态、待办和阻塞原因。 <a href="../out/component-reuse/ba-focus.html">通栏</a> · <a href="../out/component-reuse/ba-sidebar.html">主图加侧栏</a></p>
-      <div class="sample"><ol class="ppt-checkline"><li class="ppt-checkline__step" data-status="passed"><b>环境就绪<small>已通过</small></b><span>网络、账号和测试数据已确认。</span></li><li class="ppt-checkline__step" data-status="pending"><b>功能验证<small>待验证</small></b><span>执行关键业务用例并记录结果。</span></li><li class="ppt-checkline__step" data-status="blocked"><b>业务切换<small>受阻</small></b><span>待依赖接口验收后，重新确认切换时间。</span></li></ol></div>
-    </section>
+
     <section id="BB" class="entry" data-category="对照与结构" data-stage="new">
       <div class="heading"><h2><b>BB</b> 能力辐射图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 BB 能力辐射图">选中</label></div>
@@ -95,12 +77,7 @@
       <p class="description">按支撑关系拆开技术栈，在每一层旁边直接解释其作用。 <a href="../out/layout-gallery/layer-cutaway.html">看整页版式</a></p>
       <div class="sample"><div class="ppt-cutaway" style=""><div class="ppt-cutaway__tier" style=""><b>模型应用</b><span>企业级金融大模型进入业务场景，累计调用超 10 亿次。</span></div><div class="ppt-cutaway__tier" style=""><b>数据平台</b><span>企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。</span></div><div class="ppt-cutaway__tier" style=""><b>计算与存储</b><span>千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。</span></div></div></div>
     </section>
-    <section id="AW" class="entry" data-category="数据与证据" data-stage="registered">
-      <div class="heading"><h2><b>AW</b> 百点占比</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AW 百点占比">选中</label></div>
-      <p class="description">用百点图解释一个占比，侧栏给出同一主题的规模和建设情况。 <a href="../out/layout-gallery/share-study.html">看整页版式</a></p>
-      <div class="sample"><div class="ppt-unitfield" data-percent="8.6"><div class="ppt-unitfield__label" style="">金融科技人员占比</div><div class="ppt-unitfield__legend" style="">以全行员工为总体，每个点代表 1 个百分点。</div></div></div>
-    </section>
+
     <section id="AX" class="entry" data-category="流程与决策" data-stage="registered">
       <div class="heading"><h2><b>AX</b> 双向交换图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 AX 双向交换图">选中</label></div>
@@ -113,14 +90,6 @@
       <p class="description">左侧逐级索引，右侧嵌套轮廓表达包含关系，页底注明范围。 <a href="../out/layout-gallery/scope-atlas.html">看整页版式</a></p>
       <div class="sample"><div class="ppt-enclosure" style=""><div class="ppt-enclosure__ring" style=""><b>楼宇</b><div class="ppt-enclosure__ring" style=""><b>楼层</b><div class="ppt-enclosure__ring" style=""><b>机房</b></div></div></div></div></div>
     </section>
-    <section id="AR" class="entry" data-category="数据与证据" data-stage="registered">
-      <div class="heading">
-        <h2><b>AR</b> 区间对照图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AR 区间对照图">选中</label>
-      </div>
-      <p class="description">在统一刻度上展示参考区间和实际读数，能看出偏离方向。 <a href="../out/layout-gallery/range-review.html">看整页版式</a></p>
-      <div class="sample"><div class="ppt-rangeplot" data-max="30" data-min="0" data-unit="分钟"><div class="ppt-rangeplot__row" data-high="10" data-low="4" data-value="7"><div class="ppt-rangeplot__label" style="">工单受理</div><div class="ppt-rangeplot__track" style=""></div></div><div class="ppt-rangeplot__row" data-high="19" data-low="9" data-value="24"><div class="ppt-rangeplot__label" style="">资料核验</div><div class="ppt-rangeplot__track" style=""></div></div><div class="ppt-rangeplot__row" data-high="6" data-low="2" data-value="4"><div class="ppt-rangeplot__label" style="">结果通知</div><div class="ppt-rangeplot__track" style=""></div></div></div></div>
-    </section>
 
     <section id="AS" class="entry" data-category="流程与决策" data-stage="registered">
       <div class="heading">
@@ -129,53 +98,6 @@
       </div>
       <p class="description">从一个起点分流，经并行处理后在共同门槛合流。 <a href="../out/layout-gallery/dependency-review.html">看整页版式</a></p>
       <div class="sample"><div class="ppt-dependency-map" style=""><div class="ppt-dependency-map__start" style="">发布申请</div><div class="ppt-dependency-map__tracks" style=""><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">接口联调</div><div class="ppt-dependency-map__step" style="">功能验收</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">迁移演练</div><div class="ppt-dependency-map__step" style="">回滚验证</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">巡检配置</div><div class="ppt-dependency-map__step" style="">告警验证</div></div></div><div class="ppt-dependency-map__gate" style="">三路通过后发布</div></div></div>
-    </section>
-
-    <section id="AT" class="entry" data-category="数据与证据" data-stage="registered">
-      <div class="heading">
-        <h2><b>AT</b> 证据与边界图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AT 证据与边界图">选中</label>
-      </div>
-      <p class="description">将一个判断的支撑事实、适用边界和出处并排展示。 <a href="../out/layout-gallery/evidence-review.html">看整页版式</a></p>
-      <div class="sample"><div class="ppt-evidence-map" style=""><div class="ppt-evidence-map__claim" style="">金融科技与渠道建设是预算的前两项</div><div class="ppt-evidence-map__support" style=""><div class="ppt-evidence-map__item" style=""><div class="ppt-evidence-map__fact" style="">金融科技为最大项，原文称占近半。</div><div class="ppt-evidence-map__source" style="">p04 · 投资预算结构</div></div><div class="ppt-evidence-map__item" style=""><div class="ppt-evidence-map__fact" style="">渠道建设为次大项。</div><div class="ppt-evidence-map__source" style="">p04 · 投资预算结构</div></div></div><div class="ppt-evidence-map__limit" style=""><div class="ppt-evidence-map__item" style=""><div class="ppt-evidence-map__fact" style="">预算总额只披露为百亿级。</div><div class="ppt-evidence-map__source" style="">p04 · 口径</div></div><div class="ppt-evidence-map__item" style=""><div class="ppt-evidence-map__fact" style="">各项未给出具体金额和精确比例。</div><div class="ppt-evidence-map__source" style="">p04 · 本页图表数据</div></div></div></div></div>
-    </section>
-
-    <section id="AU" class="entry" data-category="数据与证据" data-stage="registered">
-      <div class="heading">
-        <h2><b>AU</b> 状态迁移矩阵</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AU 状态迁移矩阵">选中</label>
-      </div>
-      <p class="description">追踪同一批对象的状态流向，核对行列合计。 <a href="../out/layout-gallery/transition-review.html">看整页版式</a></p>
-      <div class="sample"><div class="ppt-transition-grid" style=""><div class="ppt-transition-grid__head" style=""><div class="ppt-transition-grid__cell" style="">待认领</div><div class="ppt-transition-grid__cell" style="">处理中</div><div class="ppt-transition-grid__cell" style="">已完成</div><div class="ppt-transition-grid__cell" style="">合计</div></div><div class="ppt-transition-grid__row" style=""><div class="ppt-transition-grid__state" style="">待认领</div><div class="ppt-transition-grid__cell" style="">8</div><div class="ppt-transition-grid__cell" style="">16</div><div class="ppt-transition-grid__cell" style="">6</div><div class="ppt-transition-grid__cell" style="">30</div></div><div class="ppt-transition-grid__row" style=""><div class="ppt-transition-grid__state" style="">处理中</div><div class="ppt-transition-grid__cell" style="">1</div><div class="ppt-transition-grid__cell" style="">14</div><div class="ppt-transition-grid__cell" style="">15</div><div class="ppt-transition-grid__cell" style="">30</div></div><div class="ppt-transition-grid__row" style=""><div class="ppt-transition-grid__state" style="">已完成</div><div class="ppt-transition-grid__cell" style="">0</div><div class="ppt-transition-grid__cell" style="">2</div><div class="ppt-transition-grid__cell" style="">38</div><div class="ppt-transition-grid__cell" style="">40</div></div><div class="ppt-transition-grid__totals" style=""><div class="ppt-transition-grid__state" style="">合计</div><div class="ppt-transition-grid__cell" style="">9</div><div class="ppt-transition-grid__cell" style="">32</div><div class="ppt-transition-grid__cell" style="">59</div><div class="ppt-transition-grid__cell" style="">100</div></div></div></div>
-    </section>
-    <section id="AQ" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>AQ</b> 角色泳道</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AQ 角色泳道">选中</label>
-      </div>
-      <p class="description">在共同的阶段轴上对齐多个角色，可沿行跟踪职责，沿列看交接与并行。</p>
-      <div class="sample"><div class="ppt-swimlanes" style=""><div class="ppt-swimlanes__head" style=""><div class="ppt-swimlanes__stage" style="">生成草稿</div><div class="ppt-swimlanes__stage" style="">校验与返修</div><div class="ppt-swimlanes__stage" style="">包装预览</div></div><div class="ppt-swimlanes__row" style=""><div class="ppt-swimlanes__role" style="">模型</div><div class="ppt-swimlanes__action">按当前大纲生成 HTML 片段</div><div class="ppt-swimlanes__action" data-handoff="1">根据错误清单修正</div><div class="ppt-swimlanes__action" data-empty="">—</div></div><div class="ppt-swimlanes__row" style=""><div class="ppt-swimlanes__role" style="">组装程序</div><div class="ppt-swimlanes__action">读取所选版式和内容槽位</div><div class="ppt-swimlanes__action">组装整页并触发校验</div><div class="ppt-swimlanes__action">注入页面壳与组件样式</div></div><div class="ppt-swimlanes__row" style=""><div class="ppt-swimlanes__role" style="">校验器</div><div class="ppt-swimlanes__action" data-empty="">—</div><div class="ppt-swimlanes__action" data-handoff="1">检查结构并反馈错误清单</div><div class="ppt-swimlanes__action" data-empty="">—</div></div></div></div>
-    </section>
-
-    <section id="AO" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>AO</b> 分支决策图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AO 分支决策图">选中</label>
-      </div>
-      <p class="description">一个判断问题，按不同条件分配到各自去向。</p>
-      <div class="sample"><div class="ppt-decision-fork">
-  <div class="ppt-decision-fork__question">设备应该如何接入 DME IQ？</div>
-  <div class="ppt-decision-fork__options">
-    <div class="ppt-decision-fork__branch">
-      <div class="ppt-decision-fork__condition">设备较少，且仅有存储设备</div>
-      <div class="ppt-decision-fork__outcome">设备直连</div>
-    </div>
-    <div class="ppt-decision-fork__branch">
-      <div class="ppt-decision-fork__condition">设备较多，或包含服务器、虚拟化环境</div>
-      <div class="ppt-decision-fork__outcome">由 DME IQ Client 代理接入</div>
-    </div>
-  </div>
-</div></div>
     </section>
 
     <section id="AP" class="entry" data-category="流程与决策">
@@ -208,78 +130,10 @@
       <p class="description">用同一组编号连接主图节点与局部解读。</p>
       <div class="sample"><div class="ppt-figure-notes">
 <div class="ppt-figure-notes__diagram">
-<div class="ppt-ingress">
-<div class="ppt-ingress__direct">
-<strong><span class="ppt-figure-notes__mark" data-ref="1">1</span> 设备直连</strong>
-<span>在 DeviceManager 完成接云配置</span>
-</div>
-<div class="ppt-ingress__hub">iMasterCloud DME IQ</div>
-<div class="ppt-ingress__proxy">
-<div class="ppt-ingress__gateway"><span class="ppt-figure-notes__mark" data-ref="2">2</span> DME IQ Client 网关</div>
-<span>本地部署客户端并接入云端</span>
-</div>
-</div>
-</div>
-<ol class="ppt-figure-notes__list">
+<div class="ppt-callout"><span class="ppt-figure-notes__mark" data-ref="1">1</span> 设备直连　／　<span class="ppt-figure-notes__mark" data-ref="2">2</span> 网关代理</div></div><ol class="ppt-figure-notes__list">
 <li class="ppt-figure-notes__note" data-ref="1">设备较少，且仅包含存储设备时，可使用直连。</li>
 <li class="ppt-figure-notes__note" data-ref="2">设备较多，或包含服务器、虚拟化环境时，可使用网关代理。</li>
 </ol>
-</div></div>
-    </section>
-
-    <section id="AM" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>AM</b> 多维对照表</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AM 多维对照表">选中</label>
-      </div>
-      <p class="description">按共同维度比较多个对象，可整列高亮。</p>
-      <div class="sample"><div aria-label="年度投资预算项目对照" class="ppt-comparison-table" role="table">
-<div class="ppt-comparison-table__head" role="row">
-<div class="ppt-comparison-table__cell" role="columnheader">对照维度</div>
-<div class="ppt-comparison-table__cell" data-focus="" role="columnheader">金融科技</div>
-<div class="ppt-comparison-table__cell" role="columnheader">渠道建设</div>
-<div class="ppt-comparison-table__cell" role="columnheader">基础设施</div>
-<div class="ppt-comparison-table__cell" role="columnheader">专项预算</div>
-</div>
-<div class="ppt-comparison-table__row" role="row">
-<div class="ppt-comparison-table__cell" role="rowheader">预算序位</div>
-<div class="ppt-comparison-table__cell" data-focus="" role="cell">最大项 · 近半</div>
-<div class="ppt-comparison-table__cell" role="cell">次大项</div>
-<div class="ppt-comparison-table__cell" role="cell">中等项</div>
-<div class="ppt-comparison-table__cell" role="cell">较小项</div>
-</div>
-<div class="ppt-comparison-table__row" role="row">
-<div class="ppt-comparison-table__cell" role="rowheader">主要用途</div>
-<div class="ppt-comparison-table__cell" data-focus="" role="cell">科技建设、智能机具设备</div>
-<div class="ppt-comparison-table__cell" role="cell">网点布局、装修改造及配套机具</div>
-<div class="ppt-comparison-table__cell" role="cell">分支行用房、维修、档案库房及现金运营中心</div>
-<div class="ppt-comparison-table__cell" role="cell">西部数据中心等已审议项目</div>
-</div>
-</div></div>
-    </section>
-
-    <section id="AN" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>AN</b> 多路汇聚图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AN 多路汇聚图">选中</label>
-      </div>
-      <p class="description">多条独立路径带着各自条件或环节，汇向共同目标。</p>
-      <div class="sample"><div class="ppt-convergence">
-<div class="ppt-convergence__branches">
-<div class="ppt-convergence__branch">
-<div class="ppt-convergence__source">数字金融委员会</div>
-<div class="ppt-convergence__via">顶层把关与规划审议</div>
-</div>
-<div class="ppt-convergence__branch">
-<div class="ppt-convergence__source">金融科技推进与评审委员会</div>
-<div class="ppt-convergence__via">项目推进与方案评审</div>
-</div>
-<div class="ppt-convergence__branch">
-<div class="ppt-convergence__source">金融科技架构评审会</div>
-<div class="ppt-convergence__via">审查底层架构一致性</div>
-</div>
-</div>
-<div class="ppt-convergence__target">规划源头把关</div>
 </div></div>
     </section>
 
@@ -305,81 +159,6 @@
       </div>
       <p class="description">按时间或明确的先后顺序展示阶段与里程碑。</p>
       <div class="sample"><div class="ppt-data-timeline ppt-data-timeline--h" style="flex:1;min-height:0;min-width:0;--tl-node:32px;--tl-gap:18px;"><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">1</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">1984.01</div><div class="ppt-data-timeline__title" style="font-size:22px;">成立</div><div class="ppt-data-timeline__desc" style="font-size:16px;">国有大型商业银行起步</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">2</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2005.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">股份制改制</div><div class="ppt-data-timeline__desc" style="font-size:16px;">整体改制为股份有限公司</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">3</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2006.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">两地上市</div><div class="ppt-data-timeline__desc" style="font-size:16px;">A 股与 H 股同日挂牌</div></div></div></div></div>
-    </section>
-
-    <section id="C" class="entry" data-category="辅助说明">
-      <div class="heading">
-        <h2><b>C</b> 立体承托板</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 C 立体承托板">选中</label>
-      </div>
-      <p class="description">用共享底座承托标签或有共同归属的内容。</p>
-      <div class="sample"><div class="ppt-tray ppt-tray--standard" style="--tray-width: 180pt;">
-<div class="ppt-tray__content">
-<div class="ppt-tray__label">一部 · 三中心</div>
-</div>
-</div></div>
-    </section>
-
-    <section id="G" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>G</b> 并列要点卡组</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 G 并列要点卡组">选中</label>
-      </div>
-      <p class="description">并排展示数个同级项目，每项有简短标题与说明。</p>
-      <div class="sample"><div class="ppt-cards">
-<div class="ppt-cards__card">
-<div class="ppt-icon ppt-icon--device ppt-icon--frame"></div>
-<div class="ppt-cards__title">被动式运维</div>
-<div class="ppt-cards__text">故障发生后才感知，业务已经受到影响。</div>
-<div class="ppt-cards__item">依赖告警，响应滞后</div>
-<div class="ppt-cards__item">跨域定位，周期长</div>
-</div>
-<div class="ppt-cards__card ppt-cards__card--hi">
-<div class="ppt-icon ppt-icon--realtime ppt-icon--frame ppt-icon--red"></div>
-<div class="ppt-cards__title">主动式运维</div>
-<div class="ppt-cards__text">提前识别风险，在故障发生前完成处置。</div>
-<div class="ppt-cards__item">健康度评估</div>
-<div class="ppt-cards__item">风险主动预防</div>
-</div>
-<div class="ppt-cards__card">
-<div class="ppt-icon ppt-icon--analysis ppt-icon--frame"></div>
-<div class="ppt-cards__title">智能化运维</div>
-<div class="ppt-cards__text">规则库与故障树辅助定位，缩短闭环时间。</div>
-<div class="ppt-cards__item">自动建单</div>
-<div class="ppt-cards__item">远程协助</div>
-</div>
-</div></div>
-    </section>
-
-    <section id="H" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>H</b> 交互序列</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 H 交互序列">选中</label>
-      </div>
-      <p class="description">逐行标明一次交互的发起方、接收方和动作。</p>
-      <div class="sample"><div class="ppt-sequence" style="--seq-chip: 84pt;">
-<div class="ppt-sequence__step">
-<div class="ppt-sequence__no">1</div>
-<div class="ppt-sequence__from">客户</div>
-<div class="ppt-sequence__arrow"></div>
-<div class="ppt-sequence__to">伙伴</div>
-<div class="ppt-sequence__text">发现问题后建单，伙伴到场处理。</div>
-</div>
-<div class="ppt-sequence__step ppt-sequence__step--hi">
-<div class="ppt-sequence__no">2</div>
-<div class="ppt-sequence__from">伙伴</div>
-<div class="ppt-sequence__arrow"></div>
-<div class="ppt-sequence__to">原厂</div>
-<div class="ppt-sequence__text">复杂问题升级原厂，联合定位。</div>
-</div>
-<div class="ppt-sequence__step">
-<div class="ppt-sequence__no">3</div>
-<div class="ppt-sequence__from">原厂</div>
-<div class="ppt-sequence__arrow"></div>
-<div class="ppt-sequence__to">客户</div>
-<div class="ppt-sequence__text">方案回传客户，完成闭环。</div>
-</div>
-</div></div>
     </section>
 
     <section id="I" class="entry" data-category="流程与决策">
@@ -462,42 +241,6 @@
 </div></div>
     </section>
 
-    <section id="K" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>K</b> 分类矩阵</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 K 分类矩阵">选中</label>
-      </div>
-      <p class="description">在二维分类中定位项目或结论，可突出重点格。</p>
-      <div class="sample"><div class="ppt-matrix">
-<div class="ppt-matrix__cols">
-<div class="ppt-matrix__colhead">金融科技</div>
-<div class="ppt-matrix__colhead">渠道建设</div>
-</div>
-<div class="ppt-matrix__body">
-<div class="ppt-matrix__row">
-<div class="ppt-matrix__cell ppt-matrix__cell--hi">
-<div class="ppt-matrix__tag">最大项</div>
-<div class="ppt-matrix__text">近半 · 科技建设投资</div>
-</div>
-<div class="ppt-matrix__cell">
-<div class="ppt-matrix__tag">次大项</div>
-<div class="ppt-matrix__text">网点布局优化</div>
-</div>
-</div>
-<div class="ppt-matrix__row">
-<div class="ppt-matrix__cell">
-<div class="ppt-matrix__tag">中等项</div>
-<div class="ppt-matrix__text">基础设施 · 用房迁址</div>
-</div>
-<div class="ppt-matrix__cell">
-<div class="ppt-matrix__tag">较小项</div>
-<div class="ppt-matrix__text">专项预算 · 西部数据中心</div>
-</div>
-</div>
-</div>
-</div></div>
-    </section>
-
     <section id="N" class="entry" data-category="对照与结构">
       <div class="heading">
         <h2><b>N</b> 树状图</h2>
@@ -552,18 +295,6 @@
 </div></div>
     </section>
 
-    <section id="T" class="entry" data-category="辅助说明">
-      <div class="heading">
-        <h2><b>T</b> 结论条</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 T 结论条">选中</label>
-      </div>
-      <p class="description">在一条横带中突出可由本页材料支持的结论。</p>
-      <div class="sample"><div class="ppt-insight-bar">
-<span class="ppt-insight-bar__label">核心结论</span>
-<span class="ppt-insight-bar__text">1,560 万对公 + 7.8 亿个人客户构成护城河，支撑世界一流现代金融机构建设。</span>
-</div></div>
-    </section>
-
     <section id="V" class="entry" data-category="流程与决策">
       <div class="heading">
         <h2><b>V</b> 闭环循环图</h2>
@@ -595,110 +326,6 @@
 </div></div>
     </section>
 
-    <section id="X" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>X</b> 金字塔</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 X 金字塔">选中</label>
-      </div>
-      <p class="description">从底层支撑到上层目标表达层级。</p>
-      <div class="sample"><div class="ppt-pyramid">
-<div class="ppt-pyramid__level ppt-pyramid__level--top" style="--w: 42%;">
-<span class="ppt-pyramid__name">战略层</span>
-<span class="ppt-pyramid__desc">明确数字化经营方向</span>
-</div>
-<div class="ppt-pyramid__level" style="--w: 60%;">
-<span class="ppt-pyramid__name">战术层</span>
-<span class="ppt-pyramid__desc">拆解年度重点战役与预算</span>
-</div>
-<div class="ppt-pyramid__level ppt-pyramid__level--hi" style="--w: 78%;">
-<span class="ppt-pyramid__name">执行层</span>
-<span class="ppt-pyramid__desc">落到部门 OKR 与岗位动作</span>
-</div>
-<div class="ppt-pyramid__level" style="--w: 96%;">
-<span class="ppt-pyramid__name">支撑层</span>
-<span class="ppt-pyramid__desc">数据、科技、运营与风控保障</span>
-</div>
-</div></div>
-    </section>
-
-    <section id="Y" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>Y</b> 甘特图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 Y 甘特图">选中</label>
-      </div>
-      <p class="description">沿共享时间刻度显示任务的起止和并行关系。</p>
-      <div class="sample"><div class="ppt-gantt" style="--gantt-cols: 4; --gantt-label-w: 116pt;">
-<div class="ppt-gantt__head">
-<div class="ppt-gantt__corner"></div>
-<div class="ppt-gantt__ticks">
-<div class="ppt-gantt__tick">Q1</div>
-<div class="ppt-gantt__tick">Q2</div>
-<div class="ppt-gantt__tick">Q3</div>
-<div class="ppt-gantt__tick">Q4</div>
-</div>
-</div>
-<div class="ppt-gantt__rows">
-<div class="ppt-gantt__row">
-<div class="ppt-gantt__task">需求与立项</div>
-<div class="ppt-gantt__track">
-<div class="ppt-gantt__bar" style="--start: 0%; --span: 25%;">立项</div>
-</div>
-</div>
-<div class="ppt-gantt__row">
-<div class="ppt-gantt__task">指标口径统一</div>
-<div class="ppt-gantt__track">
-<div class="ppt-gantt__bar" style="--start: 10%; --span: 35%;">口径梳理</div>
-</div>
-</div>
-<div class="ppt-gantt__row">
-<div class="ppt-gantt__task">指标中台建设</div>
-<div class="ppt-gantt__track">
-<div class="ppt-gantt__bar ppt-gantt__bar--hi" style="--start: 25%; --span: 50%;">一期上线</div>
-</div>
-</div>
-<div class="ppt-gantt__row">
-<div class="ppt-gantt__task">试点分行验证</div>
-<div class="ppt-gantt__track">
-<div class="ppt-gantt__bar" style="--start: 55%; --span: 20%;">试点</div>
-</div>
-</div>
-<div class="ppt-gantt__row">
-<div class="ppt-gantt__task">全域推广</div>
-<div class="ppt-gantt__track">
-<div class="ppt-gantt__bar ppt-gantt__bar--plan" style="--start: 75%; --span: 25%;">推广</div>
-</div>
-</div>
-</div>
-</div></div>
-    </section>
-
-    <section id="AA" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AA</b> 评估摘要</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AA 评估摘要">选中</label>
-      </div>
-      <p class="description">把核查结果与判定所依据的事项放在一起。</p>
-      <div class="sample"><div class="ppt-assessment"><div class="ppt-assessment__reading">通过</div><div class="ppt-assessment__evidence"><span>结构校验 · 已检查主区与槽位</span><span>版式校验 · 已检查内容边界</span><span>组件校验 · 已核对组件声明</span></div></div></div>
-    </section>
-
-    <section id="AB" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>AB</b> 主体剖面</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AB 主体剖面">选中</label>
-      </div>
-      <p class="description">把一个产品或对象放在中央，两侧展开不同特性。</p>
-      <div class="sample"><div class="ppt-profile"><div class="ppt-profile__left"><strong>计算能力</strong><span>边缘侧数据处理</span></div><div class="ppt-profile__subject">嵌入式服务器</div><div class="ppt-profile__right"><strong>硬件形态</strong><span>紧凑机身与低功耗设计</span></div></div></div>
-    </section>
-
-    <section id="AC" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>AC</b> 服务覆盖图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AC 服务覆盖图">选中</label>
-      </div>
-      <p class="description">分层展示服务对象、服务目录和共同理念。</p>
-      <div class="sample"><div class="ppt-coverage"><div class="ppt-coverage__audience"><span>大型企业</span><span>中小微企业</span><span>个人客户</span></div><div class="ppt-coverage__services"><span>公司业务</span><span>机构业务</span><span>个人业务</span><span>普惠金融</span><span>国际业务</span><span>养老金融</span></div><div class="ppt-coverage__base">坚持以服务创造价值</div></div></div>
-    </section>
-
     <section id="AD" class="entry" data-category="流程与决策">
       <div class="heading">
         <h2><b>AD</b> 诊断推理链</h2>
@@ -708,75 +335,12 @@
       <div class="sample"><div class="ppt-diagnosis"><div class="ppt-diagnosis__inputs"><span>配置与性能问题</span><span>其他局点已知问题</span><span>第三方未知问题</span></div><div class="ppt-diagnosis__engine"><strong>分析引擎</strong><span>规则分析 · 故障树分析</span><div class="ppt-diagnosis__library">案例库 · 专家经验 · 故障树模型库</div></div><div class="ppt-diagnosis__action"><strong>问题处理</strong><span>工程师执行方案</span><span>远程热补丁升级</span></div></div></div>
     </section>
 
-    <section id="AE" class="entry" data-category="对照与结构">
-      <div class="heading">
-        <h2><b>AE</b> 特性兼容矩阵</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AE 特性兼容矩阵">选中</label>
-      </div>
-      <p class="description">逐项标明多个对象的支持状态和未确认项。</p>
-      <div class="sample"><div class="ppt-compat"><div class="ppt-compat__head"><span>设备</span><span>资产管理</span><span>健康评估</span><span>远程升级</span></div><div class="ppt-compat__row"><span>OceanStor Dorado</span><span data-state="yes">支持</span><span data-state="yes">支持</span><span data-state="yes">支持</span></div><div class="ppt-compat__row"><span>OceanStor Pacific</span><span data-state="yes">支持</span><span data-state="yes">支持</span><span data-state="no">不支持</span></div><div class="ppt-compat__row"><span>Atlas 服务器</span><span data-state="yes">支持</span><span data-state="na">不适用</span><span data-state="na">不适用</span></div></div></div>
-    </section>
-
-    <section id="AF" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AF</b> 案例成效行</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AF 案例成效行">选中</label>
-      </div>
-      <p class="description">将每项成效与对应的事实依据逐行配对。</p>
-      <div class="sample"><div class="ppt-outcomes"><div class="ppt-outcomes__row"><strong class="ppt-outcomes__result">提升 5 倍</strong><div class="ppt-outcomes__detail">案例中，人均维护设备从 20 台提升到 100 多台。</div></div><div class="ppt-outcomes__row"><strong class="ppt-outcomes__result">10 分钟内</strong><div class="ppt-outcomes__detail">客户无法自行处理问题时，自动建单后由原厂介入协助。</div></div></div></div>
-    </section>
-
-    <section id="AG" class="entry" data-category="流程与决策">
-      <div class="heading">
-        <h2><b>AG</b> 双路径接入图</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AG 双路径接入图">选中</label>
-      </div>
-      <p class="description">展示设备直连与经网关代理接入同一平台。</p>
-      <div class="sample"><div class="ppt-ingress"><div class="ppt-ingress__direct"><strong>设备直连</strong><span>在 DeviceManager 完成接云配置</span></div><div class="ppt-ingress__hub">iMasterCloud DME IQ</div><div class="ppt-ingress__proxy"><div class="ppt-ingress__gateway">DME IQ Client 网关</div><span>服务器、存储或虚拟化环境</span></div></div></div>
-    </section>
-
-    <section id="AH" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AH</b> 增量桥</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AH 增量桥">选中</label>
-      </div>
-      <p class="description">并列展示同一口径的期初、变化量与期末。</p>
-      <div class="sample"><div class="ppt-bridge" style=""><div class="ppt-bridge__start" style=""><small>2025 年末</small><strong>1,500</strong><span>万户</span></div><div class="ppt-bridge__change" style=""><small>半年净增</small><strong>+60</strong><span>万户</span></div><div class="ppt-bridge__end" style=""><small>2026 年 6 月末</small><strong>1,560</strong><span>万户</span></div></div></div>
-    </section>
-
-    <section id="AI" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AI</b> 占比尺</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AI 占比尺">选中</label>
-      </div>
-      <p class="description">用占比环呈现部分与总体的关系，旁注统计口径。</p>
-      <div class="sample"><div class="ppt-portion" style=""><div class="ppt-portion__value" style=""><small>金融科技人员占全行员工</small><strong>8.6%</strong></div><div class="ppt-portion__meter" style="--portion:8.6%;"><span>占全行员工</span></div><div class="ppt-portion__caption" style="">全行员工为总体 · 2024 年口径</div></div></div>
-    </section>
-
-    <section id="AJ" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AJ</b> 投资序位</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AJ 投资序位">选中</label>
-      </div>
-      <p class="description">按已知顺序列出投向及用途，适合只有量级或序位的素材。</p>
-      <div class="sample"><div class="ppt-priority" style=""><div class="ppt-priority__heading" style="">预算投向</div><div class="ppt-priority__rows" style=""><div><small>最大项 · 近半</small><strong>金融科技</strong><span>科技建设与智能机具</span></div><div><small>次大项</small><strong>渠道建设</strong><span>网点布局、装修与机具</span></div><div><small>中等项</small><strong>基础设施</strong><span>用房迁址购建、保障性维修、档案库房及现金运营中心</span></div><div><small>较小项</small><strong>专项预算</strong><span>西部数据中心等项目</span></div></div></div></div>
-    </section>
-
-    <section id="AK" class="entry" data-category="数据与证据">
-      <div class="heading">
-        <h2><b>AK</b> 风险信号</h2>
-        <label class="pick"><input type="checkbox" aria-label="选中 AK 风险信号">选中</label>
-      </div>
-      <p class="description">将支撑同一风险判断的多个指标变化放在一起。</p>
-      <div class="sample"><div class="ppt-signals" style=""><div class="ppt-signals__heading" style="">风险抵补指标</div><div class="ppt-signals__items" style=""><div><strong>拨备覆盖率</strong><span>较年初明显提升</span></div><div><strong>拨贷比</strong><span>同步上升</span></div></div></div></div>
-    </section>
   </div>
 </main>
-<script src="component-candidates.js"></script>
+
 <script>
   const search = document.querySelector('#search');
   const category = document.querySelector('#category');
-  const stage = document.querySelector('#stage');
   const selectedOnly = document.querySelector('#selected-only');
   const selection = document.querySelector('#selection');
   const copy = document.querySelector('#copy');
@@ -806,7 +370,6 @@
       const searchable = section.querySelector('h2').textContent + ' ' + section.querySelector('.description').textContent;
       const matches = searchable.toLowerCase().includes(query)
         && (!category.value || section.dataset.category === category.value)
-        && (!stage.value || (stage.value === 'registered' ? section.dataset.stage !== 'candidate' : section.dataset.stage === stage.value))
         && (!selectedOnly.checked || checkbox.checked);
       section.hidden = link.hidden = !matches;
       link.toggleAttribute('data-picked', checkbox.checked);
@@ -821,7 +384,7 @@
 
   search.addEventListener('input', update);
   category.addEventListener('change', update);
-  stage.addEventListener('change', update);
+
   selectedOnly.addEventListener('change', update);
   for (const {checkbox} of entries) checkbox.addEventListener('change', update);
   copy.addEventListener('click', async () => {

@@ -22,13 +22,7 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[查看四种独立组件的 HTML 实拍图](examples/component-previews/overview.jpg)。在项目根目录运行 `python tools/layout_gallery.py` 可重建通栏与侧栏 HTML。
-
-[打开组件选型册](examples/component-catalog.html)。现有 43 个入库组件，另有 70 个选型候选（P01–P70）。本批新增 AZ 同日时间窗、BA 验收状态链、BB 能力辐射图、BC 前后双条图。每项有 HTML 示例，可筛选、搜索、勾选并复制代号。
-
-[查看 AL–AN 组件预览](examples/components-relationships.html)。AL 将图中编号和局部解读绑定，AM 按共同维度比较多列对象，AN 绘制并行分支汇向同一目标的关系。
-
-[查看 AA–AG 组件预览](examples/components-new.html)。其中 DME IQ 客户版的四个组件分别来自第 12 页诊断推理链、第 13 页特性兼容矩阵、第 14 页案例成效行、第 16 页双路径接入图。
+[打开组件选型册](examples/component-catalog.html)。正式组件共 16 个，按选定顺序为 **BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、AD**。运行 `python tools/layout_gallery.py` 生成版式预览。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 
@@ -43,14 +37,9 @@ out/                     生成的页面
 | 名称 | 内容区 | 适合的组合示例 |
 |---|---|---|
 | layer-cutaway | 分层拆解主图、并列依据底栏 | 从应用层向下解释支撑能力 |
-| share-study | 百点占比与口径、通高背景栏 | 突出一项占比及其分母 |
 | exchange-brief | 去回主图、三栏交付说明 | 解释两角色互相传递的内容 |
 | scope-atlas | 范围索引、嵌套主图、适用边界底栏 | 逐级缩小到目标空间或对象 |
-| process-audit | 通高阅读窄栏、上方大图、下方复核横条 | 多个角色按共同阶段对齐，用 AQ 泳道图读交接与并行 |
-| range-review | 左侧区间图、右侧异常解读、底部口径 | 同单位项目的实际读数与各自参考区间 |
 | dependency-review | 顶部启动条件、中间分流合流图、下方门槛与例外 | 多路检查共同决定能否继续 |
-| evidence-review | 顶部问题、下方三栏，中间放证据图 | 阅读结论、依据、边界和下一步 |
-| transition-review | 左侧迁移矩阵、右侧两组解读、底部统计范围 | 跟踪同一批对象的期初期末流向 |
 | focus | 单个通栏 | 贯穿全页的流程或架构图 |
 | compare | 左右等宽 | 两组并列业务及其指标 |
 | sidebar | 左右约 2∶1 | 左侧时间轴，右侧指标环和说明 |

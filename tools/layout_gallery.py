@@ -100,16 +100,6 @@ CUSTOMERS = [("1,560", "万户", "2026 年 6 月末对公客户"), ("1,500", "�
              ("60", "万户", "半年净增对公客户"), ("约 7.8", "亿户", "个人客户")]
 
 
-def coverage():
-    audiences = ["大型企业", "中小微企业", "个人及高净值客群"]
-    services = "公司 机构 个人 个人信贷 普惠 国际 养老 投行 金融市场".split()
-    def chips(words):
-        return "".join(f"<span>{w}</span>" for w in words)
-    return div(div(chips(audiences), "ppt-coverage__audience")
-               + div(chips(services), "ppt-coverage__services")
-               + div("坚持以服务创造价值", "ppt-coverage__base"), "ppt-coverage")
-
-
 def governance():
     layers = []
     for name, cells in [
@@ -123,11 +113,6 @@ def governance():
         layers.append(div(div(name, "ppt-arch__label", "font-size:22px;")
                           + div(modules, "ppt-arch__cells"), "ppt-arch__layer"))
     return div(div("".join(layers), "ppt-arch__main") + div("全链路协同", "ppt-arch__rail"), "ppt-arch")
-
-
-def ingress():
-    library = BeautifulSoup((ROOT / "examples/components-new.html").read_text(encoding="utf-8-sig"), "html.parser")
-    return str(library.select_one(".ppt-ingress"))
 
 
 def budget_ranks():
@@ -152,35 +137,6 @@ def facts(title, rows):
     return div(heading + items, "ppt-facts")
 
 
-def editorial_samples():
-    bridge = div("".join(div(f"<small>{label}</small><strong>{value}</strong><span>万户</span>",
-                             "ppt-bridge__" + part) for part, label, value in [
-        ("start", "2025 年末", "1,500"), ("change", "半年净增", "+60"), ("end", "2026 年 6 月末", "1,560")]), "ppt-bridge")
-    portion = div(div("<small>金融科技人员占全行员工</small><strong>8.6%</strong>", "ppt-portion__value")
-                  + div('<span>占全行员工</span>', "ppt-portion__meter", "--portion:8.6%;")
-                  + div("全行员工为总体 · 2024 年口径", "ppt-portion__caption"), "ppt-portion")
-    rows = [("最大项 · 近半", "金融科技", "科技建设与智能机具"), ("次大项", "渠道建设", "网点布局、装修与机具"),
-            ("中等项", "基础设施", "用房迁址购建、保障性维修、档案库房及现金运营中心"), ("较小项", "专项预算", "西部数据中心等项目")]
-    priority = div(div("预算投向", "ppt-priority__heading") + div("".join(
-        f"<div><small>{rank}</small><strong>{name}</strong><span>{detail}</span></div>" for rank,name,detail in rows),
-        "ppt-priority__rows"), "ppt-priority")
-    signals = div(div("风险抵补指标", "ppt-signals__heading") + div(
-        "<div><strong>拨备覆盖率</strong><span>较年初明显提升</span></div><div><strong>拨贷比</strong><span>同步上升</span></div>",
-        "ppt-signals__items"), "ppt-signals")
-    return [
-        ("ledger", "客户增长桥", "主次叙事", "沿同一条线读期初、增量和期末。", "客户经营", "对公客户半年净增 60 万户",
-         [bridge, facts("对公服务覆盖", [("大型企业", "公司金融与机构服务，重点覆盖制造业、基础设施。"), ("中小微企业", "普惠金融服务小微企业，事业部统筹推进小微与涉农贷款。"), ("国际业务", "依托境内外分支机构及子公司提供跨境服务。")]),
-          facts("个人业务另计", [("约 7.8 亿户", "个人客户规模，与对公指标分别统计。"), ("服务内容", "个人信贷、财富管理、养老金融。"), ("高净值客群", "私人银行提供专属服务。")])]),
-        ("register", "投资优先序", "并列分析", "以序位组织四类投向，右侧解释总盘子。", "固定资产投资", "百亿级投资预算中，金融科技占近半",
-         [priority, note("百亿级", "2025 年新增固定资产投资预算"), facts("从预算到建设", [("区域布局", "重点建设数字化转型示范分行。"), ("项目进展", "西部数据中心两个园区项目已获批复。"), ("数据口径", "股东大会审议材料仅披露量级与序位。")])]),
-        ("dossier", "人才构成剖面", "主次叙事", "从人数读到占比，再核对总体口径。", "科技人才", "金融科技人才约 3.6 万人",
-         [note("约 3.6 万人", "全行金融科技人员规模"), facts("科技建设的投入方向", [("算力", "千卡规模自主可控 AI 算力云。"), ("存储", "数百 PB 存储容量，支撑多地多中心架构。"), ("模型", "十余个大模型，形成企业级金融大模型体系。")]),
-          portion + facts("大模型应用规模", [("覆盖范围", "20 余个业务领域、200 余个应用场景。"), ("累计调用", "超过 10 亿次。")])]),
-        ("monitor", "风险观察页", "演进与支撑", "上方对读风险与拨备，下方交代处置动作。", "资产质量", "不良率降至约 1.3%，风险抵补能力增强",
-         [note("约 1.3%", "不良贷款率稳降至该区间"), signals, facts("风险处置与经营背景", [("核销资源", "上半年安排数百亿元清理不良贷款，力度为近几年最大。"), ("资产规模", "截至 6 月末，总资产超过 50 万亿元量级。"), ("经营表现", "公司、机构、市场、个人四大条线营收均实现正增长。")])])
-    ]
-
-
 def geometric_samples():
     cutaway = div("".join(div(f"<b>{name}</b><span>{description}</span>", "ppt-cutaway__tier")
                           for name, description in [
@@ -188,9 +144,6 @@ def geometric_samples():
                               ("数据平台", "企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。"),
                               ("计算与存储", "千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。"),
                           ]), "ppt-cutaway")
-    field = ('<div class="ppt-unitfield" data-percent="8.6">'
-             + div("金融科技人员占比", "ppt-unitfield__label")
-             + div("以全行员工为总体，每个点代表 1 个百分点。", "ppt-unitfield__legend") + "</div>")
     exchange = ('<div class="ppt-exchange__left" data-symbol="data">数据管理方</div>'
                 + div("发布数据集与字段说明", "ppt-exchange__outbound")
                 + div("返回质量反馈与字段需求", "ppt-exchange__inbound")
@@ -203,12 +156,6 @@ def geometric_samples():
          "金融科技 · 平台架构", "算力与数据共同支撑金融大模型",
          [cutaway, facts("应用覆盖", [("业务范围", "覆盖 20 余个领域，赋能 200 余个场景。")]),
           facts("运行保障", [("业务连续性", "境内外机构配备网络安全官，保障系统连续性。")])]),
-        ("share-study", "占比特写", "数据与证据", "用百点图解释一个占比，侧栏给出同一主题的规模和建设情况。",
-         "金融科技 · 人员构成", "科技人员约占全行员工的 8.6%",
-         [field, facts("统计口径", [("时间", "占比采用 2024 年口径，人数和比例均为约数。")]),
-          heading("约 3.6 万人") + prose("全行金融科技人员规模。")
-          + facts("科技建设", [("投入", "金融科技投入逐年稳步增长，达到数百亿元量级。"),
-                            ("模型", "十余个大模型共同构成企业级金融大模型体系。")])]),
         ("exchange-brief", "双向协作", "流程与职责", "两个角色共用一张主图，交付与反馈各走一条方向明确的线。",
          "数据平台 · 协作示例", "数据发布与质量反馈形成闭环",
          [div(exchange, "ppt-exchange"), facts("发布前", [("管理方", "确认字段定义、版本和使用范围。")]),
@@ -224,15 +171,6 @@ def geometric_samples():
 
 
 def review_samples():
-    range_rows = [
-        ("工单受理", 4, 10, 7), ("资料核验", 9, 19, 24), ("结果通知", 2, 6, 4),
-    ]
-    ranges = '<div class="ppt-rangeplot" data-min="0" data-max="30" data-unit="分钟">' + "".join(
-        f'<div class="ppt-rangeplot__row" data-low="{low}" data-high="{high}" data-value="{value}">'
-        + div(escape(name), "ppt-rangeplot__label") + div("", "ppt-rangeplot__track") + "</div>"
-        for name, low, high, value in range_rows
-    ) + "</div>"
-
     dependencies = div(
         div("发布申请", "ppt-dependency-map__start")
         + div("".join(
@@ -244,45 +182,7 @@ def review_samples():
         "ppt-dependency-map",
     )
 
-    def evidence_items(items):
-        return "".join(div(div(escape(fact), "ppt-evidence-map__fact")
-                           + div(escape(source), "ppt-evidence-map__source"),
-                           "ppt-evidence-map__item") for fact, source in items)
-
-    evidence = div(
-        div("金融科技与渠道建设是预算的前两项", "ppt-evidence-map__claim")
-        + div(evidence_items([
-            ("金融科技为最大项，原文称占近半。", "p04 · 投资预算结构"),
-            ("渠道建设为次大项。", "p04 · 投资预算结构"),
-        ]), "ppt-evidence-map__support")
-        + div(evidence_items([
-            ("预算总额只披露为百亿级。", "p04 · 口径"),
-            ("各项未给出具体金额和精确比例。", "p04 · 本页图表数据"),
-        ]), "ppt-evidence-map__limit"),
-        "ppt-evidence-map",
-    )
-
-    def transition_cells(values):
-        return "".join(div(escape(str(value)), "ppt-transition-grid__cell") for value in values)
-
-    states = ("待认领", "处理中", "已完成")
-    transitions = [(8, 16, 6), (1, 14, 15), (0, 2, 38)]
-    matrix = div(
-        div(transition_cells((*states, "合计")), "ppt-transition-grid__head")
-        + "".join(div(div(name, "ppt-transition-grid__state") + transition_cells((*row, sum(row))),
-                      "ppt-transition-grid__row") for name, row in zip(states, transitions))
-        + div(div("合计", "ppt-transition-grid__state")
-              + transition_cells([*(sum(column) for column in zip(*transitions)), sum(map(sum, transitions))]),
-              "ppt-transition-grid__totals"),
-        "ppt-transition-grid",
-    )
-
     return [
-        ("range-review", "区间审阅", "数据与证据", "将参考区间与实际值放到同一把尺上，右侧找异常。",
-         "服务耗时 · 演示数据", "资料核验超出参考区间", [
-             ranges, heading("需要优先核查") + prose("核验耗时为 24 分钟，较参考上限高 5 分钟。"),
-             prose("口径 · 三个项目均以分钟计量。色带是各项目的参考区间。"),
-         ]),
         ("dependency-review", "关口与依赖", "流程与职责", "上方交代触发条件，主图读分流合流，下方查例外。",
          "上线控制 · 演示流程", "发布须等待三路验证通过", [
              prose("发布申请通过初审后，同时启动功能、迁移和监控验证。"),
@@ -290,49 +190,11 @@ def review_samples():
              heading("合流门槛") + prose("三个分支都要留下验收记录，统一核对后进入发布。"),
              heading("异常处理") + prose("任一分支未通过，暂缓发布，仅对问题分支补测。"),
          ]),
-        ("evidence-review", "证据与决策", "数据与证据", "围绕一个问题，把事实、证据边界和下一步放在同一页。",
-         "固定资产投资", "预算优先级有依据，金额仍需查证", [
-             prose("本页问题 · 已披露的材料能支持哪些投资判断？"),
-             label("取材范围") + prose("2025 年新增固定资产投资预算。"),
-             evidence,
-             label("下一步") + prose("如需比较各项预算金额，查阅原始议案与明细。"),
-         ]),
-        ("transition-review", "状态变化复盘", "数据与证据", "主区对照对象流向，侧栏解读重点变化，底部固定统计范围。",
-         "工单追踪 · 演示数据", "已完成工单从 40 件增至 59 件", [
-             matrix, heading("主流向") + prose("待认领或处理中转为已完成，共 21 件。"),
-             heading("反向变化") + prose("期初已完成的工单中，有 2 件重新进入处理。"),
-             prose("口径 · 追踪同一批 100 件工单，纵向是期初，横向是期末。"),
-         ]),
     ]
 
 
 def samples():
-    lane_stages = ("生成草稿", "校验与返修", "包装预览")
-    lane_rows = [
-        ("模型", "按当前大纲生成 HTML 片段", "根据错误清单修正", "—"),
-        ("组装程序", "读取所选版式和内容槽位", "组装整页并触发校验", "注入页面壳与组件样式"),
-        ("校验器", "—", "检查结构并反馈错误清单", "—"),
-    ]
-    lane_status = {"—": " data-empty", "根据错误清单修正": ' data-handoff="1"',
-                   "检查结构并反馈错误清单": ' data-handoff="1"'}
-    lane_head = div("".join(div(stage, "ppt-swimlanes__stage") for stage in lane_stages),
-                    "ppt-swimlanes__head")
-    lane_body = "".join(
-        div(div(role, "ppt-swimlanes__role") + "".join(
-            f'<div class="ppt-swimlanes__action"{lane_status.get(action, "")}>{escape(action)}</div>'
-            for action in actions), "ppt-swimlanes__row")
-        for role, *actions in lane_rows
-    )
     return geometric_samples() + review_samples() + [
-        ("process-audit", "流程审阅", "流程与职责", "按阶段对齐不同角色，底部解释返修触发条件。",
-         "HTML 生成流程", "从大纲生成 HTML 到可预览页面", [
-             heading("阅读方式") + prose("横向看生成、校验和包装的顺序。")
-             + prose("纵向看同一阶段各角色的动作，同号对应一次交接。")
-             + prose("— 表示该阶段未列出动作。"),
-             div(lane_head + lane_body, "ppt-swimlanes"),
-             heading("返修与交付") + prose("校验报错时将错误清单回喂模型。通过校验才生成独立预览页。"),
-         ]),
-    ] + editorial_samples() + [
         ("feature", "头条与双注", "主次叙事", "左侧放主数字，右侧两段分别解释变化和口径。", "客户规模与增长", "对公客户达到 1,560 万户",
          [corporate_clients(),
           metric("半年变化", "60", "万户", "对公客户较 2025 年末净增"),
@@ -346,7 +208,7 @@ def samples():
           band("执行层", "三中心、一公司、一研究院", "软件开发、业务研发和数据中心共同支撑需求、研发、架构到生产运行。")
           + div("需求、研发、架构形成执行闭环。", "ppt-note")]),
         ("briefing", "指标带简报", "主次叙事", "整页先读关键数字，再读业务覆盖和发展沿革。", "客户经营", "客户基础覆盖对公与个人两端",
-         [stats(CUSTOMERS), coverage(), panel("发展沿革", timeline(BANK))]),
+         [stats(CUSTOMERS), facts("客户分层", [("对公","大型企业、中小微企业"),("个人","个人及高净值客群")]), panel("发展沿革", timeline(BANK))]),
         ("quadrants", "四项并列", "并列分析", "四个同级事项逐项展开，信息量尽量接近。", "固定资产投资", "百亿级预算投向四类建设",
          [panel(a, label(b) + prose(c) + div(d,"ppt-note")) for a,b,c,d in [
              ("金融科技","最大项 · 近半","科技建设投资与智能机具设备。","2025 年新增固定资产投资预算"),
@@ -382,7 +244,7 @@ def samples():
          [panel("四项投资的相对序位", budget_ranks()),
           metric("预算合计","百亿","级","2025 年新增固定资产投资预算",div("资料给出量级与序位，未列各项具体金额。","ppt-note"))]),
         ("overview", "上总下分", "演进与支撑", "通栏先给总体结构，下方两栏分别解释适用条件。", "DME IQ · 接入方案", "设备直连与网关代理接入同一平台",
-         [panel("接入路径", ingress()),
+         [panel("接入路径", lines(("直连", "设备直接接入平台"), ("代理", "设备经本地客户端接入平台"))),
           panel("设备直连",lines(("配置方式","在 DeviceManager 配置设备接入。"),("适用条件","设备较少，且仅有存储设备。"))),
           panel("网关代理",lines(("部署方式","本地部署 DME IQ Client，连接设备后接入云端。"),("适用条件","设备较多，或包含服务器、虚拟化环境。")))])
     ]
@@ -395,12 +257,6 @@ def build_component_reuse(css):
     destination = ROOT / "out/component-reuse"
     destination.mkdir(parents=True, exist_ok=True)
     scenes = {
-        "AZ": ("核心应用与数据平台的维护窗口重叠",
-               facts("协调安排", [("重叠时段", "11:00 至 14:30，共 3 小时 30 分。"),
-                                  ("发布安排", "在重叠时段内协调需要双方参加的联调。")])),
-        "BA": ("业务切换仍需等待依赖接口验收",
-               facts("下一步", [("责任方", "接口团队补齐验收记录。"),
-                                ("放行条件", "完成关键用例并确认依赖接口结果。")])),
         "BB": ("数据中台提供四类基础能力",
                facts("查询示例", [("定位资产", "在数据目录检索资产与责任人。"),
                                   ("申请使用", "取得相应授权后，通过共享接口获取数据。")])),
@@ -435,11 +291,8 @@ body {margin:0;padding:0;background:white}
         component = str(sample)
         for layout in ("focus", "sidebar"):
             main_content = component
-            if code != "BB" and layout == "focus":
-                summary = {"AZ":"核心应用与数据平台共同维护的时段为 11:00 至 14:30，共 3 小时 30 分。",
-                           "BA":"放行条件为功能验证通过，且依赖接口完成验收。",
-                           "BC":"按时办结率提高 22 个百分点，退回率下降 9 个百分点。"}
-                main_content += div(summary[code], "hub-example")
+            if code == "BC" and layout == "focus":
+                main_content += div("按时办结率提高 22 个百分点，退回率下降 9 个百分点。", "hub-example")
             if code == "BB" and layout == "focus":
                 main_content += div("<strong>业务取数示例</strong>在目录中定位资产，取得授权后调用共享接口。",
                                     "hub-example")
@@ -520,4 +373,3 @@ def build():
 
 if __name__ == "__main__":
     build()
-
