@@ -20,9 +20,11 @@ import time
 from pathlib import Path
 
 from .client import DeepSeek, DeepSeekError
+from .layouts import LAYOUTS, compose, layout_contract
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_PATH = ROOT / "assets" / "prompt-v2.md"
+COMPONENT_PLAYBOOK_PATH = ROOT / "assets" / "component-playbook.md"
 VALIDATOR = ROOT / "tools" / "validate.py"
 DEFAULT_OUT = ROOT / "out"
 
@@ -39,7 +41,10 @@ FEEDBACK = """上一轮输出被结构校验器判为不通过，错误如下：
 
 # ------------------------------------------------------------------ 装配
 def load_system_prompt() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+    return "\n\n".join(
+        path.read_text(encoding="utf-8").strip()
+        for path in (PROMPT_PATH, COMPONENT_PLAYBOOK_PATH)
+    )
 
 
 def build_user_message(page_md: str) -> str:
@@ -89,9 +94,10 @@ def run_validator(body: str) -> tuple[int, list[str], dict]:
 
 
 # ------------------------------------------------------------------ 主循环
-def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool = True):
+def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool = True,
+                  layout: str = "auto"):
     messages = [
-        {"role": "system", "content": load_system_prompt()},
+        {"role": "system", "content": load_system_prompt() + "\n" + layout_contract(layout)},
         {"role": "user", "content": build_user_message(page_md)},
     ]
     record: dict = {"model": ds.model, "thinking": ds.thinking, "rounds": [], "ok": False}
@@ -102,7 +108,13 @@ def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool 
         raw = ds.chat(messages, max_tokens=MAX_TOKENS)
         body = extract_body(raw)
         cost_ms = int((time.perf_counter() - started) * 1000)
-        errors, items, _ = run_validator(body)
+        try:
+            body, selected_layout = compose(body, layout)
+        except ValueError as exc:
+            errors, items = 1, [str(exc)]
+        else:
+            record["layout"] = selected_layout
+            errors, items, _ = run_validator(body)
         record["rounds"].append({
             "round": i, "errors": errors, "error_items": items[:20],
             "chars": len(body), "latency_ms": cost_ms,
@@ -115,7 +127,7 @@ def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool 
             record["ok"] = True
             break
         if i < rounds:
-            messages.append({"role": "assistant", "content": body})
+            messages.append({"role": "assistant", "content": raw})
             messages.append({
                 "role": "user",
                 "content": FEEDBACK.format(errors="\n".join(f"- {x}" for x in items[:30])),
@@ -128,7 +140,7 @@ def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool 
 # ------------------------------------------------------------------ CLI
 def parse_args(argv: list[str]) -> dict:
     opts = {"paths": [], "all": False, "rounds": 3, "out": DEFAULT_OUT,
-            "model": "deepseek-flash", "thinking": False, "quiet": False}
+            "model": "deepseek-flash", "thinking": False, "quiet": False, "layout": "auto"}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -138,6 +150,13 @@ def parse_args(argv: list[str]) -> dict:
             opts["thinking"] = True
         elif a == "--quiet":
             opts["quiet"] = True
+        elif a == "--layout" or a.startswith("--layout="):
+            if a == "--layout" and i + 1 >= len(argv):
+                raise ValueError("--layout 需要指定版式名")
+            opts["layout"] = a.split("=", 1)[1] if "=" in a else argv[i + 1]
+            if opts["layout"] not in ("auto", *LAYOUTS):
+                raise ValueError("可选版式：" + ", ".join(("auto", *LAYOUTS)))
+            i += 0 if "=" in a else 1
         elif a == "--rounds" or a.startswith("--rounds="):
             opts["rounds"] = int(a.split("=", 1)[1] if "=" in a else argv[i + 1])
             i += 0 if "=" in a else 1
@@ -162,7 +181,11 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
-    opts = parse_args(list(sys.argv[1:] if argv is None else argv))
+    try:
+        opts = parse_args(list(sys.argv[1:] if argv is None else argv))
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     if not opts["paths"]:
         print("没有输入文件。例：python -m myppt.pipeline inputs/p01.md", file=sys.stderr)
         return 2
@@ -185,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n[{name}] {Path(path).name}", flush=True)
         try:
             body, record = generate_page(page_md, ds, rounds=opts["rounds"],
-                                        verbose=not opts["quiet"])
+                                        verbose=not opts["quiet"], layout=opts["layout"])
         except DeepSeekError as exc:
             print(f"  [失败] {exc}", file=sys.stderr, flush=True)
             failed.append(name)
@@ -198,6 +221,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  → {verdict}；{out_dir / f'body-{name}.html'}", flush=True)
         if not record["ok"]:
             failed.append(name)
+        else:
+            subprocess.run([sys.executable, str(ROOT / "tools" / "wrap_page.py"),
+                            str(out_dir / f"body-{name}.html")], check=True)
 
     print(f"\n累计 usage：{ds._session_usage}", flush=True)
     if failed:

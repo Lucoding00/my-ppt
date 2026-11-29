@@ -47,7 +47,8 @@ def main() -> int:
     except Exception as exc:
         print(f"ChatDeepSeek  MISSING ({type(exc).__name__})")
 
-    for rel in ("assets/prompt-v2.md", "assets/components-v2.css", "tools/validate.py"):
+    for rel in ("assets/prompt-v2.md", "assets/component-playbook.md",
+                "assets/components-v2.css", "tools/validate.py"):
         p = ROOT / rel
         print(f"{'ok  ' if p.is_file() else 'MISS'}     {rel}  {p.stat().st_size if p.is_file() else 0} B")
         ok = ok and p.is_file()

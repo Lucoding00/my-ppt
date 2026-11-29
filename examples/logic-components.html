@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>按内容关系选组件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242424;font:16px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1120px;margin:auto;padding:36px 5%}h1{margin:0;color:#ad1926;font-weight:500}nav{display:flex;flex-wrap:wrap;margin:18px 0 26px;border-block:1px solid #ccc;padding:8px 0;gap:3px}button{background:white;border:0;padding:7px 12px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#ad1926;color:white}h2{margin:0;font-size:26px}header p,footer{color:#575757}article{border-block:1px solid #bbb;padding:28px 0;margin:20px 0}h3{font-size:24px;color:#b01d2a;font-weight:500;margin:0 0 20px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px 14px;border-bottom:1px solid #ccc}th{background:#eee}.row,.steps,.pair{display:flex;align-items:stretch;gap:16px}.row>div,.steps>div,.pair>div{flex:1;padding:12px;border-top:2px solid #bbb}strong,small{display:block}small{font-size:15px;color:#555}.steps>div+div:before{content:'→';color:#777;float:left;margin-left:-24px}.steps>div{margin:0 5px}.thesis{padding:12px 16px;border-left:4px solid #af1e29;background:#f6f6f6;margin-bottom:18px}.stair>div{border-bottom:2px solid #999;padding:8px;width:75%}.stair>div:nth-child(2){margin-left:12%}.stair>div:nth-child(3){margin-left:24%}.layers div{padding:11px;text-align:center;margin:4px auto;background:#eee}.layers div:first-child{width:65%}.layers div:nth-child(2){width:82%}.pair{align-items:center}.ring{width:155px;height:155px;border-radius:50%;background:conic-gradient(#ae1925 8.6%,#ddd 0);display:grid;place-items:center}.ring b{width:125px;height:125px;border-radius:50%;background:white;display:grid;place-items:center;font:600 32px Arial}.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}.chain b{color:#ab1925}.wire{border-left:2px solid #999;padding-left:16px}.wire p{border-bottom:1px solid #ccc;padding-bottom:8px}footer{font-size:15px}@media(max-width:650px){main{padding:20px 12px}.row,.steps{flex-direction:column}.steps>div+div:before{content:none}.chain{grid-template-columns:1fr}.chain i{transform:rotate(90deg);justify-self:start}td,th{padding:7px;font-size:14px}}
+
+main{max-width:1220px}article{padding:28px clamp(14px,3vw,44px) 32px;border:1px solid #dedcdb;border-top:3px solid #90202b}
+article h3{font-weight:650;color:#292323;letter-spacing:-.035em;margin-bottom:28px}
+.impact{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:6%;padding:18px 0}
+.hero{border-right:1px solid #d9d3d3}.hero small{font-weight:700;color:#4f4545}
+.hero strong{font:700 clamp(78px,10vw,142px)/1 Arial,sans-serif;letter-spacing:-.075em;color:#a71929}
+.hero strong span{font:600 clamp(18px,2.5vw,32px) "Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:12px}
+.reach>div{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #dad5d5;padding:8px 0;color:#484242}
+.reach b{font:600 clamp(28px,4vw,52px)/1.2 Arial,sans-serif;color:#262323}.reach b span{font:500 16px "Microsoft YaHei",sans-serif;margin-left:5px}
+.stair{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;min-height:230px;counter-reset:stage}
+.stair>div:nth-child(n){width:auto;margin:0;padding:18px 14px;height:112px;border:0;border-top:3px solid #888;background:#f4f3f2;counter-increment:stage}
+.stair>div:nth-child(2){height:158px;background:#eae7e6}.stair>div:nth-child(3){height:204px;color:white;background:#991f2c;border-color:#991f2c}
+.stair>div:before{content:"0" counter(stage);display:block;font:italic 22px Georgia,serif;margin-bottom:8px}.stair>div:last-child small{color:#fff}
+.chain{grid-template-columns:1.15fr 34px 1fr 34px 1fr;min-height:172px;gap:8px}
+.chain i{font-size:26px;color:#9b2530}.chain b{border-left:4px solid #ae2330;padding:16px;color:#9e202c;background:#faf2f2;font-size:22px}
+.wire{border:0}.wire p{position:relative;border:0;border-right:2px solid #aaa;padding:10px 18px 10px 0;margin:0}.wire p:first-child{border-top:1px solid #aaa}.wire p:last-child{border-bottom:1px solid #aaa}
+@media(max-width:650px){.impact{grid-template-columns:1fr}.hero{border:0}.chain{grid-template-columns:1fr}.stair{display:block}.stair>div:nth-child(n){height:auto;margin-top:5px}.hero strong{font-size:82px}}
+</style><main><h1>按内容关系选组件</h1><nav aria-label="内容关系"></nav><header><h2></h2><p></p></header><article></article><footer></footer></main>
+<script>
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const blocks=(cls,items)=>'<div class="'+cls+'">'+items.map(([a,b])=>'<div><strong>'+a+'</strong><small>'+b+'</small></div>').join('')+'</div>';
+const entries=[
+['总分','论点与证据组','一个判断，下接 2–4 条独立证据。分总时把判断移至证据下方。','大模型应用规模','<div class="impact"><div class="hero"><small>累计调用</small><strong>10<span>亿次以上</span></strong></div><div class="reach"><div><b>20<span>余个</span></b>业务领域</div><div><b>200<span>余个</span></b>应用场景</div></div></div>','组合现有 T 结论条与数字墙图元'],
+['并列','分类条目组','同级事项共用一个描述维度；条目长短相近时可并排。','金融科技建设的三个方面',blocks('row',[['算力','千卡规模 AI 算力云'],['模型','十余个大模型'],['数据','企业级数据中台与大数据平台']]),'复用 G 并列卡组'],
+['对比','共轴对照表','对象放列头，比较维度放行头，同一行给出双方差异。','两种 DME IQ 接入路径',table(['比较维度','设备直连','网关代理'],[['接入方式','设备直接接入平台','经 DME IQ Client 接入'],['适用环境','设备较少，仅有存储设备','设备较多，或含服务器、虚拟化环境']]),'复用 P 对比；共同维度较多时选 K 矩阵'],
+['演进','阶段里程碑','每个节点带时间和关键变化；有明确日期时按时间排序。','从成立到两地上市',blocks('steps',[['1984.01','银行成立'],['2005.10','整体改制为股份有限公司'],['2006.10','A 股与 H 股同日挂牌']]),'复用 B 时间轴'],
+['流程','交付流程链','每一步写动作和产出。最后一步的产出返回前序时可绘制闭环。','从材料到可展示的 HTML',blocks('steps',[['整理材料','提取事实与统计口径'],['选择结构','确定主图、槽位和辅助信息'],['组装页面','渲染 HTML 并检查结果']]),'复用 I 流程；反馈场景选 V 闭环'],
+['递进','能力阶梯','每一阶说明在前一阶基础上新增的能力。','数字工行的三层能力',blocks('stair',[['信息化 · e-ICBC','渠道与系统线上化'],['数字化 · d-ICBC','形成数字工行生态体系'],['智能化 · AI-ICBC','建设企业级金融大模型']]),'新设计：能力阶梯；适合 3–4 层'],
+['因果','原因汇流图','列出原因、作用机制和结果；多条原因可共用同一结果。','两类布局设置如何造成大片留白（设计示例）','<div class="chain"><div class="wire"><p>固定行高过大</p><p>短说明占用整列</p></div><i>→</i><strong>容器高度超过内容所需高度</strong><i>→</i><b>有效信息之间出现大段空白</b></div>','新设计：原因汇流图；每条连线需有可解释的机制'],
+['问题闭环','问题—对策—验证表','每一行闭合一个问题，末列给出成效或可执行的验证方式。','页面生成质量检查（设计示例）',table(['问题','调整动作','验证方式'],[['数字口径混用','补全期间和单位','逐项与原文核对'],['辅助区过空','短说明按内容取高','检查实际画布的内容间距'],['窄栏溢出','长流程移入宽区','测量文本边界']]),'新设计：问题—对策—验证表；已有量化结果时可选 AF 案例成效'],
+['架构','分层职责图','每层使用一个角色名和职责，纵向顺序表示治理或支撑关系。','金融科技治理分工',blocks('layers',[['决策层','数字金融委员会'],['管控层','金融科技部、数据管理部'],['执行层','软件开发、业务研发和数据中心等执行机构']]),'复用 J 架构；以隶属关系为主时选 N 树状图'],
+['构成','占比环与总体说明','提供部分、总体、比例和口径；环的弧长与比例一致。','金融科技人员占全行员工约 8.6%','<div class="pair"><section class="ring"><b>8.6%</b></section><div><strong>金融科技人员约 3.6 万人</strong><small>分母为全行员工，占比采用 2024 年口径。</small></div></div>','复用 AI 占比组件'],
+['排序','序位与依据表','只知道名次时用序号和定性描述；有真实数值时可增加定量条形。','新增固定资产投资投向',table(['序位','投向','依据或用途'],[['1','金融科技','占比近半，含科技建设和智能机具'],['2','渠道建设','网点布局优化、装修改造'],['3','基础设施','用房、维修与档案库房'],['4','专项预算','西部数据中心等项目']]),'复用 AJ 投资序位组件'],
+['映射','能力覆盖矩阵','两组对象分别占行与列，交叉单元格说明关系；未知项单独标明。','本设计册中各示例承载的信息',table(['示例','时间节点','对象占比','相对序位'],[['发展沿革','有','—','—'],['人才构成','—','有','—'],['投资投向','—','—','有']])+'<small>— 表示本示例未展示此项。</small>','复用 K 矩阵；涉及产品兼容性时选 AE 兼容矩阵']
+];
+const nav=document.querySelector('nav');
+function show(i){const [type,name,rule,title,body,reuse]=entries[i];document.querySelector('h2').textContent=type+' · '+name;document.querySelector('header p').textContent=rule;document.querySelector('article').dataset.logic=String(i);document.querySelector('article').innerHTML='<h3>'+title+'</h3>'+body;document.querySelector('footer').textContent=reuse;[...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))}
+entries.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});show(0);
+</script></html>

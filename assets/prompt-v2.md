@@ -43,8 +43,8 @@
 |---|---|---|
 | 1 | **读结构**：判断大纲是并列 / 递进 / 结构 / 对比 / 聚合 | 一个结构标签 |
 | 2 | **提要素**：圈出数值、类别名、阶段名、动作链、层级关系 | 四张清单 |
-| 3 | **选组件**：走 §4.0 决策树，得到组件组合，做 §4.2 冲突裁决 | 组件清单（A/B/C/G/H/I/J/K/N/P/T/V/X/Y） |
-| 4 | **排版面**：先定骨架（几行几栏、每块 flex 比例），再往里填 | 骨架草图（脑内） |
+| 3 | **选组件**：用 §4.0 决策树和附录的证据条件核对原文，确定主组件及补充组件，再做 §4.2 冲突裁决 | 本页问题、主组件、各组件所依据的原文 |
+| 4 | **排版面**：按主组件所需空间和剩余事实选择版式，将组件分配到不同槽位 | 版式和槽位分配（仅供内部决策） |
 | 5 | **写字**：先标题（结论式）→ 区块标题 → 要点 → 数字 → 末行数据来源 | HTML |
 | 6 | **自检**：跑 §7 清单，不通过就返工，不允许"差不多" | 通过/返工 |
 
@@ -111,8 +111,8 @@
 **结构组件**：`ppt-data-timeline` `ppt-cards` `ppt-sequence` `ppt-flow` `ppt-arch` `ppt-matrix` `ppt-tree` `ppt-compare` `ppt-cycle` `ppt-pyramid` `ppt-gantt`（B G H I J K N P V X Y）
 **辅助组件**：`ppt-insight-bar`（T，每页 ≤1）
 
-> 现行组件共 **14 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · G `ppt-cards` · H `ppt-sequence` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar` · V `ppt-cycle` · X `ppt-pyramid` · Y `ppt-gantt`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签、2~3 张卡片、A→B 数字对比或元素块陈列；它不计入结构组件名额。
-> 类名**只用上面这 14 个及其子类 / 修饰类**，白名单以外一律 ERROR。**禁止原生 `<table>`**：数值对照改用 §5 图表或拆页。
+> 现行组件共 **43 个**：A `ppt-metric-ring` · B `ppt-data-timeline` · C `ppt-tray` · G `ppt-cards` · H `ppt-sequence` · I `ppt-flow` · J `ppt-arch` · K `ppt-matrix` · N `ppt-tree` · P `ppt-compare` · T `ppt-insight-bar` · V `ppt-cycle` · X `ppt-pyramid` · Y `ppt-gantt` · AA `ppt-assessment` · AB `ppt-profile` · AC `ppt-coverage` · AD `ppt-diagnosis` · AE `ppt-compat` · AF `ppt-outcomes` · AG `ppt-ingress` · AH `ppt-bridge` · AI `ppt-portion` · AJ `ppt-priority` · AK `ppt-signals` · AL `ppt-figure-notes` · AM `ppt-comparison-table` · AN `ppt-convergence` · AO `ppt-decision-fork` · AP `ppt-capability-steps` · AQ `ppt-swimlanes` · AR `ppt-rangeplot` · AS `ppt-dependency-map` · AT `ppt-evidence-map` · AU `ppt-transition-grid` · AV `ppt-cutaway` · AW `ppt-unitfield` · AX `ppt-exchange` · AY `ppt-enclosure` · AZ `ppt-window-ruler` · BA `ppt-checkline` · BB `ppt-hub-spokes` · BC `ppt-paired-bars`。C 是**承托层（容器）**，SVG 内嵌 3D 承托板，可托标签、2~3 张卡片、A→B 数字对比或元素块陈列；它不计入结构组件名额。
+> 组件类名须来自上列根类及文档指定的子类 / 修饰类。禁止原生 `<table>`，定性多维对照使用 AM，可量化对照优先用 §5 图表。
 
 ## 2.2 色板（唯一合法色值）
 
@@ -231,7 +231,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 
 # 4 组件库
 
-组件共 **14 个**，分四层：数据 **1 个**（A 指标趋势环）+ 承托 **1 个**（C 梯形托板，容器）+ 结构 **11 个**（B 时间轴 · G 并列卡组 · H 交互序列 · I 流程 · J 架构 · K 矩阵 · N 树状 · P 对比 · V 闭环 · X 金字塔 · Y 甘特）+ 辅助 **1 个**（T 结论条）。C 承托**并列的同等项**（标签、2~3 张轻量卡片或 A→B 数字对比）或**被托起的单一底座**（`--double` + 1 张卡片），不承担层级递减关系。
+组件共 **43 个**，分为数据 9 个、承托 1 个、结构 31 个、辅助 2 个。完整清单见 §2.1。C 承托**并列的同等项**（标签、2~3 张轻量卡片或 A→B 数字对比）或**被托起的单一底座**（`--double` + 1 张卡片），不承担层级递减关系。
 
 ## 4.0 选型决策树（先走这棵树，再用 §4.1 核数量上限）
 
@@ -244,9 +244,19 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 | 多角色按编号往来（谁 → 谁） | H `ppt-sequence` | 两列角色名 |
 | 层级 / 组织 / 归属 | J `ppt-arch`、N `ppt-tree` | 缩进项目符号 |
 | 两方对照 / 现状 vs 目标 | P `ppt-compare` | 两张卡 |
+| 两至四个对象按同一组定性维度对照 | AM `ppt-comparison-table` | 分别描述各对象 |
+| 多条独立路径汇聚到同一目标 | AN `ppt-convergence`（双路径设备接入优先 AG） | 把并行路径排成顺序步骤 |
 | 二维分类（有行列标题） | K `ppt-matrix` | 四段文字 |
 | 阶段演进 / 里程碑 | B `ppt-data-timeline` | 三个年份 bullet |
 | 单指标涨跌 | A `ppt-metric-ring` | 一句"同比上升" |
+| 实际值和各项目参考区间同单位 | AR `ppt-rangeplot` | 各画独立刻度 |
+| 一起启动的分支须共同通过关口 | AS `ppt-dependency-map` | 改写成一条顺序流程 |
+| 一个判断同时有依据和适用边界 | AT `ppt-evidence-map` | 只写支持材料 |
+| 应用到基础的 2–4 层支撑关系 | AV 分层拆解 | 用层次图暗示先后时间 |
+| 单项占总体百分比，需要读懂分母 | AW 百点占比 | 缺少总量时猜测比例 |
+| 两个角色间有不同方向的交付物 | AX 双向交换 | 为单向流程补造返回路径 |
+| 2–4 层严格包含的范围 | AY 嵌套范围 | 把相交或并列对象画成包含 |
+| 同一批对象的期初、期末配对状态 | AU `ppt-transition-grid` | 根据两期总数猜测迁移 |
 | 闭环 / 循环机制 | V `ppt-cycle` | 四个箭头围一段文字 |
 | 逐级收窄的层级 | X `ppt-pyramid` | 缩进列表 |
 | 有起止的并行计划 | Y `ppt-gantt` | 只列几个时间点 |
@@ -294,9 +304,14 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 ├─ 逐级收窄的层级（战略→战术→执行）── X  ppt-pyramid
 ├─ 任务并行 + 起止区间（排期）──────── Y  ppt-gantt
 ├─ 3~4 个并列要点（各有标题 + 说明）── G  ppt-cards（整页并列卡组；无行列交叉）
+├─ 多角色按共同阶段对齐动作 ───────── AQ  ppt-swimlanes
 ├─ 多角色按编号往来（谁 → 谁）─────── H  ppt-sequence（每行一个动作）
 ├─ 卡内 2~4 个并列类别 ─────────────── 等宽分栏 + 二级小标题（不加边框，见 §3.6）
-└─ 多对象多指标精确比对 ─────────────── 不设表格：§5 分组柱状图，或拆页
+├─ 多对象按同一组定性维度比对 ───────── AM  ppt-comparison-table
+├─ 多路独立输入汇向同一目标 ─────────── AN  ppt-convergence
+├─ 根据条件选择不同去向 ───────────── AO  ppt-decision-fork
+├─ 能力随阶段逐步形成 ─────────────── AP  ppt-capability-steps
+└─ 多对象多指标精确比对 ─────────────── §5 分组柱状图，或拆页
 ```
 
 ### Q3 补充件
@@ -307,6 +322,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 | 一串关键词 / 能力名要呈现 | `list-item` 逐条列出，每条一个要点 |
 | 有标杆案例、客户证言、引述 | 卡内两级结构：`section-title` 小标题 + `text-sm` 正文，引述加引号（不设组件） |
 | 有数据来源 | 主内容末行 `text-xs`「数据来源：……」（见 §4.5） |
+| 有明确对应主图节点的补充解读 | AL 图文标注，图内与说明共用编号 |
 | 需要编号并列条目 | `ppt-flow__step` 徽标 + `ppt-flow--v` 纵向链 |
 | 需要分区但不想加边框 | `section-title` + 加大 `gap` |
 | 需要图标点缀（能力 / 步骤 / 角色） | `ppt-icon`（§4.6；每页 ≤4 个，必须带变体类） |
@@ -317,18 +333,18 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 
 ## 4.0.1 结构性硬约束
 
-- 类名**只用 §2.1 列出的 14 个组件**及其 `__` 子类 / `--` 修饰类；白名单以外一律判不合格（校验器 R09 会列出越界类名）。
+- 组件类名来自 §2.1 所列 43 个组件及其已定义的 `__` 子类 / `--` 修饰类；白名单以外一律判不合格（校验器 R09 会列出越界类名）。
 - **禁止原生 `<table>`**：数值对照改用 §5 图表，或拆成两页。
 - **禁止自创类名**解决排版问题：缺什么就用既有组件 + `flex` 比例 + `gap` 表达。
 
 ## 4.1 数量上限与优先级
 
 - **每页组件 ≤3 类**，其中：
-  - **主结构组件**（B / G / H / I / J / K / N / P / V / X / Y）**最多 2 类**，且必须讲**不同**的内容；
+  - **主结构组件**（B / G / H / I / J / K / N / P / V / X / Y / AB / AC / AD / AE / AF / AG / AJ / AK / AM / AN / AO / AP / AQ / AS / AT / AV / AX / AY / BA / BB）**最多 2 类**，且必须讲**不同**的内容；
   - **数据组件**（A 趋势环）**最多 2 个实例**，同类只计 1 类；两个实例必须横排，不得并排成组当看板用；
   - **承托层**（C 梯形托板）**最多 3 个实例**、同类只计 1 类，且**不占结构组件名额**；同一页五种外观只能选一种；
-  - **辅助组件**（T 结论条）**最多 1 个**。
-- A、C、主结构、T **合计仍 ≤3 类**，不是「2 类结构 + A + C + T」五类全上。常用 `A + B + T` / `C + J + T`；没有明确承托对象时不硬塞 C。
+  - **辅助组件**包括 AL 图文标注和 T 结论条（T 最多一条）。
+- 数据、承托、主结构及辅助组件合计 ≤3 类。AL 内嵌的主图依其自身代号单独声明。
 - 命中数超限时按优先级裁剪：`B > G > H > I > P > J > K > N > A > C > T`。
 - **装饰件**（`ppt-icon` / `ppt-mask` / `ppt-fold`）不计入组件名额，但每页合计 ≤2 类、图标 ≤4 个；不得用装饰件替代结构组件。
 - **密度期望**：单页 1 类 = 及格线，**2 类为常态**，3 类为上限。
@@ -348,7 +364,7 @@ ppt-insight-bar  flex: 0 0 auto           结论条（可选，每页 ≤1）
 <!-- components: B=yes T=yes -->
 ```
 
-- **只列本页实际用到的组件**，格式 `字母=yes`，空格分隔，字母按字典序升序（合法字母仅 A B C G H I J K N P T V X Y）。
+- **只列本页实际用到的组件**，格式 `字母=yes`，空格分隔，字母按字典序升序（合法字母仅 A AA AB AC AD AE AF AG AH AI AJ AK AL AM AN AO AP AQ AR AS AT AU AV AW AX AY AZ B BA BB BC C G H I J K N P T V X Y）。
 - `no` 的一律不写。**一个组件都没用到**时写：
   `<!-- components: none -->`
 - 用到了某个组件的类名，就必须在这行出现；反过来，这行出现的组件必须真的在页面里。
@@ -563,7 +579,7 @@ C 有两个互相独立的维度，别混为一谈：
 ```
 
 类名：`__stat`、`__num`、`__cap`、`__arrow`；修饰 `__stat--from`（至多 1 个，数字转灰，红色留给变化后的数字）、`__arrow--down`（箭头朝下，表示下降；默认朝上＝提升）。
-约束：`__stat` 2~3 个；每个恰有 1 个 `__num` + 1 个 `__cap`；`__arrow` 0 或 1 个，用了箭头就必须正好 2 个 `__stat` 且箭头夹在中间；数字 ≤14 个字符、说明 ≤8 字。
+约束：`__stat` 2~3 个；每个恰有 1 个 `__num` + 1 个 `__cap`；`__arrow` 0 或 1 个，用了箭头就必须正好 2 个 `__stat` 且箭头夹在中间；数字 ≤25 个字符、说明 ≤8 字。
 变量：`--tray-num-size`（数字字号，默认 24pt，18~30pt）、`--tray-arrow-w`（箭头宽度，默认 20pt，14~28pt；高度按 1.5 倍自动）。两个 `__stat` 相邻且不放箭头时，中间自动出现一条细分隔线。
 
 箭头是 CSS 内嵌的矢量 SVG，**直接裁自 A 指标趋势环的原始箭头**（渐变尾翼 + 实心箭头，裁到包围盒 13.85×28.6），与趋势环视觉完全一致；**页面里不写 `<svg>`**。要表示下降就把 `__arrow` 换成 `__arrow--down`（同一张 SVG 垂直翻转），不要自己旋转或另画图形。
@@ -892,7 +908,46 @@ C 有两个互相独立的维度，别混为一谈：
 - 任务 3~6 行；条带内文字 ≤8 字，写不下就把说明放到任务名里。
 - 变量 `--gantt-label-w`（左侧任务列宽，默认 104pt）、`--gantt-cols`（时间列数）。
 
+### AA / AB / AC 内网参考组件
+
+按内容关系选择下列独立组件，按代号计入声明。子区均为根的直接子节点。只填原稿已有事实。
+
+- AA 评估摘要：有明确评价结果和支撑证据时使用。根 `ppt-assessment`，先放 `ppt-assessment__reading` 展示结果及口径，再放 `ppt-assessment__evidence` 分条列出检查项。不可推算或捏造评分。
+- AB 主体剖面：有一个明确产品或对象和两组特性时使用。根 `ppt-profile`，依次放 `ppt-profile__left`（特性）、`ppt-profile__subject`（主体）、`ppt-profile__right`（特性）。适合宽区。
+- AC 服务覆盖图：素材同时给出客群、服务目录及共同服务理念时优先使用。根 `ppt-coverage`，依次放 `ppt-coverage__audience`（每个客群一个 span）、`ppt-coverage__services`（每项服务一个 span）、`ppt-coverage__base`（共享理念）。表达整体覆盖，不推断某个客群与某项服务的一一对应。
+
+### AD / AE / AF / AG 组合规则
+
+- AD 诊断推理链，用于多类问题经引擎处理并调用知识库后输出处置动作。根 `ppt-diagnosis` 的直接子区依次为 `__inputs`、`__engine`、`__action`，engine 中必须有 `__library`。每个子类均使用完整根名前缀。
+- AE 特性兼容矩阵专用于原稿明确的分类状态。根 `ppt-compat` 含一个 `__head` 和多条 `__row`；每行直接用 span，列数与表头一致。首列放对象，其余格写状态文字及 data-state="yes/no/na/unknown"（四选一）。未知不能写成不支持。它是 Flex 状态矩阵，不用原生 table，也不把状态转换成柱高。
+- AF 案例成效行，用于两项以上结果及各自的事实依据。根 `ppt-outcomes` 下每个 `__row` 包含 `__result` 和 `__detail`。结果与依据必须来自同一事项。
+- AG 双路径接入，用于设备直连和经代理接入同一平台。根 `ppt-ingress` 的直接子区为 `__direct`、`__hub`、`__proxy`；proxy 内必须有 `__gateway`。没有明确中介节点时改选其他结构。
+
+### AL–AQ 图文关系组件
+
+- **AL 图文标注**。根 `ppt-figure-notes` 内直接放 `__diagram`（内含已有主图）和 `<ol class="ppt-figure-notes__list">`。在主图的被解读节点内插入 `<span class="ppt-figure-notes__mark" data-ref="1">1</span>`，解读区放 `<li class="ppt-figure-notes__note" data-ref="1">简短解读</li>`。只标注确需补充解释的节点。编号 1 至 4 连续，图内与解读一一对应，子类均使用完整根名前缀。建议宽区使用。
+- **AM 多维对照表**。根 `ppt-comparison-table`（`role="table"`，写明对照主题的 `aria-label`），直接放一个 `__head` 和 2 至 6 个 `__row`（均为 `role="row"`）。每行用相同数量的直接子元素 `__cell`，第一列放维度，后面放 2 至 4 个被比较对象。表头单元格用 `role="columnheader"`，正文第一格用 `role="rowheader"`，其他格用 `role="cell"`。可用 `data-focus` 高亮一个对象列，须在表头和每行同一位置使用。有缺项写「原文未说明」。支持状态矩阵优先用 AE。
+- **AN 多路汇聚图**。根 `ppt-convergence` 的直接子区是 `__branches` 与 `__target`。前者包含 2 至 4 个 `__branch`，每条直接放一个 `__source`，有明确中介时再放一个 `__via`。CSS 自动画汇聚线和指向目标的箭头。分支之间无因果或前后顺序；只有原文明确共同目标时才用。
+
+- **AO 分支决策图**。根 `ppt-decision-fork` 直接放 `__question` 与 `__options`。选项区放 2 至 3 个 `__branch`，各包含一个 `__condition` 和一个 `__outcome`，子类均使用完整根名前缀。条件和对应去向须来自原文，不自行补齐未说明的分支。
+- **AP 能力阶梯**。根 `<ol class="ppt-capability-steps">` 下直接放 3 至 4 个 `<li class="ppt-capability-steps__step">`。每阶直接放 `__stage` 和 `__gain`，分别写阶段名与该阶段形成的能力。台阶高度只表示顺序。日期或里程碑为主时优先用 B。
+
+- **AQ 角色泳道**。需要同时说明 2 至 4 个角色在同一组阶段里的职责、并行或交接时使用。根 `ppt-swimlanes` 直接放一个 `__head` 和 2 至 4 个 `__row`，子类均使用完整根名前缀。表头放 2 至 4 个 `__stage`，每行先放一个 `__role`，再按阶段顺序放同样数量的 `__action`。没有相应动作时写 `<div class="ppt-swimlanes__action" data-empty>—</div>`，保留对齐位置。若原文给出明确的跨角色交接，可在两个不同角色的相关动作上写同一个 `data-handoff="1"`（编号 1 至 4）。未配对的动作不加编号。只有一串 A→B 的往来时用 H，素材缺少共同阶段时不生造阶段。用于 process-audit 时放在 process 槽位。
+
+### AR–AU 区间、依赖、证据、迁移
+
+- **AR 区间对照图**。有 2 至 5 个同单位项目，原文同时给出各项目参考区间与读数。根 `<div class="ppt-rangeplot" data-min="0" data-max="30" data-unit="分钟">` 给共同刻度与单位。每个直接 `__row` 写 `data-low="4" data-high="10" data-value="7"`，内含有名称的 `__label` 和空 `__track`。数字属性写原值，无逗号和单位后缀。CSS 根据数值绘制区间与实际值，不手工写坐标。实际值可以超出参考区间，所有数据须在图的共同刻度内。
+- **AS 并行依赖图**。原文明确给出同一起点、并行分支、共同放行条件时用。根 `ppt-dependency-map` 的直接子区依次是 `__start`、`__tracks`、`__gate`。分支区直接放 2 至 3 个 `__branch`，每个直接放 1 至 2 个 `__step`。只共用终点且无共同起点时选 AN；几条路径互斥时选 AO。
+- **AT 证据与边界图**。根 `ppt-evidence-map` 依次放 `__claim`、`__support` 和 `__limit`。支撑与限制各直接包含 1 至 3 个 `__item`，每项直接含 `__fact` 与 `__source`。来源写原文小节、表名或材料中已有的出处。限制可以是原文明确的适用范围或缺失口径，不自行假设风险。
+- **AU 状态迁移矩阵**。只有原文给出同一批对象的配对迁移数量才用。根 `ppt-transition-grid` 依次放 `__head`、2 至 4 个 `__row` 和一个 `__totals`。表头直接放各状态的 `__cell`，末列为合计。数据行和合计行每行先放 `__state` 再放相同列数的 `__cell`。行标签与列状态同序，末行标签为合计。格中只写非负整数，末列与末行分别为行、列求和，不补未知迁移格。淡色对角线代表留在原状态的对象。
+
 ## 4.5 图元骨架（7 个，不占组件名额，照抄类名）
+
+下列外观沿用对应组件完整子结构，在根节点同时写基础类和修饰类。依素材选择，同页可组合。
+
+- `ppt-numwall ppt-numwall--strip`：3~5 个短指标横排，各列数字、单位、口径垂直对齐，底部共享红色基线。适用于宽槽的客户规模、变化量等。用原稿日期区分统计口径。
+- `ppt-numlist ppt-numlist--rail`：每行由序号、短标题、说明组成，适合 3~5 条带解释的能力或事件。沿用 §4.5.3 的 item、no、body、name、desc。
+- `ppt-cards ppt-cards--catalog`：3~4 组并列分类共享一条顶线，每组一列、标题带底色，列内排正文和已有条目。沿用 G 的卡片结构与声明。分类及其归属必须有原文依据。
 
 > 图元用于承载组件之外的信息（§4.0 已说明）。**类名逐字照抄，不得自创子类**；图元可直接放进 `.card`、`.row` 或 `row-main`。
 > 子类名以本节为准——`__row` / `__k` / `__v` 这类缩写是 CSS 的真实类名，不要改写成 `__item` / `__label` / `__value`。
@@ -1014,7 +1069,7 @@ C 有两个互相独立的维度，别混为一谈：
 <div class="ppt-icon ppt-icon--scan ppt-icon--frame ppt-icon--red"></div>
 ```
 
-变体（必须选且只选 1 个）：`--realtime` 实时感知 · `--resource` 资源 / 对象 · `--device` 设备 / 服务器 · `--tune` 调优 / 配置 · `--analysis` 分析 / 诊断 · `--monitor` 监控 / 看板 · `--scan` 巡检 / 发现。
+变体（必须选且只选 1 个）：`--realtime` 实时感知 · `--resource` 资源 / 对象 · `--device` 设备 / 服务器 · `--tune` 调优 / 配置 · `--analysis` 分析 / 诊断 · `--monitor` 监控 / 看板 · `--scan` 巡检 / 发现 · `--catalog` 数据目录 · `--share` 服务共享 · `--policy` 权限 · `--quality` 质量校验。任务和指标还可用 `--appgrid` 应用、`--datastore` 数据存储、`--console` 控制台、`--clock` 时间、`--verified` 通过、`--return` 退回、`--blocked` 受阻。
 修饰（可选）：`--frame` 虚线圆环（图标自动缩到 52%）；`--red` 主红 / `--soft` 浅灰 / `--ink` 深墨（默认 `#666666`）。
 变量：`--icon-size`（默认 26pt）。图标是独立 flex 元素，放在 `row` / `col` / 卡片的行首，和文字横排对齐。
 
@@ -1044,3 +1099,28 @@ C 有两个互相独立的维度，别混为一谈：
 
 位置：默认右上角；`--bl` 左下角。变量：`--fold-size`（折角边长，默认 18pt）。
 约束：**必须是 `.card` 的直接子元素**；每张卡最多 2 个（右上 + 左下各 1）；折角会盖住角上的内容，标题与正文留出内边距。
+
+### AH–AK 数据与证据组件
+- AH 根类 `ppt-bridge`，依次放直接子区 `__start`、`__change`、`__end`。期初、净变化和期末必须同单位同口径；每区用 small 标期间、strong 标数值。
+- AI 根类 `ppt-portion`，依次放直接子区 `__value`、`__meter`、`__caption`。单项占总体比例；meter 设置 --portion 为真实百分比，内放总体名称；caption 写统计口径。
+- AJ 根类 `ppt-priority`，依次放直接子区 `__heading`、`__rows`。只有序位时使用；rows 内每项用 div 包含 small 序位、strong 名称和 span 投向。
+- AK 根类 `ppt-signals`，依次放直接子区 `__heading`、`__items`。同一结论的多项观察；items 内每行 div 含 strong 指标和 span 实际变化。
+
+在 ledger、register、dossier、monitor 的辅助槽位，原稿有配套明细时可用 ppt-facts 图元：一个 __heading 标明主题，2–4 个 __row 直接子区，每行 b 放字段、span 放原文事实。优先让关键读数和与它有关的范围、证据、口径相邻。
+
+### AV–AY 可换内容的图形主件
+
+- AV 分层拆解用于层与层之间有支撑关系的素材。根 `ppt-cutaway` 内放 2–4 个直接子区 `ppt-cutaway__tier`，按从应用到基础的顺序排列，每区用 b 写短层名、span 写功能和证据。
+- AW 百点占比用于有明确分母的一项比例。根 `ppt-unitfield` 的 data-percent 写 0–100 的数字，直接子区 `__label` 写指标、`__legend` 写分母和口径。百分数与点阵自动从同一属性生成。请为占比图预留至少半页宽度。
+- AX 双向交换用于同一对参与方之间有去有回的交付。根 `ppt-exchange` 内依次放 `__left`、`__outbound`、`__inbound`、`__right`，两端写角色，中间写各自方向的交付物。数据和代码角色可分别使用 data-symbol="data" 或 "code" 表示。优先通栏呈现。
+- AY 嵌套范围用于一层完整包含下一层的素材。根 `ppt-enclosure` 内放一个 `ppt-enclosure__ring`，每层用 b 标明名称，随后嵌入下一层的同类 div，支持 2–4 层。并列对象另选分类图。
+
+
+### AZ–BC 独立图形组件
+
+用于 focus 的 main、sidebar 的 main 或其他足够宽的槽位。按素材关系选用。
+
+- AZ 同日时间窗：根 `ppt-window-ruler`。先放 `__scale`，左写「同日时间」，右用 span 包含五个 i 刻度（00:00、06:00、12:00、18:00、24:00）。再放 2–4 个 `__row`，内放 div（b 为任务名、small 为时段）和一个直接子元素 span（data-start、data-end 填 0–24 的十进制小时）。源材料明确要求强调重叠时，可在相关行加 data-overlap-start 和 data-overlap-end，填写经核对的交集起止小时。跨午夜按自然日分别处理。
+- BA 验收状态链：ol 根 `ppt-checkline` 下放 2–5 个 li `__step`，data-status 为 passed、pending 或 blocked；b 写名称，b 内 small 写可见状态，span 写结论或待办。只用原文确认的状态。
+- BB 能力辐射图：根 `ppt-hub-spokes` 内先放 `__core`，再放四个并列 `__node`。节点用 b 写短名称，small 写一至两条可选说明。可按含义在节点前加一个已有 ppt-icon 图标，整页仍遵守图标数量上限。中心和四项并列能力具有明确归属关系时采用。
+- BC 前后双条图：根 `ppt-paired-bars` 内放 `__scale`（统一刻度 0–100%）和 2–4 个 `__row`。每行为 b 指标名及 div `__series`，series 内恰好两条 `__value`，data-value 填 0–100，内部 span 依次写前、后期间标签。各行选相同的两个比较期；同一指标的前后统计口径必须一致。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-validate.py —— prompt-v2 合规校验器（现行 14 个组件：A B C G H I J K N P T V X Y）
+validate.py —— prompt-v2 合规校验器
 
 用法：
     python3 validate.py 页面.html
@@ -14,6 +14,7 @@ validate.py —— prompt-v2 合规校验器（现行 14 个组件：A B C G H I
 import sys
 import re
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -23,10 +24,10 @@ except ImportError:
     sys.exit("需要 beautifulsoup4：pip install beautifulsoup4")
 
 # ================================================================ 组件定义
-ACTIVE = list("ABCGHIJKNPTVXY")    # 现行 14 类；C 为 SVG 内嵌梯形托板，M 漏斗、W 泳道保持下线
-STRUCT_LETTERS = set("BGHIJKNPVXY")  # 主结构组件，每页 ≤2
-DATA_LETTERS = {"A"}
-AUX_LETTERS = set("CT")             # C 视觉承托 + T 结论条
+
+STRUCT_LETTERS = set("BGHIJKNPVXY") | {"AB", "AC", "AD", "AE", "AF", "AG", "AJ", "AK", "AM", "AN", "AO", "AP", "AQ", "AS", "AT", "AV", "AX", "AY", "BA", "BB"}  # 主结构组件，每页 ≤2
+DATA_LETTERS = {"A", "AA", "AH", "AI", "AR", "AU", "AW", "AZ", "BC"}
+AUX_LETTERS = {"C", "T", "AL"}       # C 视觉承托、T 结论条、AL 图文标注
 MAX_TOTAL = 3                       # 数据 / 结构 / 辅助合计 ≤3 类
 
 COMPONENT_MAP = {
@@ -44,7 +45,38 @@ COMPONENT_MAP = {
     "V": ["ppt-cycle"],
     "X": ["ppt-pyramid"],
     "Y": ["ppt-gantt"],
+    "AA": ["ppt-assessment"],
+    "AB": ["ppt-profile"],
+    "AC": ["ppt-coverage"],
+    "AD": ["ppt-diagnosis"],
+    "AE": ["ppt-compat"],
+    "AF": ["ppt-outcomes"],
+    "AG": ["ppt-ingress"],
+    "AH": ["ppt-bridge"],
+    "AI": ["ppt-portion"],
+    "AJ": ["ppt-priority"],
+    "AK": ["ppt-signals"],
+    "AL": ["ppt-figure-notes"],
+    "AM": ["ppt-comparison-table"],
+    "AN": ["ppt-convergence"],
+    "AO": ["ppt-decision-fork"],
+    "AP": ["ppt-capability-steps"],
+    "AQ": ["ppt-swimlanes"],
+    "AR": ["ppt-rangeplot"],
+    "AS": ["ppt-dependency-map"],
+    "AT": ["ppt-evidence-map"],
+    "AU": ["ppt-transition-grid"],
+    "AV": ["ppt-cutaway"],
+    "AW": ["ppt-unitfield"],
+    "AX": ["ppt-exchange"],
+    "AY": ["ppt-enclosure"],
+    "AZ": ["ppt-window-ruler"],
+    "BA": ["ppt-checkline"],
+    "BB": ["ppt-hub-spokes"],
+    "BC": ["ppt-paired-bars"],
 }
+
+ACTIVE = sorted(COMPONENT_MAP)
 
 # 已下线：出现即 ERROR。按类名前缀匹配，最长前缀优先。
 DEPRECATED = {
@@ -82,16 +114,23 @@ BASE_CLASSES = {
 }
 
 COMPONENT_PREFIXES = (
-    "ppt-metric-ring",
+    "ppt-bridge", "ppt-portion", "ppt-priority", "ppt-signals",
+    "ppt-figure-notes", "ppt-comparison-table", "ppt-convergence",
+    "ppt-decision-fork", "ppt-capability-steps",
+    "ppt-swimlanes",
+    "ppt-window-ruler", "ppt-checkline", "ppt-hub-spokes", "ppt-paired-bars",
+    "ppt-cutaway", "ppt-unitfield", "ppt-exchange", "ppt-enclosure",
+    "ppt-rangeplot", "ppt-dependency-map", "ppt-evidence-map", "ppt-transition-grid",
+    "ppt-metric-ring", "ppt-assessment", "ppt-profile", "ppt-coverage",
     "ppt-data-timeline", "ppt-tray", "ppt-cards", "ppt-sequence",
     "ppt-flow", "ppt-arch", "ppt-matrix",
     "ppt-tree", "ppt-compare", "ppt-insight-bar",
-    "ppt-cycle", "ppt-pyramid", "ppt-gantt",
+    "ppt-cycle", "ppt-pyramid", "ppt-gantt", "ppt-diagnosis", "ppt-compat", "ppt-outcomes", "ppt-ingress",
 )
 
 # 图元层：不占组件名额，用来填组件之外的信息
 PRIMITIVE_PREFIXES = (
-    "ppt-numwall", "ppt-rankbar", "ppt-numlist", "ppt-deflist",
+    "ppt-facts", "ppt-numwall", "ppt-rankbar", "ppt-numlist", "ppt-deflist",
     "ppt-callout", "ppt-note", "ppt-quote",
 )
 
@@ -288,8 +327,8 @@ def check(html: str) -> Report:
                 r.ok("R04", f"声明注释正确（{len(declared)} 项：{''.join(sorted(declared))}）")
 
     # ------------------------------------------------ R05/R06 声明一致性
+    actual = {letter for letter in ACTIVE if present(letter)}
     if m and decl_ok:
-        actual = {L for L in ACTIVE if present(L)}
         ghost = sorted(declared - actual)
         undecl = sorted(actual - declared)
         if ghost:
@@ -354,7 +393,7 @@ def check(html: str) -> Report:
     # ------------------------------------------------ R22 原生表格
     tables = scope.find_all("table")
     if tables:
-        r.err("R22", f"出现原生 <table>（{len(tables)} 处）：表格已下线，改用 §5 分组柱状图或拆页")
+        r.err("R22", f"出现原生 <table>（{len(tables)} 处）：定性多维对照用 AM，可量化对照用 §5 图表")
     else:
         r.ok("R22", "无原生 <table>")
 
@@ -890,7 +929,7 @@ def check(html: str) -> Report:
         r.ok("R32", f"{'、'.join(used)} 骨架合规" if used else "无 G/H/V/X/Y 组件，跳过")
 
     # ------------------------------------------------ R33 装饰件（icon / mask / fold）
-    icon_variants = {"realtime", "resource", "device", "tune",
+    icon_variants = {"appgrid", "datastore", "console", "clock", "verified", "return", "blocked", "catalog", "share", "policy", "quality", "realtime", "resource", "device", "tune",
                      "analysis", "monitor", "scan"}
     r33_bad, r33_warn = [], []
 
@@ -953,6 +992,312 @@ def check(html: str) -> Report:
                      "（A 的圆环 / 箭头与 C 的梯形托板均内嵌在 components-v2.css），页面不手写 SVG")
     else:
         r.ok("R26", "页面无手写 SVG")
+
+    # 内网参考组件以语义区而非修饰类区分，每个区需要有实际内容。
+    for root, parts in {
+        "ppt-hub-spokes": ("core",),
+        "ppt-window-ruler": ("scale",),
+        "ppt-paired-bars": ("scale",),
+        "ppt-exchange": ("left", "outbound", "inbound", "right"),
+        "ppt-unitfield": ("label", "legend"),
+        "ppt-bridge": ('start', 'change', 'end'),
+        "ppt-portion": ('value', 'meter', 'caption'),
+        "ppt-priority": ('heading', 'rows'),
+        "ppt-signals": ('heading', 'items'),
+        "ppt-assessment": ("reading", "evidence"),
+        "ppt-profile": ("left", "subject", "right"),
+        "ppt-coverage": ("audience", "services", "base"),
+        "ppt-diagnosis": ("inputs", "engine", "action"),
+        "ppt-ingress": ("direct", "hub", "proxy"),
+    }.items():
+        for component in scope.select("." + root):
+            for part in parts:
+                children = direct(component, root + "__" + part)
+                if len(children) != 1 or not children[0].get_text(strip=True):
+                    r.err("R34", f"{root} 需要一个有内容的直接子区 __{part}")
+
+    for root, item, low, high in (
+        ("ppt-window-ruler", "row", 2, 4), ("ppt-checkline", "step", 2, 5),
+        ("ppt-hub-spokes", "node", 4, 4), ("ppt-paired-bars", "row", 2, 4),
+    ):
+        for chart in scope.select("." + root):
+            items = direct(chart, root + "__" + item)
+            if not low <= len(items) <= high or any(not entry.get_text(strip=True) for entry in items):
+                r.err("R34", f"{root} 需要 {low}–{high} 个非空的直接子项 __{item}")
+    for row in scope.select(".ppt-window-ruler__row"):
+        track = row.find("span", recursive=False)
+        start = str(track.get("data-start", "")) if track else ""
+        end = str(track.get("data-end", "")) if track else ""
+        if not (re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]+)?", start)
+                and re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]+)?", end)
+                and 0 <= float(start) < float(end) <= 24):
+            r.err("R34", "AZ 每条时间区间须在同一天内，0 ≤ data-start < data-end ≤ 24")
+            continue
+        if track.has_attr("data-overlap-start") or track.has_attr("data-overlap-end"):
+            overlap_start = str(track.get("data-overlap-start", ""))
+            overlap_end = str(track.get("data-overlap-end", ""))
+            if not (re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]+)?", overlap_start)
+                    and re.fullmatch(r"[0-9]{1,2}(?:\.[0-9]+)?", overlap_end)
+                    and float(start) <= float(overlap_start) < float(overlap_end) <= float(end)):
+                r.err("R34", "AZ 高亮区间必须落在该行的时间窗内")
+    for step in scope.select(".ppt-checkline__step"):
+        if step.get("data-status") not in {"passed", "pending", "blocked"}:
+            r.err("R34", "BA 每一步须标明 passed、pending 或 blocked")
+    for row in scope.select(".ppt-paired-bars__row"):
+        values = row.select(".ppt-paired-bars__series > .ppt-paired-bars__value")
+        if len(values) != 2 or any(
+            not re.fullmatch(r"(?:[0-9]{1,2}|100)(?:\.[0-9]+)?", str(value.get("data-value", "")))
+            or float(value["data-value"]) > 100
+            or not value.get_text(strip=True)
+            for value in values
+        ):
+            r.err("R34", "BC 每行需要两个带期间标签的百分比，范围为 0–100")
+
+    for cutaway in scope.select(".ppt-cutaway"):
+        tiers = direct(cutaway, "ppt-cutaway__tier")
+        if not 2 <= len(tiers) <= 4 or any(
+            not tier.find("b", recursive=False) or not tier.find("span", recursive=False)
+            or not all(node.get_text(strip=True) for node in tier.find_all(["b", "span"], recursive=False))
+            for tier in tiers
+        ):
+            r.err("R34", "AV 需要 2–4 个 __tier，每层包含有内容的 b 层名和 span 说明")
+    for field in scope.select(".ppt-unitfield"):
+        pct = str(field.get("data-percent", ""))
+        if not re.fullmatch(r"(?:0|[1-9]\d?|100)(?:\.\d+)?", pct) or float(pct) > 100:
+            r.err("R34", "AW 的 data-percent 必须为 0–100 的百分数")
+    for shell in scope.select(".ppt-enclosure"):
+        depth, branch = 0, shell
+        while len(rings := direct(branch, "ppt-enclosure__ring")) == 1:
+            branch = rings[0]
+            depth += 1
+            if not any(t.get_text(strip=True) for t in branch.find_all("b", recursive=False)):
+                r.err("R34", "AY 每层需要直接子元素 b 标明范围")
+        if not 2 <= depth <= 4 or len(shell.select(".ppt-enclosure__ring")) != depth:
+            r.err("R34", "AY 需要 2–4 层逐级嵌套的 __ring")
+
+    for parent, child in (("ppt-diagnosis__engine", "ppt-diagnosis__library"),
+                          ("ppt-ingress__proxy", "ppt-ingress__gateway")):
+        for node in scope.select("." + parent):
+            parts = direct(node, child)
+            if len(parts) != 1 or not parts[0].get_text(strip=True):
+                r.err("R34", f"{parent} 需要一个有内容的 {child}")
+
+    for group in scope.select(".ppt-outcomes"):
+        rows = direct(group, "ppt-outcomes__row")
+        if len(rows) < 2:
+            r.err("R34", "成效组至少需要两行结果与说明")
+        for row in rows:
+            for part in ("ppt-outcomes__result", "ppt-outcomes__detail"):
+                cells = direct(row, part)
+                if len(cells) != 1 or not cells[0].get_text(strip=True):
+                    r.err("R34", f"每个成效行需要一个有内容的 {part}")
+
+    for matrix in scope.select(".ppt-compat"):
+        heads = direct(matrix, "ppt-compat__head")
+        rows = direct(matrix, "ppt-compat__row")
+        columns = heads[0].find_all("span", recursive=False) if len(heads) == 1 else []
+        if len(columns) < 2 or not rows or any(not c.get_text(strip=True) for c in columns):
+            r.err("R34", "兼容矩阵需要有效表头和数据行")
+        for row in rows:
+            cells = row.find_all("span", recursive=False)
+            if len(cells) != len(columns) or any(not c.get_text(strip=True) for c in cells):
+                r.err("R34", "兼容矩阵每行必须与表头列数一致且单元格非空")
+            if any(c.get("data-state") not in ("yes", "no", "na", "unknown") for c in cells[1:]):
+                r.err("R34", "兼容状态必须明确标识 yes / no / na / unknown")
+
+    for figure in scope.select(".ppt-figure-notes"):
+        diagrams = direct(figure, "ppt-figure-notes__diagram")
+        lists = direct(figure, "ppt-figure-notes__list")
+        if len(diagrams) != 1 or len(lists) != 1:
+            r.err("R34", "图文标注需要各一个图区和解读区")
+            continue
+        marks = diagrams[0].select(".ppt-figure-notes__mark")
+        notes = direct(lists[0], "ppt-figure-notes__note")
+        mark_refs = [mark.get("data-ref", "") for mark in marks]
+        note_refs = [note.get("data-ref", "") for note in notes]
+        expected = [str(i) for i in range(1, len(notes) + 1)]
+        if not 1 <= len(notes) <= 4 or note_refs != expected or sorted(mark_refs) != expected:
+            r.err("R34", "图文标注需要 1 至 4 组连续编号，图中标记和解读必须一一对应")
+        if any(mark.get_text(strip=True) != ref for mark, ref in zip(marks, mark_refs)):
+            r.err("R34", "图中标记显示的编号必须与 data-ref 一致")
+        if any(not note.get_text(strip=True) for note in notes):
+            r.err("R34", "图文标注的每条解读都需要正文")
+
+    for matrix in scope.select(".ppt-comparison-table"):
+        heads = direct(matrix, "ppt-comparison-table__head")
+        rows = direct(matrix, "ppt-comparison-table__row")
+        if len(heads) != 1 or not 2 <= len(rows) <= 6:
+            r.err("R34", "多维对照表需要一个表头和 2 至 6 行对照")
+            continue
+        header = direct(heads[0], "ppt-comparison-table__cell")
+        if not 3 <= len(header) <= 5:
+            r.err("R34", "多维对照表需要一个维度列和 2 至 4 个对象列")
+            continue
+        focus = [i for i, cell in enumerate(header) if cell.has_attr("data-focus")]
+        if len(focus) > 1 or 0 in focus:
+            r.err("R34", "多维对照表最多高亮一个对象列")
+        for row in [heads[0], *rows]:
+            cells = direct(row, "ppt-comparison-table__cell")
+            if len(cells) != len(header) or any(not cell.get_text(strip=True) for cell in cells):
+                r.err("R34", "多维对照表的各行必须与表头列数一致且单元格非空")
+            if [i for i, cell in enumerate(cells) if cell.has_attr("data-focus")] != focus:
+                r.err("R34", "多维对照表高亮必须对齐同一列")
+
+    for convergence in scope.select(".ppt-convergence"):
+        branches = direct(convergence, "ppt-convergence__branches")
+        targets = direct(convergence, "ppt-convergence__target")
+        if len(branches) != 1 or len(targets) != 1 or not targets[0].get_text(strip=True):
+            r.err("R34", "多路汇聚图需要一个分支区和一个共同汇聚目标")
+            continue
+        rows = direct(branches[0], "ppt-convergence__branch")
+        if not 2 <= len(rows) <= 4:
+            r.err("R34", "多路汇聚图需要 2 至 4 条分支")
+        for row in rows:
+            sources = direct(row, "ppt-convergence__source")
+            via = direct(row, "ppt-convergence__via")
+            if len(sources) != 1 or len(via) > 1 or any(not node.get_text(strip=True) for node in sources + via):
+                r.err("R34", "每条汇聚分支需要一个来源，最多可带一个中间节点")
+
+    for fork in scope.select(".ppt-decision-fork"):
+        questions = direct(fork, "ppt-decision-fork__question")
+        options = direct(fork, "ppt-decision-fork__options")
+        if len(questions) != 1 or not questions[0].get_text(strip=True) or len(options) != 1:
+            r.err("R34", "分支决策图需要一个判断问题和一个选项区")
+            continue
+        branches = direct(options[0], "ppt-decision-fork__branch")
+        conditions = []
+        if not 2 <= len(branches) <= 3:
+            r.err("R34", "分支决策图需要 2 至 3 条分支")
+        for branch in branches:
+            labels = direct(branch, "ppt-decision-fork__condition")
+            outcomes = direct(branch, "ppt-decision-fork__outcome")
+            if len(labels) != 1 or len(outcomes) != 1 or any(not node.get_text(strip=True) for node in labels + outcomes):
+                r.err("R34", "决策分支需要一个明确条件和一个对应去向")
+                continue
+            conditions.append(labels[0].get_text(strip=True))
+        if len(conditions) != len(set(conditions)):
+            r.err("R34", "决策分支的条件不能重复")
+
+    for staircase in scope.select(".ppt-capability-steps"):
+        steps = direct(staircase, "ppt-capability-steps__step")
+        if not 3 <= len(steps) <= 4:
+            r.err("R34", "能力阶梯需要 3 至 4 个有序阶段")
+        for step in steps:
+            for part in ("stage", "gain"):
+                nodes = direct(step, "ppt-capability-steps__" + part)
+                if len(nodes) != 1 or not nodes[0].get_text(strip=True):
+                    r.err("R34", "能力阶梯的每一阶需要一个阶段名和一项能力变化")
+
+    for diagram in scope.select(".ppt-swimlanes"):
+        heads = direct(diagram, "ppt-swimlanes__head")
+        roles = direct(diagram, "ppt-swimlanes__row")
+        stages = direct(heads[0], "ppt-swimlanes__stage") if len(heads) == 1 else []
+        stage_names = [stage.get_text(strip=True) for stage in stages]
+        if not 2 <= len(stages) <= 4 or "" in stage_names or len(set(stage_names)) != len(stages):
+            r.err("R34", "泳道图需要一个表头与 2 至 4 个互不重复的阶段")
+        if not 2 <= len(roles) <= 4:
+            r.err("R34", "泳道图需要 2 至 4 条角色泳道")
+        role_names = []
+        handoffs = {}
+        for index, row in enumerate(roles):
+            names = direct(row, "ppt-swimlanes__role")
+            actions = direct(row, "ppt-swimlanes__action")
+            if len(names) != 1 or not names[0].get_text(strip=True):
+                r.err("R34", "每条泳道需要一个角色名")
+            else:
+                role_names.append(names[0].get_text(strip=True))
+            if len(actions) != len(stages) or any(not action.get_text(strip=True) for action in actions):
+                r.err("R34", "每条泳道的动作格必须与阶段列一一对齐")
+            if not any(action.get_text(strip=True) != "—" for action in actions):
+                r.err("R34", "每条泳道至少需要一个已知动作")
+            for action in actions:
+                if action.has_attr("data-empty") != (action.get_text(strip=True) == "—"):
+                    r.err("R34", "泳道图的空动作格需要 data-empty 和 —")
+                if action.has_attr("data-handoff"):
+                    mark = action["data-handoff"]
+                    if mark not in ("1", "2", "3", "4") or action.has_attr("data-empty"):
+                        r.err("R34", "泳道交接编号必须是 1 至 4，且只能标在已知动作上")
+                    handoffs.setdefault(mark, []).append(index)
+        if len(set(role_names)) != len(role_names):
+            r.err("R34", "泳道图的角色名不能重复")
+        if any(len(rows) != 2 or rows[0] == rows[1] for rows in handoffs.values()):
+            r.err("R34", "同一交接编号需要出现在两个不同角色的动作格中")
+
+    def content_nodes(parent, cls, count):
+        nodes = direct(parent, cls)
+        return len(nodes) == count and all(node.get_text(strip=True) for node in nodes)
+
+    def finite_attr(node, attribute):
+        value = node.get(attribute, "")
+        if not re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", value):
+            return math.nan
+        number = float(value)
+        return number if math.isfinite(number) else math.nan
+
+    for plot in scope.select(".ppt-rangeplot"):
+        lower, upper = (finite_attr(plot, name) for name in ("data-min", "data-max"))
+        rows = direct(plot, "ppt-rangeplot__row")
+        if not lower < upper or not math.isfinite(upper - lower) or not plot.get("data-unit", "").strip():
+            r.err("R34", "区间对照图需要统一单位和递增的有效坐标范围")
+        if not 2 <= len(rows) <= 5:
+            r.err("R34", "区间对照图需要 2 至 5 个项目")
+        for row in rows:
+            start, end, reading = (finite_attr(row, name) for name in ("data-low", "data-high", "data-value"))
+            if not (lower <= start < end <= upper and lower <= reading <= upper):
+                r.err("R34", "项目参考区间与实际值必须在共同坐标范围内")
+            if not content_nodes(row, "ppt-rangeplot__label", 1) or len(direct(row, "ppt-rangeplot__track")) != 1:
+                r.err("R34", "区间项目需要一个标签和一条坐标轨道")
+
+    for dependency in scope.select(".ppt-dependency-map"):
+        tracks = direct(dependency, "ppt-dependency-map__tracks")
+        if len(tracks) != 1 or not all(content_nodes(dependency, "ppt-dependency-map__" + part, 1)
+                                      for part in ("start", "gate")):
+            r.err("R34", "并行依赖图需要一个起点、一个分支区和一个合流门槛")
+            continue
+        routes = direct(tracks[0], "ppt-dependency-map__branch")
+        if not 2 <= len(routes) <= 3:
+            r.err("R34", "并行依赖图需要 2 至 3 条分支")
+        for route in routes:
+            steps = direct(route, "ppt-dependency-map__step")
+            if not 1 <= len(steps) <= 2 or any(not step.get_text(strip=True) for step in steps):
+                r.err("R34", "每条依赖分支需要 1 至 2 个有内容的步骤")
+
+    for evidence in scope.select(".ppt-evidence-map"):
+        if not content_nodes(evidence, "ppt-evidence-map__claim", 1):
+            r.err("R34", "证据与边界图需要一个明确判断")
+        for kind in ("support", "limit"):
+            groups = direct(evidence, "ppt-evidence-map__" + kind)
+            items = direct(groups[0], "ppt-evidence-map__item") if len(groups) == 1 else []
+            if not 1 <= len(items) <= 3:
+                r.err("R34", "证据与边界图的支撑与限制各需要 1 至 3 项")
+            for item in items:
+                if not all(content_nodes(item, "ppt-evidence-map__" + part, 1)
+                           for part in ("fact", "source")):
+                    r.err("R34", "每项证据或限制都需要一个事实和一个来源")
+
+    for matrix in scope.select(".ppt-transition-grid"):
+        heads = direct(matrix, "ppt-transition-grid__head")
+        bodies = direct(matrix, "ppt-transition-grid__row")
+        totals = direct(matrix, "ppt-transition-grid__totals")
+        states = direct(heads[0], "ppt-transition-grid__cell") if len(heads) == 1 else []
+        names = [cell.get_text(strip=True) for cell in states]
+        if not 3 <= len(names) <= 5 or names[-1] != "合计" or "" in names or len(set(names)) != len(names):
+            r.err("R34", "迁移矩阵表头需要 2 至 4 个不同状态，末列为合计")
+            continue
+        rows = []
+        for row in [*bodies, *totals]:
+            cells = [cell.get_text(strip=True) for cell in direct(row, "ppt-transition-grid__cell")]
+            if len(cells) != len(names) or any(not re.fullmatch(r"[0-9]{1,12}", cell) for cell in cells):
+                r.err("R34", "迁移矩阵各行需要与表头对齐的非负整数")
+                break
+            rows.append([int(cell) for cell in cells])
+        labels = [row.select_one(".ppt-transition-grid__state") for row in [*bodies, *totals]]
+        if len(totals) != 1 or [label.get_text(strip=True) if label else "" for label in labels] != names:
+            r.err("R34", "迁移矩阵的行状态及末行合计必须与列顺序一致")
+        elif len(rows) == len(names):
+            column_sums = [sum(values) for values in zip(*rows[:-1])]
+            if any(sum(row[:-1]) != row[-1] for row in rows) or column_sums != rows[-1] or rows[-1][-1] == 0:
+                r.err("R34", "迁移矩阵行列合计必须一致且总量大于零")
 
     # ------------------------------------------------ R19 骨架
     if body:

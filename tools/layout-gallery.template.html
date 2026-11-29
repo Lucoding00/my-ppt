@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幻灯片版式选型册</title>
+<style>
+:root{font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif;color:#242323;background:#f6f5f2;--red:#b51f24;--line:#dbd9d3}
+*{box-sizing:border-box}
+body{margin:0}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #c43939;outline-offset:4px}
+main{max-width:1540px;margin:auto;padding:44px clamp(18px,4vw,65px) 64px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #242323}
+h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.055em;line-height:1.12;margin:0 0 12px}
+header p{font-size:15px;color:#68645e;margin:0;line-height:1.6}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:7px;padding:3px;background:white;white-space:nowrap}
+.switch button,.filters button{border:0;background:transparent;border-radius:4px;color:#635f59;padding:8px 14px}
+.switch button[aria-pressed=true]{background:#2c2928;color:white}
+nav{display:flex;align-items:center;justify-content:space-between;margin:18px 0;gap:14px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:4px}.filters button{font-size:14px;padding:7px 12px}
+.filters button[aria-pressed=true]{color:var(--red);background:#f3e1dc;font-weight:700}
+#count{color:#68645e;font-size:13px}
+.selection{display:flex;gap:9px;align-items:center;margin:0 0 18px}
+.selection input{flex:1;min-width:0;padding:6px 9px;font:14px Consolas,monospace;border:1px solid var(--line);border-radius:4px}
+.selection button{padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:white;color:inherit}
+.selection button:disabled{opacity:.5;cursor:default}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 20px}
+.card{display:block;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:inherit;background:white;overflow:hidden}
+.card:hover{border-color:#a49b8e;box-shadow:0 4px 16px #24232310}
+.card a{display:block;color:inherit;text-decoration:none}
+.pick{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:7px 17px;font-size:14px}
+.pick input{accent-color:var(--red)}
+.mat{background:#e9e7e1;padding:clamp(10px,1.15vw,18px);border-bottom:1px solid var(--line)}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:white;overflow:hidden;box-shadow:0 1px 5px #2b211a1a}
+.frame iframe{position:absolute;top:0;left:0;width:1280px;height:720px;border:0;pointer-events:none;transform-origin:0 0;background:white}
+.info{padding:16px 18px 18px}.info strong{font-size:20px}.info small{float:right;color:#837a70;font:13px/24px Consolas,monospace}
+.info p{margin:6px 0 0;color:#716b63;font-size:14px;line-height:1.6}
+dialog{width:min(1370px,96vw);max-height:96dvh;border:1px solid var(--line);border-radius:9px;padding:0;background:#f6f5f2;color:inherit}
+dialog::backdrop{background:#191716b8}dialog .bar,dialog footer{display:flex;align-items:center;gap:10px;padding:13px 18px}
+dialog .bar{justify-content:space-between}.bar strong{font-size:20px}.bar button,footer button,footer a{border:1px solid var(--line);border-radius:5px;background:white;padding:7px 12px;color:inherit;text-decoration:none}
+#stage{width:min(100%,calc((96dvh - 148px)*16/9));margin:auto}
+footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;color:#645e57}footer div{display:flex;gap:6px}
+@media(max-width:600px){main{padding-top:24px}.gallery{gap:16px}.bar strong{font-size:16px}dialog footer{gap:4px}#stage{width:100%}}
+</style>
+</head>
+<body><main>
+<header><div><h1>幻灯片版式选型册</h1><p id="summary"></p></div>
+<div class="switch" aria-label="预览模式"><button data-mode="content" aria-pressed="true">实稿预览</button><button data-mode="wire" aria-pressed="false">版式结构</button></div></header>
+<nav aria-label="筛选版式"><div class="filters" id="filters"></div><span id="count" aria-live="polite"></span></nav>
+<div class="selection"><input id="picked" readonly aria-label="已选版式代号" placeholder="勾选想保留的版式"><button id="copy" type="button" disabled>复制版式代号</button></div>
+<div id="gallery" class="gallery"></div>
+</main>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="bar"><strong id="viewTitle"></strong><button id="closeBtn">关闭 ×</button></div>
+<div id="stage"></div><footer><span id="viewUse"></span><div><button id="prev" aria-label="上一个版式">←</button><button id="next" aria-label="下一个版式">→</button><button id="toggle">看结构</button><a id="original" target="_blank" rel="noopener">原尺寸 ↗</a></div></footer></dialog>
+<script>
+const layouts=/*LAYOUTS*/[];
+const gallery=document.querySelector("#gallery"),viewer=document.querySelector("#viewer"),stage=document.querySelector("#stage");
+const picked=document.querySelector("#picked"),copy=document.querySelector("#copy");
+const storageKey="my-ppt:layout-gallery:selection";
+let selected=new Set();
+try{selected=new Set(JSON.parse(localStorage.getItem(storageKey)||"[]"))}catch{}
+document.querySelector("#summary").textContent=layouts.length+" 种版式 · 1280 × 720";
+let mode="content",filter="全部",active=null,visible=layouts;
+const resize=new ResizeObserver(entries=>entries.forEach(({target,contentRect})=>{
+  target.firstElementChild.style.transform="scale("+contentRect.width/1280+")";
+}));
+function frame(item,display){
+  const wrap=document.createElement("div"),iframe=document.createElement("iframe");
+  wrap.className="frame";iframe.src=item.key+".html"+(display==="wire"?"#structure":"");
+  iframe.title=item.name;iframe.tabIndex=-1;iframe.setAttribute("aria-hidden","true");
+  wrap.append(iframe);resize.observe(wrap);return wrap;
+}
+function clearFrames(el){el.querySelectorAll(".frame").forEach(f=>resize.unobserve(f));el.replaceChildren()}
+function updateSelection(){
+  const codes=layouts.filter(item=>selected.has(item.key)).map(item=>item.key);
+  picked.value=codes.join("、");copy.disabled=!codes.length;copy.textContent="复制版式代号";
+  try{localStorage.setItem(storageKey,JSON.stringify(codes))}catch{}
+}
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(picked.value);copy.textContent="已复制"}
+  catch{picked.select();copy.textContent="请按 Ctrl+C 复制"}
+};
+function render(){
+  visible=layouts.filter(i=>filter==="全部"||(filter==="仅看已选"?selected.has(i.key):filter==="本批新增"?i.recent:i.group===filter));
+  document.querySelector("#count").textContent=visible.length+" 种版式";
+  clearFrames(gallery);
+  for(const item of visible){
+    const card=document.createElement("article");card.className="card";
+    const a=document.createElement("a");a.href="#"+item.key;
+    a.setAttribute("aria-label","放大查看"+item.name);
+    const mat=document.createElement("div");mat.className="mat";mat.append(frame(item,mode));
+    const info=document.createElement("div");info.className="info";
+    const title=document.createElement("strong"),key=document.createElement("small"),use=document.createElement("p");
+    title.textContent=item.name;key.textContent=item.key;use.textContent=item.use;info.append(title,key,use);
+    const pick=document.createElement("label");pick.className="pick";
+    const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=selected.has(item.key);
+    checkbox.setAttribute("aria-label","选中"+item.name);
+    checkbox.onchange=()=>{
+      if(checkbox.checked)selected.add(item.key);else selected.delete(item.key);
+      updateSelection();if(filter==="仅看已选")render();
+    };
+    pick.append(checkbox,"选中");a.append(mat,info);card.append(a,pick);gallery.append(card);
+  }
+}
+for(const f of ["全部","本批新增","仅看已选",...new Set(layouts.map(item=>item.group))]){
+  const btn=document.createElement("button");btn.textContent=f;btn.setAttribute("aria-pressed",f===filter);
+  btn.onclick=()=>{filter=f;document.querySelectorAll(".filters button").forEach(b=>b.setAttribute("aria-pressed",b===btn));render()};
+  document.querySelector("#filters").append(btn);
+}
+function setMode(value){mode=value;document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));render();if(active)show()}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function show(){
+  const item=layouts.find(i=>i.key===location.hash.slice(1));
+  if(!item){if(viewer.open)viewer.close();active=null;return}
+  active=item;clearFrames(stage);stage.append(frame(item,mode));
+  document.querySelector("#viewTitle").textContent=item.name+" · "+item.key;
+  document.querySelector("#viewUse").textContent=item.use;
+  document.querySelector("#original").href=item.key+".html"+(mode==="wire"?"#structure":"");
+  document.querySelector("#toggle").textContent=mode==="wire"?"看实稿":"看结构";
+  if(!viewer.open)viewer.showModal();
+}
+function move(step){const sequence=visible.includes(active)?visible:layouts;
+  location.replace("#"+sequence[(sequence.indexOf(active)+step+sequence.length)%sequence.length].key)}
+function closeViewer(){history.replaceState(null,"",location.href.split("#")[0]);active=null;viewer.close();clearFrames(stage)}
+document.querySelector("#prev").onclick=()=>move(-1);document.querySelector("#next").onclick=()=>move(1);
+document.querySelector("#toggle").onclick=()=>setMode(mode==="wire"?"content":"wire");
+document.querySelector("#closeBtn").onclick=closeViewer;viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer()});
+viewer.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+window.addEventListener("hashchange",show);updateSelection();render();show();
+</script></body></html>
