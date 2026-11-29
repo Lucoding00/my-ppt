@@ -267,6 +267,14 @@
 </div>
 ```
 
+## FW 飞轮图
+
+五个环节沿环推进，每一转让下一环更容易，适合增长机制与客户经营。
+
+```html
+<div class="ppt-flywheel"><div class="ppt-flywheel__ring"></div><div class="ppt-flywheel__center"><b>增长飞轮</b><span>每转一圈，优势叠加</span></div><div class="ppt-flywheel__node ppt-flywheel__node--1"><b>客户更多</b><span>触达面扩大</span></div><div class="ppt-flywheel__node ppt-flywheel__node--2"><b>数据更全</b><span>画像更完整</span></div><div class="ppt-flywheel__node ppt-flywheel__node--3"><b>服务更准</b><span>推荐命中提升</span></div><div class="ppt-flywheel__node ppt-flywheel__node--4"><b>体验更好</b><span>满意度上升</span></div><div class="ppt-flywheel__node ppt-flywheel__node--5"><b>口碑更强</b><span>转介绍增加</span></div></div>
+```
+
 ## AD 诊断推理链
 
 展示问题如何进入分析引擎，借助知识库形成处置动作。
@@ -289,4 +297,124 @@
 
 ```html
 <div class="ppt-fishbone"><div><b>材料</b><small>缺件反复补交</small></div><div><b>人员</b><small>高峰人手不足</small></div><div><b>流程</b><small>复核节点排队</small></div><div><b>规则</b><small>例外口径待定</small></div><div><b>系统</b><small>状态同步滞后</small></div><div><b>协作</b><small>跨组交接超时</small></div><strong>审批周期拉长</strong></div>
+```
+
+## BE 泳道图
+
+横向是环节，纵向是团队。根节点用 `--swim-stages` 写环节数（2–6）；每条泳道放一个 b 团队名和若干任务，任务用 `--at` 指定所在列（从 1 起），没有任务的格子留空即可。
+
+```html
+<div class="ppt-swimlane" style="--swim-stages: 4"><div class="ppt-swimlane__head"><b>环节</b><span>提出</span><span>复核</span><span>审批</span><span>放款</span></div><div class="ppt-swimlane__lane"><b>业务团队</b><span class="ppt-swimlane__task" style="--at:1">提交申请<small>线上表单 + 材料清单</small></span><span class="ppt-swimlane__task" style="--at:2">补充材料</span><span class="ppt-swimlane__task" style="--at:4">确认放款</span></div><div class="ppt-swimlane__lane"><b>审批部门</b><span class="ppt-swimlane__task" style="--at:2">合规复核</span><span class="ppt-swimlane__task" style="--at:3">额度审批</span></div><div class="ppt-swimlane__lane"><b>科技团队</b><span class="ppt-swimlane__task" style="--at:3">系统校验</span><span class="ppt-swimlane__task" style="--at:4">放款记账</span></div></div>
+```
+
+## BQ 战略屋
+
+屋顶写愿景，中间 `__pillars` 容器里放 2–4 根支柱，各写 1–4 条举措；底座写 1–3 项支撑体系。支柱等宽等高，举措直接用 span 列出。
+
+```html
+<div class="ppt-house"><div class="ppt-house__roof"><b>成为区域领先的综合金融服务商</b><small>愿景 · 2026</small></div><div class="ppt-house__pillars"><div class="ppt-house__pillar"><b>客户经营</b><span>分层经营与名单制</span><span>对公 + 零售联动</span></div><div class="ppt-house__pillar"><b>产品创新</b><span>场景化产品组合</span><span>线上化审批</span></div><div class="ppt-house__pillar"><b>渠道协同</b><span>网点 + 线上双入口</span><span>跨渠道一致体验</span></div></div><div class="ppt-house__base"><b>支撑体系</b><span>科技与数据</span><span>组织与机制</span></div></div>
+```
+
+## BR 冰山图
+
+水面上写显性内容（2–4 项），水面下写隐性成因（2–6 项）。三个区必须按 `__above` → `__water` → `__below` 的顺序排列，每个区里的条目用 span。
+
+```html
+<div class="ppt-iceberg"><div class="ppt-iceberg__above"><b>水面之上 · 看得见</b><div class="ppt-iceberg__items"><span>流程制度</span><span>数据报表</span></div></div><div class="ppt-iceberg__water"><span>水面</span></div><div class="ppt-iceberg__below"><b>水面之下 · 看不见</b><div class="ppt-iceberg__items"><span>协作习惯</span><span>激励导向</span><span>心智模式</span><span>隐性规则</span></div></div></div>
+```
+
+## BT 商业模式画布
+
+固定九格，格子位置由修饰类决定，九个修饰类缺一不可。每格写一个 b 标题和 1–4 条 span，不要增删格子。
+
+```html
+<div class="ppt-canvas"><div class="ppt-canvas__cell ppt-canvas__cell--partners"><b>重要伙伴</b><span>科技厂商</span><span>区域分行</span></div><div class="ppt-canvas__cell ppt-canvas__cell--activities"><b>关键业务</b><span>客户拓展</span><span>产品运营</span></div><div class="ppt-canvas__cell ppt-canvas__cell--resources"><b>核心资源</b><span>数据资产</span><span>网点网络</span></div><div class="ppt-canvas__cell ppt-canvas__cell--value"><b>价值主张</b><span>一站式融资</span><span>快速响应</span></div><div class="ppt-canvas__cell ppt-canvas__cell--relations"><b>客户关系</b><span>专属经理</span><span>线上自助</span></div><div class="ppt-canvas__cell ppt-canvas__cell--channels"><b>渠道通路</b><span>营业网点</span><span>手机银行</span></div><div class="ppt-canvas__cell ppt-canvas__cell--segments"><b>客户细分</b><span>大中型企业</span><span>小微与零售</span></div><div class="ppt-canvas__cell ppt-canvas__cell--cost"><b>成本结构</b><span>人力与科技投入</span></div><div class="ppt-canvas__cell ppt-canvas__cell--revenue"><b>收入来源</b><span>利息 + 中间业务</span></div></div>
+```
+
+## PY 层级金字塔
+
+从愿景到执行逐层加宽，3–4 层，`--1` 至 `--n` 由窄到宽；每层 b 层级名 + span 说明。
+
+```html
+<div class="ppt-pyramid"><div class="ppt-pyramid__level ppt-pyramid__level--1"><b>愿景与目标</b><span>三年再造一个线上分行</span></div><div class="ppt-pyramid__level ppt-pyramid__level--2"><b>战略支柱</b><span>客户、渠道、数据、组织</span></div><div class="ppt-pyramid__level ppt-pyramid__level--3"><b>能力体系</b><span>平台、名单、风控、队伍</span></div><div class="ppt-pyramid__level ppt-pyramid__level--4"><b>执行基础</b><span>系统、数据、流程、考核</span></div><div class="ppt-pyramid__note">越往下越接近执行，越往上越聚焦方向</div></div>
+```
+
+## BU 组成条
+
+目标拆成几块已有来源，缺口单独用虚线块标出；`--w` 写各块占比，缺口块加 `--gap`。
+
+```html
+<div class="ppt-buildbar"><div class="ppt-buildbar__head"><b>目标 1,200 万户</b><span>现有 860 万 + 缺口 340 万</span></div><div class="ppt-buildbar__row"><div class="ppt-buildbar__block" style="--w:43%"><b>存量经营</b><span>520 万</span></div><div class="ppt-buildbar__block" style="--w:18%"><b>今年新客</b><span>210 万</span></div><div class="ppt-buildbar__block" style="--w:11%"><b>场景转化</b><span>130 万</span></div><div class="ppt-buildbar__block ppt-buildbar__block--gap" style="--w:28%"><b>缺口</b><span>340 万</span></div></div><div class="ppt-buildbar__note">缺口主要来自县域客群，需在 Q3 前补渠道与名单</div></div>
+```
+
+## DC 决策树
+
+一个判断分出 2–4 条路径，每条一个 `__cond` 条件和一个 `__outcome` 结果；连线由 CSS 绘制。
+
+```html
+<div class="ppt-decision-tree"><div class="ppt-decision-tree__root">客户是否已持有我行账户？</div><div class="ppt-decision-tree__branches"><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">已持有</div><div class="ppt-decision-tree__outcome"><b>推荐升级</b><span>理财 + 信贷，名单优先</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">未持有</div><div class="ppt-decision-tree__outcome"><b>先开户</b><span>手机银行一键开户，柜面兜底</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">不确定</div><div class="ppt-decision-tree__outcome"><b>先识别</b><span>外部数据 + 行内画像补标签</span></div></div></div></div>
+```
+
+## ST 构成条
+
+一条 100% 横条讲清占比，`--w` 合计 100%；图例条目数与色段一致，口径写在 `__note`。
+
+```html
+<div class="ppt-stackbar"><div class="ppt-stackbar__head"><b>对公收入构成</b><span>2026 年上半年</span></div><div class="ppt-stackbar__bar"><div class="ppt-stackbar__seg ppt-stackbar__seg--1" style="--w:44%">44%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--2" style="--w:26%">26%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--3" style="--w:18%">18%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--4" style="--w:12%">12%</div></div><div class="ppt-stackbar__legend"><span>利息净收入 44%</span><span>中间业务 26%</span><span>投资收益 18%</span><span>其他 12%</span></div><div class="ppt-stackbar__note">口径：集团口径，未剔除内部交易</div></div>
+```
+
+## SL 量表
+
+把定性判断放到 3–5 级轨道上，正好 1 个 `__zone--on`；`__marker` 用 `--x` 标当前位置。
+
+```html
+<div class="ppt-scale"><div class="ppt-scale__head"><b>数字化成熟度</b><span>2026 年评估</span></div><div class="ppt-scale__zones"><div class="ppt-scale__zone"><b>L1 起步</b><small>单点试点</small></div><div class="ppt-scale__zone"><b>L2 规范</b><small>流程统一</small></div><div class="ppt-scale__zone ppt-scale__zone--on"><b>L3 优化</b><small>数据驱动</small></div><div class="ppt-scale__zone"><b>L4 引领</b><small>生态输出</small></div></div><div class="ppt-scale__marker" style="--x:68%"><b>当前 L3</b></div><div class="ppt-scale__note">评估口径：渠道、数据、组织、风控四项加权</div></div>
+```
+
+## WT 瀑布分解
+
+从期初到期末逐项拆增减，3–7 列；首尾 `--edge`，中间按方向用 `--up` / `--down`，`--top` / `--h` 用同一基线换算。
+
+```html
+<div class="ppt-waterfall"><div class="ppt-waterfall__plot"><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:23%;--h:77%"><b>100</b><span>期初</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:8%;--h:15%"><b>+20</b><span>新客</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:0;--h:8%"><b>+10</b><span>提额</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--down" style="--top:0;--h:12%"><b>-15</b><span>流失</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:12%;--h:88%"><b>115</b><span>期末</span></div></div></div><div class="ppt-waterfall__note">单位：万户；2026 年上半年对公客户净增</div></div>
+```
+
+## QA 问答卡
+
+1–4 组问答，每组 `__q` 写问题、`__a` 写一句回答；Q / A 标记放在 b 里。
+
+```html
+<div class="ppt-qa"><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>客户数据会不会被用于营销？</span></div><div class="ppt-qa__a"><b>A</b><span>不会。数据按最小必要授权，营销需单独同意。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>老年客户怎么办？</span></div><div class="ppt-qa__a"><b>A</b><span>保留柜面与电话渠道，提供大字版和人工协助。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>系统切换会不会中断？</span></div><div class="ppt-qa__a"><b>A</b><span>灰度切换，保留回滚，窗口安排在夜间。</span></div></div></div>
+```
+
+## FN 漏斗
+
+2–5 层逐层收窄，每层 b 环节名 + span 数值 + em 占比；层间可加 `__step` 写转化率。
+
+```html
+<div class="ppt-funnel"><div class="ppt-funnel__layer ppt-funnel__layer--1" style="--w:100%"><b>触达客户</b><span>120,000 人</span><em>100%</em></div><div class="ppt-funnel__step">62% 进入访问</div><div class="ppt-funnel__layer ppt-funnel__layer--2" style="--w:82%"><b>访问产品</b><span>74,400 人</span><em>62%</em></div><div class="ppt-funnel__step">30% 留下资料</div><div class="ppt-funnel__layer ppt-funnel__layer--3" style="--w:64%"><b>留下资料</b><span>22,300 人</span><em>18.6%</em></div><div class="ppt-funnel__step">21.5% 完成成交</div><div class="ppt-funnel__layer ppt-funnel__layer--4" style="--w:46%"><b>完成成交</b><span>4,800 人</span><em>4.0%</em></div><div class="ppt-funnel__note">条形右侧为占总量比例，层间标注为逐层转化</div></div>
+```
+
+## GC 黄金圈
+
+Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合先讲为什么、再讲怎么做。
+
+```html
+<div class="ppt-golden-circle"><div class="ppt-golden-circle__canvas"><div class="ppt-golden-circle__ring ppt-golden-circle__ring--what"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--how"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--why"></div><div class="ppt-golden-circle__label ppt-golden-circle__label--what"><b>WHAT</b><span>产品、功能与参数</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--how"><b>HOW</b><span>方法、路径与差异</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--why"><b>WHY</b><span>为什么值得相信</span></div></div><div class="ppt-golden-circle__note">先讲 Why，再讲 How，最后落到 What</div></div>
+```
+
+## GT 甘特排期
+
+按月份排任务，`__bar` 用 `--l` / `--w` 标起止，`__now` 用同一个 `--l` 标当前时点；支撑任务加 `--soft`。
+
+```html
+<div class="ppt-gantt"><div class="ppt-gantt__head"><b>手机银行贷款项目排期</b><span>2026 年 10 月 — 2027 年 3 月</span></div><div class="ppt-gantt__scale"><span class="ppt-gantt__spacer">工作流</span><span>10月</span><span>11月</span><span>12月</span><span>1月</span><span>2月</span><span>3月</span></div><div class="ppt-gantt__rows"><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>方案设计</b><span>产品部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:4%;--w:28%">10/08–11/05</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>名单与模型</b><span>科技部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar ppt-gantt__bar--soft" style="--l:22%;--w:30%">11/01–12/31</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>客户触达</b><span>零售部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:44%;--w:30%">12/15–02/20</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div></div><div class="ppt-gantt__legend"><span><i></i>关键路径</span><span><i class="ppt-gantt__legend-dash"></i>当前时点</span></div></div>
+```
+
+## VC 价值链
+
+4–6 个环节连成箭头链，最后一个加 `--end`，关键环节可加 `--key`；上方 `__support` 写 2–4 条支撑活动。
+
+```html
+<div class="ppt-valuechain"><div class="ppt-valuechain__head"><b>零售信贷价值链</b><span>主活动逐环增值，支撑活动贯穿全程</span></div><div class="ppt-valuechain__support"><span>科技与数据</span><span>风险与合规</span><span>组织与人才</span></div><div class="ppt-valuechain__chain"><div class="ppt-valuechain__link"><small>01</small><b>获客</b><span>名单与渠道</span></div><div class="ppt-valuechain__link ppt-valuechain__link--key"><small>02</small><b>授信</b><span>评分与定额</span></div><div class="ppt-valuechain__link"><small>03</small><b>用信</b><span>支用与放款</span></div><div class="ppt-valuechain__link"><small>04</small><b>留存</b><span>权益与频控</span></div><div class="ppt-valuechain__link ppt-valuechain__link--end"><small>05</small><b>增值</b><span>交叉销售</span></div></div></div>
 ```

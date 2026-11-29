@@ -740,6 +740,694 @@
 .ppt-cycle__arrow--bl { bottom: 13%; left: 9%;  transform: rotate(315deg); }
 .ppt-cycle__arrow--tl { top: 13%;    left: 9%;  transform: rotate(45deg);  }
 
+/* -------------------------------------------------------------------------
+   FW. ppt-flywheel  飞轮图（固定 5 节点 + 中心）
+   触发：增长飞轮、客户经营闭环、平台生态 —— 每一转都让下一转更容易
+   规则：1 个 __ring + 1 个 __center + 5 个 __node（--1 至 --5，各一个）；
+         每个节点 b 标题 + span 说明；中心 b 主题 + span 一句解释
+   尺寸：--flywheel-w（默认 480pt）；节点宽为画布的 22%
+   ------------------------------------------------------------------------- */
+.ppt-flywheel {
+  --flywheel-w: 480pt;
+  position: relative;
+  flex: 0 0 auto;
+  width: min(100%, var(--flywheel-w));
+  aspect-ratio: 1.4 / 1;
+  margin: 0 auto;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.ppt-flywheel__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56%;
+  aspect-ratio: 1 / 1;
+  border: 1.5pt dashed #C2C2C2;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.ppt-flywheel__ring::after {
+  content: "↻";
+  position: absolute;
+  top: 50%;
+  left: -16pt;
+  color: #C00000;
+  font: 700 18pt/1 Arial, sans-serif;
+  transform: translateY(-50%);
+}
+.ppt-flywheel__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 26%;
+  aspect-ratio: 1 / 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2pt;
+  padding: 0 6pt;
+  border-radius: 50%;
+  background: #C00000;
+  color: #FFFFFF;
+  font-size: 11pt;
+  font-weight: 700;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.ppt-flywheel__center b { font-size: 11pt; }
+.ppt-flywheel__center span { color: #FFD9D8; font-size: 9pt; font-weight: 400; }
+.ppt-flywheel__node {
+  position: absolute;
+  display: flex;
+  width: 22%;
+  flex-direction: column;
+  gap: 2pt;
+  padding: 6pt 7pt;
+  border: 1px solid #C2C2C2;
+  border-top: 2pt solid #C00000;
+  background: #FFFFFF;
+  transform: translate(-50%, -50%);
+}
+.ppt-flywheel__node b { font-size: 10pt; }
+.ppt-flywheel__node span { color: #666666; font-size: 9pt; }
+.ppt-flywheel__node--1 { top: 10%; left: 50%; }
+.ppt-flywheel__node--2 { top: 30%; left: 86%; }
+.ppt-flywheel__node--3 { top: 72%; left: 70%; }
+.ppt-flywheel__node--4 { top: 72%; left: 30%; }
+.ppt-flywheel__node--5 { top: 30%; left: 14%; }
+
+/* -------------------------------------------------------------------------
+   PY. ppt-pyramid  层级金字塔（3–4 层，宽度逐层加宽）
+   触发：愿景 → 战略 → 能力 → 执行 —— 上下位包含与支撑
+   规则：3–4 个 __level，每层 b 层级名 + span 说明；
+         __level--1 至 --n 由窄到宽各一个；__note 可选
+   ------------------------------------------------------------------------- */
+.ppt-pyramid {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6pt;
+  color: #1D1D1A;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+.ppt-pyramid__level {
+  display: flex;
+  width: var(--w, 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5pt;
+  padding: 9pt 13.5pt;
+  border: 1px solid #C2C2C2;
+  background: #FBFBFB;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  text-align: center;
+}
+.ppt-pyramid__level b { font-size: 12pt; }
+.ppt-pyramid__level span { color: #666666; font-size: 9pt; }
+.ppt-pyramid__level--1 {
+  width: 40%;
+  border-color: #C00000;
+  background: #C00000;
+  color: #FFFFFF;
+}
+.ppt-pyramid__level--1 span { color: #FFF5F3; }
+.ppt-pyramid__level--2 { width: 58%; background: #FFF5F3; }
+.ppt-pyramid__level--3 { width: 76%; background: #F2F2F2; }
+.ppt-pyramid__level--4 { width: 94%; }
+.ppt-pyramid__note { color: #666666; font-size: 9pt; text-align: center; }
+
+/* -------------------------------------------------------------------------
+   BU. ppt-buildbar  组成条（目标 = 已有几块 + 缺口）
+   触发：离目标还差多少、差在哪 —— 已有来源与虚线缺口并排
+   规则：1 个 __head + 1 个 __row；__row 内 2–5 个 __block，--w 写占比；
+         缺口块加 --gap（≤1），每块 b 名称 + span 数值
+   ------------------------------------------------------------------------- */
+.ppt-buildbar {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10.5pt;
+  color: #1D1D1A;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+.ppt-buildbar__head { display: flex; align-items: baseline; gap: 9pt; }
+.ppt-buildbar__head b { font-size: 13.5pt; }
+.ppt-buildbar__head span { color: #666666; font-size: 9pt; }
+.ppt-buildbar__row { display: flex; align-items: stretch; gap: 4.5pt; height: 78pt; }
+.ppt-buildbar__block {
+  display: flex;
+  width: var(--w, 20%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3pt;
+  padding: 6pt 4.5pt;
+  border-top: 2pt solid #C00000;
+  background: #F2F2F2;
+  text-align: center;
+}
+.ppt-buildbar__block b { font-size: 11pt; }
+.ppt-buildbar__block span { color: #666666; font-size: 9pt; }
+.ppt-buildbar__block--gap {
+  border: 2px dashed #C00000;
+  background: #FFFFFF;
+  color: #C00000;
+}
+.ppt-buildbar__block--gap span { color: #C00000; }
+.ppt-buildbar__note { color: #666666; font-size: 9pt; }
+
+/* -------------------------------------------------------------------------
+   DC. ppt-decision-tree  决策树（一个判断 + 2–4 条条件分支）
+   触发：先判断、再动作 —— 客户分流、产品推荐、审批规则
+   规则：1 个 __root + 1 个 __branches；每个 __branch 含 __cond 与 __outcome；
+         __outcome 内 b 动作 + span 说明
+   ------------------------------------------------------------------------- */
+.ppt-decision-tree {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16.5pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.ppt-decision-tree__root {
+  position: relative;
+  align-self: center;
+  max-width: 78%;
+  padding: 9pt 15pt;
+  background: #1D1D1A;
+  color: #FFFFFF;
+  font-size: 11pt;
+  text-align: center;
+}
+.ppt-decision-tree__root::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1.5pt;
+  height: 16.5pt;
+  background: #C2C2C2;
+  transform: translateX(-50%);
+}
+.ppt-decision-tree__branches { position: relative; display: flex; gap: 9pt; align-items: stretch; }
+.ppt-decision-tree__branches::before {
+  content: "";
+  position: absolute;
+  top: -8.25pt;
+  right: 16.66%;
+  left: 16.66%;
+  height: 1.5pt;
+  background: #C2C2C2;
+}
+.ppt-decision-tree__branch {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6pt;
+}
+.ppt-decision-tree__branch::before {
+  content: "";
+  position: absolute;
+  top: -8.25pt;
+  left: 50%;
+  width: 1.5pt;
+  height: 8.25pt;
+  background: #C2C2C2;
+  transform: translateX(-50%);
+}
+.ppt-decision-tree__cond {
+  padding: 7pt 7.5pt;
+  border: 1px solid #C2C2C2;
+  background: #F2F2F2;
+  font-size: 10pt;
+  text-align: center;
+}
+.ppt-decision-tree__outcome {
+  flex: 1;
+  padding: 9pt;
+  border: 1px solid #C2C2C2;
+  border-top: 2pt solid #C00000;
+  background: #FFFFFF;
+}
+.ppt-decision-tree__outcome b { display: block; font-size: 10.5pt; }
+.ppt-decision-tree__outcome span { color: #666666; font-size: 9pt; }
+
+/* -------------------------------------------------------------------------
+   ST. ppt-stackbar  构成条（一条 100% 横条 + 图例）
+   触发：总收入 / 总资产拆成几块 —— 总共一百，各占多少
+   规则：1 个 __head + 1 个 __bar + 1 个 __legend；
+         __bar 内 3–5 个 __seg（--w 合计 100%，--1 至 --n 顺序配色）；
+         图例条目数与色段数一致
+   ------------------------------------------------------------------------- */
+.ppt-stackbar {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10.5pt;
+  color: #1D1D1A;
+  font-size: 10.5pt;
+  line-height: 1.3;
+}
+.ppt-stackbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: 9pt; }
+.ppt-stackbar__head b { font-size: 13.5pt; }
+.ppt-stackbar__head span { color: #666666; font-size: 9pt; }
+.ppt-stackbar__bar { display: flex; height: 42pt; overflow: hidden; background: #F2F2F2; }
+.ppt-stackbar__seg {
+  display: flex;
+  width: var(--w);
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 10pt;
+  font-weight: 700;
+}
+.ppt-stackbar__seg--1 { background: #C00000; }
+.ppt-stackbar__seg--2 { background: rgba(192, 0, 0, .72); }
+.ppt-stackbar__seg--3 { background: rgba(192, 0, 0, .42); color: #C00000; }
+.ppt-stackbar__seg--4 { background: #C2C2C2; color: #1D1D1A; }
+.ppt-stackbar__seg--5 { background: #F2F2F2; color: #666666; }
+.ppt-stackbar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4.5pt 13.5pt;
+  color: #666666;
+  font-size: 9pt;
+}
+.ppt-stackbar__legend span::before {
+  content: "";
+  display: inline-block;
+  width: 7pt;
+  height: 7pt;
+  margin-right: 4.5pt;
+  vertical-align: -1pt;
+  background: #C00000;
+}
+.ppt-stackbar__legend span:nth-child(2)::before { background: rgba(192, 0, 0, .72); }
+.ppt-stackbar__legend span:nth-child(3)::before { background: rgba(192, 0, 0, .42); }
+.ppt-stackbar__legend span:nth-child(4)::before { background: #C2C2C2; }
+.ppt-stackbar__legend span:nth-child(5)::before { background: #F2F2F2; border: 1px solid #C2C2C2; }
+.ppt-stackbar__note { color: #666666; font-size: 9pt; }
+
+/* -------------------------------------------------------------------------
+   SL. ppt-scale  量表（一条分级轨道 + 当前位置标记）
+   触发：成熟度、风险等级、优先级自评 —— 有参照的分级判断
+   规则：1 个 __head + 1 个 __zones + 1 个 __marker；
+         __zones 内 3–5 个 __zone，正好 1 个 --on；
+         __marker 用 --x 标位置，b 写当前等级由 CSS 定位
+   ------------------------------------------------------------------------- */
+.ppt-scale {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+.ppt-scale__head { display: flex; align-items: baseline; justify-content: space-between; gap: 9pt; }
+.ppt-scale__head b { font-size: 13.5pt; }
+.ppt-scale__head span { color: #666666; font-size: 9pt; }
+.ppt-scale__zones { display: flex; gap: 3pt; }
+.ppt-scale__zone {
+  flex: 1;
+  padding: 10.5pt 4.5pt;
+  border-top: 2pt solid #C2C2C2;
+  background: #F2F2F2;
+  text-align: center;
+}
+.ppt-scale__zone b { display: block; font-size: 10.5pt; }
+.ppt-scale__zone small { color: #666666; font-size: 9pt; }
+.ppt-scale__zone--on {
+  border-top-color: #C00000;
+  background: #FFF5F3;
+  color: #C00000;
+}
+.ppt-scale__zone--on small { color: #C00000; }
+.ppt-scale__marker { position: relative; height: 33pt; }
+.ppt-scale__marker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--x, 50%);
+  width: 1.5pt;
+  height: 12pt;
+  background: #C00000;
+  transform: translateX(-50%);
+}
+.ppt-scale__marker b {
+  position: absolute;
+  top: 13.5pt;
+  left: var(--x, 50%);
+  padding: 2.25pt 7.5pt;
+  background: #C00000;
+  color: #FFFFFF;
+  font-size: 9pt;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ppt-scale__note { color: #666666; font-size: 9pt; }
+
+/* -------------------------------------------------------------------------
+   WT. ppt-waterfall  瀑布分解（期初 → 逐项增减 → 期末）
+   触发：客户净增、收入变化、成本节降 —— 变化到底从哪来
+   规则：__plot 内 3–7 个 __col，每列 1 根 __bar（--top / --h 定位）；
+         首尾 --edge，中间按增减用 --up / --down；每根 b 数值 + span 项名
+   ------------------------------------------------------------------------- */
+.ppt-waterfall {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7.5pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+.ppt-waterfall__plot {
+  display: flex;
+  height: 177pt;
+  gap: 6pt;
+  padding: 13.5pt 0 22.5pt;
+  border-bottom: 1px solid #C2C2C2;
+}
+.ppt-waterfall__col { position: relative; flex: 1; min-width: 0; }
+.ppt-waterfall__bar {
+  position: absolute;
+  right: 8%;
+  left: 8%;
+  top: var(--top);
+  display: flex;
+  height: var(--h);
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.5pt;
+  border-top: 1.5pt solid #666666;
+  background: #C2C2C2;
+}
+.ppt-waterfall__bar b {
+  position: absolute;
+  top: -13.5pt;
+  left: 50%;
+  font-size: 10pt;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ppt-waterfall__bar span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  color: #666666;
+  font-size: 9pt;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ppt-waterfall__bar--up { border-top-color: #C00000; background: rgba(192, 0, 0, .28); }
+.ppt-waterfall__bar--down { border-top-color: #666666; background: rgba(102, 102, 102, .18); }
+.ppt-waterfall__bar--edge { border-top-color: #1D1D1A; background: #1D1D1A; color: #FFFFFF; }
+.ppt-waterfall__bar--edge b { color: #1D1D1A; }
+.ppt-waterfall__note { color: #666666; font-size: 9pt; }
+
+/* -------------------------------------------------------------------------
+   QA. ppt-qa  问答卡（问题 → 一句回答，1–4 组）
+   触发：答疑页、异议处理、方案沟通
+   规则：1–4 个 __item；每个 __item 含 __q（b=Q + span 问题）与
+         __a（b=A + span 回答）
+   ------------------------------------------------------------------------- */
+.ppt-qa {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7.5pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.ppt-qa__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5pt;
+  padding: 9pt 10.5pt;
+  border-left: 2.25pt solid #C00000;
+  background: #FBFBFB;
+}
+.ppt-qa__q,
+.ppt-qa__a { display: flex; gap: 6pt; align-items: flex-start; }
+.ppt-qa__q b,
+.ppt-qa__a b { flex: 0 0 15pt; color: #C00000; font: 700 10.5pt/1.35 Arial, sans-serif; }
+.ppt-qa__q span { font-size: 10.5pt; font-weight: 700; }
+.ppt-qa__a span { color: #666666; font-size: 10pt; }
+
+/* -------------------------------------------------------------------------
+   FN. ppt-funnel  漏斗（2–5 层逐层收窄）
+   触发：触达 → 访问 → 留资 → 成交；AIDA 用同一套几何换标签
+   规则：2–5 个 __layer，--1 至 --n 各一个，--w 逐层收窄；
+         每层 b 环节名 + span 数值 + em 占比；层间可加 __step 写转化率
+   ------------------------------------------------------------------------- */
+.ppt-funnel {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+.ppt-funnel__layer {
+  display: flex;
+  width: var(--w, 100%);
+  height: 36pt;
+  flex: 0 0 36pt;
+  align-items: center;
+  gap: 6pt;
+  padding: 0 9pt;
+  box-sizing: border-box;
+  color: #FFFFFF;
+}
+.ppt-funnel__layer b { flex: 1; min-width: 0; font-size: 10.5pt; white-space: nowrap; }
+.ppt-funnel__layer span { font-size: 10pt; white-space: nowrap; }
+.ppt-funnel__layer em {
+  width: 31.5pt;
+  flex: 0 0 31.5pt;
+  font-size: 10pt;
+  font-style: normal;
+  font-weight: 700;
+  text-align: right;
+}
+.ppt-funnel__layer--1 { background: #C00000; }
+.ppt-funnel__layer--2 { background: rgba(192, 0, 0, .82); }
+.ppt-funnel__layer--3 { background: rgba(192, 0, 0, .55); }
+.ppt-funnel__layer--4 { background: rgba(192, 0, 0, .28); color: #C00000; }
+.ppt-funnel__layer--5 { background: rgba(192, 0, 0, .14); color: #C00000; }
+.ppt-funnel__step {
+  display: flex;
+  height: 18pt;
+  flex: 0 0 18pt;
+  align-items: center;
+  gap: 4.5pt;
+  color: #666666;
+  font-size: 9pt;
+}
+.ppt-funnel__step::before { content: "↓"; color: #C00000; font-weight: 700; }
+.ppt-funnel__note { margin-top: 6pt; color: #666666; font-size: 9pt; text-align: center; }
+
+/* -------------------------------------------------------------------------
+   GC. ppt-golden-circle  黄金圈（Why → How → What 三层同心）
+   触发：品牌理念、方案说服、路演 —— 先讲为什么，再讲怎么做
+   规则：1 个 __canvas，内含 3 个 __ring（--what / --how / --why）与
+         3 个对应 __label（b 层名 + span 一句解释）；__note 可选
+   ------------------------------------------------------------------------- */
+.ppt-golden-circle {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.ppt-golden-circle__canvas { position: relative; width: min(100%, 240pt); flex: 0 0 auto; aspect-ratio: 1 / 1; }
+.ppt-golden-circle__ring { position: absolute; box-sizing: border-box; border-radius: 50%; }
+.ppt-golden-circle__ring--what { inset: 0; border: 1px solid #C2C2C2; background: #F2F2F2; }
+.ppt-golden-circle__ring--how { inset: 15%; border: 4.5pt solid #FFFFFF; background: #FFF5F3; }
+.ppt-golden-circle__ring--why { inset: 30%; border: 4.5pt solid #FFFFFF; background: #C00000; }
+.ppt-golden-circle__label {
+  position: absolute;
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.ppt-golden-circle__label b { display: block; font: 700 10.5pt/1.2 Arial, sans-serif; letter-spacing: .12em; }
+.ppt-golden-circle__label span { display: block; margin-top: 1.5pt; font-size: 9pt; }
+.ppt-golden-circle__label--what { top: 4.5%; color: #666666; }
+.ppt-golden-circle__label--how { top: 19%; color: #C00000; }
+.ppt-golden-circle__label--why { top: 41%; color: #FFFFFF; }
+.ppt-golden-circle__note { color: #666666; font-size: 9pt; text-align: center; }
+
+/* -------------------------------------------------------------------------
+   GT. ppt-gantt  甘特排期（任务 × 月份，条形表示工期）
+   触发：项目上线、跨部门排期、并行计划与关键路径
+   规则：一个 __head + 一个 __scale + 一个 __rows；__scale 写 __spacer 与 3–12 个月份；
+         __rows 内 2–6 个 __row，每行 __label（b 任务 + span 负责方）与 __track；
+         __track 内 1 个 __bar 用 --l / --w 定位，可加 --soft；__now 用同一 --l 标当前时点
+   ------------------------------------------------------------------------- */
+.ppt-gantt {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7.5pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+.ppt-gantt__head b { display: block; font-size: 12pt; }
+.ppt-gantt__head span { color: #666666; font-size: 9pt; }
+.ppt-gantt__scale,
+.ppt-gantt__row { display: flex; align-items: center; gap: 7.5pt; }
+.ppt-gantt__scale { color: #666666; font-size: 9pt; }
+.ppt-gantt__spacer { flex: 0 0 112.5pt; }
+.ppt-gantt__scale span:not(.ppt-gantt__spacer) {
+  flex: 1;
+  padding: 2.25pt 0;
+  border-left: 1px solid #C2C2C2;
+  text-align: center;
+}
+.ppt-gantt__rows { display: flex; flex-direction: column; gap: 6pt; }
+.ppt-gantt__label { flex: 0 0 112.5pt; }
+.ppt-gantt__label b { display: block; font-size: 10pt; }
+.ppt-gantt__label span { color: #666666; font-size: 9pt; }
+.ppt-gantt__track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 22.5pt;
+  background-color: #FBFBFB;
+  background-image: repeating-linear-gradient(90deg, rgba(102, 102, 102, .18) 0 1px, transparent 1px 16.6667%);
+}
+.ppt-gantt__bar {
+  position: absolute;
+  top: 4.5pt;
+  bottom: 4.5pt;
+  left: var(--l);
+  width: var(--w);
+  display: flex;
+  align-items: center;
+  padding: 0 6pt;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #C00000;
+  color: #FFFFFF;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+.ppt-gantt__bar--soft { background: #FFF5F3; color: #C00000; }
+.ppt-gantt__now {
+  position: absolute;
+  top: -3pt;
+  bottom: -3pt;
+  left: var(--l);
+  width: 1.5pt;
+  background: #1D1D1A;
+}
+.ppt-gantt__legend { display: flex; gap: 12pt; color: #666666; font-size: 9pt; }
+.ppt-gantt__legend i { display: inline-block; width: 13.5pt; height: 6pt; margin-right: 3.75pt; background: #C00000; }
+.ppt-gantt__legend i.ppt-gantt__legend-dash {
+  width: 1.5pt;
+  height: 9pt;
+  background: #1D1D1A;
+  vertical-align: -1pt;
+}
+
+/* -------------------------------------------------------------------------
+   VC 价值链（主活动箭头链 + 支撑活动带）
+   4–6 个 __link 首尾相接，最后一个加 --end，关键环节可加 --key；
+   上方 __support 放 2–4 条贯穿全程的支撑活动
+   ------------------------------------------------------------------------- */
+.ppt-valuechain {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9pt;
+  color: #1D1D1A;
+  font-size: 10pt;
+  line-height: 1.35;
+}
+.ppt-valuechain__head b { display: block; font-size: 12pt; }
+.ppt-valuechain__head span { color: #666666; font-size: 9pt; }
+.ppt-valuechain__support {
+  display: flex;
+  padding: 7.5pt 9pt;
+  border: 1px solid rgba(102, 102, 102, .18);
+  background: #FBFBFB;
+}
+.ppt-valuechain__support span {
+  flex: 1;
+  text-align: center;
+  color: #666666;
+  font-size: 9pt;
+  font-weight: 700;
+}
+.ppt-valuechain__support span + span { border-left: 1px solid rgba(102, 102, 102, .18); }
+.ppt-valuechain__chain { display: flex; align-items: stretch; }
+.ppt-valuechain__link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.25pt;
+  margin-left: -7.5pt;
+  padding: 12pt 18pt 12pt 16.5pt;
+  background: #F2F2F2;
+  clip-path: polygon(0 0, calc(100% - 13.5pt) 0, 100% 50%, calc(100% - 13.5pt) 100%, 0 100%, 13.5pt 50%);
+}
+.ppt-valuechain__link:first-child {
+  margin-left: 0;
+  padding-left: 12pt;
+  clip-path: polygon(0 0, calc(100% - 13.5pt) 0, 100% 50%, calc(100% - 13.5pt) 100%, 0 100%);
+}
+.ppt-valuechain__link--key { background: #FFF5F3; }
+.ppt-valuechain__link--end { background: #C00000; color: #FFFFFF; }
+.ppt-valuechain__link small { color: #C00000; font: 700 9pt/1 Arial, sans-serif; }
+.ppt-valuechain__link--end small { color: #FFF5F3; }
+.ppt-valuechain__link b { font-size: 10.5pt; }
+.ppt-valuechain__link span { color: #666666; font-size: 9pt; }
+.ppt-valuechain__link--end span { color: #FFF5F3; }
+
 /* =========================================================================
    图元层 primitives（不占组件名额；组件之外的信息一律用这 7 个图元承载）
    页面只写骨架 + 变量，尺寸与颜色在本文件内锁定。
@@ -1375,3 +2063,248 @@
 .ppt-fishbone:has(> div:nth-child(4)) > div:nth-child(even)::after {display:none}
 .ppt-fishbone > strong {grid-row:1;align-self:end;position:relative;top:.65em;padding-left:.6em;color:#a71929}
 .ppt-fishbone > strong::before {content:"";position:absolute;left:-4px;bottom:.45em;border-left:8px solid #a71929;border-block:5px solid transparent}
+
+/* -------------------------------------------------------------------------
+   BE. ppt-swimlane  泳道图
+   横向按环节、纵向按责任团队；任务用 --at 指定所在列（从 1 起）。
+   根节点用 --swim-stages 声明列数（2–6），所有泳道共享同一套列宽；
+   未写 --swim-stages 时按 4 列渲染。
+   ------------------------------------------------------------------------- */
+.ppt-swimlane {
+  --swim-label: 5.6em;
+  --swim-line: #ded9d9;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  color: #242329;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ppt-swimlane__head,
+.ppt-swimlane__lane {
+  display: grid;
+  grid-template-columns: var(--swim-label) repeat(var(--swim-stages, 4), minmax(0, 1fr));
+  align-items: stretch;
+}
+.ppt-swimlane__head { color: #6b6266; font-size: 13px; letter-spacing: .04em; }
+.ppt-swimlane__head > * { padding: 5px 8px; text-align: center; }
+.ppt-swimlane__head > b { text-align: left; font-weight: 600; letter-spacing: 0; }
+.ppt-swimlane__lane {
+  flex: 1 1 0;
+  border-top: 1px solid var(--swim-line);
+  background: #faf9f9;
+}
+.ppt-swimlane__lane:nth-of-type(even) { background: #f3f0f0; }
+.ppt-swimlane__lane > b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  background: #fff;
+  border-right: 2px solid #a71922;
+  color: #7a1f28;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+.ppt-swimlane__task {
+  grid-column: calc(var(--at, 1) + 1);
+  grid-row: 1;
+  align-self: center;
+  margin: 7px 6px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #ddd7d7;
+  border-left: 3px solid #a71922;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.ppt-swimlane__task small { display: block; margin-top: 3px; color: #6b6266; font-size: 13px; }
+
+/* -------------------------------------------------------------------------
+   BQ. ppt-house  战略屋
+   屋顶写愿景，中间 2–4 根支柱（每根 1–4 条举措），底座写支撑体系；
+   三段用 flex 纵向排列，支柱等宽等高，页面只填文字。
+   ------------------------------------------------------------------------- */
+.ppt-house {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  color: #242329;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.ppt-house__roof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 30px 14px;
+  background: #a71922;
+  color: #fff;
+  text-align: center;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+}
+.ppt-house__roof b { font-size: 18px; }
+.ppt-house__roof small { color: #ffd9d8; font-size: 13px; }
+.ppt-house__pillars { display: flex; flex: 0 0 auto; gap: 8px; min-height: 160px; }
+.ppt-house__pillar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 12px 14px;
+  background: #faf9f9;
+  border-top: 3px solid #a71922;
+}
+.ppt-house__pillar > b { font-size: 15px; }
+.ppt-house__pillar > span { position: relative; padding-left: 12px; color: #4d484b; font-size: 13.5px; }
+.ppt-house__pillar > span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 4px;
+  height: 4px;
+  background: #a71922;
+}
+.ppt-house__base {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 20px;
+  background: #242329;
+  color: #fff;
+}
+.ppt-house__base b { flex: 0 0 auto; font-size: 15px; }
+.ppt-house__base span { flex: 1; padding-left: 14px; border-left: 1px solid #555055; font-size: 13.5px; }
+
+/* -------------------------------------------------------------------------
+   BR. ppt-iceberg  冰山图
+   水面上写显性内容（2–4 项），水面下写隐性成因（2–6 项）；
+   上层窄、下层宽，中间一条虚线表示水面。
+   ------------------------------------------------------------------------- */
+.ppt-iceberg {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  color: #242329;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.ppt-iceberg__above {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 58%;
+  padding: 14px 26px 18px;
+  background: #fbefee;
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+  text-align: center;
+}
+.ppt-iceberg__above > b { color: #a71922; font-size: 15px; }
+.ppt-iceberg__items { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ppt-iceberg__items > span { padding: 4px 10px; background: #fff; border: 1px solid #e6c9cb; font-size: 13px; }
+.ppt-iceberg__water {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 24px;
+}
+.ppt-iceberg__water::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed #8e8a8e;
+}
+.ppt-iceberg__water span {
+  position: relative;
+  padding: 0 10px;
+  background: #fff;
+  color: #6b6266;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.ppt-iceberg__below {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 82%;
+  padding: 16px 34px 20px;
+  background: #f3f0f0;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  text-align: center;
+}
+.ppt-iceberg__below > b { color: #4d484b; font-size: 15px; }
+.ppt-iceberg__below .ppt-iceberg__items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+.ppt-iceberg__below .ppt-iceberg__items > span { border-color: #ddd7d7; }
+
+/* -------------------------------------------------------------------------
+   BT. ppt-canvas  商业模式画布
+   固定九宫格：伙伴、业务、资源、价值、关系、渠道、客群、成本、收入各一格；
+   格子位置由 grid-template-areas 固定，页面只按格填标题和条目。
+   ------------------------------------------------------------------------- */
+.ppt-canvas {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "partners activities value relations segments"
+    "partners resources value channels segments"
+    "cost cost revenue revenue revenue";
+  gap: 4px;
+  min-width: 0;
+  color: #242329;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ppt-canvas__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 10px;
+  background: #faf9f9;
+  border: 1px solid #e2dede;
+}
+.ppt-canvas__cell > b { color: #7a1f28; font-size: 12.5px; letter-spacing: .04em; }
+.ppt-canvas__cell > span { position: relative; padding-left: 9px; color: #4d484b; font-size: 12.5px; }
+.ppt-canvas__cell > span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .6em;
+  width: 3px;
+  height: 3px;
+  background: #a71922;
+}
+.ppt-canvas__cell--partners { grid-area: partners; }
+.ppt-canvas__cell--activities { grid-area: activities; }
+.ppt-canvas__cell--resources { grid-area: resources; }
+.ppt-canvas__cell--value { grid-area: value; background: #fbefee; border-color: #e6c9cb; }
+.ppt-canvas__cell--relations { grid-area: relations; }
+.ppt-canvas__cell--channels { grid-area: channels; }
+.ppt-canvas__cell--segments { grid-area: segments; }
+.ppt-canvas__cell--cost { grid-area: cost; justify-content: center; }
+.ppt-canvas__cell--revenue { grid-area: revenue; justify-content: center; }

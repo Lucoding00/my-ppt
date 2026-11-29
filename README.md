@@ -10,7 +10,7 @@ assets/prompt-v2.md      系统提示词（贴进 system message）
 assets/component-playbook.md  素材证据、组件 HTML 骨架及槽位示例
 assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
 assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
-tools/validate.py        结构校验器 R01~R33
+tools/validate.py        结构校验器 R01~R35
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
@@ -22,7 +22,7 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。正式组件共 18 个，按选定顺序为 **BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、AD**。运行 `python tools/layout_gallery.py` 生成版式预览。
+[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。正式组件共 34 个，按选定顺序为 **BQ、BR、BT、BE、BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、FW、AD、PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC**。运行 `python tools/layout_gallery.py` 生成版式预览。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 

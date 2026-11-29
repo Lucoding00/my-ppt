@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部组件总览 · 34 正式 + 0 候选</title>
+<link rel="stylesheet" href="component-candidates.css">
+<link rel="stylesheet" href="../assets/components-v2.css">
+<script src="../assets/bar-trends.js" defer></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f1ee; color: #272321; font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; }
+  main { max-width: 1180px; margin: auto; padding: 28px 26px 64px; }
+  h1 { margin: 0; font-size: 32px; }
+  h2 { font-size: 21px; margin: 0; }
+  p { margin: 0; }
+  .lead { margin: 6px 0 0; color: #625c57; font-size: 15px; }
+  .lead b { color: #a71922; }
+  .toc { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 0 10px; margin: 12px 0 8px; background: #f3f1ee; }
+  .toc a { padding: 3px 8px; border: 1px solid #d2c4c1; background: #fff; border-radius: 3px; color: #7d2028; text-decoration: none; font: 700 13px/1.35 Arial, sans-serif; }
+  .toc a.is-cand { border-style: dashed; color: #6b6266; }
+  .divider { margin: 34px 0 16px; padding: 12px 16px; background: #242329; color: #fff; font-size: 15px; }
+  .divider b { color: #ffd9d8; }
+  .entry { max-width: none; margin: 0 0 16px; border: 1px solid #d6cfca; border-top: 2px solid #a71922; background: #fff; padding: 16px 20px; scroll-margin-top: 52px; }
+  .heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .heading b { display: inline-block; min-width: 35px; color: #a71922; font: 700 18px Arial, sans-serif; }
+  .entry > .description { margin-top: 2px; color: #625c57; font-size: 14px; }
+  .sample { display: grid; padding: 16px 0 4px; min-width: 0; overflow-x: auto; }
+  .sample > * { min-width: 460px; }
+  .sample > :is(.ppt-metric-ring, .ppt-cycle) { min-width: 0; justify-self: center; }
+  .sample > .ppt-enclosure { min-height: 260px; max-width: 650px; }
+  .sample .text-sm { font-size: 16px; }
+  .sample .text-xs { font-size: 14px; }
+  .sample .label-primary { font-weight: 700; }
+  .sample .metric-num { font-size: 28px; font-weight: 700; color: #a71922; }
+  /* candidate entry chrome */
+  .entry-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .entry-head h2 { margin: 0; font-size: 21px; }
+  .no { display: inline-grid; place-items: center; min-width: 42px; height: 26px; padding: 0 8px; background: #a71922; color: #fff; font: 700 13px/1 Arial, sans-serif; letter-spacing: .06em; }
+  .tag { padding: 2px 8px; background: #f3f0f0; color: #6b6266; font-size: 12px; }
+  .new-flag { padding: 2px 8px; background: #242329; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .entry--new { border-top-width: 5px; box-shadow: inset 0 0 0 1px #a71922; }
+  .entry--new .no { background: #242329; }
+  .desc { margin: 6px 0 16px; color: #625c57; font-size: 14px; }
+  .desc code { color: #a71922; background: #fbefee; padding: 1px 5px; font-size: 13px; }
+  .stage { border: 1px solid #e2dede; background: #fff; padding: 22px clamp(14px, 2.4vw, 28px); }
+  .stage.tall { display: flex; flex-direction: column; min-height: 330px; }
+  footer { margin-top: 22px; color: #6b6266; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>全部组件总览</h1>
+  <p class="lead">正式组件 <b>34 个</b>，候选池当前为空。点上方编号可直接跳到对应组件。</p>
+  <nav class="toc" aria-label="组件跳转"><a href="#BQ">BQ</a><a href="#BR">BR</a><a href="#BT">BT</a><a href="#BE">BE</a><a href="#BI">BI</a><a href="#BD">BD</a><a href="#BB">BB</a><a href="#BC">BC</a><a href="#AV">AV</a><a href="#AX">AX</a><a href="#AY">AY</a><a href="#AS">AS</a><a href="#AP">AP</a><a href="#AL">AL</a><a href="#A">A</a><a href="#B">B</a><a href="#I">I</a><a href="#J">J</a><a href="#N">N</a><a href="#P">P</a><a href="#V">V</a><a href="#FW">FW</a><a href="#AD">AD</a><a href="#PY">PY</a><a href="#BU">BU</a><a href="#DC">DC</a><a href="#ST">ST</a><a href="#SL">SL</a><a href="#WT">WT</a><a href="#QA">QA</a><a href="#FN">FN</a><a href="#GC">GC</a><a href="#GT">GT</a><a href="#VC">VC</a></nav>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BQ">
+<div class="heading"><h2><b>BQ</b> 战略屋</h2></div>
+<p class="description">愿景、战略支柱与底座支撑的三段式：屋顶写愿景，中间 2–4 根支柱，底座写支撑体系。</p>
+<div class="sample"><div class="ppt-house"><div class="ppt-house__roof"><b>成为区域领先的综合金融服务商</b><small>愿景 · 2026</small></div><div class="ppt-house__pillars"><div class="ppt-house__pillar"><b>客户经营</b><span>分层经营与名单制</span><span>对公 + 零售联动</span></div><div class="ppt-house__pillar"><b>产品创新</b><span>场景化产品组合</span><span>线上化审批</span></div><div class="ppt-house__pillar"><b>渠道协同</b><span>网点 + 线上双入口</span><span>跨渠道一致体验</span></div></div><div class="ppt-house__base"><b>支撑体系</b><span>科技与数据</span><span>组织与机制</span></div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BR">
+<div class="heading"><h2><b>BR</b> 冰山图</h2></div>
+<p class="description">水面上是显性现象，水面下是隐性成因：上层 2–4 项、下层 2–6 项。</p>
+<div class="sample"><div class="ppt-iceberg"><div class="ppt-iceberg__above"><b>水面之上 · 看得见</b><div class="ppt-iceberg__items"><span>流程制度</span><span>数据报表</span><span>会议机制</span></div></div><div class="ppt-iceberg__water"><span>水面</span></div><div class="ppt-iceberg__below"><b>水面之下 · 看不见</b><div class="ppt-iceberg__items"><span>协作习惯</span><span>激励导向</span><span>心智模式</span><span>隐性规则</span></div></div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BT">
+<div class="heading"><h2><b>BT</b> 商业模式画布</h2></div>
+<p class="description">固定九宫格：伙伴、业务、资源、价值、关系、渠道、客群、成本、收入各占一格。</p>
+<div class="sample"><div class="ppt-canvas"><div class="ppt-canvas__cell ppt-canvas__cell--partners"><b>重要伙伴</b><span>科技厂商</span></div><div class="ppt-canvas__cell ppt-canvas__cell--activities"><b>关键业务</b><span>客户拓展</span></div><div class="ppt-canvas__cell ppt-canvas__cell--resources"><b>核心资源</b><span>数据资产</span></div><div class="ppt-canvas__cell ppt-canvas__cell--value"><b>价值主张</b><span>一站式融资</span></div><div class="ppt-canvas__cell ppt-canvas__cell--relations"><b>客户关系</b><span>专属经理</span></div><div class="ppt-canvas__cell ppt-canvas__cell--channels"><b>渠道通路</b><span>营业网点</span></div><div class="ppt-canvas__cell ppt-canvas__cell--segments"><b>客户细分</b><span>大中型企业</span></div><div class="ppt-canvas__cell ppt-canvas__cell--cost"><b>成本结构</b><span>人力与科技投入</span></div><div class="ppt-canvas__cell ppt-canvas__cell--revenue"><b>收入来源</b><span>利息 + 中间业务</span></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" data-stage="new" id="BE">
+<div class="heading"><h2><b>BE</b> 泳道图</h2></div>
+<p class="description">跨团队分工与交接：横向是环节，纵向是团队，任务落在具体列。<code>--swim-stages</code> 写环节数，任务用 <code>--at</code> 定位。</p>
+<div class="sample"><div class="ppt-swimlane" style="--swim-stages: 4"><div class="ppt-swimlane__head"><b>环节</b><span>提出</span><span>复核</span><span>审批</span><span>放款</span></div><div class="ppt-swimlane__lane"><b>业务团队</b><span class="ppt-swimlane__task" style="--at:1">提交申请<small>线上表单 + 材料清单</small></span><span class="ppt-swimlane__task" style="--at:2">补充材料</span><span class="ppt-swimlane__task" style="--at:4">确认放款</span></div><div class="ppt-swimlane__lane"><b>审批部门</b><span class="ppt-swimlane__task" style="--at:2">合规复核</span><span class="ppt-swimlane__task" style="--at:3">额度审批</span></div><div class="ppt-swimlane__lane"><b>科技团队</b><span class="ppt-swimlane__task" style="--at:3">系统校验</span><span class="ppt-swimlane__task" style="--at:4">放款记账</span></div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BI">
+<div class="heading"><h2><b>BI</b> 鱼骨归因图</h2></div>
+<p class="description">多条原因指向一个结果。<a href="fishbone.html#fish">调整节点数量</a></p><div class="sample"><div class="ppt-fishbone"><div><b>材料</b><small>缺件反复补交</small></div><div><b>人员</b><small>高峰人手不足</small></div><div><b>流程</b><small>复核节点排队</small></div><div><b>规则</b><small>例外口径待定</small></div><div><b>系统</b><small>状态同步滞后</small></div><div><b>协作</b><small>跨组交接超时</small></div><strong>审批周期拉长</strong></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BD">
+<div class="heading"><h2><b>BD</b> 重叠关系图</h2></div>
+<p class="description">两侧展示各自职责，交集展示共同任务。</p>
+<div class="sample"><div class="ppt-overlap"><b>业务团队<small>定义业务目标</small></b><strong>共同制定<br/>验收口径</strong><b>科技团队<small>实现与验证</small></b></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="new" id="BB">
+<div class="heading"><h2><b>BB</b> 能力辐射图</h2>
+</div>
+<p class="description">从中心看四项并列能力，各节点可以附短说明。 <a href="../out/component-reuse/bb-focus.html">通栏</a> · <a href="../out/component-reuse/bb-sidebar.html">主图加侧栏</a></p>
+<div class="sample"><div class="ppt-hub-spokes"><div class="ppt-hub-spokes__core">数据中台<small>统一数据服务</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--catalog ppt-icon--ink"></div><b>数据目录</b><small>检索数据资产</small><small>识别归属与责任人</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--share ppt-icon--ink"></div><b>共享服务</b><small>发布标准数据接口</small><small>复用已登记的数据服务</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--quality ppt-icon--ink"></div><b>质量规则</b><small>检查异常字段</small><small>定位问题与影响范围</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--policy ppt-icon--ink"></div><b>权限管理</b><small>审核数据访问申请</small><small>按授权范围开放资源</small></div></div></div>
+</section>
+<section class="entry" data-category="数据与证据" data-stage="new" id="BC">
+<div class="heading"><h2><b>BC</b> 前后双条图</h2>
+</div>
+<p class="description">在 0–100% 的统一尺度下逐项比较前后读数。 <a href="../out/component-reuse/bc-focus.html">通栏</a> · <a href="../out/component-reuse/bc-sidebar.html">主图加侧栏</a></p>
+<div class="sample"><div class="ppt-paired-bars" style=""><div class="ppt-paired-bars__scale" style="">统一刻度 0–100%</div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--clock"></i>按时办结率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="62"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="84"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--verified"></i>一次通过率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="71"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="88"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--return"></i>退回率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="18"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="9"><span>试点后</span></div></div></div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="registered" id="AV">
+<div class="heading"><h2><b>AV</b> 分层拆解图</h2>
+</div>
+<p class="description">按支撑关系拆开技术栈，在每一层旁边直接解释其作用。 <a href="../out/layout-gallery/layer-cutaway.html">看整页版式</a></p>
+<div class="sample"><div class="ppt-cutaway" style=""><div class="ppt-cutaway__tier" style=""><b>模型应用</b><span>企业级金融大模型进入业务场景，累计调用超 10 亿次。</span></div><div class="ppt-cutaway__tier" style=""><b>数据平台</b><span>企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。</span></div><div class="ppt-cutaway__tier" style=""><b>计算与存储</b><span>千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。</span></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" data-stage="registered" id="AX">
+<div class="heading"><h2><b>AX</b> 双向交换图</h2>
+</div>
+<p class="description">两个角色共用一张主图，交付与反馈各走一条方向明确的线。 <a href="../out/layout-gallery/exchange-brief.html">看整页版式</a></p>
+<div class="sample"><div class="ppt-exchange" style=""><div class="ppt-exchange__left" data-symbol="data" style="">数据管理方</div><div class="ppt-exchange__outbound" style="">发布数据集与字段说明</div><div class="ppt-exchange__inbound" style="">返回质量反馈与字段需求</div><div class="ppt-exchange__right" data-symbol="code" style="">应用开发方</div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" data-stage="registered" id="AY">
+<div class="heading"><h2><b>AY</b> 嵌套范围图</h2>
+</div>
+<p class="description">左侧逐级索引，右侧嵌套轮廓表达包含关系，页底注明范围。 <a href="../out/layout-gallery/scope-atlas.html">看整页版式</a></p>
+<div class="sample"><div class="ppt-enclosure" style=""><div class="ppt-enclosure__ring" style=""><b>楼宇</b><div class="ppt-enclosure__ring" style=""><b>楼层</b><div class="ppt-enclosure__ring" style=""><b>机房</b></div></div></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" data-stage="registered" id="AS">
+<div class="heading">
+<h2><b>AS</b> 并行依赖图</h2>
+
+</div>
+<p class="description">从一个起点分流，经并行处理后在共同门槛合流。 <a href="../out/layout-gallery/dependency-review.html">看整页版式</a></p>
+<div class="sample"><div class="ppt-dependency-map" style=""><div class="ppt-dependency-map__start" style="">发布申请</div><div class="ppt-dependency-map__tracks" style=""><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">接口联调</div><div class="ppt-dependency-map__step" style="">功能验收</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">迁移演练</div><div class="ppt-dependency-map__step" style="">回滚验证</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">巡检配置</div><div class="ppt-dependency-map__step" style="">告警验证</div></div></div><div class="ppt-dependency-map__gate" style="">三路通过后发布</div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="AP">
+<div class="heading">
+<h2><b>AP</b> 能力阶梯</h2>
+
+</div>
+<p class="description">按阶段展示形成的能力，适合技术演进与建设路径。</p>
+<div class="sample"><ol class="ppt-capability-steps">
+<li class="ppt-capability-steps__step">
+<strong class="ppt-capability-steps__stage">e-ICBC · 信息化</strong>
+<span class="ppt-capability-steps__gain">将渠道与系统搬到线上</span>
+</li>
+<li class="ppt-capability-steps__step">
+<strong class="ppt-capability-steps__stage">d-ICBC · 数字化</strong>
+<span class="ppt-capability-steps__gain">形成数字工行生态体系</span>
+</li>
+<li class="ppt-capability-steps__step">
+<strong class="ppt-capability-steps__stage">AI-ICBC · 智能化</strong>
+<span class="ppt-capability-steps__gain">建设企业级千亿金融大模型</span>
+</li>
+</ol></div>
+</section>
+<section class="entry" data-category="辅助说明" id="AL">
+<div class="heading">
+<h2><b>AL</b> 图文标注</h2>
+
+</div>
+<p class="description">用同一组编号连接主图节点与局部解读。</p>
+<div class="sample"><div class="ppt-figure-notes">
+<div class="ppt-figure-notes__diagram">
+<div class="ppt-callout"><span class="ppt-figure-notes__mark" data-ref="1">1</span> 设备直连　／　<span class="ppt-figure-notes__mark" data-ref="2">2</span> 网关代理</div></div><ol class="ppt-figure-notes__list">
+<li class="ppt-figure-notes__note" data-ref="1">设备较少，且仅包含存储设备时，可使用直连。</li>
+<li class="ppt-figure-notes__note" data-ref="2">设备较多，或包含服务器、虚拟化环境时，可使用网关代理。</li>
+</ol>
+</div></div>
+</section>
+<section class="entry" data-category="数据与证据" id="A">
+<div class="heading">
+<h2><b>A</b> 指标趋势环</h2>
+
+</div>
+<p class="description">突出一个指标的当前值及有依据的涨跌方向。</p>
+<div class="sample"><div class="ppt-metric-ring ppt-metric-ring--up">
+<div class="ppt-metric-ring__dial">
+<span class="ppt-metric-ring__label">对公客户</span>
+<span class="ppt-metric-ring__value">1,560 万户</span>
+</div>
+<div class="ppt-metric-ring__caption">较上年末增加 60 万户</div>
+</div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="B">
+<div class="heading">
+<h2><b>B</b> 时间轴</h2>
+
+</div>
+<p class="description">按时间或明确的先后顺序展示阶段与里程碑。</p>
+<div class="sample"><div class="ppt-data-timeline ppt-data-timeline--h" style="flex:1;min-height:0;min-width:0;--tl-node:32px;--tl-gap:18px;"><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">1</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">1984.01</div><div class="ppt-data-timeline__title" style="font-size:22px;">成立</div><div class="ppt-data-timeline__desc" style="font-size:16px;">国有大型商业银行起步</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">2</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2005.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">股份制改制</div><div class="ppt-data-timeline__desc" style="font-size:16px;">整体改制为股份有限公司</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">3</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2006.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">两地上市</div><div class="ppt-data-timeline__desc" style="font-size:16px;">A 股与 H 股同日挂牌</div></div></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="I">
+<div class="heading">
+<h2><b>I</b> 流程图</h2>
+
+</div>
+<p class="description">沿一条路径展示连续动作。</p>
+<div class="sample"><div class="ppt-flow" style="--flow-gap: 10pt;">
+<div class="ppt-flow__node">
+<span class="ppt-flow__step">1</span>
+<div class="ppt-flow__title">示范分行以点带面</div>
+<div class="ppt-flow__desc">围绕国家区域协调发展战略</div>
+</div>
+<div class="ppt-flow__node">
+<span class="ppt-flow__step">2</span>
+<div class="ppt-flow__title">数据中台运营中心</div>
+<div class="ppt-flow__desc">组建金融科技生态拓展团队</div>
+</div>
+<div class="ppt-flow__node">
+<span class="ppt-flow__step">3</span>
+<div class="ppt-flow__title">生态拓展团队</div>
+<div class="ppt-flow__desc">支撑业务拓展</div>
+</div>
+</div></div>
+</section>
+<section class="entry" data-category="对照与结构" id="J">
+<div class="heading">
+<h2><b>J</b> 架构分层图</h2>
+
+</div>
+<p class="description">把系统或组织按层拆开，每层列出所属模块。</p>
+<div class="sample"><div class="ppt-arch" style="--arch-label-w: 58pt;">
+<div class="ppt-arch__main">
+<div class="ppt-arch__layer">
+<div class="ppt-arch__label">决策层</div>
+<div class="ppt-arch__cells">
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">数字金融委员会</div>
+<div class="ppt-arch__desc">行长任主任委员</div>
+</div>
+</div>
+</div>
+<div class="ppt-arch__layer">
+<div class="ppt-arch__label">管控层</div>
+<div class="ppt-arch__cells">
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">金融科技部</div>
+<div class="ppt-arch__desc">IT 战略规划</div>
+</div>
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">风险管理部</div>
+<div class="ppt-arch__desc">全面风险管控</div>
+</div>
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">数据管理部</div>
+<div class="ppt-arch__desc">数据资产治理</div>
+</div>
+</div>
+</div>
+<div class="ppt-arch__layer">
+<div class="ppt-arch__label">执行层</div>
+<div class="ppt-arch__cells">
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">软件开发中心</div>
+<div class="ppt-arch__desc">七地办公 7,300 人</div>
+</div>
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">运营服务中心</div>
+<div class="ppt-arch__desc">集中作业与客服</div>
+</div>
+<div class="ppt-arch__cell">
+<div class="ppt-arch__name">各地分行</div>
+<div class="ppt-arch__desc">属地经营与交付</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section class="entry" data-category="对照与结构" id="N">
+<div class="heading">
+<h2><b>N</b> 树状图</h2>
+
+</div>
+<p class="description">用分支展示主体与所属单元之间的关系。</p>
+<div class="sample"><div class="ppt-tree">
+<div class="ppt-tree__root">总行</div>
+<div class="ppt-tree__stem"></div>
+<div class="ppt-tree__branches">
+<div class="ppt-tree__leaf">
+<div class="ppt-tree__box ppt-tree__box--hi">
+<div class="ppt-tree__name">公司金融部</div>
+</div>
+</div>
+<div class="ppt-tree__leaf">
+<div class="ppt-tree__box">
+<div class="ppt-tree__name">个人金融业务部</div>
+</div>
+</div>
+<div class="ppt-tree__leaf">
+<div class="ppt-tree__box">
+<div class="ppt-tree__name">普惠金融事业部</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section class="entry" data-category="对照与结构" id="P">
+<div class="heading">
+<h2><b>P</b> 双侧对比</h2>
+
+</div>
+<p class="description">并排讲清两方差异，例如现状与目标。</p>
+<div class="sample"><div class="ppt-compare">
+<div class="ppt-compare__side">
+<div class="ppt-compare__head">2025 年末</div>
+<div class="ppt-compare__body">
+<div class="text-sm" style="font-weight:600;">1,500 万户</div>
+<div class="text-xs">对公客户规模</div>
+</div>
+</div>
+<div class="ppt-compare__badge">VS</div>
+<div class="ppt-compare__side ppt-compare__side--hi">
+<div class="ppt-compare__head">2026 年 6 月末</div>
+<div class="ppt-compare__body">
+<div class="text-sm" style="font-weight:600;color:#C00000;">1,560 万户</div>
+<div class="text-xs">对公客户规模</div>
+</div>
+</div>
+</div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="V">
+<div class="heading">
+<h2><b>V</b> 闭环循环图</h2>
+
+</div>
+<p class="description">四个节点首尾相连，表达反馈或迭代。</p>
+<div class="sample"><div class="ppt-cycle" style="--cycle-size: 300pt;">
+<div class="ppt-cycle__hub">经营闭环</div>
+<div class="ppt-cycle__node ppt-cycle__node--top">
+<div class="ppt-cycle__title">目标</div>
+<div class="ppt-cycle__desc">定指标口径与目标值</div>
+</div>
+<div class="ppt-cycle__node ppt-cycle__node--right">
+<div class="ppt-cycle__title">执行</div>
+<div class="ppt-cycle__desc">按周推进重点举措</div>
+</div>
+<div class="ppt-cycle__node ppt-cycle__node--bottom ppt-cycle__node--hi">
+<div class="ppt-cycle__title">复盘</div>
+<div class="ppt-cycle__desc">对标偏差找原因</div>
+</div>
+<div class="ppt-cycle__node ppt-cycle__node--left">
+<div class="ppt-cycle__title">改进</div>
+<div class="ppt-cycle__desc">固化打法再迭代</div>
+</div>
+<span class="ppt-cycle__arrow ppt-cycle__arrow--tr"></span>
+<span class="ppt-cycle__arrow ppt-cycle__arrow--br"></span>
+<span class="ppt-cycle__arrow ppt-cycle__arrow--bl"></span>
+<span class="ppt-cycle__arrow ppt-cycle__arrow--tl"></span>
+</div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="FW">
+<div class="heading">
+<h2><b>FW</b> 飞轮图</h2>
+
+</div>
+<p class="description">五个环节沿环推进，每一转让下一环更容易，适合增长机制与客户经营。</p>
+<div class="sample"><div class="ppt-flywheel">
+<div class="ppt-flywheel__ring"></div>
+<div class="ppt-flywheel__center"><b>增长飞轮</b><span>每转一圈，优势叠加</span></div>
+<div class="ppt-flywheel__node ppt-flywheel__node--1"><b>客户更多</b><span>触达面扩大</span></div>
+<div class="ppt-flywheel__node ppt-flywheel__node--2"><b>数据更全</b><span>画像更完整</span></div>
+<div class="ppt-flywheel__node ppt-flywheel__node--3"><b>服务更准</b><span>推荐命中提升</span></div>
+<div class="ppt-flywheel__node ppt-flywheel__node--4"><b>体验更好</b><span>满意度上升</span></div>
+<div class="ppt-flywheel__node ppt-flywheel__node--5"><b>口碑更强</b><span>转介绍增加</span></div>
+</div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="AD">
+<div class="heading">
+<h2><b>AD</b> 诊断推理链</h2>
+
+</div>
+<p class="description">展示问题如何进入分析引擎，借助知识库形成处置动作。</p>
+<div class="sample"><div class="ppt-diagnosis"><div class="ppt-diagnosis__inputs"><span>配置与性能问题</span><span>其他局点已知问题</span><span>第三方未知问题</span></div><div class="ppt-diagnosis__engine"><strong>分析引擎</strong><span>规则分析 · 故障树分析</span><div class="ppt-diagnosis__library">案例库 · 专家经验 · 故障树模型库</div></div><div class="ppt-diagnosis__action"><strong>问题处理</strong><span>工程师执行方案</span><span>远程热补丁升级</span></div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" id="PY">
+<div class="heading">
+<h2><b>PY</b> 层级金字塔</h2>
+
+</div>
+<p class="description">从愿景到执行逐层加宽，表达上层定方向、下层做支撑。</p>
+<div class="sample"><div class="ppt-pyramid"><div class="ppt-pyramid__level ppt-pyramid__level--1"><b>愿景与目标</b><span>三年再造一个线上分行</span></div><div class="ppt-pyramid__level ppt-pyramid__level--2"><b>战略支柱</b><span>客户、渠道、数据、组织</span></div><div class="ppt-pyramid__level ppt-pyramid__level--3"><b>能力体系</b><span>平台、名单、风控、队伍</span></div><div class="ppt-pyramid__level ppt-pyramid__level--4"><b>执行基础</b><span>系统、数据、流程、考核</span></div><div class="ppt-pyramid__note">越往下越接近执行，越往上越聚焦方向</div></div></div>
+</section>
+<section class="entry" data-category="数据与证据" id="BU">
+<div class="heading">
+<h2><b>BU</b> 组成条</h2>
+
+</div>
+<p class="description">目标拆成几块已有来源，缺口单独用虚线块标出。</p>
+<div class="sample"><div class="ppt-buildbar"><div class="ppt-buildbar__head"><b>目标 1,200 万户</b><span>现有 860 万 + 缺口 340 万</span></div><div class="ppt-buildbar__row"><div class="ppt-buildbar__block" style="--w:43%"><b>存量经营</b><span>520 万</span></div><div class="ppt-buildbar__block" style="--w:18%"><b>今年新客</b><span>210 万</span></div><div class="ppt-buildbar__block" style="--w:11%"><b>场景转化</b><span>130 万</span></div><div class="ppt-buildbar__block ppt-buildbar__block--gap" style="--w:28%"><b>缺口</b><span>340 万</span></div></div><div class="ppt-buildbar__note">缺口主要来自县域客群，需在 Q3 前补渠道与名单</div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="DC">
+<div class="heading">
+<h2><b>DC</b> 决策树</h2>
+
+</div>
+<p class="description">一个判断分出几条条件路径，适合客户分流与审批规则。</p>
+<div class="sample"><div class="ppt-decision-tree"><div class="ppt-decision-tree__root">客户是否已持有我行账户？</div><div class="ppt-decision-tree__branches"><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">已持有</div><div class="ppt-decision-tree__outcome"><b>推荐升级</b><span>理财 + 信贷，名单优先</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">未持有</div><div class="ppt-decision-tree__outcome"><b>先开户</b><span>手机银行一键开户，柜面兜底</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">不确定</div><div class="ppt-decision-tree__outcome"><b>先识别</b><span>外部数据 + 行内画像补标签</span></div></div></div></div></div>
+</section>
+<section class="entry" data-category="数据与证据" id="ST">
+<div class="heading">
+<h2><b>ST</b> 构成条</h2>
+
+</div>
+<p class="description">一条 100% 横条讲清各部分占比，下面配图例和口径。</p>
+<div class="sample"><div class="ppt-stackbar"><div class="ppt-stackbar__head"><b>对公收入构成</b><span>2026 年上半年</span></div><div class="ppt-stackbar__bar"><div class="ppt-stackbar__seg ppt-stackbar__seg--1" style="--w:44%">44%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--2" style="--w:26%">26%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--3" style="--w:18%">18%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--4" style="--w:12%">12%</div></div><div class="ppt-stackbar__legend"><span>利息净收入 44%</span><span>中间业务 26%</span><span>投资收益 18%</span><span>其他 12%</span></div><div class="ppt-stackbar__note">口径：集团口径，未剔除内部交易</div></div></div>
+</section>
+<section class="entry" data-category="数据与证据" id="SL">
+<div class="heading">
+<h2><b>SL</b> 量表</h2>
+
+</div>
+<p class="description">把成熟度、风险或优先级放到一条分级轨道上，标出当前等级。</p>
+<div class="sample"><div class="ppt-scale"><div class="ppt-scale__head"><b>数字化成熟度</b><span>2026 年评估</span></div><div class="ppt-scale__zones"><div class="ppt-scale__zone"><b>L1 起步</b><small>单点试点</small></div><div class="ppt-scale__zone"><b>L2 规范</b><small>流程统一</small></div><div class="ppt-scale__zone ppt-scale__zone--on"><b>L3 优化</b><small>数据驱动</small></div><div class="ppt-scale__zone"><b>L4 引领</b><small>生态输出</small></div></div><div class="ppt-scale__marker" style="--x:68%"><b>当前 L3</b></div><div class="ppt-scale__note">评估口径：渠道、数据、组织、风控四项加权</div></div></div>
+</section>
+<section class="entry" data-category="数据与证据" id="WT">
+<div class="heading">
+<h2><b>WT</b> 瀑布分解</h2>
+
+</div>
+<p class="description">从期初到期末逐项拆开增减，说明变化到底从哪来。</p>
+<div class="sample"><div class="ppt-waterfall"><div class="ppt-waterfall__plot"><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:23%;--h:77%"><b>100</b><span>期初</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:8%;--h:15%"><b>+20</b><span>新客</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:0;--h:8%"><b>+10</b><span>提额</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--down" style="--top:0;--h:12%"><b>-15</b><span>流失</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:12%;--h:88%"><b>115</b><span>期末</span></div></div></div><div class="ppt-waterfall__note">单位：万户；2026 年上半年对公客户净增</div></div></div>
+</section>
+<section class="entry" data-category="辅助说明" id="QA">
+<div class="heading">
+<h2><b>QA</b> 问答卡</h2>
+
+</div>
+<p class="description">逐条列出常见问题，每个问题给一句短回答，适合答疑与异议处理。</p>
+<div class="sample"><div class="ppt-qa"><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>客户数据会不会被用于营销？</span></div><div class="ppt-qa__a"><b>A</b><span>不会。数据按最小必要授权，营销需单独同意。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>老年客户怎么办？</span></div><div class="ppt-qa__a"><b>A</b><span>保留柜面与电话渠道，提供大字版和人工协助。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>系统切换会不会中断？</span></div><div class="ppt-qa__a"><b>A</b><span>灰度切换，保留回滚，窗口安排在夜间。</span></div></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="FN">
+<div class="heading">
+<h2><b>FN</b> 漏斗</h2>
+
+</div>
+<p class="description">逐层筛选、范围收窄，每层显示人数、占比和层间转化。</p>
+<div class="sample"><div class="ppt-funnel"><div class="ppt-funnel__layer ppt-funnel__layer--1" style="--w:100%"><b>触达客户</b><span>120,000 人</span><em>100%</em></div><div class="ppt-funnel__step">62% 进入访问</div><div class="ppt-funnel__layer ppt-funnel__layer--2" style="--w:82%"><b>访问产品</b><span>74,400 人</span><em>62%</em></div><div class="ppt-funnel__step">30% 留下资料</div><div class="ppt-funnel__layer ppt-funnel__layer--3" style="--w:64%"><b>留下资料</b><span>22,300 人</span><em>18.6%</em></div><div class="ppt-funnel__step">21.5% 完成成交</div><div class="ppt-funnel__layer ppt-funnel__layer--4" style="--w:46%"><b>完成成交</b><span>4,800 人</span><em>4.0%</em></div><div class="ppt-funnel__note">条形右侧为占总量比例，层间标注为逐层转化</div></div></div>
+</section>
+<section class="entry" data-category="对照与结构" id="GC">
+<div class="heading">
+<h2><b>GC</b> 黄金圈</h2>
+
+</div>
+<p class="description">Why → How → What 三层同心，适合先讲为什么、再讲怎么做。</p>
+<div class="sample"><div class="ppt-golden-circle"><div class="ppt-golden-circle__canvas"><div class="ppt-golden-circle__ring ppt-golden-circle__ring--what"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--how"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--why"></div><div class="ppt-golden-circle__label ppt-golden-circle__label--what"><b>WHAT</b><span>产品、功能与参数</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--how"><b>HOW</b><span>方法、路径与差异</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--why"><b>WHY</b><span>为什么值得相信</span></div></div><div class="ppt-golden-circle__note">先讲 Why，再讲 How，最后落到 What</div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="GT">
+<div class="heading">
+<h2><b>GT</b> 甘特排期</h2>
+
+</div>
+<p class="description">按月份排任务，条形标起止、竖线标当前时点，适合项目排期、上线计划与跨部门协同。</p>
+<div class="sample"><div class="ppt-gantt"><div class="ppt-gantt__head"><b>手机银行贷款项目排期</b><span>2026 年 10 月 — 2027 年 3 月</span></div><div class="ppt-gantt__scale"><span class="ppt-gantt__spacer">工作流</span><span>10月</span><span>11月</span><span>12月</span><span>1月</span><span>2月</span><span>3月</span></div><div class="ppt-gantt__rows"><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>方案设计</b><span>产品部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:4%;--w:28%">10/08–11/05</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>名单与模型</b><span>科技部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar ppt-gantt__bar--soft" style="--l:22%;--w:30%">11/01–12/31</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>客户触达</b><span>零售部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:44%;--w:30%">12/15–02/20</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>审批与放款</b><span>风控部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:62%;--w:28%">01/10–03/10</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>复盘与扩量</b><span>运营部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar ppt-gantt__bar--soft" style="--l:84%;--w:16%">03/01–03/31</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div></div><div class="ppt-gantt__legend"><span><i></i>关键路径</span><span><i class="ppt-gantt__legend-dash"></i>当前时点 11/30</span></div></div></div>
+</section>
+<section class="entry" data-category="流程与决策" id="VC">
+<div class="heading">
+<h2><b>VC</b> 价值链</h2>
+
+</div>
+<p class="description">主活动连成箭头链、逐环增值，上方一条支撑活动带贯穿全程；适合业务模式、产业链定位与增值环节分析。</p>
+<div class="sample"><div class="ppt-valuechain"><div class="ppt-valuechain__head"><b>零售信贷价值链</b><span>主活动逐环增值，支撑活动贯穿全程</span></div><div class="ppt-valuechain__support"><span>科技与数据</span><span>风险与合规</span><span>组织与人才</span></div><div class="ppt-valuechain__chain"><div class="ppt-valuechain__link"><small>01</small><b>获客</b><span>名单与渠道</span></div><div class="ppt-valuechain__link ppt-valuechain__link--key"><small>02</small><b>授信</b><span>评分与定额</span></div><div class="ppt-valuechain__link"><small>03</small><b>用信</b><span>支用与放款</span></div><div class="ppt-valuechain__link"><small>04</small><b>留存</b><span>权益与频控</span></div><div class="ppt-valuechain__link ppt-valuechain__link--end"><small>05</small><b>增值</b><span>交叉销售</span></div></div></div></div>
+</section>
+  <footer>本页由 examples/component-catalog.html 与 examples/component-candidates.html 抽取生成，仅用于全量浏览。</footer>
+</main>
+</body>
+</html>

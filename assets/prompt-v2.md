@@ -91,6 +91,10 @@
 |---|---|---|
 | BI | 鱼骨归因图 | `ppt-fishbone`，每个原因写一个直接子 div（b 标题、small 说明），末尾 strong 写结果；1–3 项单排，4 项起自动双排。 |
 | BD | 重叠关系图（两方职责及交集） | `ppt-overlap` |
+| BE | 泳道图（跨团队分工与交接） | `ppt-swimlane`，根节点用 `--swim-stages` 写环节数（2–6）；每条泳道一个 `__lane`，含 b 团队名和 1–4 个 `__task`，任务用 `--at` 标第几列（1 起）。 |
+| BQ | 战略屋（愿景与战略支柱） | `ppt-house`，一个 `__roof` 写愿景；`__pillars` 容器内放 2–4 根 `__pillar`，每根 b 标题 + 1–4 条 span 举措；一个 `__base` 写支撑体系。 |
+| BR | 冰山图（显性现象与隐性成因） | `ppt-iceberg`，按 `__above` → `__water` → `__below` 排列；上下各一个 `__items`，上层 2–4 项、下层 2–6 项。 |
+| BT | 商业模式画布（九要素） | `ppt-canvas`，固定 9 个 `__cell`，修饰类 `--partners` `--activities` `--resources` `--value` `--relations` `--channels` `--segments` `--cost` `--revenue` 各一个；每格 b 标题 + 1–4 条 span。 |
 | BB | 能力辐射图 | `ppt-hub-spokes` |
 | BC | 前后双条图 | `ppt-paired-bars` |
 | AV | 分层拆解图 | `ppt-cutaway` |
@@ -106,8 +110,20 @@
 | N | 树状图 | `ppt-tree` |
 | P | 双侧对比 | `ppt-compare` |
 | V | 闭环循环图 | `ppt-cycle` |
+| FW | 飞轮图 | `ppt-flywheel`，固定 5 个 `__node`（`--1` 至 `--5`），1 个 `__center` 写主题；每个节点 b 标题 + span 说明。 |
 | AD | 诊断推理链 | `ppt-diagnosis` |
-只使用表内的正式组件。最多 3 类，其中主结构至多 2 类。A、BC 为数据组件，AL 为标注组件。声明按字母排序，只写实际使用的组件，如 `<!-- components: AL=yes I=yes -->`。只用辅助图元时声明 none。
+| PY | 层级金字塔 | `ppt-pyramid`，3–4 个 `__level`（`--1` 至 `--n` 由窄到宽），每层 b 层名 + span 说明。 |
+| BU | 组成条 | `ppt-buildbar`，一个 `__head` + 一个 `__row`；`__row` 内 2–5 个 `__block`，`--w` 写占比，缺口块加 `--gap`（≤1）；每块 b 名称 + span 数值。 |
+| DC | 决策树 | `ppt-decision-tree`，一个 `__root` 判断；`__branches` 内 2–4 个 `__branch`，每个含 `__cond` 条件与 `__outcome`（b 动作 + span 说明）。 |
+| ST | 构成条 | `ppt-stackbar`，一个 `__head` + `__bar` + `__legend`；`__bar` 内 3–5 个 `__seg`（`--w` 合计 100%），图例条目数与色段数一致。 |
+| SL | 量表 | `ppt-scale`，`__zones` 内 3–5 个 `__zone`（正好 1 个 `--on`），一个 `__marker` 用 `--x` 标当前位置。 |
+| WT | 瀑布分解 | `ppt-waterfall`，`__plot` 内 3–7 个 `__col`，首尾 `--edge`、中间 `--up` / `--down`；每根 `__bar` 用 `--top` / `--h` 定位，b 数值 + span 项名。 |
+| QA | 问答卡 | `ppt-qa`，1–4 个 `__item`，每个含 `__q`（b=Q + span 问题）与 `__a`（b=A + span 回答）。 |
+| FN | 漏斗 | `ppt-funnel`，2–5 个 `__layer`（`--1` 至 `--n`，`--w` 逐层收窄），每层 b 环节名 + span 数值 + em 占比；层间可加 `__step` 写转化率。 |
+| GC | 黄金圈 | `ppt-golden-circle`，一个 `__canvas` 内含 3 个 `__ring`（`--what` / `--how` / `--why`）与 3 个对应 `__label`（b 层名 + span 解释）。 |
+| GT | 甘特排期 | `ppt-gantt`，一个 `__head` + `__scale` + `__rows`；`__scale` 写 `__spacer` 与 3–12 个月份，`__rows` 内 2–6 个 `__row`（`__label` + `__track`），每行 1 个 `__bar` 用 `--l` / `--w` 定位，可加 `--soft`；`__now` 用同一 `--l` 标当前时点。 |
+| VC | 价值链 | `ppt-valuechain`，一个 `__head` + `__support` + `__chain`；`__support` 写 2–4 条支撑活动，`__chain` 内 4–6 个 `__link`（small 序号 + b 环节 + span 说明），最后一个加 `--end`，关键环节可加 `--key`（最多 1 个）。 |
+只使用表内的正式组件。最多 3 类，其中主结构至多 2 类。A、BC、SL、WT 为数据组件，AL 为标注组件，QA 为内容组件。声明按字母排序，只写实际使用的组件，如 `<!-- components: AL=yes I=yes -->`。只用辅助图元时声明 none。
 根据关系选择主图，再选择版式。直接采用附录中的对应 HTML 骨架，替换文本、属性及有依据的数值。可复用本文件列出的辅助图元、图标及基础外壳。
 ## 2.2 色板（唯一合法色值）
 
@@ -128,7 +144,7 @@
 - **页面 HTML（inline style 与页面级 class）禁止写**：`height` `max-height`；`overflow`（任何值）。
 - **`min-height` 只允许取值 `0`**：`flex: 1` 的容器**必须**写 `min-height: 0`（这是伸缩链路的约束，不是硬编码高度）；禁止任何非 0 值（如 `min-height: 150px`）。
 - **例外**：`.content-wrapper` 与 `.chart-dom` 由系统 CSS 声明 `height:100%`，页面里**不要**再写 `height`。
-- **组件 CSS 内部的固定尺寸不受此限**（徽标直径、连接线粗细写死在 `components-v2.css` 里），页面只通过 CSS 变量控制：`--ring-size` `--tl-gap` `--tl-node` `--tl-line` `--tl-cols` `--tl-curve-gap` `--flow-gap` `--arch-label-w` `--arch-rail-w` `--stem` `--cycle-size` `--icon-size` `--icon-color` `--mask-h` `--fold-size`。
+- **组件 CSS 内部的固定尺寸不受此限**（徽标直径、连接线粗细写死在 `components-v2.css` 里），页面只通过 CSS 变量控制：`--ring-size` `--tl-gap` `--tl-node` `--tl-line` `--tl-cols` `--tl-curve-gap` `--flow-gap` `--arch-label-w` `--arch-rail-w` `--stem` `--cycle-size` `--flywheel-w` `--icon-size` `--icon-color` `--mask-h` `--fold-size` `--swim-stages` `--at` `--w` `--top` `--h` `--x` `--l`。
 
 ## 2.4 SVG 使用边界（页面一律不写）
 
@@ -465,6 +481,295 @@
 - **固定 4 个节点**，不增不减；节点标题 ≤6 字、说明 ≤14 字，写长了会顶到相邻节点。
 - `__hub` 可省略；`__arrow` 要么不写、要么 4 个全写（缺一个环路会断）。
 - 变量 `--cycle-size`（画布边长，默认 260pt，建议 220pt~300pt）。环路虚线、箭头位置由 CSS 绘制，**不要手写 SVG**。
+
+### FW. 飞轮图 —— 固定 5 节点的增长 / 积累机制
+
+**适用前提**：素材强调「越转越快」的积累效应，例如客户更多→数据更全→服务更准→体验更好→口碑更强。只是四步闭环或单向流程，仍用 V 或 I。
+
+```html
+<div class="ppt-flywheel">
+  <div class="ppt-flywheel__ring"></div>
+  <div class="ppt-flywheel__center">
+    <b>增长飞轮</b><span>每转一圈，优势叠加</span>
+  </div>
+  <div class="ppt-flywheel__node ppt-flywheel__node--1">
+    <b>客户更多</b><span>触达面扩大</span>
+  </div>
+  <div class="ppt-flywheel__node ppt-flywheel__node--2">
+    <b>数据更全</b><span>画像更完整</span>
+  </div>
+  <div class="ppt-flywheel__node ppt-flywheel__node--3">
+    <b>服务更准</b><span>推荐命中提升</span>
+  </div>
+  <div class="ppt-flywheel__node ppt-flywheel__node--4">
+    <b>体验更好</b><span>满意度上升</span>
+  </div>
+  <div class="ppt-flywheel__node ppt-flywheel__node--5">
+    <b>口碑更强</b><span>转介绍增加</span>
+  </div>
+</div>
+```
+
+- 类名：`ppt-flywheel`、`__ring`、`__center`、`__node`；修饰：`__node--1` 至 `__node--5`（**五个方位各一个，必写**）。
+- **固定 5 个节点**，不增不减；节点标题建议 ≤6 字、说明 ≤12 字，写长了会压到圆环或相邻节点。
+- `__ring` 与 `__center` 各 1 个；中心写飞轮主题与一句机制解释，不写长段落。
+- 变量 `--flywheel-w`（画布宽度，默认 480pt，建议 420pt~540pt）。虚线环、箭头标记由 CSS 绘制，**不要手写 SVG**。
+
+### PY. 层级金字塔 —— 上下位包含与支撑
+
+**适用前提**：素材是「愿景 → 战略 → 能力 → 执行」这类有明确上下位关系的层级，不是并列项。
+
+```html
+<div class="ppt-pyramid">
+  <div class="ppt-pyramid__level ppt-pyramid__level--1"><b>愿景与目标</b><span>三年再造一个线上分行</span></div>
+  <div class="ppt-pyramid__level ppt-pyramid__level--2"><b>战略支柱</b><span>客户、渠道、数据、组织</span></div>
+  <div class="ppt-pyramid__level ppt-pyramid__level--3"><b>能力体系</b><span>平台、名单、风控、队伍</span></div>
+  <div class="ppt-pyramid__level ppt-pyramid__level--4"><b>执行基础</b><span>系统、数据、流程、考核</span></div>
+  <div class="ppt-pyramid__note">越往下越接近执行，越往上越聚焦方向</div>
+</div>
+```
+
+- 类名：`ppt-pyramid`、`__level`、`__note`；修饰 `__level--1` 至 `__level--4`（由窄到宽，3–4 层）。
+- 每层 b 层级名 + span 一句说明；`__note` 可省略。
+
+### BU. 组成条 —— 目标由哪几块拼成、缺口在哪
+
+**适用前提**：素材给了目标值和几块已有来源，并明确还差多少。
+
+```html
+<div class="ppt-buildbar">
+  <div class="ppt-buildbar__head"><b>目标 1,200 万户</b><span>现有 860 万 + 缺口 340 万</span></div>
+  <div class="ppt-buildbar__row">
+    <div class="ppt-buildbar__block" style="--w:43%"><b>存量经营</b><span>520 万</span></div>
+    <div class="ppt-buildbar__block" style="--w:18%"><b>今年新客</b><span>210 万</span></div>
+    <div class="ppt-buildbar__block" style="--w:11%"><b>场景转化</b><span>130 万</span></div>
+    <div class="ppt-buildbar__block ppt-buildbar__block--gap" style="--w:28%"><b>缺口</b><span>340 万</span></div>
+  </div>
+  <div class="ppt-buildbar__note">缺口主要来自县域客群，需在 Q3 前补渠道与名单</div>
+</div>
+```
+
+- 类名：`ppt-buildbar`、`__head`、`__row`、`__block`、`__note`；修饰 `__block--gap`（≤1）。
+- `__block` 用 `--w` 写占比（同一行合计 100%）；每块 b 名称 + span 数值。
+
+### DC. 决策树 —— 一个判断分出几条处理路径
+
+**适用前提**：素材是「先判断、再动作」的分流规则，不是线性流程。
+
+```html
+<div class="ppt-decision-tree">
+  <div class="ppt-decision-tree__root">客户是否已持有我行账户？</div>
+  <div class="ppt-decision-tree__branches">
+    <div class="ppt-decision-tree__branch">
+      <div class="ppt-decision-tree__cond">已持有</div>
+      <div class="ppt-decision-tree__outcome"><b>推荐升级</b><span>理财 + 信贷，名单优先</span></div>
+    </div>
+    <div class="ppt-decision-tree__branch">
+      <div class="ppt-decision-tree__cond">未持有</div>
+      <div class="ppt-decision-tree__outcome"><b>先开户</b><span>手机银行一键开户，柜面兜底</span></div>
+    </div>
+    <div class="ppt-decision-tree__branch">
+      <div class="ppt-decision-tree__cond">不确定</div>
+      <div class="ppt-decision-tree__outcome"><b>先识别</b><span>外部数据 + 行内画像补标签</span></div>
+    </div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-decision-tree`、`__root`、`__branches`、`__branch`、`__cond`、`__outcome`。
+- 2–4 条分支，每条一个条件 + 一个结果；连线由 CSS 绘制，**不要手写 SVG**。
+
+### ST. 构成条 —— 一条 100% 横条讲清占比
+
+**适用前提**：各部分同属一个整体、合计 100%，且素材给了占比。
+
+```html
+<div class="ppt-stackbar">
+  <div class="ppt-stackbar__head"><b>对公收入构成</b><span>2026 年上半年</span></div>
+  <div class="ppt-stackbar__bar">
+    <div class="ppt-stackbar__seg ppt-stackbar__seg--1" style="--w:44%">44%</div>
+    <div class="ppt-stackbar__seg ppt-stackbar__seg--2" style="--w:26%">26%</div>
+    <div class="ppt-stackbar__seg ppt-stackbar__seg--3" style="--w:18%">18%</div>
+    <div class="ppt-stackbar__seg ppt-stackbar__seg--4" style="--w:12%">12%</div>
+  </div>
+  <div class="ppt-stackbar__legend">
+    <span>利息净收入 44%</span><span>中间业务 26%</span><span>投资收益 18%</span><span>其他 12%</span>
+  </div>
+  <div class="ppt-stackbar__note">口径：集团口径，未剔除内部交易</div>
+</div>
+```
+
+- 类名：`ppt-stackbar`、`__head`、`__bar`、`__seg`、`__legend`、`__note`；修饰 `__seg--1` 至 `__seg--5`。
+- 3–5 段，`--w` 合计 100%；图例条目数与段数一致；占比优先用原文数字。
+
+### SL. 量表 —— 把定性判断放到分级轨道上
+
+**适用前提**：素材是成熟度、风险、优先级这类分级判断，并给了所处等级。
+
+```html
+<div class="ppt-scale">
+  <div class="ppt-scale__head"><b>数字化成熟度</b><span>2026 年评估</span></div>
+  <div class="ppt-scale__zones">
+    <div class="ppt-scale__zone"><b>L1 起步</b><small>单点试点</small></div>
+    <div class="ppt-scale__zone"><b>L2 规范</b><small>流程统一</small></div>
+    <div class="ppt-scale__zone ppt-scale__zone--on"><b>L3 优化</b><small>数据驱动</small></div>
+    <div class="ppt-scale__zone"><b>L4 引领</b><small>生态输出</small></div>
+  </div>
+  <div class="ppt-scale__marker" style="--x:68%"><b>当前 L3</b></div>
+  <div class="ppt-scale__note">评估口径：渠道、数据、组织、风控四项加权</div>
+</div>
+```
+
+- 类名：`ppt-scale`、`__head`、`__zones`、`__zone`、`__marker`、`__note`；修饰 `__zone--on`（正好 1 个）。
+- `__marker` 用 `--x` 标当前位置，`b` 写当前等级；3–5 个等级。
+
+### WT. 瀑布分解 —— 变化从哪来
+
+**适用前提**：素材给了期初、期末和逐项增减，且各项能加到期末。
+
+```html
+<div class="ppt-waterfall">
+  <div class="ppt-waterfall__plot">
+    <div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:23%;--h:77%"><b>100</b><span>期初</span></div></div>
+    <div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:8%;--h:15%"><b>+20</b><span>新客</span></div></div>
+    <div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:0;--h:8%"><b>+10</b><span>提额</span></div></div>
+    <div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--down" style="--top:0;--h:12%"><b>-15</b><span>流失</span></div></div>
+    <div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:12%;--h:88%"><b>115</b><span>期末</span></div></div>
+  </div>
+  <div class="ppt-waterfall__note">单位：万户；2026 年上半年对公客户净增</div>
+</div>
+```
+
+- 类名：`ppt-waterfall`、`__plot`、`__col`、`__bar`、`__note`；修饰 `__bar--up` / `--down` / `--edge`。
+- 3–7 列，首尾必须是 `--edge`，中间按增减用 `--up` / `--down`；`--top` / `--h` 取 0–100%，按同一基线换算。
+
+### QA. 问答卡 —— 问题 + 短回答
+
+**适用前提**：素材本身就是问答、异议或常见疑问，且每个问题有一句明确回答。
+
+```html
+<div class="ppt-qa">
+  <div class="ppt-qa__item">
+    <div class="ppt-qa__q"><b>Q</b><span>客户数据会不会被用于营销？</span></div>
+    <div class="ppt-qa__a"><b>A</b><span>不会。数据按最小必要授权，营销需单独同意。</span></div>
+  </div>
+  <div class="ppt-qa__item">
+    <div class="ppt-qa__q"><b>Q</b><span>老年客户怎么办？</span></div>
+    <div class="ppt-qa__a"><b>A</b><span>保留柜面与电话渠道，提供大字版和人工协助。</span></div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-qa`、`__item`、`__q`、`__a`；Q / A 标记写在 b 里，问题与回答写 span。
+- 1–4 组；回答一句说完，不写长段落。
+
+### FN. 漏斗 —— 逐层筛选与转化
+
+**适用前提**：素材给了分层人数（或比例），且逐层收窄；AIDA 等模型用同一套骨架换层名。
+
+```html
+<div class="ppt-funnel">
+  <div class="ppt-funnel__layer ppt-funnel__layer--1" style="--w:100%"><b>触达客户</b><span>120,000 人</span><em>100%</em></div>
+  <div class="ppt-funnel__step">62% 进入访问</div>
+  <div class="ppt-funnel__layer ppt-funnel__layer--2" style="--w:82%"><b>访问产品</b><span>74,400 人</span><em>62%</em></div>
+  <div class="ppt-funnel__step">30% 留下资料</div>
+  <div class="ppt-funnel__layer ppt-funnel__layer--3" style="--w:64%"><b>留下资料</b><span>22,300 人</span><em>18.6%</em></div>
+  <div class="ppt-funnel__step">21.5% 完成成交</div>
+  <div class="ppt-funnel__layer ppt-funnel__layer--4" style="--w:46%"><b>完成成交</b><span>4,800 人</span><em>4.0%</em></div>
+  <div class="ppt-funnel__note">条形右侧为占总量比例，层间标注为逐层转化</div>
+</div>
+```
+
+- 类名：`ppt-funnel`、`__layer`、`__step`、`__note`；修饰 `__layer--1` 至 `__layer--5`。
+- 2–5 层，`--w` 逐层收窄；每层 b 环节名 + span 数值 + em 占比；`__step` 可省略。
+
+### GC. 黄金圈 —— Why → How → What
+
+**适用前提**：素材是先讲为什么、再讲怎么做、最后讲是什么的理念型内容。
+
+```html
+<div class="ppt-golden-circle">
+  <div class="ppt-golden-circle__canvas">
+    <div class="ppt-golden-circle__ring ppt-golden-circle__ring--what"></div>
+    <div class="ppt-golden-circle__ring ppt-golden-circle__ring--how"></div>
+    <div class="ppt-golden-circle__ring ppt-golden-circle__ring--why"></div>
+    <div class="ppt-golden-circle__label ppt-golden-circle__label--what"><b>WHAT</b><span>产品、功能与参数</span></div>
+    <div class="ppt-golden-circle__label ppt-golden-circle__label--how"><b>HOW</b><span>方法、路径与差异</span></div>
+    <div class="ppt-golden-circle__label ppt-golden-circle__label--why"><b>WHY</b><span>为什么值得相信</span></div>
+  </div>
+  <div class="ppt-golden-circle__note">先讲 Why，再讲 How，最后落到 What</div>
+</div>
+```
+
+- 类名：`ppt-golden-circle`、`__canvas`、`__ring`、`__label`、`__note`；修饰 `--what` / `--how` / `--why`。
+- 3 个环与 3 个标签必须一一对应；标签最多两行，写长了会压到下一层。
+
+### GT. 甘特排期 —— 任务 × 时间
+
+**适用前提**：素材给了任务清单与起止时间（或月份），需要看并行、先后与当前时点；单纯阶段演进用 `B` 时间轴，单线流程用 `I` 流程图。
+
+```html
+<div class="ppt-gantt">
+  <div class="ppt-gantt__head"><b>手机银行贷款项目排期</b><span>2026 年 10 月 — 2027 年 3 月</span></div>
+  <div class="ppt-gantt__scale">
+    <span class="ppt-gantt__spacer">工作流</span>
+    <span>10月</span><span>11月</span><span>12月</span><span>1月</span><span>2月</span><span>3月</span>
+  </div>
+  <div class="ppt-gantt__rows">
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__label"><b>方案设计</b><span>产品部</span></div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar" style="--l:4%;--w:28%">10/08–11/05</div>
+        <div class="ppt-gantt__now" style="--l:33%"></div>
+      </div>
+    </div>
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__label"><b>名单与模型</b><span>科技部</span></div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar ppt-gantt__bar--soft" style="--l:22%;--w:30%">11/01–12/31</div>
+        <div class="ppt-gantt__now" style="--l:33%"></div>
+      </div>
+    </div>
+    <div class="ppt-gantt__row">
+      <div class="ppt-gantt__label"><b>客户触达</b><span>零售部</span></div>
+      <div class="ppt-gantt__track">
+        <div class="ppt-gantt__bar" style="--l:44%;--w:30%">12/15–02/20</div>
+        <div class="ppt-gantt__now" style="--l:33%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="ppt-gantt__legend"><span><i></i>关键路径</span><span><i class="ppt-gantt__legend-dash"></i>当前时点</span></div>
+</div>
+```
+
+- 类名：`ppt-gantt`、`__head`、`__scale`、`__spacer`、`__rows`、`__row`、`__label`、`__track`、`__bar`、`__now`、`__legend`；修饰 `__bar--soft`。
+- 3–12 个月份、2–6 个任务行；`--l` / `--w` 取 0–100%，按同一条时间轴换算；同一页所有 `__now` 用同一个 `--l`。
+- 条形内写起止日期（如 `10/08–11/05`）；支撑任务用 `--soft`，关键路径用默认红条。
+
+### VC. 价值链 —— 环节 × 增值
+
+**适用前提**：素材给出一条业务链及每环的动作 / 增值点，需要看“哪一环创造价值、哪一环该补强或外包”；单纯先后流程用 `I` 流程图，跨团队分公用 `BE` 泳道。
+
+```html
+<div class="ppt-valuechain">
+  <div class="ppt-valuechain__head"><b>零售信贷价值链</b><span>主活动逐环增值，支撑活动贯穿全程</span></div>
+  <div class="ppt-valuechain__support">
+    <span>科技与数据</span><span>风险与合规</span><span>组织与人才</span>
+  </div>
+  <div class="ppt-valuechain__chain">
+    <div class="ppt-valuechain__link"><small>01</small><b>获客</b><span>名单与渠道</span></div>
+    <div class="ppt-valuechain__link ppt-valuechain__link--key"><small>02</small><b>授信</b><span>评分与定额</span></div>
+    <div class="ppt-valuechain__link"><small>03</small><b>用信</b><span>支用与放款</span></div>
+    <div class="ppt-valuechain__link"><small>04</small><b>留存</b><span>权益与频控</span></div>
+    <div class="ppt-valuechain__link ppt-valuechain__link--end"><small>05</small><b>增值</b><span>交叉销售</span></div>
+  </div>
+</div>
+```
+
+- 类名：`ppt-valuechain`、`__head`、`__support`、`__chain`、`__link`；修饰 `__link--key`、`__link--end`。
+- 4–6 个 `__link`，每个写 `small` 序号、`b` 环节名、`span` 动作；最后一个必须加 `--end`。
+- `--key` 最多 1 个，标最关键或最该补强的环节，不能加在最后一个上。
+- `__support` 写 2–4 条贯穿全程的支撑活动，不写具体环节。
 
 ## 4.5 图元骨架（7 个，不占组件名额，照抄类名）
 
