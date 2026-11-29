@@ -89,6 +89,8 @@
 
 | 代号 | 组件 | HTML 根类 |
 |---|---|---|
+| BI | 鱼骨归因图 | `ppt-fishbone`，每个原因写一个直接子 div（b 标题、small 说明），末尾 strong 写结果；1–3 项单排，4 项起自动双排。 |
+| BD | 重叠关系图（两方职责及交集） | `ppt-overlap` |
 | BB | 能力辐射图 | `ppt-hub-spokes` |
 | BC | 前后双条图 | `ppt-paired-bars` |
 | AV | 分层拆解图 | `ppt-cutaway` |

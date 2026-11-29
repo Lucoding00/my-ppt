@@ -1337,3 +1337,41 @@
   pointer-events:none
 }
 .ppt-paired-bars__series[data-trend="down"]::after {transform:translateX(-50%) scaleY(-1)}
+
+.ppt-overlap {
+  display: grid;
+  grid-template-columns: 1fr .65fr 1fr;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 520px;
+  min-height: 155px;
+  margin: auto;
+  text-align: center;
+}
+.ppt-overlap::before, .ppt-overlap::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  width: 59%;
+  border: 1.5px solid #a6a2a5;
+  border-radius: 50%;
+  background: #efeeee;
+}
+.ppt-overlap::before { left: 0; }
+.ppt-overlap::after { right: 0; background: #fcf0f1; border-color: #b34450; mix-blend-mode: multiply; }
+.ppt-overlap strong { color: #a71922; }
+.ppt-overlap small { display: block; font-weight: normal; }
+
+.ppt-fishbone {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(5em,1fr);align-items:stretch;overflow-x:auto;padding:1em 0;line-height:1.4}
+.ppt-fishbone > div {grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding-inline:5px;border-bottom:3px solid #a71929}
+.ppt-fishbone small {display:block;color:#585356}
+.ppt-fishbone > div::after,.ppt-fishbone:has(> div:nth-child(4)) > div:nth-child(even)::before {content:"";display:block;width:18px;height:22px;margin-left:12px;border-right:2px solid #a71929;transform:skewX(35deg)}
+.ppt-fishbone:has(> div:nth-child(4)) > div:nth-child(even) {grid-row:2;justify-content:flex-start;border:0}
+.ppt-fishbone:has(> div:nth-child(4)) > div:nth-child(even)::before {transform:skewX(-35deg)}
+.ppt-fishbone:has(> div:nth-child(4)) > div:nth-child(even)::after {display:none}
+.ppt-fishbone > strong {grid-row:1;align-self:end;position:relative;top:.65em;padding-left:.6em;color:#a71929}
+.ppt-fishbone > strong::before {content:"";position:absolute;left:-4px;bottom:.45em;border-left:8px solid #a71929;border-block:5px solid transparent}

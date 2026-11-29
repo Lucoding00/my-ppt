@@ -274,3 +274,19 @@
 ```html
 <div class="ppt-diagnosis"><div class="ppt-diagnosis__inputs"><span>配置与性能问题</span><span>其他局点已知问题</span><span>第三方未知问题</span></div><div class="ppt-diagnosis__engine"><strong>分析引擎</strong><span>规则分析 · 故障树分析</span><div class="ppt-diagnosis__library">案例库 · 专家经验 · 故障树模型库</div></div><div class="ppt-diagnosis__action"><strong>问题处理</strong><span>工程师执行方案</span><span>远程热补丁升级</span></div></div>
 ```
+
+## BD 重叠关系图
+
+两侧各放一个主体和一句说明，中间放双方共同承担的任务。
+
+```html
+<div class="ppt-overlap"><b>业务团队<small>定义业务目标</small></b><strong>共同制定<br>验收口径</strong><b>科技团队<small>实现与验证</small></b></div>
+```
+
+## BI 鱼骨归因图
+
+按列填写原因，最后写共同结果。增删原因后自动排布。
+
+```html
+<div class="ppt-fishbone"><div><b>材料</b><small>缺件反复补交</small></div><div><b>人员</b><small>高峰人手不足</small></div><div><b>流程</b><small>复核节点排队</small></div><div><b>规则</b><small>例外口径待定</small></div><div><b>系统</b><small>状态同步滞后</small></div><div><b>协作</b><small>跨组交接超时</small></div><strong>审批周期拉长</strong></div>
+```

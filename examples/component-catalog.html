@@ -40,7 +40,7 @@
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">已选定 16 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
+  <p class="description">已选定 18 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
@@ -59,6 +59,15 @@
   <nav aria-label="组件跳转"></nav>
   <div id="entries">
 
+    <section id="BI" class="entry" data-category="对照与结构" data-stage="new">
+      <div class="heading"><h2><b>BI</b> 鱼骨归因图</h2><label class="pick"><input type="checkbox" aria-label="选中 BI 鱼骨归因图">选中</label></div>
+      <p class="description">多条原因指向一个结果。<a href="fishbone.html#fish">调整节点数量</a></p><div class="sample"><div class="ppt-fishbone"><div><b>材料</b><small>缺件反复补交</small></div><div><b>人员</b><small>高峰人手不足</small></div><div><b>流程</b><small>复核节点排队</small></div><div><b>规则</b><small>例外口径待定</small></div><div><b>系统</b><small>状态同步滞后</small></div><div><b>协作</b><small>跨组交接超时</small></div><strong>审批周期拉长</strong></div></div>
+    </section>
+    <section id="BD" class="entry" data-category="对照与结构" data-stage="new">
+      <div class="heading"><h2><b>BD</b> 重叠关系图</h2><label class="pick"><input type="checkbox" aria-label="选中 BD 重叠关系图">选中</label></div>
+      <p class="description">两侧展示各自职责，交集展示共同任务。</p>
+      <div class="sample"><div class="ppt-overlap"><b>业务团队<small>定义业务目标</small></b><strong>共同制定<br>验收口径</strong><b>科技团队<small>实现与验证</small></b></div></div>
+    </section>
     <section id="BB" class="entry" data-category="对照与结构" data-stage="new">
       <div class="heading"><h2><b>BB</b> 能力辐射图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 BB 能力辐射图">选中</label></div>

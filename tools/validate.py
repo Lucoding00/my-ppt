@@ -25,11 +25,13 @@ except ImportError:
 
 # ================================================================ 组件定义
 
-STRUCT_LETTERS = set("BIJNPV") | {"BB","AV","AX","AY","AS","AP","AD"}
+STRUCT_LETTERS = set("BIJNPV") | {"BI","BD","BB","AV","AX","AY","AS","AP","AD"}
 DATA_LETTERS = {"A","BC"}
 AUX_LETTERS = {"AL"}
 MAX_TOTAL = 3
 COMPONENT_MAP = {
+    "BI": ["ppt-fishbone"],
+    "BD": ["ppt-overlap"],
     "BB": ["ppt-hub-spokes"],
     "BC": ["ppt-paired-bars"],
     "AV": ["ppt-cutaway"],

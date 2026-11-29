@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>常用 PPT 图形组件</title><link rel="stylesheet" href="../assets/components-v2.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f3f2;color:#28272a;font:16px/1.6 "Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:28px}button{background:white;padding:7px 14px;border:1px solid #ccc;cursor:pointer}button[aria-pressed=true]{background:#29282a;color:white}section{padding:20px 26px;background:white;border-top:2px solid #aa1928;margin:14px 0}h2{font-size:18px;margin:0 0 16px}.stage{max-width:100%;padding:12px 0}.narrow .stage{width:430px;border-right:1px dashed #ccc;padding-right:14px}@media(max-width:540px){main{padding:10px}section{padding:14px}.ppt-bits{font-size:14px}}</style>
+<main><header><h1>常用 PPT 图形组件</h1><div><button aria-pressed="true">整行</button><button aria-pressed="false">分栏</button></div></header>
+
+
+
+
+<section><h2>重叠关系图</h2><div class="stage"><div class="ppt-overlap"><b>业务团队<small>定义业务目标</small></b><strong>共同制定<br>验收口径</strong><b>科技团队<small>实现与验证</small></b></div></div></section></main>
+<script>const buttons=[...document.querySelectorAll('button')];buttons.forEach((b,i)=>b.onclick=()=>{document.body.classList.toggle('narrow',i===1);buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))})</script></html>

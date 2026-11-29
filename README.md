@@ -22,7 +22,7 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[打开组件选型册](examples/component-catalog.html)。正式组件共 16 个，按选定顺序为 **BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、AD**。运行 `python tools/layout_gallery.py` 生成版式预览。
+[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。正式组件共 18 个，按选定顺序为 **BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、AD**。运行 `python tools/layout_gallery.py` 生成版式预览。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 
