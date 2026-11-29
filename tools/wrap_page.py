@@ -22,6 +22,11 @@ BASE_SHELL_PATH = ROOT / "assets" / "base-shell.css"
 CSS_PATH = ROOT / "assets" / "components-v2.css"
 
 
+def bar_script():
+    js = (ROOT / "assets/bar-trends.js").read_text(encoding="utf-8-sig")
+    return "<script>" + js + "</script>"
+
+
 def wrap(body: str, css: str) -> str:
     head = (
         "<!DOCTYPE html>\n"
@@ -30,7 +35,7 @@ def wrap(body: str, css: str) -> str:
         '<meta charset="utf-8">\n'
         "<title>my-ppt</title>\n"
         "<style>\n" + css + "\n</style>\n"
-        "</head>\n"
+        + bar_script() + "</head>\n"
     )
     return head + body.strip() + "\n"
 
@@ -78,7 +83,7 @@ def wrap_multi(bodies: list[tuple[str, str]], css: str) -> str:
         '<meta charset="utf-8">\n'
         "<title>my-ppt 多页总览</title>\n"
         "<style>\n" + css + MULTI_CSS + "\n</style>\n"
-        "</head>\n"
+        + bar_script() + "</head>\n"
         "<body>\n"
     ]
     for label, body in bodies:
