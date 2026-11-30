@@ -2,35 +2,145 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>组件候选池 · 当前为空</title>
-<link rel="stylesheet" href="../assets/components-v2.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 组件候选池</title>
 <link rel="stylesheet" href="component-candidates.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #efedeb; color: #242329; font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; padding: 36px clamp(16px, 5vw, 64px) 90px; }
-  header { max-width: 1120px; margin: 0 auto 22px; }
-  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
-  .lead { margin: 0; color: #625c57; font-size: 15px; }
-  .lead b { color: #a71922; }
-  .rule { margin-top: 12px; padding: 10px 14px; background: #fff; border-left: 3px solid #a71922; color: #4d484b; font-size: 14px; }
-  .links { max-width: 1120px; margin: 26px auto 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  .links a { padding: 10px 16px; background: #fff; border: 1px solid #d2c4c1; color: #7d2028; text-decoration: none; font-weight: 700; }
-  .links a:hover { border-color: #a71922; background: #a71922; color: #fff; }
-</style>
 </head>
 <body>
-
-<header>
-  <h1>组件候选池 · 当前为空</h1>
-  <p class="lead">C65 价值链已收进正式库（代号 <b>VC</b>），正式组件现为 <b>34 个</b>；同批其余 7 个候选（C62 柱状对比、C63 环形占比、C64 力场图、C66 权衡天平、C67 分歧条、C68 评分点阵、C69 目标子弹图）已全部删除。</p>
-  <div class="rule">下一批候选会重新写在本页；候选阶段只改 <code>examples/</code>，选中后才迁进正式 CSS、Prompt、Playbook、校验器和选型册。</div>
+<header class="gallery-header">
+  <h1>PPT 组件候选池</h1>
+  <p>6 个候选。勾选喜欢的组件，再复制编号发给我。</p>
+  <nav aria-label="候选组件">
+    <a href="#C70">C70 四象限定位</a><a href="#C71">C71 留存热力图</a>
+    <a href="#C72">C72 排名升降图</a><a href="#C73">C73 渠道流向图</a>
+    <a href="#C74">C74 箱线分布图</a><a href="#C75">C75 矩形树图</a>
+  </nav>
 </header>
+<form class="gallery" autocomplete="off">
+  <div class="selection">
+    <output id="selected" aria-live="polite">已选 0 个</output>
+    <button id="copy" type="button" disabled>复制编号</button>
+    <span id="feedback" role="status"></span>
+  </div>
 
-<div class="links">
-  <a href="component-catalog.html">打开正式组件选型册（34 个）</a>
-  <a href="components-overview.html">打开全部组件总览</a>
-</div>
+  <section class="candidate" id="C70">
+    <div class="heading"><h2><label><input type="checkbox" value="C70"> C70 四象限定位</label></h2><p>用两个维度定位多个方案，适合展示优先级。</p></div>
+    <figure><figcaption>改进项目的收益与投入</figcaption>
+      <div class="quadrant" role="img" aria-label="自动对账高收益低投入，数据中台高收益高投入，模板统一低收益低投入，全量迁移低收益高投入">
+        <span class="quadrant-y">预期收益 ↑</span>
+        <span class="quad-point" style="--x:23%;--y:24%">自动对账</span>
+        <span class="quad-point" style="--x:72%;--y:34%">数据中台</span>
+        <span class="quad-point" style="--x:20%;--y:72%">模板统一</span>
+        <span class="quad-point" style="--x:69%;--y:77%">全量迁移</span>
+        <span class="quadrant-x">实施投入 →</span>
+      </div>
+    </figure>
+  </section>
 
+  <section class="candidate" id="C71">
+    <div class="heading"><h2><label><input type="checkbox" value="C71"> C71 留存热力图</label></h2><p>按加入批次对照留存，查看流失集中在哪一周。</p></div>
+    <figure><figcaption>新用户周留存率</figcaption>
+      <table class="cohort" aria-label="新用户周留存率">
+        <thead><tr><th scope="col">注册批次</th><th scope="col">第 1 周</th><th scope="col">第 2 周</th><th scope="col">第 3 周</th><th scope="col">第 4 周</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">9 月第 1 批</th><td class="heat-4">78%</td><td class="heat-3">63%</td><td class="heat-2">52%</td><td class="heat-1">46%</td></tr>
+          <tr><th scope="row">9 月第 2 批</th><td class="heat-4">82%</td><td class="heat-3">68%</td><td class="heat-2">58%</td><td class="heat-2">53%</td></tr>
+          <tr><th scope="row">9 月第 3 批</th><td class="heat-4">86%</td><td class="heat-4">75%</td><td class="heat-3">67%</td><td aria-label="尚未到观察周">—</td></tr>
+          <tr><th scope="row">9 月第 4 批</th><td class="heat-4">87%</td><td class="heat-4">76%</td><td aria-label="尚未到观察周">—</td><td aria-label="尚未到观察周">—</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C72">
+    <div class="heading"><h2><label><input type="checkbox" value="C72"> C72 排名升降图</label></h2><p>连接两个时点的相对名次，突出换位。</p></div>
+    <figure><figcaption>各地区交付时效排名</figcaption>
+      <div class="slope-period"><span>第二季度</span><span>第三季度</span></div>
+      <div class="slope" role="img" aria-label="华东第1到第2，华南第2到第4，华北第3到第1，西部第4到第3">
+        <div class="slope-labels"><span>1 华东</span><span>2 华南</span><span>3 华北</span><span>4 西部</span></div>
+        <div class="slope-lines" aria-hidden="true">
+          <i style="--line:polygon(0 12.5%,100% 37.5%,100% 39.5%,0 14.5%)"></i>
+          <i style="--line:polygon(0 37.5%,100% 87.5%,100% 89.5%,0 39.5%)"></i>
+          <i style="--line:polygon(0 62.5%,100% 12.5%,100% 14.5%,0 64.5%)"></i>
+          <i style="--line:polygon(0 87.5%,100% 62.5%,100% 64.5%,0 89.5%)"></i>
+        </div>
+        <div class="slope-labels"><span>华北 1</span><span>华东 2</span><span>西部 3</span><span>华南 4</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C73">
+    <div class="heading"><h2><label><input type="checkbox" value="C73"> C73 渠道流向图</label></h2><p>用带宽表示数量，查看每个入口的去向构成。</p></div>
+    <figure><figcaption>100 条咨询的来源与处理去向</figcaption>
+      <div class="flow" role="img" aria-label="官网60条，自助解决40条、转人工20条；合作渠道40条，自助解决15条、转人工25条">
+        <div class="flow-labels"><span style="--y:27%">官网 60</span><span style="--y:82%">合作渠道 40</span></div>
+        <div class="ribbons" aria-hidden="true">
+          <i style="--ribbon:polygon(0 0,100% 0,100% 36%,0 36%)"></i>
+          <i style="--ribbon:polygon(0 36%,100% 59.5%,100% 77.5%,0 54%)"></i>
+          <i style="--ribbon:polygon(0 64%,100% 36%,100% 49.5%,0 77.5%)"></i>
+          <i style="--ribbon:polygon(0 77.5%,100% 77.5%,100% 100%,0 100%)"></i>
+        </div>
+        <div class="flow-labels"><span style="--y:24.75%">自助解决 55</span><span style="--y:79.75%">转人工 45</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C74">
+    <div class="heading"><h2><label><input type="checkbox" value="C74"> C74 箱线分布图</label></h2><p>同时对照中位数、典型区间和观测范围。</p></div>
+    <figure><figcaption>各班次工单处理时长（分钟）</figcaption>
+      <div class="boxes" role="img" aria-label="按最小值、第一四分位数、中位数、第三四分位数、最大值：早班12、22、30、43、60；中班19、31、44、58、76；晚班8、16、24、32、47">
+        <div class="box-row"><b>早班</b><div class="box-track" style="--min:13.333%;--max:66.667%;--q1:24.444%;--q3:47.778%;--median:33.333%"><i></i><i></i><i></i></div></div>
+        <div class="box-row"><b>中班</b><div class="box-track" style="--min:21.111%;--max:84.444%;--q1:34.444%;--q3:64.444%;--median:48.889%"><i></i><i></i><i></i></div></div>
+        <div class="box-row"><b>晚班</b><div class="box-track" style="--min:8.889%;--max:52.222%;--q1:17.778%;--q3:35.556%;--median:26.667%"><i></i><i></i><i></i></div></div>
+        <div class="box-axis"><span>0</span><span>30</span><span>60</span><span>90</span></div>
+      </div>
+      <p class="legend">箱体为中间 50% · 竖线为中位数 · 两端为最小值和最大值</p>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C75">
+    <div class="heading"><h2><label><input type="checkbox" value="C75"> C75 矩形树图</label></h2><p>按面积展示两级构成，适合预算或业务份额。</p></div>
+    <figure><figcaption>技术投入构成 · 总计 100 万元</figcaption>
+      <div class="treemap" role="img" aria-label="产品研发60万，其中功能40万、体验20万；基础设施40万，其中云资源25万、安全15万">
+        <div class="tree-group" style="--share:60"><b>产品研发 60 万</b><div style="--share:40">功能 40 万</div><div style="--share:20">体验 20 万</div></div>
+        <div class="tree-group" style="--share:40"><b>基础设施 40 万</b><div style="--share:25">云资源 25 万</div><div style="--share:15">安全 15 万</div></div>
+      </div>
+    </figure>
+  </section>
+</form>
+<script>
+  const picks = Array.from(document.querySelectorAll('.candidate input'))
+  const selected = document.querySelector('#selected')
+  const copy = document.querySelector('#copy')
+  const feedback = document.querySelector('#feedback')
+  const storageKey = 'my-ppt-component-candidates-c70-c75'
+  const selection = () => picks.filter(pick => pick.checked).map(pick => pick.value)
+
+  function refresh() {
+    const ids = selection()
+    selected.textContent = ids.length ? `已选 ${ids.length} 个 · ${ids.join('、')}` : '已选 0 个'
+    copy.disabled = ids.length === 0
+    feedback.textContent = ''
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
+    picks.forEach(pick => { pick.checked = saved.includes(pick.value) })
+  } catch {}
+  refresh()
+
+  document.querySelector('.gallery').addEventListener('change', () => {
+    refresh()
+    try { localStorage.setItem(storageKey, JSON.stringify(selection())) } catch {}
+  })
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(selection().join('、'))
+      feedback.textContent = '已复制'
+    } catch {
+      feedback.textContent = '请手动复制已选编号'
+    }
+  })
+</script>
 </body>
 </html>

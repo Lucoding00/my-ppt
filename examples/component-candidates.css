@@ -1,3 +1,89 @@
-/* 组件候选池 · 当前为空
-   C65 价值链已收进正式库（代号 VC）；C62、C63、C64、C66–C69 已删除。
-   下一批候选的样式写在这里，选中后才迁移到 assets/components-v2.css。 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px 20px 64px;
+  background: #f2f2f2;
+  color: #1d1d1a;
+  font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.gallery-header, .gallery { max-width: 1080px; margin: auto; }
+h1 { margin: 0; font-size: 32px; }
+.gallery-header p { margin: 6px 0 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+nav a { color: #c00000; }
+.selection {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 60px;
+  padding: 8px 16px;
+  margin: 16px 0;
+  background: #fff;
+  border-block-end: 2px solid #c00000;
+}
+button { background: #c00000; color: #fff; border: 0; padding: 8px 14px; font: inherit; cursor: pointer; }
+button:disabled { background: #666; cursor: default; }
+.candidate {
+  scroll-margin-top: 100px;
+  margin-block: 18px;
+  padding: clamp(16px, 4vw, 32px);
+  background: #fff;
+  border: 1px solid #c2c2c2;
+}
+.heading h2 { margin: 0; font-size: 22px; }
+.heading label { cursor: pointer; }
+.heading input { accent-color: #c00000; width: 18px; height: 18px; vertical-align: baseline; }
+.heading p { margin: 4px 0 18px; color: #666; }
+figure { max-width: 680px; margin: auto; padding: clamp(12px, 3vw, 24px); background: #f2f2f2; }
+figcaption { margin-bottom: 12px; font-weight: 700; }
+.quadrant { position: relative; height: 220px; border-left: 2px solid; border-bottom: 2px solid; margin: 22px 0 24px; }
+.quadrant::before, .quadrant::after { content: ""; position: absolute; }
+.quadrant::before { top: 50%; width: 100%; border-top: 1px dashed #666; }
+.quadrant::after { left: 50%; height: 100%; border-left: 1px dashed #666; }
+.quadrant-y, .quadrant-x, .quad-point { position: absolute; font-size: 13px; white-space: nowrap; }
+.quadrant-y { top: -21px; left: 0; }
+.quadrant-x { bottom: -23px; right: 0; }
+.quad-point { z-index: 1; top: var(--y); left: var(--x); transform: translate(-35%, -50%); background: #f2f2f2; }
+.quad-point::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 50%; background: #c00000; }
+.cohort { border-spacing: 3px; width: 100%; font-size: clamp(12px, 2vw, 16px); }
+.cohort td, .cohort th { padding: 7px 3px; text-align: center; }
+.cohort tbody th { text-align: left; }
+.heat-1 { background: #fff; }
+.heat-2 { background: #c2c2c2; }
+.heat-3 { background: #666; color: #fff; }
+.heat-4 { background: #c00000; color: #fff; }
+.slope-period, .slope, .flow, .box-row, .box-axis, .treemap, .tree-group { display: flex; }
+.slope-period, .box-axis { justify-content: space-between; }
+.slope-labels, .flow-labels { flex: none; width: 5.2em; font-size: 13px; }
+.slope-labels { display: flex; flex-direction: column; }
+.slope-labels span { height: 36px; display: flex; align-items: center; }
+.slope-labels:last-child span { justify-content: flex-end; }
+.slope-lines, .ribbons { position: relative; flex: 1; }
+.slope-lines i, .ribbons i { position: absolute; inset: 0; background: #666; }
+.slope-lines i { clip-path: var(--line); }
+.slope-lines i:nth-child(3) { background: #c00000; }
+.flow { height: 152px; }
+.flow-labels { position: relative; }
+.flow-labels span { position: absolute; top: var(--y); transform: translateY(-50%); }
+.flow-labels:last-child span { right: 0; text-align: right; }
+.ribbons i { clip-path: var(--ribbon); opacity: .75; }
+.ribbons i:nth-child(-n+2) { background: #c00000; }
+.box-row { align-items: center; gap: 8px; min-height: 38px; }
+.box-row b { flex: 0 0 36px; font-size: 13px; }
+.box-track { position: relative; flex: 1; height: 28px; }
+.box-track i { position: absolute; }
+.box-track i:nth-child(1) { left: var(--min); right: calc(100% - var(--max)); background: linear-gradient(#666,#666) center / 100% 2px no-repeat; border-inline: 2px solid #666; top: 8px; height: 12px; }
+.box-track i:nth-child(2) { left: var(--q1); width: calc(var(--q3) - var(--q1)); top: 4px; height: 20px; background: #fff; border: 2px solid #c00000; }
+.box-track i:nth-child(3) { left: var(--median); top: 4px; height: 20px; border-left: 2px solid #c00000; }
+.box-axis { margin-left: 44px; border-top: 1px solid #666; font-size: 13px; }
+.legend { font-size: 13px; margin-bottom: 0; }
+.treemap { min-height: 172px; }
+.tree-group { flex: var(--share) 1 0; flex-direction: column; min-width: 0; }
+.tree-group b { margin-bottom: 4px; padding: 0 3px; font-size: 13px; }
+.tree-group div { display: flex; align-items: center; justify-content: center; flex: var(--share) 1 0; min-height: 34px; background: #c00000; color: #fff; box-shadow: inset 0 0 0 1px #f2f2f2; text-align: center; }
+.tree-group div:last-child { background: #fff; color: #1d1d1a; }
+.tree-group:last-child div:nth-child(2) { background: #666; }
