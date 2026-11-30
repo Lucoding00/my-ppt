@@ -2,35 +2,123 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>组件候选池 · 当前为空</title>
-<link rel="stylesheet" href="../assets/components-v2.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 组件候选池</title>
 <link rel="stylesheet" href="component-candidates.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #efedeb; color: #242329; font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; padding: 36px clamp(16px, 5vw, 64px) 90px; }
-  header { max-width: 1120px; margin: 0 auto 22px; }
-  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
-  .lead { margin: 0; color: #625c57; font-size: 15px; }
-  .lead b { color: #a71922; }
-  .rule { margin-top: 12px; padding: 10px 14px; background: #fff; border-left: 3px solid #a71922; color: #4d484b; font-size: 14px; }
-  .links { max-width: 1120px; margin: 26px auto 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  .links a { padding: 10px 16px; background: #fff; border: 1px solid #d2c4c1; color: #7d2028; text-decoration: none; font-weight: 700; }
-  .links a:hover { border-color: #a71922; background: #a71922; color: #fff; }
-</style>
 </head>
 <body>
-
-<header>
-  <h1>组件候选池 · 当前为空</h1>
-  <p class="lead">C65 价值链已收进正式库（代号 <b>VC</b>），正式组件现为 <b>34 个</b>；同批其余 7 个候选（C62 柱状对比、C63 环形占比、C64 力场图、C66 权衡天平、C67 分歧条、C68 评分点阵、C69 目标子弹图）已全部删除。</p>
-  <div class="rule">下一批候选会重新写在本页；候选阶段只改 <code>examples/</code>，选中后才迁进正式 CSS、Prompt、Playbook、校验器和选型册。</div>
+<header class="gallery-header">
+  <h1>PPT 组件候选池</h1>
+  <p>6 个候选。勾选喜欢的组件，再复制编号发给我。</p>
+  <nav aria-label="候选组件"><a href="#C76">C76 风险蝴蝶结</a><a href="#C77">C77 双钻收敛图</a><a href="#C78">C78 取舍三角</a><a href="#C79">C79 双轨切换图</a><a href="#C80">C80 责任接力图</a><a href="#C81">C81 证据夹层图</a></nav>
 </header>
+<form class="gallery" autocomplete="off">
+  <div class="selection">
+    <output id="selected" aria-live="polite">已选 0 个</output>
+    <button id="copy" type="button" disabled>复制编号</button>
+    <span id="feedback" role="status"></span>
+  </div>
 
-<div class="links">
-  <a href="component-catalog.html">打开正式组件选型册（34 个）</a>
-  <a href="components-overview.html">打开全部组件总览</a>
+  <section class="candidate" id="C76">
+    <div class="heading"><h2><label><input type="checkbox" value="C76"> C76 风险蝴蝶结</label></h2><p>把风险成因、事前预防和事后处置放在同一张图里。</p></div>
+    <figure><figcaption>核心链路中断的防控措施</figcaption>
+      <div class="bowtie">
+<div class="wings"><div><b>配置错误</b><small>变更前双人复核</small></div><div><b>流量突增</b><small>上线前压测限流</small></div></div>
+<div class="event"><small>风险事件</small><b>链路中断</b></div>
+<div class="wings"><div><b>订单积压</b><small>启用备用队列</small></div><div><b>客户受阻</b><small>启动客服通告</small></div></div>
 </div>
+    </figure>
+  </section>
 
+  <section class="candidate" id="C77">
+    <div class="heading"><h2><label><input type="checkbox" value="C77"> C77 双钻收敛图</label></h2><p>展示两次先探索、再聚焦的过程。</p></div>
+    <figure><figcaption>从客户反馈到上线方案</figcaption>
+      <div class="diamonds">
+<div class="diamond"><div><small>发散 · 找问题</small><b>访谈 / 观察</b></div><div><small>收敛 · 定问题</small><b>定位支付卡点</b></div></div>
+<div class="diamond"><div><small>发散 · 找方案</small><b>评估三种改法</b></div><div><small>收敛 · 验方案</small><b>试点免填表单</b></div></div>
+</div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C78">
+    <div class="heading"><h2><label><input type="checkbox" value="C78"> C78 取舍三角</label></h2><p>用三个角表达互相牵制的约束，并标出本轮取舍。</p></div>
+    <figure><figcaption>交付范围、时间和资源的取舍</figcaption>
+      <div class="tradeoff">
+<div class="triangle"></div>
+<div class="trade-top"><b>时间</b><small>月底上线</small></div>
+<div class="trade-left"><b>资源</b><small>保持现有团队</small></div>
+<div class="trade-right"><b>范围</b><small>先保核心功能</small></div>
+<strong class="trade-center">范围让步</strong>
+</div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C79">
+    <div class="heading"><h2><label><input type="checkbox" value="C79"> C79 双轨切换图</label></h2><p>对齐新旧系统的运行窗口，标出接管时点。</p></div>
+    <figure><figcaption>结算系统切换安排</figcaption>
+      <div class="cutover">
+<div class="cut-axis"><span>切换前</span><strong>周六 02:00 接管</strong><span>切换后</span></div>
+<div class="track"><b>旧系统</b><div><span>处理生产流量</span><span>保留只读</span></div></div>
+<div class="track"><b>新系统</b><div><span>并行核对账目</span><span>接管生产流量</span></div></div>
+</div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C80">
+    <div class="heading"><h2><label><input type="checkbox" value="C80"> C80 责任接力图</label></h2><p>在职责交界处标明交付物和接收条件。</p></div>
+    <figure><figcaption>重大工单跨团队交接</figcaption>
+      <div class="relay">
+<div><small>客服</small><b>记录影响</b></div><aside><strong>故障单 →</strong><small>附用户范围</small></aside>
+<div><small>技术支持</small><b>复现问题</b></div><aside><strong>复现包 →</strong><small>含日志和步骤</small></aside>
+<div><small>研发</small><b>修复验证</b></div>
+</div>
+    </figure>
+  </section>
+
+  <section class="candidate" id="C81">
+    <div class="heading"><h2><label><input type="checkbox" value="C81"> C81 证据夹层图</label></h2><p>把相互矛盾的证据夹在判断上下，说明结论成立的边界。</p></div>
+    <figure><figcaption>是否扩大上门安装试点</figcaption>
+      <div class="evidence-stack">
+<div class="evidence-row"><b>支持扩大</b><span>一线城市预约率提升</span><span>平均安装时长达标</span></div>
+<div class="evidence-call"><small>当前判断</small><strong>先扩至有自营网点的城市</strong></div>
+<div class="evidence-row"><b>限制范围</b><span>外包网点准时率波动</span><span>低密度区域派单成本偏高</span></div>
+</div>
+    </figure>
+  </section>
+</form>
+<script>
+  const picks = Array.from(document.querySelectorAll('.candidate input'))
+  const selected = document.querySelector('#selected')
+  const copy = document.querySelector('#copy')
+  const feedback = document.querySelector('#feedback')
+  const storageKey = 'my-ppt-component-candidates-c76-c81'
+  const selection = () => picks.filter(pick => pick.checked).map(pick => pick.value)
+
+  function refresh() {
+    const ids = selection()
+    selected.textContent = ids.length ? `已选 ${ids.length} 个 · ${ids.join('、')}` : '已选 0 个'
+    copy.disabled = ids.length === 0
+    feedback.textContent = ''
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
+    picks.forEach(pick => { pick.checked = saved.includes(pick.value) })
+  } catch {}
+  refresh()
+
+  document.querySelector('.gallery').addEventListener('change', () => {
+    refresh()
+    try { localStorage.setItem(storageKey, JSON.stringify(selection())) } catch {}
+  })
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(selection().join('、'))
+      feedback.textContent = '已复制'
+    } catch {
+      feedback.textContent = '请手动复制已选编号'
+    }
+  })
+</script>
 </body>
 </html>
