@@ -2,35 +2,181 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>组件候选池 · 当前为空</title>
-<link rel="stylesheet" href="../assets/components-v2.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT 组件候选池</title>
 <link rel="stylesheet" href="component-candidates.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #efedeb; color: #242329; font: 16px/1.5 "Microsoft YaHei", "PingFang SC", sans-serif; padding: 36px clamp(16px, 5vw, 64px) 90px; }
-  header { max-width: 1120px; margin: 0 auto 22px; }
-  h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
-  .lead { margin: 0; color: #625c57; font-size: 15px; }
-  .lead b { color: #a71922; }
-  .rule { margin-top: 12px; padding: 10px 14px; background: #fff; border-left: 3px solid #a71922; color: #4d484b; font-size: 14px; }
-  .links { max-width: 1120px; margin: 26px auto 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  .links a { padding: 10px 16px; background: #fff; border: 1px solid #d2c4c1; color: #7d2028; text-decoration: none; font-weight: 700; }
-  .links a:hover { border-color: #a71922; background: #a71922; color: #fff; }
-</style>
 </head>
 <body>
-
-<header>
-  <h1>组件候选池 · 当前为空</h1>
-  <p class="lead">C65 价值链已收进正式库（代号 <b>VC</b>），正式组件现为 <b>34 个</b>；同批其余 7 个候选（C62 柱状对比、C63 环形占比、C64 力场图、C66 权衡天平、C67 分歧条、C68 评分点阵、C69 目标子弹图）已全部删除。</p>
-  <div class="rule">下一批候选会重新写在本页；候选阶段只改 <code>examples/</code>，选中后才迁进正式 CSS、Prompt、Playbook、校验器和选型册。</div>
+<header class="gallery-header">
+  <h1>PPT 组件候选池</h1>
+  <p>同一套门店升级素材，四种结构，各两款。勾选后可复制编号。</p>
+  <nav aria-label="结构分类"><a href="#group-1">并列</a><a href="#group-2">递进</a><a href="#group-3">对比</a><a href="#group-4">总分</a></nav>
 </header>
+<form class="gallery" autocomplete="off">
+  <div class="selection">
+    <output id="selected" aria-live="polite">已选 0 个</output>
+    <button id="copy" type="button" disabled>复制编号</button>
+    <span id="feedback" role="status"></span>
+  </div>
 
-<div class="links">
-  <a href="component-catalog.html">打开正式组件选型册（34 个）</a>
-  <a href="components-overview.html">打开全部组件总览</a>
-</div>
+  <section class="group" id="group-1">
+    <h2>并列</h2>
+    <article class="candidate" id="C82">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C82"> C82 等宽分栏</label></h3>
+        <p>每一栏放同一层级的一项行动，便于横向扫读。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>门店升级同步推进三项工作</figcaption>
+        <div class="component parallel-columns">
+<div><h4>库存可查</h4><p>统一门店与线上库存，让顾客下单前看到可提货数量。</p><small>交付 · 库存查询入口</small></div>
+<div><h4>订单可追</h4><p>串联拣货、到店与取货状态，让店员和顾客共享进度。</p><small>交付 · 订单状态页</small></div>
+<div><h4>异常可处理</h4><p>统一缺货、超时处理流程，确保每笔异常有负责人。</p><small>交付 · 异常处理台</small></div>
+        </div>
+      </figure>
+    </article>
+    <article class="candidate" id="C83">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C83"> C83 索引条带</label></h3>
+        <p>左侧列工作名称，右侧给出动作和对应产物，适合文字稍多的素材。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>三类运营工作与各自交付物</figcaption>
+        <div class="component parallel-strips">
+<div><h4>库存管理</h4><p>每天开店前校对线上库存与货架实物</p><small>库存差异清单</small></div>
+<div><h4>订单履约</h4><p>在店员端显示拣货、待取、已取的订单进度</p><small>门店订单看板</small></div>
+<div><h4>异常处理</h4><p>缺货和超时分别触发通知，并指定跟进人</p><small>异常响应台账</small></div>
+        </div>
+      </figure>
+    </article>
+  </section>
+  <section class="group" id="group-2">
+    <h2>递进</h2>
+    <article class="candidate" id="C84">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C84"> C84 阶段门</label></h3>
+        <p>每一步都标出过关条件，适合试点、验收和推广。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>门店升级分三阶段放量</figcaption>
+        <div class="component stage-gates">
+<div><h4>小范围试点</h4><p>选取同城门店，跑通库存查询和到店取货。</p><small>通过条件 · 账实一致</small></div>
+<div><h4>验证履约</h4><p>接入高峰订单，跟踪拣货延迟和顾客反馈。</p><small>通过条件 · 高峰履约达标</small></div>
+<div><h4>分区推广</h4><p>按区域接入门店，保留降级与回退方案。</p><small>通过条件 · 区域团队签收</small></div>
+        </div>
+      </figure>
+    </article>
+    <article class="candidate" id="C85">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C85"> C85 逐层推导</label></h3>
+        <p>每一层承接前面的判断，适合讲从现象到原因再到行动。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>从缺货投诉推到系统改造重点</figcaption>
+        <div class="component deduction">
+<div><small>观察</small><h4>缺货投诉集中在下单成功后</h4><p>顾客到店时才被告知商品无货。</p></div>
+<div><small>判断</small><h4>线上可售库存滞后于门店实物</h4><p>调拨和损耗只在日终同步。</p></div>
+<div><small>行动</small><h4>优先打通库存变动的实时同步</h4><p>让下单环节直接按最新可售量判断。</p></div>
+        </div>
+      </figure>
+    </article>
+  </section>
+  <section class="group" id="group-3">
+    <h2>对比</h2>
+    <article class="candidate" id="C86">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C86"> C86 共轴镜像</label></h3>
+        <p>共享中间的对比维度，两侧逐项对齐。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>门店自提与集中配送各有适用场景</figcaption>
+        <div class="component mirror">
+<table aria-label="门店自提与集中配送对比"><thead><tr><th scope="col">门店自提</th><th scope="col">对比维度</th><th scope="col">集中配送</th></tr></thead>
+<tbody><tr><td>顾客自行到店取货</td><th scope="row">交付方式</th><td>仓库发货、配送到家</td></tr>
+<tr><td>依赖门店实时库存</td><th scope="row">库存来源</th><td>使用区域仓集中库存</td></tr>
+<tr><td>适合即时需求、门店密集区</td><th scope="row">适用场景</th><td>适合跨区和计划性采购</td></tr></tbody></table>
+        </div>
+      </figure>
+    </article>
+    <article class="candidate" id="C87">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C87"> C87 差异桥</label></h3>
+        <p>每一行只讲一个变化，适合升级前后对照。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>从人工协同切到系统协同</figcaption>
+        <div class="component change-bridge">
+<div class="bridge-head"><span>环节</span><b>升级前</b><span></span><b>升级后</b></div>
+<div><h4>查库存</h4><p>逐店打电话确认</p><span aria-hidden="true">→</span><p>查询指定门店的实时可售量</p></div>
+<div><h4>跟订单</h4><p>群里询问拣货进度</p><span aria-hidden="true">→</span><p>用户和店员查看同一状态</p></div>
+<div><h4>处理缺货</h4><p>店员逐笔联系顾客</p><span aria-hidden="true">→</span><p>系统发起改约并记录结果</p></div>
+        </div>
+      </figure>
+    </article>
+  </section>
+  <section class="group" id="group-4">
+    <h2>总分</h2>
+    <article class="candidate" id="C88">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C88"> C88 结论分叉</label></h3>
+        <p>一条总判断向下展开为同级支撑点，适合一眼讲清结构。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>门店自提的体验取决于三个环节</figcaption>
+        <div class="component summary-branch">
+<strong>给顾客一个可兑现的到店取货承诺</strong>
+<div class="branches"><div><h4>下单前</h4><p>只展示门店实际可售库存。</p></div><div><h4>等待中</h4><p>明确告知何时可以到店。</p></div><div><h4>遇异常</h4><p>开放改约入口并通知店员跟进。</p></div></div>
+        </div>
+      </figure>
+    </article>
+    <article class="candidate" id="C89">
+      <div class="heading">
+        <h3><label><input type="checkbox" value="C89"> C89 总纲侧栏</label></h3>
+        <p>总纲固定在侧边，右侧按条展开，适合说明较长的要点。</p>
+      </div>
+      <figure class="sample">
+        <figcaption>用同一目标串起三类门店改造</figcaption>
+        <div class="component summary-rail">
+<div class="rail-lead"><h4>让每笔自提订单都能按约交付</h4><p>覆盖下单、拣货和售后全程。</p></div>
+<div class="rail-details"><div><h4>库存可信</h4><p>订单创建时锁定门店库存，避免超卖。</p></div><div><h4>进度透明</h4><p>拣货完成即通知顾客，减少无效到店。</p></div><div><h4>异常可追</h4><p>改约和取消统一留痕，明确后续责任。</p></div></div>
+        </div>
+      </figure>
+    </article>
+  </section>
+</form>
+<script>
+  const picks = Array.from(document.querySelectorAll('.candidate input'))
+  const selected = document.querySelector('#selected')
+  const copy = document.querySelector('#copy')
+  const feedback = document.querySelector('#feedback')
+  const storageKey = 'my-ppt-component-candidates-c82-c89'
+  const selection = () => picks.filter(pick => pick.checked).map(pick => pick.value)
 
+  function refresh() {
+    const ids = selection()
+    selected.textContent = ids.length ? `已选 ${ids.length} 个 · ${ids.join('、')}` : '已选 0 个'
+    copy.disabled = ids.length === 0
+    feedback.textContent = ''
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
+    picks.forEach(pick => { pick.checked = saved.includes(pick.value) })
+  } catch {}
+  refresh()
+
+  document.querySelector('.gallery').addEventListener('change', () => {
+    refresh()
+    try { localStorage.setItem(storageKey, JSON.stringify(selection())) } catch {}
+  })
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(selection().join('、'))
+      feedback.textContent = '已复制'
+    } catch {
+      feedback.textContent = '请手动复制已选编号'
+    }
+  })
+</script>
 </body>
 </html>
