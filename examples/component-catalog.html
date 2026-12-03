@@ -43,7 +43,7 @@
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">已选定 67 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
+  <p class="description">已选定 68 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
@@ -971,6 +971,15 @@
       </div>
       <p class="description">各渠道伙伴覆盖哪些环节；适用：看渠道覆盖时。</p>
       <div class="sample sample--flow""><div class="ppt-channel-partner"><div class="ppt-channel-partner__head"><b>渠道伙伴图</b><span>读法：各渠道伙伴覆盖哪些环节</span></div><div class="ppt-channel-partner__main"><div class="ppt-channel-partner__row ppt-channel-partner__row--head"><span class="ppt-channel-partner__corner"></span><span class="ppt-channel-partner__col">获客</span><span class="ppt-channel-partner__col">签约</span><span class="ppt-channel-partner__col">服务</span><span class="ppt-channel-partner__col">留存</span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">手机银行</b><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">授信审批</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">转账</span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">微信银行</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">理财购买</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">贷后管理</span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">网点</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">账户查询</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">跨境汇款</span></div></div><div class="ppt-channel-partner__foot"><b>规则</b><span>渠道覆盖按区域统计，空白区域要标注。</span></div></div></div>
+    </section>
+
+    <section id="DN" class="entry" data-category="数据与证据">
+      <div class="heading">
+        <h2><b>DN</b> 对比差异标注</h2>
+        <label class="pick"><input type="checkbox" aria-label="选中 DN 对比差异标注">选中</label>
+      </div>
+      <p class="description">两组读数并排，中间那条差异带直接写出差值和方向，读者不用自己做减法。结构：`__head` + `__rows`（2–3 个 `__row`，每个 `__row` 内依次 `__item` + `__gap` + `__item`）+ `__foot`；`__gap` 加 `--up` 表示向上或改善、`--down` 表示向下或恶化、`--flat` 表示持平。适用：讲「差多少」「朝哪个方向变」时——目标缺口、同比环比、与同行或基准的差距。不适用：只有绝对值、没有第二个对照读数（用 VR 数值排名条）；或三组以上多标准打分（用 SM 方案评分矩阵）。</p>
+      <div class="sample sample--flow"><div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div></div>
     </section>
 
 

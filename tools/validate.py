@@ -106,6 +106,8 @@ COMPONENT_MAP = {
     "DV": ["ppt-data-converge"],
     "PL": ["ppt-data-pipeline"],
     "CH": ["ppt-channel-partner"],
+    # —— 页面表达与视觉（2026-12-03 入库：C411 → DN）
+    "DN": ["ppt-delta-note"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -147,6 +149,9 @@ FLOW_SKELETON = {
     "ppt-data-pipeline": {"main": ['main'], "unit": ('item', 3, 5)},
     "ppt-channel-partner": {"main": ['main'], "unit": ('row', 4, 6), "matrix": True,
                             "cell": 'stage', "name": 'lane'},
+    # —— 页面表达与视觉（2026-12-03）
+    "ppt-delta-note": {"main": ['rows'], "unit": ('row', 2, 3), "each": (('row', 'item', 2, 2),),
+                      "counts": {'foot': (1, 1)}},
 }
 FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
              for root in roots if root in FLOW_SKELETON}
@@ -492,6 +497,32 @@ def check(html: str) -> Report:
         r.warn("R30", f"只有 1 类图元（{prim_used[0]}）且无组件：画面容易变成文字块")
     else:
         r.err("R30", "既没有组件也没有图元：整页是纯文字块（至少上 1 个组件，或 2 类图元）")
+
+    # ------------------------------------------------ R40 视觉权重三档（S1）
+    wts = scope.select("[class*='ppt-wt--']")
+    tiers = {"primary": 0, "secondary": 0, "tertiary": 0}
+    bad_tier = []
+    for node in wts:
+        hit = [c for c in (node.get("class") or [])
+               if c in ("ppt-wt--primary", "ppt-wt--secondary", "ppt-wt--tertiary")]
+        if len(hit) != 1:
+            bad_tier.append(("、".join(hit) or "（无档位）", node.get_text(strip=True)[:12]))
+            continue
+        tiers[hit[0].split("--")[1]] += 1
+    if bad_tier:
+        r.err("R40", f"{len(bad_tier)} 个 ppt-wt 块的档位不合法：每个块只能有一个 --primary / --secondary / --tertiary",
+              "; ".join(f"{a}（{b}）" for a, b in bad_tier[:3]))
+    elif tiers["primary"] > 1:
+        r.err("R40", f"主块（--primary）出现 {tiers['primary']} 个：一页最多 1 个，多了就没有主次")
+    if not bad_tier and tiers["primary"] <= 1 and wts:
+        parts = [f"主 {tiers['primary']}"]
+        if tiers["secondary"]:
+            parts.append(f"次 {tiers['secondary']}")
+        if tiers["tertiary"]:
+            parts.append(f"辅 {tiers['tertiary']}")
+        r.ok("R40", "视觉权重分档：" + " / ".join(parts))
+    elif not wts:
+        r.ok("R40", "未使用权重三档，跳过")
 
     # ------------------------------------------------ R31 等大卡片堆
     cards = scope.select(".card")
@@ -1393,6 +1424,11 @@ def check(html: str) -> Report:
 
             want = ["__head"] + ["__" + m for m in spec["main"]] + ["__foot"]
             got = [primary(k) for k in kids]
+            if "inter" in spec:
+                # 允许在 main 块之间夹入 inter 类块（如每行下方的差异带）
+                inter = "__" + spec["inter"][0]
+                if got and got[0] == want[0] and got[-1] == want[-1]:
+                    got = [want[0]] + [g for g in got[1:-1] if g != inter] + [want[-1]]
             if got != want:
                 r.err("R36", f"{code} 根节点下应依次为 {'、'.join(want)}（当前 {'、'.join(got)}）")
                 continue
@@ -1434,6 +1470,12 @@ def check(html: str) -> Report:
                 if n != len(units):
                     r.err("R36", f"{code} __{name} 数量需与 __{unit} 一致"
                                  f"（{len(units)} 个，当前 {n} 个）")
+            if "inter" in spec:
+                name, delta = spec["inter"]
+                n = len(node.select("." + root + "__" + name))
+                if n != len(units) + delta:
+                    r.err("R36", f"{code} __{name} 应在每两个 __{unit} 之间放 1 个"
+                                 f"（{len(units) + delta} 个，当前 {n} 个）")
             if "link" in spec:
                 name, delta = spec["link"]
                 n = len(node.select("." + root + "__" + name))

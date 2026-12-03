@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8"><script defer>const updateBarTrends = () => {
+<meta charset="utf-8"><script>const updateBarTrends = () => {
   for (const series of document.querySelectorAll(".ppt-paired-bars__series")) {
     const bars = series.querySelectorAll(":scope > .ppt-paired-bars__value");
     if (bars.length !== 2) continue;
@@ -14,7 +14,49 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HTML PPT 组件选型册</title>
-<style>.slide-kicker {color:#C00000;font-weight:700;letter-spacing:1px}
+<style>/* ---------- 第 1 段：基础外壳 ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  background: #EDEDED; color: #1D1D1A; font-weight: 500;
+  display: flex; justify-content: center; padding: 20px 0;
+}
+.slide-container {
+  width: 1280px; height: 720px; background: #FFFFFF;
+  border: 1px solid #C2C2C2; overflow: hidden;
+}
+.content-wrapper {
+  width: 100%; height: 100%; padding: 30px 44px 22px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.slide-header { flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; }
+.main-title { font-size: 23px; font-weight: 700; line-height: 1.32; letter-spacing: .5px; }
+.section-title {
+  font-size: 14px; font-weight: 700; color: #C00000;
+  letter-spacing: .5px; padding-bottom: 6px; border-bottom: 1px solid #F2F2F2;
+}
+.text-sm { font-size: 13.5px; line-height: 1.55; color: #1D1D1A; }
+.text-xs { font-size: 12.5px; line-height: 1.5; color: #666666; }
+.metric-num { font-size: 25px; font-weight: 700; color: #C00000; line-height: 1.15; }
+.list-item { position: relative; padding-left: 13px; font-size: 13px; line-height: 1.55; }
+.list-item::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 5px; height: 5px; border-radius: 50%; background: #C00000;
+}
+.card {
+  position: relative;
+  border: 1px solid #C2C2C2; border-radius: 4px; padding: 13px 15px;
+  background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden;
+}
+.row { display: flex; align-items: stretch; }
+.row-main { display: flex; flex-direction: column; }
+.flex-1 { flex: 1; min-height: 0; }
+.col { display: flex; flex-direction: column; min-width: 0; }
+.label-primary { font-size: 13px; font-weight: 600; color: #1D1D1A; }
+.chart-box { display: flex; flex-direction: column; min-height: 0; }
+.chart-dom { flex: 1; min-height: 0; height: 100%; }
+
+</style><style>.slide-kicker {color:#C00000;font-weight:700;letter-spacing:1px}
 .slide-subtitle {color:#666666}
 /* 企业汇报 · 精选组件、基础图元与图标 */
 /* -------------------------------------------------------------------------
@@ -3172,6 +3214,111 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 .ppt-canvas__cell--segments { grid-area: segments; }
 .ppt-canvas__cell--cost { grid-area: cost; justify-content: center; }
 .ppt-canvas__cell--revenue { grid-area: revenue; justify-content: center; }
+
+/* ==================== 批次：页面表达与视觉（2026-12-03，S1·C411） ==================== */
+
+/* ---- S1 视觉权重三档：主块压深底、次块用红条、辅块只留分隔线 ----
+   用法：把 .ppt-wt 加到任意块（或组的容器）上，再叠 --primary / --secondary / --tertiary 之一。
+   主块：深底反白，一页最多 1 个；次块：左红条 3px；辅块：只留上分隔线，字色转灰。
+   三种档位不改变块的内部结构，只改底色、边框与字号权重。 */
+.ppt-wt { min-width: 0; min-height: 0; }
+.ppt-wt--primary {
+  background: #1D1D1A; color: #FFFFFF;
+  border: none; border-left: 4px solid #C00000;
+  padding: 12px 16px;
+}
+.ppt-wt--primary b,
+.ppt-wt--primary strong { color: #FFFFFF; }
+.ppt-wt--primary .ppt-wt__kicker {
+  display: block; margin-bottom: 3px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #E6A8A0;
+}
+.ppt-wt--primary .ppt-wt__value { color: #FFFFFF; font-weight: 700; }
+.ppt-wt--primary .ppt-wt__meta { color: #BFBAB4; }
+.ppt-wt--secondary {
+  border: none; border-left: 3px solid #C00000;
+  background: #FFFFFF; padding: 6px 0 6px 11px;
+}
+.ppt-wt--secondary b,
+.ppt-wt--secondary strong { color: #1D1D1A; }
+.ppt-wt--secondary .ppt-wt__kicker {
+  display: block; margin-bottom: 2px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #C00000;
+}
+.ppt-wt--secondary .ppt-wt__meta { color: #666666; }
+.ppt-wt--tertiary {
+  border: none; border-top: 1px solid #EDE9E5;
+  background: transparent; padding: 7px 0 0;
+  color: #77726C;
+}
+.ppt-wt--tertiary b,
+.ppt-wt--tertiary strong { color: #77726C; font-weight: 600; }
+.ppt-wt--tertiary .ppt-wt__kicker {
+  display: block; margin-bottom: 1px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #A8A29C;
+}
+.ppt-wt--tertiary .ppt-wt__meta { color: #A8A29C; }
+
+/* ---- C411 对比差异标注（DN）：两组读数并排，中间一条差异带写差值与方向 ----
+   结构：__head + __rows（__row × 2–3，每个 __row 内是 __item + __gap + __item） + __foot。
+   __gap--up / --down / --flat 决定箭头方向与配色。 */
+.ppt-delta-note {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+  color: #1D1D1A; font-size: 10pt; line-height: 1.35;
+}
+.ppt-delta-note__head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.ppt-delta-note__head b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__head span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+.ppt-delta-note__rows {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+}
+.ppt-delta-note__row {
+  display: flex; flex: 1 1 0; min-height: 0; align-items: center;
+  border: 1px solid #EDE9E5; background: #FFFFFF;
+  padding: 12px 16px;
+}
+.ppt-delta-note__item {
+  display: flex; flex: 1 1 0; min-width: 0;
+  flex-direction: column; justify-content: center; gap: 2px;
+}
+.ppt-delta-note__item--to { align-items: flex-end; text-align: right; }
+.ppt-delta-note__item em {
+  font-style: normal; color: #77726C; font-size: 9pt; letter-spacing: .08em;
+}
+.ppt-delta-note__item b {
+  font-size: 21pt; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #1D1D1A;
+}
+.ppt-delta-note__item span { color: #A8A29C; font-size: 9pt; }
+.ppt-delta-note__gap {
+  display: flex; flex: 0 0 172px; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  padding: 0 12px;
+}
+.ppt-delta-note__gap b { font-size: 12pt; font-weight: 700; white-space: nowrap; color: #1D1D1A; }
+.ppt-delta-note__gap u {
+  display: block; width: 100%; height: 0; text-decoration: none;
+  border-top: 2px solid #A8A29C; position: relative;
+}
+.ppt-delta-note__gap u::after {
+  content: ''; position: absolute; right: -1px; top: -5px;
+  border-left: 7px solid #A8A29C;
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-delta-note__gap span { color: #A8A29C; font-size: 9pt; letter-spacing: .06em; white-space: nowrap; }
+.ppt-delta-note__gap--up b { color: #1F7A46; }
+.ppt-delta-note__gap--up u { border-top-color: #1F7A46; }
+.ppt-delta-note__gap--up u::after { border-left-color: #1F7A46; }
+.ppt-delta-note__gap--up span { color: #1F7A46; }
+.ppt-delta-note__gap--down b { color: #C00000; }
+.ppt-delta-note__gap--down u { border-top-color: #C00000; }
+.ppt-delta-note__gap--down u::after { border-left-color: #C00000; }
+.ppt-delta-note__gap--down span { color: #C00000; }
+.ppt-delta-note__gap--flat u { border-top-style: dashed; }
+.ppt-delta-note__foot { display: flex; align-items: baseline; gap: 9px; }
+.ppt-delta-note__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
 </style>
 
 <style>
@@ -3212,7 +3359,7 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">已选定 67 个正式组件。<span>打开整页版式选型册</span></p>
+  <p class="description">已选定 68 个正式组件。<span>打开整页版式选型册</span></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
@@ -4140,6 +4287,15 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
       </div>
       <p class="description">各渠道伙伴覆盖哪些环节；适用：看渠道覆盖时。</p>
       <div class="sample sample--flow""><div class="ppt-channel-partner"><div class="ppt-channel-partner__head"><b>渠道伙伴图</b><span>读法：各渠道伙伴覆盖哪些环节</span></div><div class="ppt-channel-partner__main"><div class="ppt-channel-partner__row ppt-channel-partner__row--head"><span class="ppt-channel-partner__corner"></span><span class="ppt-channel-partner__col">获客</span><span class="ppt-channel-partner__col">签约</span><span class="ppt-channel-partner__col">服务</span><span class="ppt-channel-partner__col">留存</span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">手机银行</b><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">授信审批</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">转账</span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">微信银行</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">理财购买</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">贷后管理</span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">网点</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">账户查询</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">跨境汇款</span></div></div><div class="ppt-channel-partner__foot"><b>规则</b><span>渠道覆盖按区域统计，空白区域要标注。</span></div></div></div>
+    </section>
+
+    <section id="DN" class="entry" data-category="数据与证据">
+      <div class="heading">
+        <h2><b>DN</b> 对比差异标注</h2>
+        <label class="pick"><input type="checkbox" aria-label="选中 DN 对比差异标注">选中</label>
+      </div>
+      <p class="description">两组读数并排，中间那条差异带直接写出差值和方向，读者不用自己做减法。结构：`__head` + `__rows`（2–3 个 `__row`，每个 `__row` 内依次 `__item` + `__gap` + `__item`）+ `__foot`；`__gap` 加 `--up` 表示向上或改善、`--down` 表示向下或恶化、`--flat` 表示持平。适用：讲「差多少」「朝哪个方向变」时——目标缺口、同比环比、与同行或基准的差距。不适用：只有绝对值、没有第二个对照读数（用 VR 数值排名条）；或三组以上多标准打分（用 SM 方案评分矩阵）。</p>
+      <div class="sample sample--flow"><div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div></div>
     </section>
 
 

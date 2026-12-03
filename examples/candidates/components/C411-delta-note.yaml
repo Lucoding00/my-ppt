@@ -1,0 +1,41 @@
+# C411 对比差异标注 · 候选契约（示例内容为占位数据）
+id: C411
+key: delta-note
+name: 对比差异标注
+family: 量化
+relationship: 两组读数并排，中间那条差异带直接写出差值和方向，读者不用自己做减法
+content_shape: 2–3 组，每组两端的读数（现状 / 目标、本期 / 同期、我方 / 对手）+ 中间的差值、方向与一句解读
+root: ppt-delta-note
+use: 讲「差多少」「朝哪个方向变」时——目标缺口、同比环比、与同行或基准的差距
+not_for: 只有绝对值、没有第二个对照读数（用 VR 数值排名条）；或三组以上多标准打分（用 SM 方案评分矩阵）
+variants: 3 项（__gap--up 向上或改善 / __gap--down 向下或恶化 / __gap--flat 持平；组数 2–3；两端可换本期—同期、我方—对手）
+slots:
+  head: 读法说明
+  rows: 对照组容器（同一页 2–3 组）
+  row: 一组对照（左读数 + 中间差异带 + 右读数）
+  gap: 差值与方向
+  foot: 结论或口径
+demo:
+  topic: 经营复盘
+  title: 三项关键读数与目标的差距
+  takeaway: 结论：渗透率差 6pt 是最大缺口，成本收入比还需再压 4.2pt。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: <div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div>
+  companion:
+    left:
+    - wt:
+        tier: primary
+        kicker: 对照
+        value: 68%
+        meta: 目标值来自年度经营计划
+    right:
+    - wt:
+        tier: secondary
+        kicker: 缺口
+        value: 6pt
+        meta: 折算约 340 万笔
+    - wt:
+        tier: tertiary
+        title: 口径
+        meta: 渗透率 = 有效客户 ÷ 可授信客户
+css: '.ppt-delta-note { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10pt; line-height: 1.35; } .ppt-delta-note__head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; } .ppt-delta-note__head b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; } .ppt-delta-note__head span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; } .ppt-delta-note__rows { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; } .ppt-delta-note__row { display: flex; flex: 1 1 0; min-height: 0; align-items: center; border: 1px solid #EDE9E5; background: #FFFFFF; padding: 12px 16px; } .ppt-delta-note__item { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; } .ppt-delta-note__item--to { align-items: flex-end; text-align: right; } .ppt-delta-note__item em { font-style: normal; color: #77726C; font-size: 9pt; letter-spacing: .08em; } .ppt-delta-note__item b { font-size: 21pt; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #1D1D1A; } .ppt-delta-note__item span { color: #A8A29C; font-size: 9pt; } .ppt-delta-note__gap { display: flex; flex: 0 0 172px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 12px; } .ppt-delta-note__gap b { font-size: 12pt; font-weight: 700; white-space: nowrap; color: #1D1D1A; } .ppt-delta-note__gap u { display: block; width: 100%; height: 0; text-decoration: none; border-top: 2px solid #A8A29C; position: relative; } .ppt-delta-note__gap u::after { content: ''''; position: absolute; right: -1px; top: -5px; border-left: 7px solid #A8A29C; border-top: 4px solid transparent; border-bottom: 4px solid transparent; } .ppt-delta-note__gap span { color: #A8A29C; font-size: 9pt; letter-spacing: .06em; white-space: nowrap; } .ppt-delta-note__gap--up b { color: #1F7A46; } .ppt-delta-note__gap--up u { border-top-color: #1F7A46; } .ppt-delta-note__gap--up u::after { border-left-color: #1F7A46; } .ppt-delta-note__gap--up span { color: #1F7A46; } .ppt-delta-note__gap--down b { color: #C00000; } .ppt-delta-note__gap--down u { border-top-color: #C00000; } .ppt-delta-note__gap--down u::after { border-left-color: #C00000; } .ppt-delta-note__gap--down span { color: #C00000; } .ppt-delta-note__gap--flat u { border-top-style: dashed; } .ppt-delta-note__foot { display: flex; align-items: baseline; gap: 9px; } .ppt-delta-note__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; } .ppt-delta-note__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }'

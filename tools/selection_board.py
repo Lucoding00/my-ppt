@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""组件库选拔台：把正式库的 67 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
+"""组件库选拔台：把正式库的 68 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
 
     .venv/bin/python -m tools.selection_board
 
-读取 `assets/component-playbook.md`（67 个骨架与说明）与 `assets/components-v2.css`
+读取 `assets/component-playbook.md`（68 个骨架与说明）与 `assets/components-v2.css`
 （正式样式），产出 `examples/component-collection.html`：每张卡是 1280×720 的真实
 渲染（缩到 50%），勾选 = 保留、取消 = 同意删除，可复制代号或导出 .txt。
 
 分族原则：DOM 顺序一致、主区重复单元的字段数一致，或两者可以互相替换的，归为一族；
-族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族。
+族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5。
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ BASE = ROOT / "assets" / "base-shell.css"
 COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
-       "FN GC GT VC QD DL").split()
-NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH").split()
+       "FN GC GT VC QD DL CN").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH DN").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -103,6 +103,11 @@ FAMILIES = [
     dict(key="D3", kind="new", keep_all=True, title="第四批 · 变化与阶段：热力格 / 生命周期卡",
          note="DH 是 4×4 变化率热力格（按幅度分色）；LC 是按阶段列特征与数值的卡。",
          keep=[], members="DH LC"),
+    dict(key="D5", kind="new", title="第五批 · 对比差异：两端读数 + 中间差异带",
+         note="只有一个成员。它把「差多少、朝哪个方向」直接画出来：两端各一个读数，中间一条箭头差异带；"
+              "与 D1 的条 + 目标线不同，D1 看单个指标与目标的关系，它看两组读数之间的落差与方向。",
+         keep=["DN"],
+         members="DN"),
     dict(key="D4", kind="new", keep_all=True, title="第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖",
          note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
               "CH 是渠道 × 环节的覆盖矩阵。",
@@ -233,7 +238,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 67 个正式组件按样式去重</title>
+<title>组件库选拔台 · 68 个正式组件按样式去重</title>
 <style>/*BASE_CSS*/</style>
 <style>/*COMPONENT_CSS*/</style>
 <style>/*STAGE_CSS*/</style>
@@ -461,7 +466,7 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     total = sum(len(f["members"]) for f in FAMILIES)
-    print(f"67 个正式组件 → {len(FAMILIES)} 族，共 {total} 张卡")
+    print(f"{len(OLD) + len(NEW)} 个正式组件 → {len(FAMILIES)} 族，共 {total} 张卡")
     print(f"written {OUT} ({len(page) / 1024:.0f} KB)")
     return 0
 

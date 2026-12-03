@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 67 个正式组件按样式去重</title>
+<title>组件库选拔台 · 68 个正式组件按样式去重</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -3205,6 +3205,111 @@ body {
 .ppt-canvas__cell--segments { grid-area: segments; }
 .ppt-canvas__cell--cost { grid-area: cost; justify-content: center; }
 .ppt-canvas__cell--revenue { grid-area: revenue; justify-content: center; }
+
+/* ==================== 批次：页面表达与视觉（2026-12-03，S1·C411） ==================== */
+
+/* ---- S1 视觉权重三档：主块压深底、次块用红条、辅块只留分隔线 ----
+   用法：把 .ppt-wt 加到任意块（或组的容器）上，再叠 --primary / --secondary / --tertiary 之一。
+   主块：深底反白，一页最多 1 个；次块：左红条 3px；辅块：只留上分隔线，字色转灰。
+   三种档位不改变块的内部结构，只改底色、边框与字号权重。 */
+.ppt-wt { min-width: 0; min-height: 0; }
+.ppt-wt--primary {
+  background: #1D1D1A; color: #FFFFFF;
+  border: none; border-left: 4px solid #C00000;
+  padding: 12px 16px;
+}
+.ppt-wt--primary b,
+.ppt-wt--primary strong { color: #FFFFFF; }
+.ppt-wt--primary .ppt-wt__kicker {
+  display: block; margin-bottom: 3px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #E6A8A0;
+}
+.ppt-wt--primary .ppt-wt__value { color: #FFFFFF; font-weight: 700; }
+.ppt-wt--primary .ppt-wt__meta { color: #BFBAB4; }
+.ppt-wt--secondary {
+  border: none; border-left: 3px solid #C00000;
+  background: #FFFFFF; padding: 6px 0 6px 11px;
+}
+.ppt-wt--secondary b,
+.ppt-wt--secondary strong { color: #1D1D1A; }
+.ppt-wt--secondary .ppt-wt__kicker {
+  display: block; margin-bottom: 2px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #C00000;
+}
+.ppt-wt--secondary .ppt-wt__meta { color: #666666; }
+.ppt-wt--tertiary {
+  border: none; border-top: 1px solid #EDE9E5;
+  background: transparent; padding: 7px 0 0;
+  color: #77726C;
+}
+.ppt-wt--tertiary b,
+.ppt-wt--tertiary strong { color: #77726C; font-weight: 600; }
+.ppt-wt--tertiary .ppt-wt__kicker {
+  display: block; margin-bottom: 1px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #A8A29C;
+}
+.ppt-wt--tertiary .ppt-wt__meta { color: #A8A29C; }
+
+/* ---- C411 对比差异标注（DN）：两组读数并排，中间一条差异带写差值与方向 ----
+   结构：__head + __rows（__row × 2–3，每个 __row 内是 __item + __gap + __item） + __foot。
+   __gap--up / --down / --flat 决定箭头方向与配色。 */
+.ppt-delta-note {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+  color: #1D1D1A; font-size: 10pt; line-height: 1.35;
+}
+.ppt-delta-note__head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.ppt-delta-note__head b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__head span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+.ppt-delta-note__rows {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+}
+.ppt-delta-note__row {
+  display: flex; flex: 1 1 0; min-height: 0; align-items: center;
+  border: 1px solid #EDE9E5; background: #FFFFFF;
+  padding: 12px 16px;
+}
+.ppt-delta-note__item {
+  display: flex; flex: 1 1 0; min-width: 0;
+  flex-direction: column; justify-content: center; gap: 2px;
+}
+.ppt-delta-note__item--to { align-items: flex-end; text-align: right; }
+.ppt-delta-note__item em {
+  font-style: normal; color: #77726C; font-size: 9pt; letter-spacing: .08em;
+}
+.ppt-delta-note__item b {
+  font-size: 21pt; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #1D1D1A;
+}
+.ppt-delta-note__item span { color: #A8A29C; font-size: 9pt; }
+.ppt-delta-note__gap {
+  display: flex; flex: 0 0 172px; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  padding: 0 12px;
+}
+.ppt-delta-note__gap b { font-size: 12pt; font-weight: 700; white-space: nowrap; color: #1D1D1A; }
+.ppt-delta-note__gap u {
+  display: block; width: 100%; height: 0; text-decoration: none;
+  border-top: 2px solid #A8A29C; position: relative;
+}
+.ppt-delta-note__gap u::after {
+  content: ''; position: absolute; right: -1px; top: -5px;
+  border-left: 7px solid #A8A29C;
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-delta-note__gap span { color: #A8A29C; font-size: 9pt; letter-spacing: .06em; white-space: nowrap; }
+.ppt-delta-note__gap--up b { color: #1F7A46; }
+.ppt-delta-note__gap--up u { border-top-color: #1F7A46; }
+.ppt-delta-note__gap--up u::after { border-left-color: #1F7A46; }
+.ppt-delta-note__gap--up span { color: #1F7A46; }
+.ppt-delta-note__gap--down b { color: #C00000; }
+.ppt-delta-note__gap--down u { border-top-color: #C00000; }
+.ppt-delta-note__gap--down u::after { border-left-color: #C00000; }
+.ppt-delta-note__gap--down span { color: #C00000; }
+.ppt-delta-note__gap--flat u { border-top-style: dashed; }
+.ppt-delta-note__foot { display: flex; align-items: baseline; gap: 9px; }
+.ppt-delta-note__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -3298,8 +3403,8 @@ body.only .fam.on { display:block; }
 </head>
 <body>
 <div class="bar">
-  <h1>组件库选拔台 · 67 个正式组件</h1>
-  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">67</span> 总数</span>
+  <h1>组件库选拔台 · 68 个正式组件</h1>
+  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">68</span> 总数</span>
   <input class="picked" id="picked" readonly aria-label="保留的组件代号" placeholder="勾选后这里汇总代号">
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
@@ -3308,15 +3413,15 @@ body.only .fam.on { display:block; }
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
-  <p><b>怎么用</b>：这里把正式库里的 67 个组件按「同一套骨架 / 肉眼难分」分成
-  20 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
+  <p><b>怎么用</b>：这里把正式库里的 68 个组件按「同一套骨架 / 肉眼难分」分成
+  21 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
   我按清单删除组件，并把留下的族写成「适用 / 不适用」，避免以后再撞。</p>
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
     <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4。</li>
   </ul>
-  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
+  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
 </div>
 <main>
 
@@ -4637,12 +4742,12 @@ body.only .fam.on { display:block; }
     <p class="sug">建议保留：CN</p>
     <div class="grid">
       <article class="card keep" id="c-CN" data-code="CN"
-        data-fam="N12" data-keep="1" data-batch="new">
+        data-fam="N12" data-keep="1" data-batch="old">
         <header class="card-h">
           <label class="pick"><input type="checkbox" aria-label="保留 CN 灰度发布"
             checked><span class="code">CN</span>
             <span class="name">灰度发布</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·原有 36</span>
         </header>
         <p class="rel">分几批放量、每批放多少、观察什么</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">灰度发布</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-canary-release"><div class="ppt-canary-release__head"><b>灰度发布</b><span>条长是放量比例，每批观察达标才放下一批</span></div><div class="ppt-canary-release__row"><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 1</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">1%</b><span class="ppt-canary-release__obs">观察：错误率 · 投诉量</span></div><div class="ppt-canary-release__bar"><i style="--w:1%"></i></div><span class="ppt-canary-release__pin">时长：2 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 2</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">10%</b><span class="ppt-canary-release__obs">观察：错误率 · 时延</span></div><div class="ppt-canary-release__bar"><i style="--w:10%"></i></div><span class="ppt-canary-release__pin">时长：2 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 3</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">50%</b><span class="ppt-canary-release__obs">观察：错误率 · 转化</span></div><div class="ppt-canary-release__bar"><i style="--w:50%"></i></div><span class="ppt-canary-release__pin">时长：3 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">全量</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">100%</b><span class="ppt-canary-release__obs">观察：全量监控</span></div><div class="ppt-canary-release__bar"><i style="--w:100%"></i></div><span class="ppt-canary-release__pin">时长：持续</span></div></div><div class="ppt-canary-release__foot"><b>放量规则</b><span>任一批指标不达标，立即停止放量并评估回滚。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4815,6 +4920,37 @@ body.only .fam.on { display:block; }
       </article>
     </div>
   </section>
+  <section class="fam" id="D5" data-fam="D5" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">D5</span>第五批 · 对比差异：两端读数 + 中间差异带</h2>
+        <p class="note">只有一个成员。它把「差多少、朝哪个方向」直接画出来：两端各一个读数，中间一条箭头差异带；与 D1 的条 + 目标线不同，D1 看单个指标与目标的关系，它看两组读数之间的落差与方向。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>1</b> 个</span>
+        <button type="button" data-fam-all="D5">本族全选</button>
+        <button type="button" data-fam-none="D5">本族清空</button>
+        <button type="button" data-fam-open="D5" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：DN</p>
+    <div class="grid">
+      <article class="card keep" id="c-DN" data-code="DN"
+        data-fam="D5" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 DN 对比差异标注"
+            checked><span class="code">DN</span>
+            <span class="name">对比差异标注</span></label>
+          <span class="kind">正式·本批 100</span>
+        </header>
+        <p class="rel">两组读数并排，中间那条差异带直接写出差值和方向，读者不用自己做减法</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">对比差异标注</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>讲「差多少」「朝哪个方向变」时——目标缺口、同比环比、与同行或基准的差距。不适用：只有绝对值、没有第二个对照读数（用 VR 数值排名条）</dd><dt>不适用</dt><dd>只有绝对值、没有第二个对照读数（用 VR 数值排名条）；或三组以上多标准打分（用 SM 方案评分矩阵）</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-delta-note&quot;&gt;&lt;div class=&quot;ppt-delta-note__head&quot;&gt;&lt;b&gt;对比差异标注&lt;/b&gt;&lt;span&gt;读法：中间是差值，箭头指方向，两端是现状与目标&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__rows&quot;&gt;&lt;div class=&quot;ppt-delta-note__row&quot;&gt;&lt;div class=&quot;ppt-delta-note__item&quot;&gt;&lt;em&gt;现状&lt;/em&gt;&lt;b&gt;62%&lt;/b&gt;&lt;span&gt;2026 年 6 月末&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__gap ppt-delta-note__gap--up&quot;&gt;&lt;b&gt;+6pt&lt;/b&gt;&lt;u&gt;&lt;/u&gt;&lt;span&gt;需提升&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__item ppt-delta-note__item--to&quot;&gt;&lt;em&gt;目标&lt;/em&gt;&lt;b&gt;68%&lt;/b&gt;&lt;span&gt;2026 年末&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__row&quot;&gt;&lt;div class=&quot;ppt-delta-note__item&quot;&gt;&lt;em&gt;本期&lt;/em&gt;&lt;b&gt;1.31%&lt;/b&gt;&lt;span&gt;不良率&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__gap ppt-delta-note__gap--down&quot;&gt;&lt;b&gt;−0.12pt&lt;/b&gt;&lt;u&gt;&lt;/u&gt;&lt;span&gt;已改善&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__item ppt-delta-note__item--to&quot;&gt;&lt;em&gt;上年同期&lt;/em&gt;&lt;b&gt;1.43%&lt;/b&gt;&lt;span&gt;不良率&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-delta-note__foot&quot;&gt;&lt;b&gt;结论&lt;/b&gt;&lt;span&gt;渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
   <section class="fam" id="D4" data-fam="D4" data-kind="new">
     <div class="fam-h">
       <div>
@@ -4971,7 +5107,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 67 个' : '只看 2026-12 新增 31 个';
+  e.currentTarget.textContent = onlyNew ? '显示全部 68 个' : '只看 2026-12 新增 31 个';
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

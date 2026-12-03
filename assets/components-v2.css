@@ -3156,3 +3156,108 @@
 .ppt-canvas__cell--segments { grid-area: segments; }
 .ppt-canvas__cell--cost { grid-area: cost; justify-content: center; }
 .ppt-canvas__cell--revenue { grid-area: revenue; justify-content: center; }
+
+/* ==================== 批次：页面表达与视觉（2026-12-03，S1·C411） ==================== */
+
+/* ---- S1 视觉权重三档：主块压深底、次块用红条、辅块只留分隔线 ----
+   用法：把 .ppt-wt 加到任意块（或组的容器）上，再叠 --primary / --secondary / --tertiary 之一。
+   主块：深底反白，一页最多 1 个；次块：左红条 3px；辅块：只留上分隔线，字色转灰。
+   三种档位不改变块的内部结构，只改底色、边框与字号权重。 */
+.ppt-wt { min-width: 0; min-height: 0; }
+.ppt-wt--primary {
+  background: #1D1D1A; color: #FFFFFF;
+  border: none; border-left: 4px solid #C00000;
+  padding: 12px 16px;
+}
+.ppt-wt--primary b,
+.ppt-wt--primary strong { color: #FFFFFF; }
+.ppt-wt--primary .ppt-wt__kicker {
+  display: block; margin-bottom: 3px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #E6A8A0;
+}
+.ppt-wt--primary .ppt-wt__value { color: #FFFFFF; font-weight: 700; }
+.ppt-wt--primary .ppt-wt__meta { color: #BFBAB4; }
+.ppt-wt--secondary {
+  border: none; border-left: 3px solid #C00000;
+  background: #FFFFFF; padding: 6px 0 6px 11px;
+}
+.ppt-wt--secondary b,
+.ppt-wt--secondary strong { color: #1D1D1A; }
+.ppt-wt--secondary .ppt-wt__kicker {
+  display: block; margin-bottom: 2px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #C00000;
+}
+.ppt-wt--secondary .ppt-wt__meta { color: #666666; }
+.ppt-wt--tertiary {
+  border: none; border-top: 1px solid #EDE9E5;
+  background: transparent; padding: 7px 0 0;
+  color: #77726C;
+}
+.ppt-wt--tertiary b,
+.ppt-wt--tertiary strong { color: #77726C; font-weight: 600; }
+.ppt-wt--tertiary .ppt-wt__kicker {
+  display: block; margin-bottom: 1px;
+  font-size: 9pt; font-weight: 700; letter-spacing: .16em; color: #A8A29C;
+}
+.ppt-wt--tertiary .ppt-wt__meta { color: #A8A29C; }
+
+/* ---- C411 对比差异标注（DN）：两组读数并排，中间一条差异带写差值与方向 ----
+   结构：__head + __rows（__row × 2–3，每个 __row 内是 __item + __gap + __item） + __foot。
+   __gap--up / --down / --flat 决定箭头方向与配色。 */
+.ppt-delta-note {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+  color: #1D1D1A; font-size: 10pt; line-height: 1.35;
+}
+.ppt-delta-note__head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.ppt-delta-note__head b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__head span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+.ppt-delta-note__rows {
+  display: flex; flex: 1 1 auto; min-height: 0; min-width: 0;
+  flex-direction: column; gap: 8px;
+}
+.ppt-delta-note__row {
+  display: flex; flex: 1 1 0; min-height: 0; align-items: center;
+  border: 1px solid #EDE9E5; background: #FFFFFF;
+  padding: 12px 16px;
+}
+.ppt-delta-note__item {
+  display: flex; flex: 1 1 0; min-width: 0;
+  flex-direction: column; justify-content: center; gap: 2px;
+}
+.ppt-delta-note__item--to { align-items: flex-end; text-align: right; }
+.ppt-delta-note__item em {
+  font-style: normal; color: #77726C; font-size: 9pt; letter-spacing: .08em;
+}
+.ppt-delta-note__item b {
+  font-size: 21pt; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: #1D1D1A;
+}
+.ppt-delta-note__item span { color: #A8A29C; font-size: 9pt; }
+.ppt-delta-note__gap {
+  display: flex; flex: 0 0 172px; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  padding: 0 12px;
+}
+.ppt-delta-note__gap b { font-size: 12pt; font-weight: 700; white-space: nowrap; color: #1D1D1A; }
+.ppt-delta-note__gap u {
+  display: block; width: 100%; height: 0; text-decoration: none;
+  border-top: 2px solid #A8A29C; position: relative;
+}
+.ppt-delta-note__gap u::after {
+  content: ''; position: absolute; right: -1px; top: -5px;
+  border-left: 7px solid #A8A29C;
+  border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-delta-note__gap span { color: #A8A29C; font-size: 9pt; letter-spacing: .06em; white-space: nowrap; }
+.ppt-delta-note__gap--up b { color: #1F7A46; }
+.ppt-delta-note__gap--up u { border-top-color: #1F7A46; }
+.ppt-delta-note__gap--up u::after { border-left-color: #1F7A46; }
+.ppt-delta-note__gap--up span { color: #1F7A46; }
+.ppt-delta-note__gap--down b { color: #C00000; }
+.ppt-delta-note__gap--down u { border-top-color: #C00000; }
+.ppt-delta-note__gap--down u::after { border-left-color: #C00000; }
+.ppt-delta-note__gap--down span { color: #C00000; }
+.ppt-delta-note__gap--flat u { border-top-style: dashed; }
+.ppt-delta-note__foot { display: flex; align-items: baseline; gap: 9px; }
+.ppt-delta-note__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-delta-note__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }

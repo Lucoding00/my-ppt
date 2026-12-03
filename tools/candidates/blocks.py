@@ -327,12 +327,37 @@ def b_component(p):
     return COMPONENTS[code](p)
 
 
+
+def b_wt(p):
+    """S1 视觉权重三档：同一份内容按主 / 次 / 辅三档画出不同的视觉重量。
+
+    {"wt": {"tier": "primary|secondary|tertiary", "kicker": "核心",
+            "title": "公司金融", "value": "1,560 万", "meta": "对公客户"}}
+    """
+    tier = p.get("tier", "primary")
+    parts = []
+    if p.get("kicker"):
+        parts.append(div(escape(p["kicker"]), "ppt-wt__kicker"))
+    if p.get("title"):
+        parts.append(div(escape(p["title"]), "", f"font-size:{p.get('title_size', 21)}px;"
+                                                 "font-weight:700;line-height:1.25;"))
+    if p.get("value"):
+        parts.append(div(escape(p["value"]), "ppt-wt__value",
+                         f"font-size:{p.get('size', 26)}px;line-height:1.15;"))
+    if p.get("meta"):
+        parts.append(div(escape(p["meta"]), "ppt-wt__meta", "font-size:14px;line-height:1.45;"))
+    if p.get("lines"):
+        parts.append(div("".join(div(rich(x), "", "font-size:14px;line-height:1.6;") for x in p["lines"]),
+                         "", "display:flex;flex-direction:column;gap:4px;"))
+    return div("".join(parts), f"ppt-wt ppt-wt--{tier}", p.get("style", ""))
+
 BLOCKS = {
     "callout": b_callout, "headline": b_headline, "label": b_label, "prose": b_prose,
     "note": b_note, "facts": b_facts, "lines": b_lines, "numlist": b_numlist,
     "deflist": b_deflist, "ring": b_ring, "stats": b_stats, "rankbar": b_rankbar,
     "quote": b_quote, "flow": b_flow, "timeline": b_timeline, "panel": b_panel,
     "row": b_row, "stack": b_stack, "component": b_component, "html": b_html,
+    "wt": b_wt,
 }
 
 
