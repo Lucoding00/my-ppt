@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件方向地图 · 67 个之后往哪走</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px clamp(14px,4vw,52px) 110px;background:#efedeb;color:#242329;
+font:15px/1.65 "Microsoft YaHei","PingFang SC",-apple-system,sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.01em}
+h2{margin:34px 0 10px;font-size:20px}
+h2 span{font-size:14px;font-weight:400;color:#7a736d;margin-left:8px}
+.lead{margin:0;color:#625c57;font-size:15px}
+.lead b{color:#a71922}
+.box{margin:16px 0 0;padding:12px 16px;background:#fff;border-left:3px solid #a71922;color:#4d484b;font-size:14px}
+.box b{color:#a71922}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.role{background:#fff;padding:12px 14px;border-top:3px solid #ccc}
+.role--full{border-top-color:#2f6b45} .role--half{border-top-color:#b5651d}
+.role--warn{border-top-color:#a71922}
+.role-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.role-h b{font-size:15px}
+.role-have{font-size:19px;font-weight:700;color:#a71922;white-space:nowrap}
+.role--full .role-have{color:#2f6b45}
+.role-p{margin-top:4px;font-size:13px;color:#625c57}
+.role-n{margin-top:6px;font-size:12.5px;color:#7a736d;line-height:1.45}
+table{width:100%;border-collapse:collapse;background:#fff;margin-top:8px}
+th{text-align:left;font-size:12.5px;color:#7a736d;font-weight:600;padding:10px 12px;border-bottom:2px solid #e2dbd5;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #efeae5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.pick-row:hover{background:#fdf7f6}
+.chk{width:34px} .chk input{width:17px;height:17px;accent-color:#a71922;cursor:pointer}
+.code{display:inline-block;background:#a71922;color:#fff;padding:1px 8px;font-weight:700;font-size:12.5px;font-family:Consolas,ui-monospace,monospace}
+td b{font-size:15px}
+.brief{font-size:13px;color:#625c57}
+.tag{display:inline-block;padding:1px 7px;border:1px solid;font-size:12px;white-space:nowrap}
+.pri{display:inline-block;color:#fff;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.why{font-size:13.5px;color:#4d484b;line-height:1.5}
+.dim td{opacity:.5}
+.bar{position:sticky;bottom:0;margin-top:20px;padding:12px 16px;background:#242329;color:#fff;display:flex;
+align-items:center;gap:14px;flex-wrap:wrap;border-radius:2px}
+.bar b{color:#ff9d9d}
+.btn{padding:8px 16px;background:#a71922;border:none;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#c4302b}
+.btn--ghost{background:transparent;border:1px solid #6c6560;color:#ddd}
+.btn--ghost:hover{background:#3a3833;border-color:#8c8580}
+.picked{font-size:13px;color:#c9c3bd;font-family:Consolas,ui-monospace,monospace;flex:1;min-width:220px}
+.foot{margin-top:26px;font-size:13px;color:#7a736d}
+.foot a{color:#7d2028}
+@media(max-width:720px){.why{display:none}}
+</style></head><body><div class="wrap">
+
+<h1>组件方向地图：67 个之后往哪走</h1>
+<p class="lead">先把「一份 PPT 到底由什么页面组成」摊开，再对齐我们手里有什么。结论是：
+<b>67 个组件全挤在同一格</b>，而开场、数据、素材、收尾这四格几乎是空的。</p>
+
+<div class="box"><b>上一批 4 个为什么不对：</b>C400 五问追问链、C401 状态流转图、C402 影响涟漪，三个都落在「论据 · 关系」这一格——这格已经有 67 个了；
+L31 收尾行动虽然碰到「收尾」，但它是一个内容页版式，不是收尾页。真正空的三格，一个没碰。</div>
+
+<h2>一、一份 20 页左右的汇报，页面是这样分的<span>按常见汇报节奏估，不是统计口径</span></h2>
+<div class="roles"><div class="role role--warn">
+  <div class="role-h"><b>1 开场</b><span class="role-have">0 个</span></div>
+  <div class="role-p">封面 1 · 目录 1 · 章节分隔 3–5</div>
+  <div class="role-n">整份 PPT 的第一印象和节奏点，现在完全没有</div>
+</div><div class="role role--half">
+  <div class="role-h"><b>2 结论</b><span class="role-have">2 个</span></div>
+  <div class="role-p">执行摘要 / 核心主张 1–2 页</div>
+  <div class="role-n">callout 图元 + L31 候选，能讲一条结论，讲不了五条</div>
+</div><div class="role role--full">
+  <div class="role-h"><b>3 论据 · 关系</b><span class="role-have">67 个</span></div>
+  <div class="role-p">结构 / 流程 / 因果 / 循环 / 协作 8–12 页</div>
+  <div class="role-n">全库都在这格，已经饱和</div>
+</div><div class="role role--half">
+  <div class="role-h"><b>4 论据 · 数据</b><span class="role-have">9 个</span></div>
+  <div class="role-p">图表 / 表格 / KPI 4–8 页</div>
+  <div class="role-n">只有条状对比，真图表与表格都是 0</div>
+</div><div class="role role--warn">
+  <div class="role-h"><b>5 论据 · 素材</b><span class="role-have">2 个</span></div>
+  <div class="role-p">图片 / 图示 / 引用 2–4 页</div>
+  <div class="role-n">AL 做编号标注、quote 做原话，图片位是 0</div>
+</div><div class="role role--warn">
+  <div class="role-h"><b>6 收尾</b><span class="role-have">1 个</span></div>
+  <div class="role-p">行动清单 / 尾页 1–2 页</div>
+  <div class="role-n">L31 候选能收行动，尾页没有</div>
+</div></div>
+
+<div class="box">看第二张卡片的数字：<b>67 个组件全部在「关系」这一格</b>。而封面、目录、章节分隔这三个「每份 PPT 必有的页面」，
+库里有 <b>0 个</b>；表格是禁区；真图表只有占位、没有规范。这就是为什么做出来的东西不像一份能用的 PPT。</div>
+
+<h2>二、12 个可选方向<span>勾你要的，底部能复制清单</span></h2>
+<table>
+<thead><tr><th class="chk"></th><th>代号</th><th>方向</th><th>类别</th><th>优先级</th><th>为什么 PPT 里必须有</th></tr></thead>
+<tbody><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-L32" value="L32 封面"></td>
+  <td><label for="k-L32"><span class="code">L32</span></label></td>
+  <td><label for="k-L32"><b>封面</b><br><span class="brief">主标题 + 副标题 + 汇报对象 + 日期</span></label></td>
+  <td><span class="tag" style="color:#a71922;border-color:#a7192233;background:#a719220e">页面骨架</span></td>
+  <td><span class="pri" style="background:#a71922">P0</span></td>
+  <td class="why">每份汇报第一页都是它。现在只能拿内容页凑，一打开就露怯</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-L33" value="L33 目录"></td>
+  <td><label for="k-L33"><span class="code">L33</span></label></td>
+  <td><label for="k-L33"><b>目录</b><br><span class="brief">3–6 章 + 页码，标出当前章</span></label></td>
+  <td><span class="tag" style="color:#a71922;border-color:#a7192233;background:#a719220e">页面骨架</span></td>
+  <td><span class="pri" style="background:#a71922">P0</span></td>
+  <td class="why">超过 10 页没有目录，听众找不到自己在哪</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-L34" value="L34 章节分隔"></td>
+  <td><label for="k-L34"><span class="code">L34</span></label></td>
+  <td><label for="k-L34"><b>章节分隔</b><br><span class="brief">大编号 + 章名 + 一句导语</span></label></td>
+  <td><span class="tag" style="color:#a71922;border-color:#a7192233;background:#a719220e">页面骨架</span></td>
+  <td><span class="pri" style="background:#a71922">P0</span></td>
+  <td class="why">长汇报靠它换气；现在是靠翻页硬切</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-L35" value="L35 尾页"></td>
+  <td><label for="k-L35"><span class="code">L35</span></label></td>
+  <td><label for="k-L35"><b>尾页</b><br><span class="brief">结论重申 / 下一步 / 联系方式</span></label></td>
+  <td><span class="tag" style="color:#a71922;border-color:#a7192233;background:#a719220e">页面骨架</span></td>
+  <td><span class="pri" style="background:#b5651d">P1</span></td>
+  <td class="why">汇报最后一页决定客人记住什么，现在是空白收场</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C403" value="C403 数据表格"></td>
+  <td><label for="k-C403"><span class="code">C403</span></label></td>
+  <td><label for="k-C403"><b>数据表格</b><br><span class="brief">3–5 列 × 3–6 行对照，行内可带状态章</span></label></td>
+  <td><span class="tag" style="color:#1f5c8b;border-color:#1f5c8b33;background:#1f5c8b0e">数据</span></td>
+  <td><span class="pri" style="background:#a71922">P0</span></td>
+  <td class="why">表格是最常见的论据形态，现在校验器 R22 一刀禁掉，逼模型改成图或纯文字</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C404" value="C404 图片位"></td>
+  <td><label for="k-C404"><span class="code">C404</span></label></td>
+  <td><label for="k-C404"><b>图片位</b><br><span class="brief">一图 + 图注 + 出处，可选局部标注</span></label></td>
+  <td><span class="tag" style="color:#2f6b45;border-color:#2f6b4533;background:#2f6b450e">素材</span></td>
+  <td><span class="pri" style="background:#b5651d">P1</span></td>
+  <td class="why">客户素材里常有现场照片、系统截图、产品图，现在无处安放</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C405" value="C405 图文左右"></td>
+  <td><label for="k-C405"><span class="code">C405</span></label></td>
+  <td><label for="k-C405"><b>图文左右</b><br><span class="brief">图 60% + 说明 40%，右侧可叠 2–3 条要点</span></label></td>
+  <td><span class="tag" style="color:#2f6b45;border-color:#2f6b4533;background:#2f6b450e">素材</span></td>
+  <td><span class="pri" style="background:#6b6560">P2</span></td>
+  <td class="why">AL 只做编号标注，缺「图为主、字为辅」的标准配比</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C406" value="C406 KPI 页"></td>
+  <td><label for="k-C406"><span class="code">C406</span></label></td>
+  <td><label for="k-C406"><b>KPI 页</b><br><span class="brief">3–4 个大指标 + 增减箭头 + 统计口径</span></label></td>
+  <td><span class="tag" style="color:#1f5c8b;border-color:#1f5c8b33;background:#1f5c8b0e">数据</span></td>
+  <td><span class="pri" style="background:#b5651d">P1</span></td>
+  <td class="why">A 指标趋势环只讲 1 个指标；开篇放 4 个关键数是最常见的开场方式</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C407" value="C407 并列卡片组"></td>
+  <td><label for="k-C407"><span class="code">C407</span></label></td>
+  <td><label for="k-C407"><b>并列卡片组</b><br><span class="brief">3–4 张主次错落的卡 + 图标 + 一句</span></label></td>
+  <td><span class="tag" style="color:#7d5b2f;border-color:#7d5b2f33;background:#7d5b2f0e">结构</span></td>
+  <td><span class="pri" style="background:#6b6560">P2</span></td>
+  <td class="why">四大板块、六项能力这种并列结构很常见；现在 R31 压着不让做等大卡</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C408" value="C408 执行摘要"></td>
+  <td><label for="k-C408"><span class="code">C408</span></label></td>
+  <td><label for="k-C408"><b>执行摘要</b><br><span class="brief">3–5 条结论，每条带一句支撑数字</span></label></td>
+  <td><span class="tag" style="color:#8a5a00;border-color:#8a5a0033;background:#8a5a000e">结论</span></td>
+  <td><span class="pri" style="background:#b5651d">P1</span></td>
+  <td class="why">老板只看第一页和最后一页；现在只有单条 callout</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-§5" value="§5 图表规范"></td>
+  <td><label for="k-§5"><span class="code">§5</span></label></td>
+  <td><label for="k-§5"><b>图表规范</b><br><span class="brief">10 种基本图表 × ECharts 模板 + 数据契约</span></label></td>
+  <td><span class="tag" style="color:#5b4b8a;border-color:#5b4b8a33;background:#5b4b8a0e">文档</span></td>
+  <td><span class="pri" style="background:#a71922">P0</span></td>
+  <td class="why">输入里写了【本页图表数据】就必须出图，可 prompt 的 §5 整节是空的</td>
+</tr><tr class="pick-row">
+  <td class="chk"><input type="checkbox" id="k-C409" value="C409+ 关系图细分"></td>
+  <td><label for="k-C409"><span class="code">C409+</span></label></td>
+  <td><label for="k-C409"><b>关系图细分</b><br><span class="brief">五问追问 / 状态机 / 影响涟漪 这一类</span></label></td>
+  <td><span class="tag" style="color:#9a938d;border-color:#9a938d33;background:#9a938d0e">关系</span></td>
+  <td><span class="pri" style="background:#9a938d">低</span></td>
+  <td class="why">就是上一批做的方向。这格已有 67 个，再挖边际收益最低</td>
+</tr></tbody>
+</table>
+
+<h2>三、我建议先做这 5 个<span>把一份 PPT 从「能看」变成「完整」</span></h2>
+<div class="box">
+<b>L32 封面 + L34 章节分隔 + L35 尾页</b> —— 三个页面骨架，做完之后整份演示有了开头、换气和收场。<br>
+<b>C403 数据表格</b> —— 最高频的论据形态，现在被 R22 直接禁掉，等于每份汇报都缺一条腿。<br>
+<b>§5 图表规范</b> —— 输入写了「本页图表数据」就必须出图，可这一节是空白的，现在全靠模型即兴发挥。
+</div>
+
+<div class="box">如果只想要一个最小可用的集合：<b>L32 + L34 + C403</b>。这三样一补，PPT 的骨架就立住了。</div>
+
+<div class="bar">
+  <span class="picked" id="picked">还没勾选</span>
+  <button class="btn" id="copy">复制清单</button>
+  <button class="btn btn--ghost" id="clear">清空</button>
+</div>
+
+<p class="foot">现有 67 个组件的完整清点：<a href="lib/component-wall.html">组件总览墙</a> ·
+<a href="lib/component-collection.html">按族选拔台</a> · <a href="lib/component-catalog.html">选型册</a><br>
+上一批 4 个候选（C400 / C401 / C402 / L31）的原始页面仍在 <a href="index.html">这一页</a>，可以对照看它们落在哪一格。</p>
+
+<script>
+const boxes = [...document.querySelectorAll('.chk input')];
+const pickedEl = document.getElementById('picked');
+function sync() {
+  const on = boxes.filter(b => b.checked);
+  boxes.forEach(b => b.closest('tr').classList.toggle('dim', !b.checked));
+  pickedEl.textContent = on.length ? on.length + ' 个：' + on.map(b => b.value).join(' | ') : '还没勾选';
+}
+boxes.forEach(b => b.addEventListener('change', sync));
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); sync(); };
+document.getElementById('copy').onclick = async () => {
+  const on = boxes.filter(b => b.checked).map(b => b.value);
+  if (!on.length) return;
+  const text = on.join('\n');
+  try { await navigator.clipboard.writeText(text); pickedEl.textContent = '已复制 ' + on.length + ' 个'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); pickedEl.textContent = '已复制 ' + on.length + ' 个';
+  }
+};
+sync();
+</script>
+</div></body></html>
