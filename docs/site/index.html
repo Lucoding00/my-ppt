@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>候选评审 · 4 个（2026-12-03）</title><style>
+<title>组件库与候选评审入口</title><style>
 *{box-sizing:border-box}
 body{margin:0;padding:30px clamp(14px,4vw,52px) 70px;background:#efedeb;color:#242329;
 font:15px/1.65 "Microsoft YaHei","PingFang SC",-apple-system,sans-serif}
@@ -26,10 +26,14 @@ h1{margin:0 0 6px;font-size:29px;letter-spacing:-.01em}
 .foot a{color:#7d2028}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<h1>候选评审：4 个（2026-12-03）</h1>
-<p class="lead">只补 67 个里缺的关系，不加同类写法。全部通过结构校验与 <b>1280×720</b> 渲染（无溢出、无 console 错、字号 ≥12px）。</p>
+<h1>组件库与候选评审</h1>
+<p class="lead">正式库现有 <b>70 个组件</b>；新增方向先评审，再按确认结果入库。示例数据仅用于展示结构。</p>
+<div class="rule" style="font-size:15px">
+  <b>信息展示组件 →</b> <a href="information-components.html" style="font-weight:700">查看四个方向与 focus / sidebar 预览</a>。<br>
+  C443 积压账龄分布带已入正式库，代号 <a href="lib/component-catalog.html#AG"><b>AG</b></a>；C444、C445、C446 仍待评。
+</div>
 <div class="rule" style="border-left-color:#1D1D1A;background:#f4f4f2;font-size:15px">
-  <b>已经画成组件的结构 →</b> <a href="lib/component-candidates.html" style="font-weight:700">4 个结构候选的评审册</a>
+  <b>已经画成组件的结构 →</b> <a href="lib/component-candidates.html" style="font-weight:700">结构方向评审册（C430 已入库）</a>
   —— C427 网状关系 · C428 带宽流量 · C430 状态机（带回退）· C431 影响圈层。
   每张都是 1280×720 真实渲染、两种版式各落地一次，卡片里可勾选、可展开看 HTML 与 CSS。<br>
   还没画的结构（双轴散点 / 因果回路 / 张力双轴）：<a href="structure-components.html">7 个缺口的盘点</a>
@@ -43,12 +47,12 @@ h1{margin:0 0 6px;font-size:29px;letter-spacing:-.01em}
 <div class="rule" style="border-left-color:#c4302b;background:#fff8f6;font-size:15px">
   <b>要看新方向 →</b> <a href="more-components.html" style="font-weight:700">页内组件：12 个新方向</a>
   —— 大数字主视觉、多列对照、拼贴宫格、行内高亮等，每个都带「现在只能这样」和「有了它之后」的真实小样，可勾选。<br>
-  已入库：<b>S1 视觉权重三档</b>（全页规则）、<b>C411 → DN 对比差异标注</b>、<b>C430 → SF 状态机（带回退）</b>，正式库 69 个。</div>
+  已入库：<b>S1 视觉权重三档</b>（全页规则）、<b>C411 → DN 对比差异标注</b>、<b>C430 → SF 状态机（带回退）</b>，正式库 70 个。</div>
 <div class="rule" style="border-left-color:#c4302b;background:#fff8f6;font-size:15px">
   <b>先看这个 →</b> <a href="directions.html" style="font-weight:700">页面表达与视觉方向</a>
-  —— 只看页面内部。已入库 <b>S1 视觉权重三档</b>（全页规则）、<b>C411 对比差异标注 → DN</b>、<b>C430 状态机 → SF</b>，正式库 69 个。
+  —— 只看页面内部。已入库 <b>S1 视觉权重三档</b>（全页规则）、<b>C411 对比差异标注 → DN</b>、<b>C430 状态机 → SF</b>，正式库 70 个。
   剩余方向（语义色、焦点强调、引线标注等）仍待选。上一批 C400 / C401 / C402 / L31 方向不对，已停用。</div>
-<div class="rule">点「focus 版式 / compare 版式」看原始 1280×720 HTML；点图看大图。</div>
+<div class="rule"><b>以下四张为历史旧稿，已停用</b>；点「focus 版式 / compare 版式」可查看当时的 1280×720 HTML。</div>
 <div class="grid"><article class="card">
   <div class="top"><span class="code">C400</span><h2>五问追问链</h2><span class="fam">因果</span></div>
   <p class="rel">现象 → 五层「为什么」→ 根因</p>
@@ -74,8 +78,8 @@ h1{margin:0 0 6px;font-size:29px;letter-spacing:-.01em}
   <p class="why"><b>为什么不是重复：</b>17 个版式没有收尾类</p>
   <div class="links"><a class="btn" href="c/L31-action-close.html">实稿</a><a class="btn" href="c/L31-action-close.html">版式结构</a></div>
 </article></div>
-<p class="foot">正式库 67 个组件、17 个版式未改动。这四个都在候选池 <code>examples/candidates/</code>。<br>
-其他入口：<a href="lib/component-wall.html">正式组件总览墙（67 个）</a> ·
+<p class="foot">以上四张旧稿仅供历史对照；当前正式库为 70 个组件、17 个版式。<br>
+其他入口：<a href="lib/component-wall.html">正式组件总览墙（70 个）</a> ·
 <a href="lib/component-catalog.html">组件选型册</a> ·
 <a href="lib/component-collection.html">组件库选拔台</a></p>
 </div></body></html>

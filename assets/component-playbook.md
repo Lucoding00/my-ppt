@@ -706,3 +706,62 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 ```html
 <div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div>
 ```
+
+## AG 积压账龄分布带
+
+每行是一个队列的在办总量，分段长度表示各账龄区间的件数，队列之间使用同一刻度，右侧可显示超时风险。适用：比较多个队列的积压规模、账龄构成和超时情况；不适用：只有一个构成条（用 ST）、只有单张工单的处理时限（用 TF），或缺少可复算的分段数量。结构：`__head` + `__legend` + `__body`（`__axis` 和 3–5 个 `__row`）+ `__foot`；每行 3–5 个 `__segment`，与图例顺序及颜色逐一一致。
+
+```html
+<div class="ppt-queue-aging" data-scale-max="120" data-risk-from="c">
+  <div class="ppt-queue-aging__head"><b>队列积压账龄</b><span>每段长度表示该账龄的在办件数；各队列使用同一刻度</span></div>
+  <div class="ppt-queue-aging__legend">
+    <span>账龄：</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--a"></i>0–1 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--b"></i>2–3 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--c"></i>4–7 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--d"></i>超过 7 天</span>
+    <span class="ppt-queue-aging__legend-note">超过 3 天计入风险</span>
+  </div>
+  <div class="ppt-queue-aging__body">
+    <div class="ppt-queue-aging__axis"><span>处理队列 / 总量</span><div class="ppt-queue-aging__scale"><span>0</span><span>60 件</span><span>120 件</span></div><span>超 3 天</span></div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>线上审核</b><span>120 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:45%">54</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:26.6667%">32</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:18.3333%">22</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:10%">12</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>34 件</b><span>28% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>跨系统核验</b><span>75 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:16.6667%">20</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:22.5%">27</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:8.3333%">10</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>28 件</b><span>37% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>合规复核</b><span>48 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:11.6667%">14</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:8.3333%">10</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:5%">6</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>16 件</b><span>33% 在办量</span></div>
+    </div>
+  </div>
+  <div class="ppt-queue-aging__foot"><b>读数</b><span>共 243 件在办，78 件已超过 3 天；跨系统核验的超时占比最高，优先清理该队列。</span></div>
+</div>
+```
+
+- 根节点 `data-scale-max` 写全页同一件数上限（必须大于 0，且不小于任何队列总量）；轴上依次写 0、上限一半、上限，并保留单位。每段 `--w = 该段件数 / 上限 × 100%`，所有队列共用该上限，不能把每行各自拉满；非整百分比至少保留两位小数，极小的非零值需保留更多位；R42 将绝对误差限在约 0.005 个百分点内，同时限制相对误差不超过 1%。
+- 每行依次放 `__queue`、`__track`、可选 `__risk`、可选 `__detail`。行名和总量写在 `__queue`；每个 `__segment` 只写非负整数，单位统一写在轴或读法中。图例按账龄从短到长，依次用 `__swatch--a` 到 `--e`，各行对应 `__segment--a` 到 `--e`。
+- SLA 阈值已知且与账龄分段边界对齐时，根节点 `data-risk-from` 写首个超时段的字母（如 `c`），`__risk` 的 b 是该段及之后的件数之和、span 是超时件数 ÷ 队列总量，按显示精度四舍五入；零总量的占比写 `—`。不能仅凭颜色猜超时，须明确写出阈值。
+- 没有明确 SLA 阈值时，根节点改为 `ppt-queue-aging ppt-queue-aging--no-risk`，不写 `data-risk-from`，删除图例风险说明、轴末尾的风险标题和各行的 `__risk`，不编造超时值；色段只表示账龄顺序，颜色本身不等同 SLA。
+- 零值或某段过窄而放不下数字时：保持真实 `--w`，加 `__segment--tiny`，写数字到 `data-value` 并留空色段；同一 `__row` 增加 `__detail`，内含 `<span class="ppt-queue-aging__detail-item" data-bucket="a">0–1 天：<b>0</b> 件</span>`，字母对应图例及色段。其余过窄段照此处理；空间不足应拆页或使用更宽槽，不得人为拉宽。
+- 账龄区间需互不重叠、覆盖同一统计对象与时点；数据缺项不得编造。除色段的 `--w` 外不写组件内联样式；自行添加的无障碍描述也须随数据同步。R42 能核对数值和结构，无法判断自然语言中的区间边界、SLA 与素材是否一致，须人工复核。输入明确给出 `【本页图表数据】` 时仍须按图表规范出图，AG 不替代图表占位。

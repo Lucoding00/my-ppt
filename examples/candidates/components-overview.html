@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件候选总览</title>
+<title>组件候选总览 · 历史快照</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -3794,8 +3794,9 @@ body.ov-only .ov-cand:not(.ov-sel), body.ov-only .ov-nav a:not(.ov-sel) { displa
 </head>
 <body>
 <header class="ov-head">
-  <h1>组件候选总览</h1>
-  <p>共 14 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
+  <h1>组件候选总览 · 历史快照</h1>
+  <p>这是 14 份契约的旧快照，勾选只供历史对照：C411 已入库为 DN、C430 已入库为 SF。后续 C443 已入库为 AG，C444–C446 仍待评，本快照不含这四项。<a href="../component-candidates.html">查看当前入口与状态</a> · <a href="../../docs/site/information-components.html">查看信息展示评审</a>。</p>
+  <p>每份契约在两个正式版式里各渲染一次，下面是 1280×720 的历史页面，按窗口宽度等比缩小；示例内容为占位数据。</p>
 </header>
 <div class="ov-pick" id="ovPick" role="group" aria-label="按编号多选候选">
   <details class="ov-picklist" id="ovPickList">
@@ -4613,10 +4614,10 @@ addEventListener("resize", fit);
 addEventListener("load", fit);
 fit();
 
-/* 多选：与评审册共用同一个本地存储键，同一站点下两页的选择互通 */
+/* 历史快照使用独立存储，避免覆盖当前待评候选的选择。 */
 (() => {
   const $ = id => document.getElementById(id);
-  const store = "my-ppt:candidates:selection";
+  const store = "my-ppt:candidates:archive-selection";
   const sections = [...document.querySelectorAll(".ov-cand")];
   const info = new Map(sections.map(s => [s.id, {
     name: s.querySelector("h2").textContent,

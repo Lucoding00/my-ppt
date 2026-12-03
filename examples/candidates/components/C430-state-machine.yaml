@@ -1,5 +1,7 @@
-# C430 状态机（带回退） · 结构候选契约（示例内容为占位数据）
+# C430 → SF 状态机（带回退） · 已入正式库；保留候选契约供对照（示例数据）
 id: "C430"
+status: formal
+formal_code: SF
 key: "state-machine"
 name: "状态机（带回退）"
 family: "结构"

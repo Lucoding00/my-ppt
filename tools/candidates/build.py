@@ -88,6 +88,7 @@ def _entry(contract: dict, kind: str, views: list[dict]) -> dict:
         out_views.append({"label": "版式结构", "page": views[0]["page"] + "#structure", "shot": None})
     return {
         "kind": kind, "id": contract["id"], "key": contract["key"], "name": contract["name"],
+        "status": contract.get("status", "candidate"), "formal_code": contract.get("formal_code"),
         "family": contract["family"], "summary": summary,
         "use": contract.get("use") or contract["content_shape"],
         "detail": _detail(contract, kind), "views": out_views, "checks": checks,
@@ -103,6 +104,7 @@ def _entry(contract: dict, kind: str, views: list[dict]) -> dict:
 def _failed_entry(contract: dict, kind: str, error: Exception) -> dict:
     return {
         "kind": kind, "id": contract["id"], "key": contract["key"], "name": contract["name"],
+        "status": contract.get("status", "candidate"), "formal_code": contract.get("formal_code"),
         "family": contract["family"],
         "summary": contract.get("relationship") or contract.get("narrative", ""),
         "use": "渲染失败：" + str(error), "detail": [["错误", str(error)]],
@@ -110,6 +112,17 @@ def _failed_entry(contract: dict, kind: str, error: Exception) -> dict:
         "ok": False, "structure": {"level": "bad", "text": "结构 ✗"},
         "render": {"level": "bad", "label": "渲染 ✗"},
     }
+
+
+def _retain_current_entries(previous: list[dict], current: dict[str, dict]) -> dict[str, dict]:
+    """保留已有检查结果，同时从契约刷新入库状态（局部重建也适用）。"""
+    entries = {}
+    for entry in previous:
+        contract = current.get(entry["id"])
+        if contract is not None:
+            entries[entry["id"]] = dict(entry, status=contract.get("status", "candidate"),
+                                        formal_code=contract.get("formal_code"))
+    return entries
 
 
 def main(argv: list[str]) -> int:
@@ -122,13 +135,12 @@ def main(argv: list[str]) -> int:
     do_render = "--no-render" not in argv
 
     all_contracts = {kind: contracts.load(kind) for kind in ("components", "layouts")}
-    current = {c["id"] for items in all_contracts.values() for c in items}
+    current = {c["id"]: c for items in all_contracts.values() for c in items}
 
     entries = {}
     if ENTRIES.exists():
-        # 契约被删除或收编后，旧条目不再留在评审册里
-        entries = {e["id"]: e for e in json.loads(ENTRIES.read_text(encoding="utf-8"))
-                   if e["id"] in current}
+        # 已删除的契约不再保留；局部重建时也要刷新所有旧条目的入库状态。
+        entries = _retain_current_entries(json.loads(ENTRIES.read_text(encoding="utf-8")), current)
 
     views_by_id: dict[str, list[dict]] = {}
     failed = {}
@@ -194,7 +206,7 @@ def main(argv: list[str]) -> int:
                 if line["level"] == "bad":
                     print(f'      ✗ {line["text"]}')
     passed = sum(1 for e in ordered if e["ok"])
-    print(f"\n{len(ordered)} 个候选，自检通过 {passed} 个 → {index}")
+    print(f"\n{len(ordered)} 份契约，自检通过 {passed} 份 → {index}")
     print(f"组件候选总览（单文件，可直接发给别人）→ {overview}")
     if published:
         print(f"已同步入库副本 → {published}")

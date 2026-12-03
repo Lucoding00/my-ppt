@@ -39,10 +39,13 @@ def write_overview(path: Path, links: bool = True) -> Path:
                f'rel="noopener">原尺寸打开</a>' if links else "")
             + '</figcaption></figure>'
             for p in pages)
+        status = c["status"]
+        status_label = (f'已入库 · {html.escape(c["formal_code"])}' if status == "formal" else "候选待评")
         sections.append(
-            f'<section class="ov-cand" id="{c["id"]}">\n'
+            f'<section class="ov-cand" id="{c["id"]}" data-status="{status}">\n'
             f'  <div class="ov-title"><span class="ov-id">{c["id"]}</span>'
-            f'<h2>{html.escape(c["name"])}</h2></div>\n'
+            f'<h2>{html.escape(c["name"])}</h2>'
+            f'<span class="ov-status ov-status--{status}">{status_label}</span></div>\n'
             f'  <p class="ov-rel">{html.escape(c["relationship"])}</p>\n'
             f'  <p class="ov-meta">关系族：{html.escape(c["family"])}　·　'
             f'适用：{html.escape(c.get("use", ""))}　·　'
@@ -57,6 +60,8 @@ def write_overview(path: Path, links: bool = True) -> Path:
             .replace("/*SHELL_CSS*/", render.SHELL_CSS)
             .replace("/*COMPONENT_CSS*/", "\n".join(css))
             .replace("__COUNT__", str(len(items)))
+            .replace("__FORMAL__", str(sum(c["status"] == "formal" for c in items)))
+            .replace("__PENDING__", str(sum(c["status"] == "candidate" for c in items)))
             .replace("<!--NAV-->", "".join(nav))
             .replace("<!--SECTIONS-->", "\n".join(sections)))
     path.parent.mkdir(parents=True, exist_ok=True)

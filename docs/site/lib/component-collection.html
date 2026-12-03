@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 69 个正式组件按样式去重</title>
+<title>组件库选拔台 · 70 个正式组件按样式去重</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -3338,6 +3338,54 @@ body {
 .ppt-state-machine__back { grid-row: 2; grid-column: var(--c, auto); position: relative; margin: 10px 13% 0; border-left: 1.5px dashed #C00000; border-right: 1.5px dashed #C00000; border-bottom: 1.5px dashed #C00000; }
 .ppt-state-machine__back::before { content: ""; position: absolute; left: -5.5px; top: -3px; border-bottom: 8px solid #C00000; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; }
 .ppt-state-machine__back span { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 6px; background: #FFFFFF; color: #C00000; font-size: 9.5pt; white-space: nowrap; }
+
+/* -------------------------------------------------------------------------
+   AG 积压账龄分布带（C443）
+   每队列一行，共用 data-scale-max 刻度；每段 --w = 件数 / 刻度上限。
+   data-risk-from 指向第一个超时账龄段；无 SLA 时加 --no-risk 并不画风险列。
+   段过窄时用 --tiny + data-value，数值在 __detail 中明示，不人为加宽。
+   ------------------------------------------------------------------------- */
+.ppt-queue-aging { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-queue-aging *, .ppt-queue-aging *::before, .ppt-queue-aging *::after { box-sizing:border-box; }
+.ppt-queue-aging__head, .ppt-queue-aging__foot { display:flex; align-items:center; gap:9px; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-queue-aging__head b, .ppt-queue-aging__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-queue-aging__head span, .ppt-queue-aging__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-queue-aging__legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px 13px; color:#666666; font-size:12px; }
+.ppt-queue-aging__legend-item { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.ppt-queue-aging__swatch { display:block; width:12px; height:12px; }
+.ppt-queue-aging__swatch--a, .ppt-queue-aging__segment--a { background:#1D1D1A; color:#FFFFFF; }
+.ppt-queue-aging__swatch--b, .ppt-queue-aging__segment--b { background:#6F6860; color:#FFFFFF; }
+.ppt-queue-aging__swatch--c, .ppt-queue-aging__segment--c { background:#EAAFA8; color:#1D1D1A; }
+.ppt-queue-aging__swatch--d, .ppt-queue-aging__segment--d { background:#C00000; color:#FFFFFF; }
+.ppt-queue-aging__swatch--e, .ppt-queue-aging__segment--e { background:#800000; color:#FFFFFF; }
+.ppt-queue-aging__legend-note { margin-left:auto; color:#9B2026; }
+.ppt-queue-aging__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:center; gap:7px; }
+.ppt-queue-aging__axis, .ppt-queue-aging__row { display:grid; flex-shrink:0; min-width:0; grid-template-columns:130px minmax(0,1fr) 92px; gap:8px; align-items:center; }
+.ppt-queue-aging__axis { color:#666666; font-size:12px; font-weight:700; }
+.ppt-queue-aging__axis > span:last-child { text-align:center; }
+.ppt-queue-aging__scale { position:relative; display:flex; justify-content:space-between; }
+.ppt-queue-aging__scale span:nth-child(2) { position:absolute; left:50%; transform:translateX(-50%); }
+.ppt-queue-aging__row { min-height:50px; }
+.ppt-queue-aging__queue { display:flex; min-width:0; flex-direction:column; justify-content:center; gap:4px; padding:5px 8px; border-left:3px solid #1D1D1A; background:#F7F5F2; }
+.ppt-queue-aging__queue b { font-size:13px; }
+.ppt-queue-aging__queue span { color:#666666; font-size:12px; }
+.ppt-queue-aging__track { display:flex; min-width:0; height:46px; background:#F2F2F2; }
+.ppt-queue-aging__segment { display:flex; flex:0 0 var(--w); min-width:0; align-items:center; justify-content:center; border-right:1px solid #FFFFFF; font-size:13px; font-weight:700; }
+.ppt-queue-aging__risk { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:5px 3px; border:1px solid #D9B3AE; background:#FFF5F3; text-align:center; }
+.ppt-queue-aging__risk b { color:#C00000; font-size:15px; }
+.ppt-queue-aging__risk span { color:#666666; font-size:12px; }
+.ppt-queue-aging--no-risk .ppt-queue-aging__axis,
+.ppt-queue-aging--no-risk .ppt-queue-aging__row { grid-template-columns:130px minmax(0,1fr); }
+/* 不用边框挤宽零值；微小段数值在明细中展示。 */
+.ppt-queue-aging__segment--tiny { min-width:0; border-right:0; }
+.ppt-queue-aging__detail { grid-column:2 / -1; display:flex; flex-wrap:wrap; gap:4px 12px; color:#666666; font-size:12px; }
+.ppt-queue-aging__detail-item { min-width:0; font-size:12px; }
+/* 细段明细占用额外一行时，压紧行距但不缩字号、不改变条长。 */
+.ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__body { gap:4px; }
+.ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__row { min-height:0; row-gap:2px; }
+.ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__track { height:32px; }
+.ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__queue { gap:0; padding:1px 8px; }
+.ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__risk { gap:0; padding:0 3px; }
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -3431,25 +3479,25 @@ body.only .fam.on { display:block; }
 </head>
 <body>
 <div class="bar">
-  <h1>组件库选拔台 · 69 个正式组件</h1>
-  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">69</span> 总数</span>
+  <h1>组件库选拔台 · 70 个正式组件</h1>
+  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">70</span> 总数</span>
   <input class="picked" id="picked" readonly aria-label="保留的组件代号" placeholder="勾选后这里汇总代号">
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
   <button type="button" id="sugBtn">只看建议保留</button>
-  <button type="button" id="batchBtn">只看 2026-12 新增 31 个</button>
+  <button type="button" id="batchBtn">只看 2026-12 新增 34 个</button>
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
-  <p><b>怎么用</b>：这里把正式库里的 69 个组件按「同一套骨架 / 肉眼难分」分成
-  22 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
+  <p><b>怎么用</b>：这里把正式库里的 70 个组件按「同一套骨架 / 肉眼难分」分成
+  23 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
   我按清单删除组件，并把留下的族写成「适用 / 不适用」，避免以后再撞。</p>
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6。</li>
   </ul>
-  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
+  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D6">D6 信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
 </div>
 <main>
 
@@ -4336,7 +4384,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 AH 审批链"
             checked><span class="code">AH</span>
             <span class="name">审批链</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">一个事项要过几级审批、每级谁批、时限多长</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">审批链</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-approval-chain"><div class="ppt-approval-chain__head"><b>审批链</b><span>金额越大，需要过的层级越多</span></div><div class="ppt-approval-chain__list"><div class="ppt-approval-chain__item"><span class="ppt-approval-chain__no">1</span><b>受理岗</b><span class="ppt-approval-chain__who">客户经理</span><span class="ppt-approval-chain__limit">2 小时内</span><span class="ppt-approval-chain__state">已通过</span></div><div class="ppt-approval-chain__item"><span class="ppt-approval-chain__no">2</span><b>风险岗</b><span class="ppt-approval-chain__who">风险经理</span><span class="ppt-approval-chain__limit">1 个工作日</span><span class="ppt-approval-chain__state ppt-approval-chain__state--wait">待审</span></div><div class="ppt-approval-chain__item"><span class="ppt-approval-chain__no">3</span><b>分管领导</b><span class="ppt-approval-chain__who">分管行长</span><span class="ppt-approval-chain__limit">2 个工作日</span><span class="ppt-approval-chain__state">未开始</span></div></div><div class="ppt-approval-chain__foot"><b>超时规则</b><span>任一节点超时，自动升级到上一级并提醒审批人。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4350,7 +4398,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 IL 问题清单"
             checked><span class="code">IL</span>
             <span class="name">问题清单</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">当前有哪些问题、多严重、谁在处理</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">问题清单</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-issue-list"><div class="ppt-issue-list__head"><b>问题清单</b><span>按严重程度排序，高优先级先处理</span></div><div class="ppt-issue-list__list"><div class="ppt-issue-list__item ppt-issue-list__item--high"><span class="ppt-issue-list__sev">高</span><b>审批超时</b><span class="ppt-issue-list__desc">大额业务集中在月末</span><span class="ppt-issue-list__who">风险岗</span><span class="ppt-issue-list__state ppt-issue-list__state--wait">处理中</span></div><div class="ppt-issue-list__item ppt-issue-list__item--high"><span class="ppt-issue-list__sev">高</span><b>重复录入</b><span class="ppt-issue-list__desc">两套系统各录一次</span><span class="ppt-issue-list__who">产品组</span><span class="ppt-issue-list__state ppt-issue-list__state--wait">处理中</span></div><div class="ppt-issue-list__item ppt-issue-list__item--mid"><span class="ppt-issue-list__sev">中</span><b>回访不及时</b><span class="ppt-issue-list__desc">放款后 3 日未回访</span><span class="ppt-issue-list__who">运营岗</span><span class="ppt-issue-list__state">已解决</span></div></div><div class="ppt-issue-list__foot"><b>处理原则</b><span>高优先级问题 3 个工作日内给出方案，逾期进升级阶梯。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4364,7 +4412,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 PK 流程指标卡"
             checked><span class="code">PK</span>
             <span class="name">流程指标卡</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">流程的关键指标是什么、目标多少、现在多少、达标没有</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">流程指标卡</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-process-kpi"><div class="ppt-process-kpi__head"><b>流程指标</b><span>目标、当前值和趋势放在一起看</span></div><div class="ppt-process-kpi__list"><div class="ppt-process-kpi__item"><b>审批时效</b><span class="ppt-process-kpi__target">目标 ≤ 4 小时</span><span class="ppt-process-kpi__cur">5.2 小时</span><span class="ppt-process-kpi__trend">↑</span><span class="ppt-process-kpi__state ppt-process-kpi__state--wait">未达标</span></div><div class="ppt-process-kpi__item"><b>一次通过率</b><span class="ppt-process-kpi__target">目标 ≥ 90%</span><span class="ppt-process-kpi__cur">92%</span><span class="ppt-process-kpi__trend">↑</span><span class="ppt-process-kpi__state">达标</span></div><div class="ppt-process-kpi__item"><b>回访及时率</b><span class="ppt-process-kpi__target">目标 ≥ 95%</span><span class="ppt-process-kpi__cur">88%</span><span class="ppt-process-kpi__trend">↓</span><span class="ppt-process-kpi__state ppt-process-kpi__state--wait">未达标</span></div><div class="ppt-process-kpi__item"><b>差错率</b><span class="ppt-process-kpi__target">目标 ≤ 1%</span><span class="ppt-process-kpi__cur">0.6%</span><span class="ppt-process-kpi__trend">↓</span><span class="ppt-process-kpi__state">达标</span></div></div><div class="ppt-process-kpi__foot"><b>更新频率</b><span>每月更新一次；连续两个月未达标的指标要进整改台账。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4395,7 +4443,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 AK 前提假设卡"
             checked><span class="code">AK</span>
             <span class="name">前提假设卡</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">这个决定依赖哪些假设、怎么验证、验证不了会怎样</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">前提假设卡</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-assumption-check"><div class="ppt-assumption-check__head"><b>前提假设</b><span>每条假设都要有验证方式和验证不了的影响</span></div><div class="ppt-assumption-check__list"><div class="ppt-assumption-check__item"><b>月末审批量可被错峰分流</b><span class="ppt-assumption-check__how">验证：抽取近 6 个月数据</span><span class="ppt-assumption-check__state">已验证</span><span class="ppt-assumption-check__impact">影响：成立则方案 A 可行</span></div><div class="ppt-assumption-check__item"><b>试点分行具备系统条件</b><span class="ppt-assumption-check__how">验证：现场核查 2 家分行</span><span class="ppt-assumption-check__state ppt-assumption-check__state--wait">验证中</span><span class="ppt-assumption-check__impact">影响：不成立需更换试点</span></div><div class="ppt-assumption-check__item ppt-assumption-check__item--risk"><b>客户接受线上预审</b><span class="ppt-assumption-check__how">验证：访谈 20 位客户</span><span class="ppt-assumption-check__state">未验证</span><span class="ppt-assumption-check__impact">影响：不成立需保留线下通道</span></div></div><div class="ppt-assumption-check__foot"><b>原则</b><span>未验证的假设不能作为决策的唯一依据，要同时准备备选方案。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4409,7 +4457,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 DS 决策时限表"
             checked><span class="code">DS</span>
             <span class="name">决策时限表</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每类决策多久必须拍板、谁拍板、超时怎么办</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">决策时限表</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-decision-sla"><div class="ppt-decision-sla__head"><b>决策时限</b><span>每类决策都有时限和超时处理</span></div><div class="ppt-decision-sla__list"><div class="ppt-decision-sla__item"><b>常规事项</b><span class="ppt-decision-sla__limit">2 个工作日</span><span class="ppt-decision-sla__who">部门负责人</span><span class="ppt-decision-sla__over">超时：自动提醒一次</span></div><div class="ppt-decision-sla__item"><b>重大事项</b><span class="ppt-decision-sla__limit">5 个工作日</span><span class="ppt-decision-sla__who">分管领导</span><span class="ppt-decision-sla__over">超时：升级到上一级</span></div><div class="ppt-decision-sla__item"><b>紧急事项</b><span class="ppt-decision-sla__limit">4 小时内</span><span class="ppt-decision-sla__who">值班领导</span><span class="ppt-decision-sla__over">超时：先口头后补录</span></div><div class="ppt-decision-sla__item"><b>制度豁免</b><span class="ppt-decision-sla__limit">10 个工作日</span><span class="ppt-decision-sla__who">委员会</span><span class="ppt-decision-sla__over">超时：视为不批准</span></div></div><div class="ppt-decision-sla__foot"><b>计时规则</b><span>从材料齐备时起算；补充材料的时间不计入时限。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4440,7 +4488,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 OC 责任链"
             checked><span class="code">OC</span>
             <span class="name">责任链</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每一步由谁负责、做什么动作、按什么标准完成</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">责任链</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-owner-chain"><div class="ppt-owner-chain__head"><b>责任链</b><span>每步只认一个责任人，完成标准写在卡底</span></div><div class="ppt-owner-chain__row"><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">客户经理</span><b>受理</b><span class="ppt-owner-chain__act">核对资料并录入</span><span class="ppt-owner-chain__pin">标准：2 小时内</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">风险岗</span><b>审批</b><span class="ppt-owner-chain__act">出具合规意见</span><span class="ppt-owner-chain__pin">标准：1 个工作日</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">运营岗</span><b>放款</b><span class="ppt-owner-chain__act">执行放款并登记</span><span class="ppt-owner-chain__pin">标准：当日</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">客户经理</span><b>回访</b><span class="ppt-owner-chain__act">确认到账并归档</span><span class="ppt-owner-chain__pin">标准：3 日内</span></div></div><div class="ppt-owner-chain__foot"><b>交接规则</b><span>上一步完成并留痕后，下一步才能开始；超时由系统自动提醒。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4454,7 +4502,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 TT 节拍条"
             checked><span class="code">TT</span>
             <span class="name">节拍条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每一步花多长时间、哪一步最慢</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">节拍条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-takt-time"><div class="ppt-takt-time__head"><b>节拍</b><span>每步耗时按占比画条，最长的就是瓶颈</span></div><div class="ppt-takt-time__row"><div class="ppt-takt-time__step"><b>受理</b><span class="ppt-takt-time__time">0.5 天</span><div class="ppt-takt-time__bar"><i style="--w:13%"></i></div><span class="ppt-takt-time__act">资料齐全即可</span></div><div class="ppt-takt-time__step"><b>审批</b><span class="ppt-takt-time__time">2 天</span><div class="ppt-takt-time__bar"><i style="--w:50%"></i></div><span class="ppt-takt-time__act">含合规复核</span></div><div class="ppt-takt-time__step"><b>放款</b><span class="ppt-takt-time__time">0.5 天</span><div class="ppt-takt-time__bar"><i style="--w:13%"></i></div><span class="ppt-takt-time__act">系统自动执行</span></div><div class="ppt-takt-time__step"><b>回访</b><span class="ppt-takt-time__time">1 天</span><div class="ppt-takt-time__bar"><i style="--w:25%"></i></div><span class="ppt-takt-time__act">确认到账</span></div></div><div class="ppt-takt-time__foot"><b>合计 4 天</b><span>审批 2 天占一半；压到 1 天，全流程可缩短四分之一。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4485,7 +4533,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 RM RACI 矩阵"
             checked><span class="code">RM</span>
             <span class="name">RACI 矩阵</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每项活动由谁执行、谁负责、谁咨询、谁知情</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">RACI 矩阵</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-raci-matrix"><div class="ppt-raci-matrix__head"><b>RACI</b><span>R 执行 · A 负责 · C 咨询 · I 知情</span></div><div class="ppt-raci-matrix__grid"><div class="ppt-raci-matrix__row ppt-raci-matrix__row--head"><span class="ppt-raci-matrix__corner">活动 / 角色</span><span class="ppt-raci-matrix__col">客户经理</span><span class="ppt-raci-matrix__col">风险岗</span><span class="ppt-raci-matrix__col">运营岗</span><span class="ppt-raci-matrix__col">分管领导</span></div><div class="ppt-raci-matrix__row"><b class="ppt-raci-matrix__name">受理</b><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--r">R</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--c">C</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span></div><div class="ppt-raci-matrix__row"><b class="ppt-raci-matrix__name">审批</b><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--c">C</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--a">A</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--c">C</span></div><div class="ppt-raci-matrix__row"><b class="ppt-raci-matrix__name">放款</b><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--c">C</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--r">R</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--a">A</span></div><div class="ppt-raci-matrix__row"><b class="ppt-raci-matrix__name">回访</b><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--r">R</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--c">C</span><span class="ppt-raci-matrix__cell ppt-raci-matrix__cell--i">I</span></div></div><div class="ppt-raci-matrix__foot"><b>原则</b><span>每行只有一个 A；A 可以不等于 R，但必须只有一位。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4499,7 +4547,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 PM 优先级矩阵"
             checked><span class="code">PM</span>
             <span class="name">优先级矩阵</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每项举措的覆盖、影响、投入各是什么水平，最终定几档优先级</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">优先级矩阵</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-priority-matrix"><div class="ppt-priority-matrix__head"><b>优先级矩阵</b><span>按覆盖、影响、投入三项定优先级</span></div><div class="ppt-priority-matrix__grid"><div class="ppt-priority-matrix__row ppt-priority-matrix__row--head"><span class="ppt-priority-matrix__corner">举措 / 维度</span><span class="ppt-priority-matrix__col">覆盖</span><span class="ppt-priority-matrix__col">影响</span><span class="ppt-priority-matrix__col">投入</span><span class="ppt-priority-matrix__col">优先级</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">统一受理入口</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p0">P0</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">自动留痕</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p0">P0</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">回访模板</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p1">P1</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">网点改造</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p2">P2</span></div></div><div class="ppt-priority-matrix__foot"><b>规则</b><span>两项为高且投入不高记 P0；投入为高至少降一档。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4530,7 +4578,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 TF 工单流转"
             checked><span class="code">TF</span>
             <span class="name">工单流转</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每张工单在哪个队列、还剩多少时间、会不会超时</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">工单流转</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-ticket-flow"><div class="ppt-ticket-flow__head"><b>工单流转</b><span>每张工单只在一个队列里排队，条长是剩余时间</span></div><div class="ppt-ticket-flow__list"><div class="ppt-ticket-flow__item"><span class="ppt-ticket-flow__no">A102</span><b>额度调整</b><span class="ppt-ticket-flow__queue">风险队列</span><div class="ppt-ticket-flow__sla"><span>剩余 2 小时</span><div class="ppt-ticket-flow__bar"><i style="--w:40%"></i></div></div><span class="ppt-ticket-flow__state ppt-ticket-flow__state--wait">处理中</span></div><div class="ppt-ticket-flow__item"><span class="ppt-ticket-flow__no">A103</span><b>资料补录</b><span class="ppt-ticket-flow__queue">运营队列</span><div class="ppt-ticket-flow__sla"><span>剩余 6 小时</span><div class="ppt-ticket-flow__bar"><i style="--w:75%"></i></div></div><span class="ppt-ticket-flow__state ppt-ticket-flow__state--wait">处理中</span></div><div class="ppt-ticket-flow__item"><span class="ppt-ticket-flow__no">A104</span><b>利率变更</b><span class="ppt-ticket-flow__queue">风险队列</span><div class="ppt-ticket-flow__sla"><span>已超时 1 小时</span><div class="ppt-ticket-flow__bar"><i style="--w:100%"></i></div></div><span class="ppt-ticket-flow__state ppt-ticket-flow__state--wait">超时</span></div></div><div class="ppt-ticket-flow__foot"><b>超时处理</b><span>剩余不足 1 小时自动提醒处理人，超时后进入升级阶梯。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4561,7 +4609,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 SY 系统落点"
             checked><span class="code">SY</span>
             <span class="name">系统落点</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每一步落在哪个系统、跨系统断点在哪</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">系统落点</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-system-touchpoints"><div class="ppt-system-touchpoints__head"><b>系统落点</b><span>每步只落在一个系统，跨系统切换就是断点</span></div><div class="ppt-system-touchpoints__row"><div class="ppt-system-touchpoints__step"><b>受理</b><span class="ppt-system-touchpoints__act">录入申请信息</span><span class="ppt-system-touchpoints__sys">CRM</span></div><div class="ppt-system-touchpoints__step"><b>审批</b><span class="ppt-system-touchpoints__act">调取征信与额度</span><span class="ppt-system-touchpoints__sys">信贷系统</span></div><div class="ppt-system-touchpoints__step"><b>放款</b><span class="ppt-system-touchpoints__act">生成借据并放款</span><span class="ppt-system-touchpoints__sys">核心系统</span></div><div class="ppt-system-touchpoints__step"><b>回访</b><span class="ppt-system-touchpoints__act">推送进度并回访</span><span class="ppt-system-touchpoints__sys">企业微信</span></div></div><div class="ppt-system-touchpoints__foot"><b>断点</b><span>跨系统重复录入 2 处，下一步合并到统一入口。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4592,7 +4640,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 IO 投入产出链"
             checked><span class="code">IO</span>
             <span class="name">投入产出链</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每一步的产出是什么、靠什么交接物串到下一步</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">投入产出链</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-io-chain"><div class="ppt-io-chain__head"><b>投入产出</b><span>每一步的产出就是下一步的输入</span></div><div class="ppt-io-chain__row"><div class="ppt-io-chain__step"><b>受理</b><span class="ppt-io-chain__act">核对资料</span></div><div class="ppt-io-chain__out"><b>申请单</b><span>交接物</span></div><div class="ppt-io-chain__step"><b>审批</b><span class="ppt-io-chain__act">合规判断</span></div><div class="ppt-io-chain__out"><b>审批意见</b><span>交接物</span></div><div class="ppt-io-chain__step"><b>放款</b><span class="ppt-io-chain__act">执行放款</span></div></div><div class="ppt-io-chain__foot"><b>最终产出</b><span>借据与回单，归档后进入回访。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4623,7 +4671,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 CO 条件路由"
             checked><span class="code">CO</span>
             <span class="name">条件路由</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">一个判断点按条件分成几条分支、每条分支去哪里</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">条件路由</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-conditional-route"><div class="ppt-conditional-route__head"><b>条件路由</b><span>同一个判断点，条件不同去向不同</span></div><div class="ppt-conditional-route__body"><div class="ppt-conditional-route__check"><b>判断</b><span>资料是否齐全？</span></div><div class="ppt-conditional-route__routes"><div class="ppt-conditional-route__route"><span class="ppt-conditional-route__if">齐全</span><b>自动审批</b><span class="ppt-conditional-route__then">系统直接进入放款</span></div><div class="ppt-conditional-route__route"><span class="ppt-conditional-route__if">缺 1 项</span><b>人工补录</b><span class="ppt-conditional-route__then">客户经理联系客户补齐</span></div><div class="ppt-conditional-route__route"><span class="ppt-conditional-route__if">缺 2 项以上</span><b>退回</b><span class="ppt-conditional-route__then">通知客户重新提交</span></div></div></div><div class="ppt-conditional-route__foot"><b>规则</b><span>条件必须互斥且穷尽，避免出现无法归类的中间状态。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4637,7 +4685,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 PA 并行审批"
             checked><span class="code">PA</span>
             <span class="name">并行审批</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">一份申请要同时送哪些部门会签、多久能汇齐</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">并行审批</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-parallel-approval"><div class="ppt-parallel-approval__head"><b>并行审批</b><span>一次发起、同时会签，意见齐全后再汇总</span></div><div class="ppt-parallel-approval__body"><div class="ppt-parallel-approval__start"><b>发起申请</b><span>提交后同时送 3 个部门</span></div><div class="ppt-parallel-approval__lanes"><div class="ppt-parallel-approval__lane"><b>风险部</b><span>合规意见 · 2 个工作日</span></div><div class="ppt-parallel-approval__lane"><b>财务部</b><span>预算核对 · 1 个工作日</span></div><div class="ppt-parallel-approval__lane"><b>科技部</b><span>系统影响 · 3 个工作日</span></div></div><div class="ppt-parallel-approval__end"><b>汇总决策</b><span>三方意见齐全后进入审批</span></div></div><div class="ppt-parallel-approval__foot"><b>结论</b><span>并行会签把串行的 6 个工作日压到 3 个工作日。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4668,7 +4716,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 PD PDCA 循环"
             checked><span class="code">PD</span>
             <span class="name">PDCA 循环</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">改进按计划、执行、检查、处理四步循环，每步产出什么</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">PDCA 循环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-pdca"><div class="ppt-pdca__head"><b>PDCA 循环</b><span>计划 → 执行 → 检查 → 处理，顺时针转一圈</span></div><div class="ppt-pdca__grid"><div class="ppt-pdca__q ppt-pdca__q--tl"><b>P · 计划</b><span class="ppt-pdca__act">分析现状，定目标与方案</span><span class="ppt-pdca__out">产出：改进方案</span></div><div class="ppt-pdca__q ppt-pdca__q--tr"><b>D · 执行</b><span class="ppt-pdca__act">按方案实施并记录数据</span><span class="ppt-pdca__out">产出：实施记录</span></div><div class="ppt-pdca__q ppt-pdca__q--bl"><b>A · 处理</b><span class="ppt-pdca__act">标准化成功做法，转入下一轮</span><span class="ppt-pdca__out">产出：标准文件</span></div><div class="ppt-pdca__q ppt-pdca__q--br"><b>C · 检查</b><span class="ppt-pdca__act">对照目标核对结果</span><span class="ppt-pdca__out">产出：检查报告</span></div></div><div class="ppt-pdca__foot"><b>原则</b><span>处理阶段必须把有效做法标准化，否则下一轮会重复同样的问题。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4699,7 +4747,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 RH 风险矩阵"
             checked><span class="code">RH</span>
             <span class="name">风险矩阵</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">每条风险落在哪个可能性 × 影响的格子里</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">风险矩阵</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-risk-heat"><div class="ppt-risk-heat__head"><b>风险矩阵</b><span>横轴是可能性，纵轴是影响，右上角最危险</span></div><div class="ppt-risk-heat__grid"><div class="ppt-risk-heat__row ppt-risk-heat__row--head"><span class="ppt-risk-heat__corner">影响 / 可能性</span><span class="ppt-risk-heat__col">可能性 低</span><span class="ppt-risk-heat__col">可能性 中</span><span class="ppt-risk-heat__col">可能性 高</span></div><div class="ppt-risk-heat__row"><b class="ppt-risk-heat__name">影响 高</b><span class="ppt-risk-heat__cell ppt-risk-heat__cell--cool">—</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--warm">系统切换</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--hot">审批集中</span></div><div class="ppt-risk-heat__row"><b class="ppt-risk-heat__name">影响 中</b><span class="ppt-risk-heat__cell ppt-risk-heat__cell--cool">—</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--mid">人员流动</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--warm">重复录入</span></div><div class="ppt-risk-heat__row"><b class="ppt-risk-heat__name">影响 低</b><span class="ppt-risk-heat__cell ppt-risk-heat__cell--cool">—</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--mid">回访延迟</span><span class="ppt-risk-heat__cell ppt-risk-heat__cell--cool">—</span></div></div><div class="ppt-risk-heat__foot"><b>处置</b><span>右上角的风险必须立即处置；左下角只需监控。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4713,7 +4761,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 SM 方案评分矩阵"
             checked><span class="code">SM</span>
             <span class="name">方案评分矩阵</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">多个方案按同一组标准打分、加权后谁最高</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">方案评分矩阵</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-score-matrix"><div class="ppt-score-matrix__head"><b>评分口径</b><span>1 分最差、5 分最好，按权重加权后比较</span></div><div class="ppt-score-matrix__grid"><div class="ppt-score-matrix__row ppt-score-matrix__row--head"><span class="ppt-score-matrix__corner">标准 / 方案</span><span class="ppt-score-matrix__col">A 集中改造</span><span class="ppt-score-matrix__col">B 分批推进</span><span class="ppt-score-matrix__col">C 只做线上</span></div><div class="ppt-score-matrix__row"><b class="ppt-score-matrix__name">投入 30%</b><span class="ppt-score-matrix__cell">2</span><span class="ppt-score-matrix__cell">3</span><span class="ppt-score-matrix__cell ppt-score-matrix__cell--best">5</span></div><div class="ppt-score-matrix__row"><b class="ppt-score-matrix__name">周期 20%</b><span class="ppt-score-matrix__cell">2</span><span class="ppt-score-matrix__cell">4</span><span class="ppt-score-matrix__cell ppt-score-matrix__cell--best">5</span></div><div class="ppt-score-matrix__row"><b class="ppt-score-matrix__name">业务影响 40%</b><span class="ppt-score-matrix__cell ppt-score-matrix__cell--best">5</span><span class="ppt-score-matrix__cell">4</span><span class="ppt-score-matrix__cell">2</span></div><div class="ppt-score-matrix__row"><b class="ppt-score-matrix__name">风险 10%</b><span class="ppt-score-matrix__cell">2</span><span class="ppt-score-matrix__cell ppt-score-matrix__cell--best">4</span><span class="ppt-score-matrix__cell">3</span></div><div class="ppt-score-matrix__row ppt-score-matrix__row--total"><b class="ppt-score-matrix__name">加权总分</b><span class="ppt-score-matrix__cell ppt-score-matrix__cell--total">3.2</span><span class="ppt-score-matrix__cell ppt-score-matrix__cell--win">3.7</span><span class="ppt-score-matrix__cell ppt-score-matrix__cell--total">3.6</span></div></div><div class="ppt-score-matrix__foot"><b>结论</b><span>B 分批推进得分最高，建议优先；C 只做线上覆盖不全。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4744,7 +4792,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 OO OODA 循环"
             checked><span class="code">OO</span>
             <span class="name">OODA 循环</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">应急处置按观察、判断、决策、行动四步快速循环</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">OODA 循环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-ooda"><div class="ppt-ooda__head"><b>OODA 循环</b><span>四步一轮，行动结果直接成为下一轮的观察输入</span></div><div class="ppt-ooda__row"><div class="ppt-ooda__step"><b>观察</b><span class="ppt-ooda__desc">收集现场信息与数据</span><span class="ppt-ooda__out">产出：信息清单</span></div><div class="ppt-ooda__step"><b>判断</b><span class="ppt-ooda__desc">分析原因与影响</span><span class="ppt-ooda__out">产出：判断结论</span></div><div class="ppt-ooda__step"><b>决策</b><span class="ppt-ooda__desc">选择方案并明确责任</span><span class="ppt-ooda__out">产出：决策记录</span></div><div class="ppt-ooda__step"><b>行动</b><span class="ppt-ooda__desc">执行并反馈结果</span><span class="ppt-ooda__out">产出：执行结果</span></div></div><div class="ppt-ooda__back"><span>行动结果成为新的观察输入</span></div><div class="ppt-ooda__foot"><b>原则</b><span>循环要快，一轮走完再调整，不要在判断阶段停留过久。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4770,12 +4818,12 @@ body.only .fam.on { display:block; }
     <p class="sug">建议保留：CN</p>
     <div class="grid">
       <article class="card keep" id="c-CN" data-code="CN"
-        data-fam="N12" data-keep="1" data-batch="old">
+        data-fam="N12" data-keep="1" data-batch="new">
         <header class="card-h">
           <label class="pick"><input type="checkbox" aria-label="保留 CN 灰度发布"
             checked><span class="code">CN</span>
             <span class="name">灰度发布</span></label>
-          <span class="kind">正式·原有 36</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">分几批放量、每批放多少、观察什么</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">灰度发布</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-canary-release"><div class="ppt-canary-release__head"><b>灰度发布</b><span>条长是放量比例，每批观察达标才放下一批</span></div><div class="ppt-canary-release__row"><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 1</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">1%</b><span class="ppt-canary-release__obs">观察：错误率 · 投诉量</span></div><div class="ppt-canary-release__bar"><i style="--w:1%"></i></div><span class="ppt-canary-release__pin">时长：2 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 2</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">10%</b><span class="ppt-canary-release__obs">观察：错误率 · 时延</span></div><div class="ppt-canary-release__bar"><i style="--w:10%"></i></div><span class="ppt-canary-release__pin">时长：2 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">灰度 3</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">50%</b><span class="ppt-canary-release__obs">观察：错误率 · 转化</span></div><div class="ppt-canary-release__bar"><i style="--w:50%"></i></div><span class="ppt-canary-release__pin">时长：3 天</span></div><div class="ppt-canary-release__step"><span class="ppt-canary-release__stage">全量</span><div class="ppt-canary-release__main"><b class="ppt-canary-release__pct">100%</b><span class="ppt-canary-release__obs">观察：全量监控</span></div><div class="ppt-canary-release__bar"><i style="--w:100%"></i></div><span class="ppt-canary-release__pin">时长：持续</span></div></div><div class="ppt-canary-release__foot"><b>放量规则</b><span>任一批指标不达标，立即停止放量并评估回滚。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4806,7 +4854,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 GO 目标达成条"
             checked><span class="code">GO</span>
             <span class="name">目标达成条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">目标定在哪、实际到哪、差多少</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">目标达成条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-goal-attain"><div class="ppt-goal-attain__head"><b>目标达成条</b><span>读法：目标定在哪、实际到哪、差多少</span></div><div class="ppt-goal-attain__main"><div class="ppt-goal-attain__item"><b>自动化率</b><div class="ppt-goal-attain__bar"><i style="--w:70%"></i><em class="ppt-goal-attain__tgt" style="--t:90%"></em></div><span class="ppt-goal-attain__v">78%</span><span class="ppt-goal-attain__m">缺口 20 个百分点</span></div><div class="ppt-goal-attain__item"><b>及时率</b><div class="ppt-goal-attain__bar"><i style="--w:55%"></i><em class="ppt-goal-attain__tgt" style="--t:95%"></em></div><span class="ppt-goal-attain__v">58%</span><span class="ppt-goal-attain__m">缺口 40 个百分点</span></div><div class="ppt-goal-attain__item"><b>线上占比</b><div class="ppt-goal-attain__bar"><i style="--w:12%"></i><em class="ppt-goal-attain__tgt" style="--t:100%"></em></div><span class="ppt-goal-attain__v">12%</span><span class="ppt-goal-attain__m">缺口 88 个百分点</span></div><div class="ppt-goal-attain__item"><b>覆盖率</b><div class="ppt-goal-attain__bar"><i style="--w:40%"></i><em class="ppt-goal-attain__tgt" style="--t:80%"></em></div><span class="ppt-goal-attain__v">50%</span><span class="ppt-goal-attain__m">缺口 40 个百分点</span></div></div><div class="ppt-goal-attain__foot"><b>规则</b><span>目标先定口径，再谈达成；没有目标值不排达成率。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4820,7 +4868,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 GS 目标分解条"
             checked><span class="code">GS</span>
             <span class="name">目标分解条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">总目标怎么分到各分项</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">目标分解条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-goal-split"><div class="ppt-goal-split__head"><b>目标分解条</b><span>读法：总目标怎么分到各分项</span></div><div class="ppt-goal-split__main"><div class="ppt-goal-split__root"><b>总目标</b><span class="ppt-goal-split__d">合计 3,125</span></div><div class="ppt-goal-split__branches"><div class="ppt-goal-split__item"><b>审计部</b><span class="ppt-goal-split__v">510</span><span class="ppt-goal-split__d">完成后已完成</span></div><div class="ppt-goal-split__item"><b>人力资源部</b><span class="ppt-goal-split__v">430</span><span class="ppt-goal-split__d">投入2.3 天</span></div><div class="ppt-goal-split__item"><b>财务会计部</b><span class="ppt-goal-split__v">1,280</span><span class="ppt-goal-split__d">产出验收报告</span></div><div class="ppt-goal-split__item"><b>数据管理部</b><span class="ppt-goal-split__v">905</span><span class="ppt-goal-split__d">在11 月完成</span></div></div></div><div class="ppt-goal-split__foot"><b>规则</b><span>分项目标加总应等于总目标，口径保持一致。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4834,7 +4882,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 VR 数值排名条"
             checked><span class="code">VR</span>
             <span class="name">数值排名条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">谁高谁低、差多少</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">数值排名条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-value-rank"><div class="ppt-value-rank__head"><b>数值排名条</b><span>读法：谁高谁低、差多少</span></div><div class="ppt-value-rank__main"><div class="ppt-value-rank__item"><span class="ppt-value-rank__n">1</span><b>战略规划部</b><div class="ppt-value-rank__bar"><i style="--w:100%"></i></div><span class="ppt-value-rank__v">1,120</span></div><div class="ppt-value-rank__item"><span class="ppt-value-rank__n">2</span><b>审计部</b><div class="ppt-value-rank__bar"><i style="--w:86%"></i></div><span class="ppt-value-rank__v">960</span></div><div class="ppt-value-rank__item"><span class="ppt-value-rank__n">3</span><b>运营管理部</b><div class="ppt-value-rank__bar"><i style="--w:81%"></i></div><span class="ppt-value-rank__v">905</span></div><div class="ppt-value-rank__item"><span class="ppt-value-rank__n">4</span><b>财务会计部</b><div class="ppt-value-rank__bar"><i style="--w:73%"></i></div><span class="ppt-value-rank__v">820</span></div><div class="ppt-value-rank__item"><span class="ppt-value-rank__n">5</span><b>数据管理部</b><div class="ppt-value-rank__bar"><i style="--w:26%"></i></div><span class="ppt-value-rank__v">290</span></div></div><div class="ppt-value-rank__foot"><b>规则</b><span>排名只看同一口径、同一时点的数值。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4848,7 +4896,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 GP 差距条"
             checked><span class="code">GP</span>
             <span class="name">差距条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">比基准高还是低、差多少</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">差距条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-gap-bar"><div class="ppt-gap-bar__head"><b>差距条</b><span>读法：比基准高还是低、差多少</span></div><div class="ppt-gap-bar__main"><div class="ppt-gap-bar__item"><b>净息差</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:30"></i></div><span class="ppt-gap-bar__v">−15%</span><span class="ppt-gap-bar__m">基准 2.0%</span></div><div class="ppt-gap-bar__item"><b>成本收入比</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__pos" style="--w:44"></i></div><span class="ppt-gap-bar__v">+22%</span><span class="ppt-gap-bar__m">基准 35%</span></div><div class="ppt-gap-bar__item"><b>不良率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__pos" style="--w:4"></i></div><span class="ppt-gap-bar__v">+2%</span><span class="ppt-gap-bar__m">基准 1.5%</span></div><div class="ppt-gap-bar__item"><b>资本充足率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:6"></i></div><span class="ppt-gap-bar__v">−3%</span><span class="ppt-gap-bar__m">基准 10%</span></div><div class="ppt-gap-bar__item"><b>拨备覆盖率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:16"></i></div><span class="ppt-gap-bar__v">−8%</span><span class="ppt-gap-bar__m">基准 150%</span></div></div><div class="ppt-gap-bar__foot"><b>规则</b><span>差距要标明基准对象与基准时点。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4879,7 +4927,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 RD 区间分布条"
             checked><span class="code">RD</span>
             <span class="name">区间分布条</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">变体：波动区间带 —— 删掉两个 `__pt`（最小/最大值点），只留 `__box` 上下限带与 `__med` 均值竖线</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">区间分布条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-range-dist"><div class="ppt-range-dist__head"><b>区间分布条</b><span>读法：数值分布有多宽、中位在哪</span></div><div class="ppt-range-dist__main"><div class="ppt-range-dist__item"><b>准确率</b><div class="ppt-range-dist__track"><i class="ppt-range-dist__box" style="--l:35.0;--w:35.0"></i><span class="ppt-range-dist__pt" style="--x:20.0"></span><span class="ppt-range-dist__pt" style="--x:90.0"></span><em class="ppt-range-dist__med" style="--x:52.0"></em></div><span class="ppt-range-dist__v">52%</span><span class="ppt-range-dist__m">样本 310</span></div><div class="ppt-range-dist__item"><b>线上占比</b><div class="ppt-range-dist__track"><i class="ppt-range-dist__box" style="--l:22.0;--w:36.0"></i><span class="ppt-range-dist__pt" style="--x:8.0"></span><span class="ppt-range-dist__pt" style="--x:82.0"></span><em class="ppt-range-dist__med" style="--x:40.0"></em></div><span class="ppt-range-dist__v">40%</span><span class="ppt-range-dist__m">样本 320</span></div><div class="ppt-range-dist__item"><b>留存率</b><div class="ppt-range-dist__track"><i class="ppt-range-dist__box" style="--l:30.0;--w:36.0"></i><span class="ppt-range-dist__pt" style="--x:12.0"></span><span class="ppt-range-dist__pt" style="--x:88.0"></span><em class="ppt-range-dist__med" style="--x:48.0"></em></div><span class="ppt-range-dist__v">48%</span><span class="ppt-range-dist__m">样本 260</span></div><div class="ppt-range-dist__item"><b>活跃率</b><div class="ppt-range-dist__track"><i class="ppt-range-dist__box" style="--l:25.0;--w:50.0"></i><span class="ppt-range-dist__pt" style="--x:5.0"></span><span class="ppt-range-dist__pt" style="--x:95.0"></span><em class="ppt-range-dist__med" style="--x:50.0"></em></div><span class="ppt-range-dist__v">50%</span><span class="ppt-range-dist__m">样本 280</span></div></div><div class="ppt-range-dist__foot"><b>规则</b><span>区间分布要写明区间宽度与样本量。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4893,7 +4941,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 MT 构成树"
             checked><span class="code">MT</span>
             <span class="name">构成树</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">总量由哪些部分构成</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">构成树</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-mix-tree"><div class="ppt-mix-tree__head"><b>构成树</b><span>读法：总量由哪些部分构成</span></div><div class="ppt-mix-tree__main"><div class="ppt-mix-tree__root"><b>贷款余额</b><span class="ppt-mix-tree__d">合计 3,200 万</span></div><div class="ppt-mix-tree__branches"><div class="ppt-mix-tree__item"><b>存款产品</b><span class="ppt-mix-tree__v">49%</span><span class="ppt-mix-tree__d">规模最大</span></div><div class="ppt-mix-tree__item"><b>零售贷款</b><span class="ppt-mix-tree__v">25%</span><span class="ppt-mix-tree__d">增速最快</span></div><div class="ppt-mix-tree__item"><b>对公贷款</b><span class="ppt-mix-tree__v">14%</span><span class="ppt-mix-tree__d">同比持平</span></div><div class="ppt-mix-tree__item"><b>信用卡</b><span class="ppt-mix-tree__v">12%</span><span class="ppt-mix-tree__d">需重点关注</span></div></div></div><div class="ppt-mix-tree__foot"><b>规则</b><span>层级构成的各层加总应等于上一层。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4924,7 +4972,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 DH 变化率热力格"
             checked><span class="code">DH</span>
             <span class="name">变化率热力格</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">各指标各期变化有多大</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">变化率热力格</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-delta-heat"><div class="ppt-delta-heat__head"><b>变化率热力格</b><span>读法：各指标各期变化有多大</span></div><div class="ppt-delta-heat__main"><div class="ppt-delta-heat__row ppt-delta-heat__row--head"><span class="ppt-delta-heat__corner"></span><span class="ppt-delta-heat__col">Q1</span><span class="ppt-delta-heat__col">Q2</span><span class="ppt-delta-heat__col">Q3</span><span class="ppt-delta-heat__col">Q4</span></div><div class="ppt-delta-heat__row"><b class="ppt-delta-heat__name">留存率</b><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+5%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+2%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h3">−20%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−3%</span></div><div class="ppt-delta-heat__row"><b class="ppt-delta-heat__name">及时率</b><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+9%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+5%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h2">+12%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h3">+22%</span></div><div class="ppt-delta-heat__row"><b class="ppt-delta-heat__name">贷款余额</b><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−8%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−8%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−4%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−9%</span></div><div class="ppt-delta-heat__row"><b class="ppt-delta-heat__name">准确率</b><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+9%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">+9%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h1">−8%</span><span class="ppt-delta-heat__cell ppt-delta-heat__cell--h2">−11%</span></div></div><div class="ppt-delta-heat__foot"><b>规则</b><span>变化率统一用同一基期，正负号方向一致。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4938,7 +4986,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 LC 生命周期卡"
             checked><span class="code">LC</span>
             <span class="name">生命周期卡</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">各阶段有什么数值特征</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">生命周期卡</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-lifecycle-card"><div class="ppt-lifecycle-card__head"><b>生命周期卡</b><span>读法：各阶段有什么数值特征</span></div><div class="ppt-lifecycle-card__main"><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">导入期</span><b>客户增速</b><span class="ppt-lifecycle-card__v">12.5%</span><span class="ppt-lifecycle-card__d">基数小、增速高</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">成长期</span><b>活跃率</b><span class="ppt-lifecycle-card__v">8.4%</span><span class="ppt-lifecycle-card__d">增速放缓、活跃提升</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">成熟期</span><b>渗透率</b><span class="ppt-lifecycle-card__v">6.2%</span><span class="ppt-lifecycle-card__d">增速趋稳、留存下降</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">衰退期</span><b>流失率</b><span class="ppt-lifecycle-card__v">9.8%</span><span class="ppt-lifecycle-card__d">流失上升、需唤醒</span></div></div><div class="ppt-lifecycle-card__foot"><b>规则</b><span>生命周期阶段要有进入与退出标准。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -4969,7 +5017,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 DN 对比差异标注"
             checked><span class="code">DN</span>
             <span class="name">对比差异标注</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">两组读数并排，中间那条差异带直接写出差值和方向，读者不用自己做减法</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">对比差异标注</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -5000,13 +5048,132 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 SF 状态机（带回退）"
             checked><span class="code">SF</span>
             <span class="name">状态机（带回退）</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">状态机：一个对象在几个状态之间走，正向推进之外还画得出退回与回滚</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">状态机（带回退）</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div></div></div></div></div></div></div></div></div></div>
         <dl class="meta"><dt>适用</dt><dd>讲订单、工单、审批件、账号这类「会往回退」的生命周期时。不适用：单向推进、没有退回的动作链（用 I 流程图）</dd><dt>不适用</dt><dd>单向推进、没有退回的动作链（用 I 流程图）；一个判断点分岔到多条路（用 CO 条件路由）</dd></dl>
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-state-machine&quot;&gt;&lt;div class=&quot;ppt-state-machine__head&quot;&gt;&lt;b&gt;状态机&lt;/b&gt;&lt;span&gt;读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__stage&quot;&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:1&quot;&gt;&lt;b&gt;待提交&lt;/b&gt;&lt;span&gt;0.4 天&lt;/span&gt;&lt;em&gt;客户 · 5%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:2&quot;&gt;&lt;em&gt;提交&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:3&quot;&gt;&lt;b&gt;待审&lt;/b&gt;&lt;span&gt;1.2 天&lt;/span&gt;&lt;em&gt;客户经理 · 24%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:4&quot;&gt;&lt;em&gt;受理&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:5&quot;&gt;&lt;b&gt;审批中&lt;/b&gt;&lt;span&gt;2.1 天&lt;/span&gt;&lt;em&gt;风险岗 · 41%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:6&quot;&gt;&lt;em&gt;通过&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node ppt-state-machine__node--done&quot; style=&quot;--c:7&quot;&gt;&lt;b&gt;已通过&lt;/b&gt;&lt;span&gt;0.3 天&lt;/span&gt;&lt;em&gt;系统 · 18%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:8&quot;&gt;&lt;em&gt;放款&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node ppt-state-machine__node--end&quot; style=&quot;--c:9&quot;&gt;&lt;b&gt;已放款&lt;/b&gt;&lt;span&gt;终态&lt;/span&gt;&lt;em&gt;核心 · 12%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__back&quot; style=&quot;--c:3/6&quot;&gt;&lt;span&gt;资料不全 · 退回补件&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__back&quot; style=&quot;--c:7/10&quot;&gt;&lt;span&gt;放款失败 · 回滚重试&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__foot&quot;&gt;&lt;b&gt;规则&lt;/b&gt;&lt;span&gt;8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
+  <section class="fam" id="D6" data-fam="D6" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">D6</span>信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</h2>
+        <p class="note">AG 比较多队列积压规模和账龄构成；分段长度共用件数刻度，SLA 已知时再汇总超时风险。与 ST 的单个构成条、TF 的单张工单时限不是同一种关系。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>1</b> 个</span>
+        <button type="button" data-fam-all="D6">本族全选</button>
+        <button type="button" data-fam-none="D6">本族清空</button>
+        <button type="button" data-fam-open="D6" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：AG</p>
+    <div class="grid">
+      <article class="card keep" id="c-AG" data-code="AG"
+        data-fam="D6" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 AG 积压账龄分布带"
+            checked><span class="code">AG</span>
+            <span class="name">积压账龄分布带</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">每行是一个队列的在办总量，分段长度表示各账龄区间的件数，队列之间使用同一刻度，右侧可显示超时风险</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">积压账龄分布带</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-queue-aging" data-scale-max="120" data-risk-from="c">
+  <div class="ppt-queue-aging__head"><b>队列积压账龄</b><span>每段长度表示该账龄的在办件数；各队列使用同一刻度</span></div>
+  <div class="ppt-queue-aging__legend">
+    <span>账龄：</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--a"></i>0–1 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--b"></i>2–3 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--c"></i>4–7 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--d"></i>超过 7 天</span>
+    <span class="ppt-queue-aging__legend-note">超过 3 天计入风险</span>
+  </div>
+  <div class="ppt-queue-aging__body">
+    <div class="ppt-queue-aging__axis"><span>处理队列 / 总量</span><div class="ppt-queue-aging__scale"><span>0</span><span>60 件</span><span>120 件</span></div><span>超 3 天</span></div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>线上审核</b><span>120 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:45%">54</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:26.6667%">32</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:18.3333%">22</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:10%">12</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>34 件</b><span>28% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>跨系统核验</b><span>75 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:16.6667%">20</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:22.5%">27</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:8.3333%">10</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>28 件</b><span>37% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>合规复核</b><span>48 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:11.6667%">14</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:8.3333%">10</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:5%">6</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>16 件</b><span>33% 在办量</span></div>
+    </div>
+  </div>
+  <div class="ppt-queue-aging__foot"><b>读数</b><span>共 243 件在办，78 件已超过 3 天；跨系统核验的超时占比最高，优先清理该队列。</span></div>
+</div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>比较多个队列的积压规模、账龄构成和超时情况</dd><dt>不适用</dt><dd>只有一个构成条（用 ST）、只有单张工单的处理时限（用 TF），或缺少可复算的分段数量</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-queue-aging&quot; data-scale-max=&quot;120&quot; data-risk-from=&quot;c&quot;&gt;
+  &lt;div class=&quot;ppt-queue-aging__head&quot;&gt;&lt;b&gt;队列积压账龄&lt;/b&gt;&lt;span&gt;每段长度表示该账龄的在办件数；各队列使用同一刻度&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-queue-aging__legend&quot;&gt;
+    &lt;span&gt;账龄：&lt;/span&gt;
+    &lt;span class=&quot;ppt-queue-aging__legend-item&quot;&gt;&lt;i class=&quot;ppt-queue-aging__swatch ppt-queue-aging__swatch--a&quot;&gt;&lt;/i&gt;0–1 天&lt;/span&gt;
+    &lt;span class=&quot;ppt-queue-aging__legend-item&quot;&gt;&lt;i class=&quot;ppt-queue-aging__swatch ppt-queue-aging__swatch--b&quot;&gt;&lt;/i&gt;2–3 天&lt;/span&gt;
+    &lt;span class=&quot;ppt-queue-aging__legend-item&quot;&gt;&lt;i class=&quot;ppt-queue-aging__swatch ppt-queue-aging__swatch--c&quot;&gt;&lt;/i&gt;4–7 天&lt;/span&gt;
+    &lt;span class=&quot;ppt-queue-aging__legend-item&quot;&gt;&lt;i class=&quot;ppt-queue-aging__swatch ppt-queue-aging__swatch--d&quot;&gt;&lt;/i&gt;超过 7 天&lt;/span&gt;
+    &lt;span class=&quot;ppt-queue-aging__legend-note&quot;&gt;超过 3 天计入风险&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-queue-aging__body&quot;&gt;
+    &lt;div class=&quot;ppt-queue-aging__axis&quot;&gt;&lt;span&gt;处理队列 / 总量&lt;/span&gt;&lt;div class=&quot;ppt-queue-aging__scale&quot;&gt;&lt;span&gt;0&lt;/span&gt;&lt;span&gt;60 件&lt;/span&gt;&lt;span&gt;120 件&lt;/span&gt;&lt;/div&gt;&lt;span&gt;超 3 天&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-queue-aging__row&quot;&gt;
+      &lt;div class=&quot;ppt-queue-aging__queue&quot;&gt;&lt;b&gt;线上审核&lt;/b&gt;&lt;span&gt;120 件在办&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__track&quot;&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--a&quot; style=&quot;--w:45%&quot;&gt;54&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--b&quot; style=&quot;--w:26.6667%&quot;&gt;32&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--c&quot; style=&quot;--w:18.3333%&quot;&gt;22&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--d&quot; style=&quot;--w:10%&quot;&gt;12&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__risk&quot;&gt;&lt;b&gt;34 件&lt;/b&gt;&lt;span&gt;28% 在办量&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ppt-queue-aging__row&quot;&gt;
+      &lt;div class=&quot;ppt-queue-aging__queue&quot;&gt;&lt;b&gt;跨系统核验&lt;/b&gt;&lt;span&gt;75 件在办&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__track&quot;&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--a&quot; style=&quot;--w:16.6667%&quot;&gt;20&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--b&quot; style=&quot;--w:22.5%&quot;&gt;27&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--c&quot; style=&quot;--w:15%&quot;&gt;18&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--d&quot; style=&quot;--w:8.3333%&quot;&gt;10&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__risk&quot;&gt;&lt;b&gt;28 件&lt;/b&gt;&lt;span&gt;37% 在办量&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ppt-queue-aging__row&quot;&gt;
+      &lt;div class=&quot;ppt-queue-aging__queue&quot;&gt;&lt;b&gt;合规复核&lt;/b&gt;&lt;span&gt;48 件在办&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__track&quot;&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--a&quot; style=&quot;--w:15%&quot;&gt;18&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--b&quot; style=&quot;--w:11.6667%&quot;&gt;14&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--c&quot; style=&quot;--w:8.3333%&quot;&gt;10&lt;/span&gt;
+        &lt;span class=&quot;ppt-queue-aging__segment ppt-queue-aging__segment--d&quot; style=&quot;--w:5%&quot;&gt;6&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ppt-queue-aging__risk&quot;&gt;&lt;b&gt;16 件&lt;/b&gt;&lt;span&gt;33% 在办量&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-queue-aging__foot&quot;&gt;&lt;b&gt;读数&lt;/b&gt;&lt;span&gt;共 243 件在办，78 件已超过 3 天；跨系统核验的超时占比最高，优先清理该队列。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
       </article>
     </div>
   </section>
@@ -5031,7 +5198,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 DF 数据流图"
             checked><span class="code">DF</span>
             <span class="name">数据流图</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">一份数据流向哪里</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">数据流图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-data-flow"><div class="ppt-data-flow__head"><b>数据流图</b><span>读法：一份数据流向哪里</span></div><div class="ppt-data-flow__main"><div class="ppt-data-flow__src"><b>营销数据</b><span class="ppt-data-flow__d">承载变更处理</span></div><div class="ppt-data-flow__br"><div class="ppt-data-flow__item"><b>财务报表</b><span class="ppt-data-flow__d">实时写入</span></div><div class="ppt-data-flow__item"><b>影像资料</b><span class="ppt-data-flow__d">脱敏后共享</span></div><div class="ppt-data-flow__item"><b>征信数据</b><span class="ppt-data-flow__d">每日更新</span></div><div class="ppt-data-flow__item"><b>运营日志</b><span class="ppt-data-flow__d">供投诉处理调用</span></div></div></div><div class="ppt-data-flow__foot"><b>规则</b><span>数据先定口径，再谈共享；口径不一致的数据不交换。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -5045,7 +5212,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 DV 数据汇聚图"
             checked><span class="code">DV</span>
             <span class="name">数据汇聚图</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">多路数据汇到哪里</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">数据汇聚图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-data-converge"><div class="ppt-data-converge__head"><b>数据汇聚图</b><span>读法：多路数据汇到哪里</span></div><div class="ppt-data-converge__main"><div class="ppt-data-converge__br"><div class="ppt-data-converge__item"><b>财务报表</b><span class="ppt-data-converge__d">来源于风控系统</span></div><div class="ppt-data-converge__item"><b>绩效数据</b><span class="ppt-data-converge__d">经灾备方案加工</span></div><div class="ppt-data-converge__item"><b>征信数据</b><span class="ppt-data-converge__d">脱敏后共享</span></div><div class="ppt-data-converge__item"><b>营销数据</b><span class="ppt-data-converge__d">实时写入</span></div></div><div class="ppt-data-converge__src"><b>授信信息</b><span class="ppt-data-converge__d">支撑自助设备接入</span></div></div><div class="ppt-data-converge__foot"><b>规则</b><span>每条数据流都要写清来源、加工和消费方。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -5059,7 +5226,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 PL 数据加工链路"
             checked><span class="code">PL</span>
             <span class="name">数据加工链路</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">数据从来源到消费经过哪些加工</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">数据加工链路</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-data-pipeline"><div class="ppt-data-pipeline__head"><b>数据加工链路</b><span>读法：数据从来源到消费经过哪些加工</span></div><div class="ppt-data-pipeline__main"><div class="ppt-data-pipeline__item"><span class="ppt-data-pipeline__c">采集</span><b>接入源系统数据</b><span class="ppt-data-pipeline__d">产出：原始数据层</span></div><div class="ppt-data-pipeline__item"><span class="ppt-data-pipeline__c">清洗</span><b>统一口径与格式</b><span class="ppt-data-pipeline__d">产出：明细数据层</span></div><div class="ppt-data-pipeline__item"><span class="ppt-data-pipeline__c">加工</span><b>加工汇总指标</b><span class="ppt-data-pipeline__d">产出：汇总数据层</span></div><div class="ppt-data-pipeline__item"><span class="ppt-data-pipeline__c">供数</span><b>对外提供服务</b><span class="ppt-data-pipeline__d">产出：数据服务</span></div></div><div class="ppt-data-pipeline__foot"><b>规则</b><span>加工链路每一步都要有校验，失败可重跑。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -5073,7 +5240,7 @@ body.only .fam.on { display:block; }
           <label class="pick"><input type="checkbox" aria-label="保留 CH 渠道伙伴图"
             checked><span class="code">CH</span>
             <span class="name">渠道伙伴图</span></label>
-          <span class="kind">正式·本批 100</span>
+          <span class="kind">正式·2026-12 新增</span>
         </header>
         <p class="rel">各渠道伙伴覆盖哪些环节</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">渠道伙伴图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-channel-partner"><div class="ppt-channel-partner__head"><b>渠道伙伴图</b><span>读法：各渠道伙伴覆盖哪些环节</span></div><div class="ppt-channel-partner__main"><div class="ppt-channel-partner__row ppt-channel-partner__row--head"><span class="ppt-channel-partner__corner"></span><span class="ppt-channel-partner__col">获客</span><span class="ppt-channel-partner__col">签约</span><span class="ppt-channel-partner__col">服务</span><span class="ppt-channel-partner__col">留存</span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">手机银行</b><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">授信审批</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">转账</span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">微信银行</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">理财购买</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">贷后管理</span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">网点</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">账户查询</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">跨境汇款</span></div></div><div class="ppt-channel-partner__foot"><b>规则</b><span>渠道覆盖按区域统计，空白区域要标注。</span></div></div></div></div></div></div></div></div></div></div></div>
@@ -5113,9 +5280,12 @@ let onlyKey = null, sug = false, onlyNew = false;
 
 let state = null;
 try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
-if (!state || state.v !== 'v1') {
+if (!state || state.v !== 'v1' || !state.on || typeof state.on !== 'object') {
   state = { v: 'v1', on: {} };
-  for (const c of cards) state.on[c.dataset.code] = c.dataset.keep === '1';
+}
+// 新增正式组件时沿用既有勾选，同时为新卡初始化建议状态。
+for (const c of cards) {
+  if (!(c.dataset.code in state.on)) state.on[c.dataset.code] = c.dataset.keep === '1';
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function sync() {
@@ -5166,7 +5336,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 69 个' : `只看 2026-12 新增 ${32} 个`;
+  e.currentTarget.textContent = onlyNew ? '显示全部 70 个' : `只看 2026-12 新增 ${34} 个`;
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

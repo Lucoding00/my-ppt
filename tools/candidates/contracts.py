@@ -88,6 +88,16 @@ def _check_component(path: Path, data: dict, layouts: dict) -> dict:
     root = str(data["root"])
     if not root.startswith("ppt-"):
         raise ContractError(f"{path.name}: root 应以 ppt- 开头")
+    status = data.get("status", "candidate")
+    formal_code = data.get("formal_code")
+    if status not in ("candidate", "formal"):
+        raise ContractError(f"{path.name}: status 应为 candidate 或 formal")
+    if status == "formal":
+        from tools import validate
+        if not isinstance(formal_code, str) or root not in validate.COMPONENT_MAP.get(formal_code, []):
+            raise ContractError(f"{path.name}: formal_code 须与正式注册中的 root 一致")
+    elif formal_code is not None:
+        raise ContractError(f"{path.name}: 候选不能声明 formal_code")
     demo = data["demo"]
     if not demo.get("topic") or not demo.get("title") or not demo.get("html"):
         raise ContractError(f"{path.name}: demo 需要 topic / title / html")
@@ -103,7 +113,7 @@ def _check_component(path: Path, data: dict, layouts: dict) -> dict:
         contexts.append({"layout": layout, "slot": slot})
     if len(contexts) < 2:
         raise ContractError(f"{path.name}: 组件至少要在 2 个版式里落地")
-    data = dict(data, contexts=contexts, path=path)
+    data = dict(data, status=status, contexts=contexts, path=path)
     return data
 
 

@@ -10,11 +10,18 @@ assets/prompt-v2.md      系统提示词（贴进 system message）
 assets/component-playbook.md  素材证据、组件 HTML 骨架及槽位示例
 assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
 assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
-tools/validate.py        结构校验器 R01~R36
+tools/validate.py        结构与数值校验器 R01~R42
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
-tools/selection_board.py 组件库选拔台：69 个正式组件按样式分族，供勾选去重
+tools/selection_board.py 组件库选拔台：70 个正式组件按样式分族，供勾选去重
 tools/build_wall.py     正式组件总览墙：把每个组件的一张真实样例拼成一页，可按族筛选
-tools/test_r36.py        R36 骨架正负用例（31 个流程组件）
+tools/test_r36.py        已注册骨架的 R36 正负回归
+tools/test_queue_aging.py AG 数值与结构回归
+tools/test_queue_aging_render.py AG focus/sidebar 渲染与比例回归
+tools/test_pipeline_queue_aging.py AG 流水线模拟生成与返修回归
+tools/test_formal_catalog.py 正式库注册、候选状态与静态副本一致性回归
+tools/test_candidate_status_render.py 候选总览与评审册状态、勾选交互回归
+tools/sync_site_catalog.py 生成 docs/site 的自包含选型册
+tools/build_information_review.py 用候选截图重建信息组件评审页
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
 inputs/source-10pages.md 输入素材样例（10 页，一整份）
@@ -25,22 +32,36 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。**正式组件共 69 个，一种样式一个组件**：
+[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。**正式组件共 70 个，一种样式一个组件**：
 
 - 原有 36 个：**BQ、BR、BT、BE、BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、FW、AD、PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL**（按选定顺序）。
 - 流程与决策 19 个（2026-12-03 从第三批 100 个里按组件库选拔台去重保留）：**AH、IL、PK、AK、DS、OC、TT、RM、PM、TF、SY、IO、CO、PA、PD、RH、SM、OO、CN**。
 - 结构组件 1 个（2026-12-03 入库）：**SF** 状态机（带回退）—— 状态框 + 正向箭头 + 红虚线回退带，回退线中写触发条件，一页可放 3–5 个状态、1–2 条回退；补的是「退回去」这个方向，现有的 I 流程图 / CO 条件路由 / PA 并行会签都只能单向推进。校验器新增 R41。
+- 表达层 1 个：**DN** 对比差异标注，展示两组读数之间的差值与方向。
+- 信息展示 1 个（2026-12-03 入库）：**AG 积压账龄分布带**（C443）—— 3–5 个队列、3–5 个账龄段，按共同件数刻度比较；SLA 明确时计算超时件数及占比，无阈值时不显示风险列。R42 检查结构、刻度、段宽和风险算术；账龄边界与 SLA 的业务口径仍需人工核对。
 - 数据与结构 12 个（2026-12-03 从第四批候选入库）：**GO** 目标达成条、**GS** 目标分解条、**VR** 数值排名条、**GP** 差距条、**RD** 区间分布条、**MT** 构成树、**DH** 变化率热力格、**LC** 生命周期卡、**DF** 数据流图、**DV** 数据汇聚图、**PL** 数据加工链路、**CH** 渠道伙伴图。
 
 同一套骨架只留一个代表，其余写成变体：C213 份额条并入 **ST**（段宽写数值、图例写「名称 + 数值」），C236 波动区间带并入 **RD**（去掉最小/最大值点，只留上下限带与均值线）。第三批其余 81 个、第四批其余 158 个候选已删除，根类在 `tools/validate.py` 的 `DEPRECATED` 里登记。
 
-另有一页 [正式组件总览墙](examples/component-wall.html)，69 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
+另有一页 [正式组件总览墙](examples/component-wall.html)，70 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
 
 **S1 视觉权重三档（不是组件，是全页规则）**：`ppt-wt` 配 `--primary` / `--secondary` / `--tertiary`，把块分成深底反白、左红条、灰字分隔线三档，一页最多 1 个主块；校验器 R40 会把「主块超过 1 个」和「一个块两个档位」判为错误，规则写在 `assets/prompt-v2.md` §3.6。
 
-另有 4 个未入库的结构候选（只在 `examples/candidates/`）：C427 网状关系图、C428 带宽流量图、C431 影响圈层、以及已入库的 C430（骨架已搬进正式库，候选留作对照）。前三个补的是「多对多 / 带宽度 / 波及距离」，还没定，评审册见 `docs/site/lib/component-candidates.html`。
+结构方向 C427 网状关系图、C428 带宽流量图、C431 影响圈层仍在候选池，C430 已入库为 SF（候选契约留作对照）。本批信息展示方向中，C443 已入库为 AG，C444 到期资金阶梯图、C445 事件—指标滞后对照带、C446 多源指标核对桥仍待评；详见[信息组件评审页](docs/site/information-components.html)。
 
-运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：69 个正式组件按同一套骨架分成 22 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：70 个正式组件按同一套骨架分成 23 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+
+AG 的回归命令（不调用模型）：
+
+```bash
+python -m tools.test_queue_aging
+python -m tools.test_pipeline_queue_aging
+python -m tools.test_formal_catalog
+python tools/test_r36.py
+# 可选：安装 Playwright / Chromium 后检查实际渲染与候选状态交互
+python -m tools.test_queue_aging_render
+python -m tools.test_candidate_status_render
+```
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 

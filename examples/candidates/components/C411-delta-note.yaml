@@ -1,5 +1,7 @@
-# C411 对比差异标注 · 候选契约（示例内容为占位数据）
+# C411 → DN 对比差异标注 · 已入正式库；保留候选契约供对照（示例数据）
 id: C411
+status: formal
+formal_code: DN
 key: delta-note
 name: 对比差异标注
 family: 量化

@@ -43,12 +43,13 @@
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">已选定 68 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
+  <p class="description">已选定 70 个正式组件。<a href="../out/layout-gallery/index.html">打开整页版式选型册</a></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
       <option value="">全部用途</option>
       <option>数据与证据</option>
+      <option>运营监控</option>
       <option>流程与决策</option>
       <option>对照与结构</option>
       <option>辅助说明</option>
@@ -991,6 +992,59 @@
       <div class="sample sample--flow"><div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div></div>
     </section>
 
+
+    <section id="AG" class="entry" data-category="运营监控">
+      <div class="heading">
+        <h2><b>AG</b> 积压账龄分布带（C443）</h2>
+        <label class="pick"><input type="checkbox" aria-label="选中 AG 积压账龄分布带">选中</label>
+      </div>
+      <p class="description">多队列按统一件数刻度展示账龄分布，可按明确 SLA 汇总超时件数与占比。3–5 个队列、每行 3–5 段；零值或过窄段用明细标数。适用：比较队列积压规模与风险；不适用：缺少分段数据、单个构成条或单张工单时限。</p>
+      <div class="sample sample--flow"><div class="ppt-queue-aging" data-scale-max="120" data-risk-from="c">
+  <div class="ppt-queue-aging__head"><b>队列积压账龄</b><span>每段长度表示该账龄的在办件数；各队列使用同一刻度</span></div>
+  <div class="ppt-queue-aging__legend">
+    <span>账龄：</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--a"></i>0–1 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--b"></i>2–3 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--c"></i>4–7 天</span>
+    <span class="ppt-queue-aging__legend-item"><i class="ppt-queue-aging__swatch ppt-queue-aging__swatch--d"></i>超过 7 天</span>
+    <span class="ppt-queue-aging__legend-note">超过 3 天计入风险</span>
+  </div>
+  <div class="ppt-queue-aging__body">
+    <div class="ppt-queue-aging__axis"><span>处理队列 / 总量</span><div class="ppt-queue-aging__scale"><span>0</span><span>60 件</span><span>120 件</span></div><span>超 3 天</span></div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>线上审核</b><span>120 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:45%">54</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:26.6667%">32</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:18.3333%">22</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:10%">12</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>34 件</b><span>28% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>跨系统核验</b><span>75 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:16.6667%">20</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:22.5%">27</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:8.3333%">10</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>28 件</b><span>37% 在办量</span></div>
+    </div>
+    <div class="ppt-queue-aging__row">
+      <div class="ppt-queue-aging__queue"><b>合规复核</b><span>48 件在办</span></div>
+      <div class="ppt-queue-aging__track">
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:15%">18</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:11.6667%">14</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:8.3333%">10</span>
+        <span class="ppt-queue-aging__segment ppt-queue-aging__segment--d" style="--w:5%">6</span>
+      </div>
+      <div class="ppt-queue-aging__risk"><b>16 件</b><span>33% 在办量</span></div>
+    </div>
+  </div>
+  <div class="ppt-queue-aging__foot"><b>读数</b><span>共 243 件在办，78 件已超过 3 天；跨系统核验的超时占比最高，优先清理该队列。</span></div>
+</div></div>
+    </section>
 
   </div>
 </main>

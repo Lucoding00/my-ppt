@@ -4,7 +4,7 @@
     .venv/bin/python tools/test_r36.py
 
 分两部分：
-1. 正向 —— 现行 31 个流程骨架原样通过正式校验器。
+1. 正向 —— 现行已注册的流程、数据与信息组件骨架原样通过正式校验器。
 2. 负向 —— 对骨架做结构破坏（少一步、缺头尾、矩阵缺格等），必须且只能报 R36。
 
 骨架从 `assets/component-playbook.md` 读，改 Playbook 后自动跟着变。
@@ -62,7 +62,7 @@ def case(name: str, code: str, mutate, expect_r36: bool = True,
     CASES.append((name, code, mutate, (expect_r36, also)))
 
 
-# ------------------------------------------------ 正向：31 个流程骨架
+# ------------------------------------------------ 正向：当前 FLOW_SKELETON 的全部骨架
 def main() -> int:
     sk = skeletons()
     ok = True
@@ -77,7 +77,7 @@ def main() -> int:
         if errs:
             ok = False
             print("✗ 原样用例", code, errs[:2])
-    print(f"✓ 正向：{len(by_code)} 个流程骨架原样通过")
+    print(f"✓ 正向：{len(by_code)} 个注册骨架原样通过")
 
     # ------------------------------------------------ 负向用例
     case("OC 步骤只剩 2 个", "OC", lambda s: [drop(n) for n in s.select(".ppt-owner-chain__step")[2:]])
@@ -111,6 +111,9 @@ def main() -> int:
          lambda s: drop(s.select(".ppt-delta-heat__row")[-1]))
     case("GS 缺 __root 总目标", "GS", lambda s: drop(s.select_one(".ppt-goal-split__root")))
     case("DF 缺 __src 数据源", "DF", lambda s: drop(s.select_one(".ppt-data-flow__src")))
+    case("AG 队列只剩 2 行", "AG",
+         lambda s: drop(s.select(".ppt-queue-aging__row")[-1]), also=("R42",))
+    case("AG 缺 __head", "AG", lambda s: drop(s.select_one(".ppt-queue-aging__head")))
     case("SF 只有 2 个状态", "SF",
          lambda s: [drop(n) for n in s.select(".ppt-state-machine__node")[2:]], also=("R41",))
     case("SF 去掉全部回退带", "SF",

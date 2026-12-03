@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""组件库选拔台：把正式库的 69 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
+"""组件库选拔台：把正式库的组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
 
     .venv/bin/python -m tools.selection_board
 
-读取 `assets/component-playbook.md`（69 个骨架与说明）与 `assets/components-v2.css`
+读取 `assets/component-playbook.md`（正式骨架与说明）与 `assets/components-v2.css`
 （正式样式），产出 `examples/component-collection.html`：每张卡是 1280×720 的真实
 渲染（缩到 50%），勾选 = 保留、取消 = 同意删除，可复制代号或导出 .txt。
 
 分族原则：DOM 顺序一致、主区重复单元的字段数一致，或两者可以互相替换的，归为一族；
-族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5，第六批 1 个（SF）在 S1。
+族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5，状态机（SF）在 S1，积压账龄（AG）在 D6。
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ BASE = ROOT / "assets" / "base-shell.css"
 COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
-       "FN GC GT VC QD DL CN").split()
-NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH DN SF").split()
+       "FN GC GT VC QD DL").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK CN GO GS VR GP RD MT DH LC DF DV PL CH DN SF AG").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -114,6 +114,10 @@ FAMILIES = [
               "状态框还能标停留时长、责任方与占比。",
          keep=["SF"],
          members="SF"),
+    dict(key="D6", kind="new", title="信息展示 · 多队列积压账龄：同刻度分段 + 超时风险",
+         note="AG 比较多队列积压规模和账龄构成；分段长度共用件数刻度，SLA 已知时再汇总超时风险。"
+              "与 ST 的单个构成条、TF 的单张工单时限不是同一种关系。",
+         keep=["AG"], members="AG"),
     dict(key="D4", kind="new", keep_all=True, title="第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖",
          note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
               "CH 是渠道 × 环节的覆盖矩阵。",
@@ -176,7 +180,7 @@ def card(code: str, sec: dict, fam: dict) -> str:
         rows.append(f"<dt>不适用</dt><dd>{escape(not_for.group(1).strip())}</dd>")
     meta = f'<dl class="meta">{"".join(rows)}</dl>' if rows else ""
     batch = "old" if code in OLD else "new"
-    label = "正式·原有 36" if batch == "old" else "正式·本批 100"
+    label = "正式·原有 36" if batch == "old" else "正式·2026-12 新增"
     return f"""
       <article class="card{' keep' if keep else ''}" id="c-{code}" data-code="{code}"
         data-fam="{fam['key']}" data-keep="{1 if keep else 0}" data-batch="{batch}">
@@ -206,7 +210,8 @@ def build() -> str:
 
     cards, total = [], 0
     for fam in FAMILIES:
-        fam["members"] = fam["members"].split()
+        fam["members"] = (fam["members"].split() if isinstance(fam["members"], str)
+                          else fam["members"])
         blocks = []
         for code in fam["members"]:
             if code not in sections:
@@ -250,7 +255,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 69 个正式组件按样式去重</title>
+<title>组件库选拔台 · __TOTAL__ 个正式组件按样式去重</title>
 <style>/*BASE_CSS*/</style>
 <style>/*COMPONENT_CSS*/</style>
 <style>/*STAGE_CSS*/</style>
@@ -341,7 +346,7 @@ body.only .fam.on { display:block; }
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
   <button type="button" id="sugBtn">只看建议保留</button>
-  <button type="button" id="batchBtn">只看 2026-12 新增 31 个</button>
+  <button type="button" id="batchBtn">只看 2026-12 新增 __NEW_COUNT__ 个</button>
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
@@ -351,7 +356,7 @@ body.only .fam.on { display:block; }
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6。</li>
   </ul>
   <nav class="idx" aria-label="跳到各族">__INDEX__</nav>
 </div>
@@ -387,9 +392,12 @@ let onlyKey = null, sug = false, onlyNew = false;
 
 let state = null;
 try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
-if (!state || state.v !== 'v1') {
+if (!state || state.v !== 'v1' || !state.on || typeof state.on !== 'object') {
   state = { v: 'v1', on: {} };
-  for (const c of cards) state.on[c.dataset.code] = c.dataset.keep === '1';
+}
+// 新增正式组件时沿用既有勾选，同时为新卡初始化建议状态。
+for (const c of cards) {
+  if (!(c.dataset.code in state.on)) state.on[c.dataset.code] = c.dataset.keep === '1';
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 function sync() {

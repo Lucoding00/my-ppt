@@ -26,11 +26,11 @@ except ImportError:
 # ================================================================ 组件定义
 
 STRUCT_LETTERS = set("BIJNPV") | {
-                                  "B","I","J","N","P","V","AD","AH","AK","AP","AS","AV","AX","AY",
+                                  "B","I","J","N","P","V","AD","AG","AH","AK","AP","AS","AV","AX","AY",
                                   "BB","BD","BE","BQ","BR","BT","BU","CH","CN","CO","DC","DF","DH",
                                   "DL","DS","DV","FN","FW","GC","GO","GP","GS","GT","IL","IO","LC",
                                   "MT","OC","OO","PA","PD","PK","PL","PM","PY","QD","RD","RH","RM",
-                                  "SM","ST","SY","TF","TT","VC","VR",
+                                  "SF","SM","ST","SY","TF","TT","VC","VR",
                                   "A","AL","BC","BI","QA","SL","WT",
                                   }
 DATA_LETTERS = {"A","BC","SL","WT"}
@@ -110,6 +110,8 @@ COMPONENT_MAP = {
     "DN": ["ppt-delta-note"],
     # —— 结构组件（2026-12-03 入库：C430 → SF）
     "SF": ["ppt-state-machine"],
+    # —— 信息展示组件（2026-12-03 入库：C443 → AG）
+    "AG": ["ppt-queue-aging"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -159,6 +161,12 @@ FLOW_SKELETON = {
     # 回退带 1–2 条。两两配对由 R41 单独判，R36 只管数量与头尾。
     "ppt-state-machine": {"main": ['stage'], "unit": ('node', 3, 5),
                           "counts": {'arrow': (2, 4), 'back': (1, 2)}, "once": ['stage']},
+    # —— 信息展示组件（C443 → AG）：比例、风险及逐行配对交给 R42。
+    "ppt-queue-aging": {"main": ['legend', 'body'], "unit": ('row', 3, 5),
+                        "once": ['legend', 'body', 'axis', 'scale'],
+                        "counts": {'legend-item': (3, 5)},
+                        "each": (('row', 'queue', 1, 1), ('row', 'track', 1, 1),
+                                 ('row', 'segment', 3, 5))},
 }
 FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
              for root in roots if root in FLOW_SKELETON}
@@ -370,6 +378,260 @@ class Report:
     def warns(self):
         return [i for i in self.items if i["level"] == "WARN"]
 
+def check_queue_aging(scope, r):
+    """R42: AG 的逐行结构、共同刻度、数量和超时比例。
+
+    R36 检查根部骨架及数量；本规则验证数据与实际用于绘制的 --w 一致。
+    账龄边界是否完整、SLA 是否来自原始资料仍须人工核对，无法从自由文本推断。
+    """
+    prefix = "ppt-queue-aging"
+    cls = lambda suffix: prefix + "__" + suffix
+
+    def children(node):
+        return node.find_all(recursive=False) if node else []
+
+    def direct(node, name):
+        return [child for child in children(node) if name in (child.get("class") or [])]
+
+    def count(text, label=False):
+        # 每段是非负整数；汇总允许在数字后写「件在办」等说明。
+        pattern = r"\s*(\d+(?:,\d{3})*)\s*([^\d.,+\-%]*)\s*" if label else r"\s*(\d+(?:,\d{3})*)\s*"
+        match = re.fullmatch(pattern, text or "")
+        if not match:
+            return None
+        try:
+            return int(match.group(1).replace(",", ""))
+        except ValueError:  # 例如超过 Python 整数位数上限的异常生成结果
+            return None
+
+    def number_label(text):
+        match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*([^\d.,+\-%]*)\s*", text or "")
+        if not match:
+            return None, ""
+        value = float(match.group(1))
+        return (value, match.group(2).strip()) if math.isfinite(value) else (None, "")
+
+    def color(node, part):
+        start = cls(part) + "--"
+        return [token[len(start):] for token in (node.get("class") or [])
+                if token.startswith(start) and token[len(start):] in "abcde"
+                and len(token[len(start):]) == 1]
+
+    roots = scope.select("." + prefix)
+    orphans = [el for el in scope.find_all(True)
+               if any(token.startswith(prefix + "__") for token in (el.get("class") or []))
+               and not el.find_parent(class_=prefix)]
+    if orphans:
+        r.err("R42", f"AG 有 {len(orphans)} 个子元素不在 .{prefix} 根节点内")
+
+    scales = []
+    for index, root in enumerate(roots, 1):
+        bad = []
+        if root.find_parent(class_=prefix):
+            bad.append("AG 根节点不可嵌套")
+        # 不让内联 CSS 改写色段实际长度；唯一开放 __segment 的 --w。
+        for el in [root, *root.find_all(True)]:
+            if el.get("style") and cls("segment") not in (el.get("class") or []):
+                bad.append("AG 内除色段 --w 外不得写内联样式")
+                break
+
+        raw_scale = root.get("data-scale-max", "")
+        if not re.fullmatch(r"\d+(?:\.\d+)?", raw_scale):
+            scale = None
+        else:
+            scale = float(raw_scale)
+            if not math.isfinite(scale) or scale <= 0:
+                scale = None
+        if scale is None:
+            bad.append("根节点 data-scale-max 须为大于 0 的共同刻度上限")
+        else:
+            scales.append(scale)
+        no_risk = prefix + "--no-risk" in (root.get("class") or [])
+        risk_from = root.get("data-risk-from")
+        if no_risk and risk_from is not None:
+            bad.append("--no-risk 不应同时声明 data-risk-from")
+        if not no_risk and risk_from not in tuple("abcde"):
+            bad.append("已知 SLA 时 data-risk-from 须指向首个超时段 a–e")
+
+        legends = direct(root, cls("legend"))
+        bodies = direct(root, cls("body"))
+        if len(legends) != 1 or len(bodies) != 1:
+            bad.append("需要一个直接子元素 __legend 和一个 __body")
+        legend = legends[0] if len(legends) == 1 else None
+        body = bodies[0] if len(bodies) == 1 else None
+        items = direct(legend, cls("legend-item"))
+        letters = list("abcde"[:len(items)])
+        labels = {}
+        if not 3 <= len(items) <= 5:
+            bad.append("图例需要 3–5 个直接子元素 __legend-item")
+        if legend and len(legend.select("." + cls("legend-item"))) != len(items):
+            bad.append("图例条目必须直接放在 __legend 中")
+        for letter, item in zip(letters, items):
+            swatches = direct(item, cls("swatch"))
+            label = item.get_text(" ", strip=True)
+            if len(swatches) != 1 or color(swatches[0], "swatch") != [letter]:
+                bad.append(f"图例第 {letter} 段须有且只有一个对应 --{letter} 的色块")
+            if not label:
+                bad.append(f"图例第 {letter} 段须写账龄区间")
+            labels[letter] = re.sub(r"\s+", "", label)
+        notes = direct(legend, cls("legend-note"))
+        if no_risk:
+            if notes:
+                bad.append("--no-risk 应省略风险说明")
+        elif len(notes) != 1 or not notes[0].get_text(strip=True):
+            bad.append("已知 SLA 时图例需写明超时阈值 __legend-note")
+        if risk_from and risk_from not in letters:
+            bad.append("data-risk-from 必须指向已有图例中的账龄段")
+
+        axes = direct(body, cls("axis"))
+        rows = direct(body, cls("row"))
+        body_kids = children(body)
+        if (len(axes) != 1 or body_kids != (axes + rows)
+                or not 3 <= len(rows) <= 5):
+            bad.append("__body 须依次包含一个 __axis 和 3–5 个 __row")
+        if axes:
+            axis_kids = children(axes[0])
+            need = 2 if no_risk else 3
+            if (len(axis_kids) != need or len(axis_kids) < 2
+                    or cls("scale") not in (axis_kids[1].get("class") or [])
+                    or not axis_kids[0].get_text(strip=True)
+                    or (not no_risk and not axis_kids[-1].get_text(strip=True))):
+                bad.append("__axis 须依次包含队列标题、__scale，以及有 SLA 时的风险标题")
+            else:
+                ticks = children(axis_kids[1])
+                if len(ticks) != 3:
+                    bad.append("__scale 须依次写 0、上限一半、上限三个刻度")
+                else:
+                    parsed = [number_label(t.get_text(" ", strip=True)) for t in ticks]
+                    if (any(value is None for value, _ in parsed) or not parsed[-1][1]
+                            or (scale is not None and any(
+                                not math.isclose(value, expected, rel_tol=1e-10, abs_tol=1e-8)
+                                for (value, _), expected in zip(parsed, (0, scale / 2, scale))))):
+                        bad.append("刻度应为 0、上限一半、上限，末刻度须写单位")
+
+        for row_index, row in enumerate(rows, 1):
+            where = f"第 {row_index} 行"
+            queues = direct(row, cls("queue"))
+            tracks = direct(row, cls("track"))
+            risks = direct(row, cls("risk"))
+            details = direct(row, cls("detail"))
+            expected_kids = queues + tracks + ([] if no_risk else risks) + details
+            if (len(queues) != 1 or len(tracks) != 1 or len(risks) != (0 if no_risk else 1)
+                    or len(details) > 1 or children(row) != expected_kids):
+                bad.append(where + "须依次含 __queue、__track、可选 __risk、可选 __detail")
+            queue_total = None
+            if queues:
+                qkids = children(queues[0])
+                if (len(qkids) != 2 or qkids[0].name != "b" or qkids[1].name != "span"
+                        or not qkids[0].get_text(strip=True)):
+                    bad.append(where + "的 __queue 须写队列名和总件数")
+                else:
+                    queue_total = count(qkids[1].get_text(" ", strip=True), label=True)
+                    if queue_total is None:
+                        bad.append(where + "队列总量须为非负整数")
+
+            segments = direct(tracks[0], cls("segment")) if tracks else []
+            if tracks and (children(tracks[0]) != segments or len(segments) != len(items)):
+                bad.append(where + "的 __segment 数量须与图例一致且均为 __track 直接子元素")
+            values, tiny_values = [], {}
+            for pos, segment in enumerate(segments):
+                letter = "abcde"[pos] if pos < 5 else None
+                if letter is None or color(segment, "segment") != [letter]:
+                    bad.append(where + "色段须按图例顺序逐个使用 --a 至 --e")
+                is_tiny = cls("segment--tiny") in (segment.get("class") or [])
+                text = segment.get_text(" ", strip=True)
+                if is_tiny:
+                    value = count(segment.get("data-value", ""))
+                    if text or segment.find(True) or value is None:
+                        bad.append(where + "的 --tiny 须留空并在 data-value 写非负整数")
+                    if letter is not None:
+                        tiny_values[letter] = value
+                else:
+                    value = count(text)
+                    if value is None or segment.find(True) or segment.has_attr("data-value"):
+                        bad.append(where + "的色段须只写非负整数；过窄时使用 --tiny 和 data-value")
+                    if value == 0:
+                        bad.append(where + "的零值色段须使用 --tiny 和 __detail")
+                values.append(value)
+                style = segment.get("style", "") or ""
+                match = re.fullmatch(r"\s*--w\s*:\s*((?:\d+(?:\.\d+)?|\.\d+))%\s*;?\s*", style)
+                width = float(match.group(1)) if match else None
+                if width is None or not math.isfinite(width) or not 0 <= width <= 100:
+                    bad.append(where + "色段只允许内联 --w:0–100%")
+                elif value is not None and scale is not None:
+                    if value > scale:
+                        bad.append(where + "色段件数不得超过共同刻度上限")
+                    else:
+                        target = value / scale * 100
+                        precision = len(match.group(1).partition(".")[2])
+                        # 普通值按至少两位小数四舍五入，极小非零段不得因舍入严重失真。
+                        tolerance = min(0.0051, 0.5 * 10 ** (-precision) + 1e-9,
+                                        target * 0.01 + 1e-9)
+                        if (value > 0 and width == 0) or not math.isclose(
+                                width, target, rel_tol=0, abs_tol=tolerance):
+                            bad.append(where + "色段 --w 必须等于件数 ÷ 共同上限 × 100%（极小值保留更多位）")
+
+            detail_items = direct(details[0], cls("detail-item")) if details else []
+            seen = set()
+            for item in detail_items:
+                letter = item.get("data-bucket", "")
+                b = item.find_all("b", recursive=False)
+                actual = count(b[0].get_text(strip=True)) if len(b) == 1 else None
+                text = re.sub(r"\s+", "", item.get_text(" ", strip=True))
+                if (letter in seen or letter not in tiny_values or actual is None
+                        or actual != tiny_values.get(letter)
+                        or not labels.get(letter) or labels[letter] not in text):
+                    bad.append(where + "的 __detail-item 须唯一对应过窄段，并写图例区间和正确件数")
+                seen.add(letter)
+            if (seen != set(tiny_values) or (details and children(details[0]) != detail_items)
+                    or bool(details) != bool(tiny_values)):
+                bad.append(where + "的每个 --tiny 色段须在 __detail 中各有一个明细")
+
+            valid_values = len(values) == len(items) and all(value is not None for value in values)
+            if valid_values:
+                total = sum(values)
+                if queue_total is not None and total != queue_total:
+                    bad.append(where + "的队列总量须等于各账龄段件数之和")
+                if scale is not None and total > scale:
+                    bad.append(where + "的队列总量不得超过共同刻度上限")
+                if risks and risk_from in letters:
+                    risk = risks[0]
+                    risk_kids = children(risk)
+                    if len(risk_kids) != 2 or risk_kids[0].name != "b" or risk_kids[1].name != "span":
+                        bad.append(where + "的 __risk 须包含件数 b 和占比 span")
+                    else:
+                        risk_value = count(risk_kids[0].get_text(" ", strip=True), label=True)
+                        actual_risk = sum(values[letters.index(risk_from):])
+                        if risk_value != actual_risk:
+                            bad.append(where + "风险件数须等于首个超时段及之后各段之和")
+                        shown = risk_kids[1].get_text(" ", strip=True)
+                        if total == 0:
+                            if not re.fullmatch(r"[—–-](?:\s*在办量)?", shown):
+                                bad.append(where + "总量为 0 时风险占比应写 —")
+                        else:
+                            pct = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*%\s*([^\d%]*)\s*", shown)
+                            if pct:
+                                precision = len(pct.group(1).partition(".")[2])
+                                tolerance = 0.5 * 10 ** (-precision) + 1e-8
+                                valid_pct = math.isclose(float(pct.group(1)), actual_risk / total * 100,
+                                                         rel_tol=0, abs_tol=tolerance)
+                            else:
+                                valid_pct = False
+                            if not valid_pct:
+                                bad.append(where + "风险占比须等于超时件数 ÷ 队列总量，按显示精度四舍五入")
+
+        if bad:
+            r.err("R42", f"AG 第 {index} 个实例不合规：" + "；".join(bad[:4]), bad)
+        else:
+            r.ok("R42", f"AG 第 {index} 个实例：{len(rows)} 个队列 / {len(items)} 个账龄段，刻度与风险口径一致")
+
+    if len(scales) > 1 and any(not math.isclose(value, scales[0], rel_tol=1e-10, abs_tol=1e-8)
+                               for value in scales[1:]):
+        r.err("R42", "同一页的 AG 必须使用同一 data-scale-max，避免误导横向比较")
+    if not roots and not orphans:
+        r.ok("R42", "未使用积压账龄分布带，跳过")
+
+
 def check(html: str) -> Report:
     r = Report()
     soup = BeautifulSoup(html, "html.parser")
@@ -571,6 +833,9 @@ def check(html: str) -> Report:
             r.err("R41", f"状态机结构不合规（{len(bad)} 处）", "；".join(bad[:4]))
         else:
             r.ok("R41", f"状态机：{len(nodes)} 个状态 / {len(arrows)} 条正向箭头 / {len(backs)} 条回退")
+
+    # ------------------------------------------------ R42 积压账龄分布（AG）
+    check_queue_aging(scope, r)
 
     # ------------------------------------------------ R31 等大卡片堆
     cards = scope.select(".card")
@@ -1458,7 +1723,7 @@ def check(html: str) -> Report:
             if not (handoff.find("b", recursive=False) and handoff.find("span", recursive=False)):
                 r.err("R35", "DL 每个 __handoff 需要 b 交接名与 span 内容")
 
-    # ------------------------------------------------ R36 流程与决策组件骨架（112 个）
+    # ------------------------------------------------ R36 已注册组件骨架
     for root, spec in FLOW_SKELETON.items():
         for node in scope.select("." + root):
             code = FLOW_CODE.get(root, root)

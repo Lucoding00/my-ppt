@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件候选总览</title>
+<title>组件候选与入库对照总览</title>
 <style>/*BASE_CSS*/</style>
 <style>/*SHELL_CSS*/</style>
 <style>/*COMPONENT_CSS*/</style>
@@ -24,8 +24,10 @@ body { display: block; padding: 0; background: #F3F3F3; color: #1D1D1A;
 .ov-cand { margin-bottom: 32px; padding: 20px 22px 22px; background: #FFFFFF; border: 1px solid #C2C2C2;
   scroll-margin-top: calc(var(--ov-bar, 76px) + 12px); }
 .ov-cand.ov-sel { border-color: #C00000; box-shadow: 0 0 0 1px #C00000; }
-.ov-title { display: flex; align-items: baseline; gap: 12px; }
+.ov-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
 .ov-title h2 { font-size: 22px; line-height: 1.3; }
+.ov-status { color: #666666; font-size: 13px; }
+.ov-status--formal { color: #286643; font-weight: 700; }
 .ov-title label { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px;
   color: #666666; font-size: 13px; cursor: pointer; }
 .ov-id { color: #C00000; font-size: 15px; font-weight: 700; }
@@ -90,8 +92,8 @@ body.ov-only .ov-cand:not(.ov-sel), body.ov-only .ov-nav a:not(.ov-sel) { displa
 </head>
 <body>
 <header class="ov-head">
-  <h1>组件候选总览</h1>
-  <p>共 __COUNT__ 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
+  <h1>组件候选与入库对照</h1>
+  <p>共 __COUNT__ 份组件契约：__PENDING__ 个候选待评，__FORMAL__ 个已入库、契约留作对照。只有待评候选可勾选。每份契约在两个正式版式里各渲染一次，下面是 1280×720 的页面，按窗口宽度等比缩小；示例内容为占位数据。</p>
 </header>
 <div class="ov-pick" id="ovPick" role="group" aria-label="按编号多选候选">
   <details class="ov-picklist" id="ovPickList">
@@ -133,11 +135,12 @@ fit();
   const $ = id => document.getElementById(id);
   const store = "my-ppt:candidates:selection";
   const sections = [...document.querySelectorAll(".ov-cand")];
-  const info = new Map(sections.map(s => [s.id, {
+  const candidates = sections.filter(s => s.dataset.status !== "formal");
+  const info = new Map(candidates.map(s => [s.id, {
     name: s.querySelector("h2").textContent,
     family: (s.querySelector(".ov-meta").textContent.match(/关系族：([^　·]+)/) || ["", ""])[1].trim(),
   }]));
-  const codes = sections.map(s => s.id);
+  const codes = candidates.map(s => s.id);
   const num = code => parseInt(code.slice(1), 10);
   let selected = new Set();
   try { selected = new Set(JSON.parse(localStorage.getItem(store) || "[]").filter(c => info.has(c))); } catch {}
@@ -163,7 +166,7 @@ fit();
     label.dataset.q = (code + " " + name + " " + family).toLowerCase();
     label.append(box, b, span); opts.append(label);
   }
-  for (const section of sections) {
+  for (const section of candidates) {
     const label = document.createElement("label");
     const box = document.createElement("input");
     box.type = "checkbox"; box.className = "ov-pickbox";
@@ -193,7 +196,8 @@ fit();
     for (const section of sections) {
       const on = selected.has(section.id);
       section.classList.toggle("ov-sel", on);
-      section.querySelector(".ov-pickbox").checked = on;
+      const box = section.querySelector(".ov-pickbox");
+      if (box) box.checked = on;
     }
     for (const a of document.querySelectorAll(".ov-nav a")) {
       a.classList.toggle("ov-sel", selected.has(a.getAttribute("href").slice(1)));
@@ -218,8 +222,8 @@ fit();
     const { found, missing } = parseCodes(input.value);
     for (const code of found) selected.add(code);
     msg.textContent = found.length
-      ? "已选中 " + found.length + " 个" + (missing.length ? "；未识别：" + missing.join("、") : "")
-      : (missing.length ? "未识别：" + missing.join("、") : "请输入编号，例如 C192-C201 C287");
+      ? "已选中 " + found.length + " 个" + (missing.length ? "；未识别或已入库：" + missing.join("、") : "")
+      : (missing.length ? "未识别或已入库：" + missing.join("、") : "请输入编号，例如 C192-C201 C287");
     input.value = "";
     sync();
   };

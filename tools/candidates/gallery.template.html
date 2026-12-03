@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>候选评审册</title>
+<title>候选评审与入库对照</title>
 <style>
 :root{font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif;color:#242323;background:#f6f5f2;--red:#b51f24;--line:#dbd9d3;--ok:#2c6e49;--warn:#8a5a12}
 *{box-sizing:border-box}
@@ -61,8 +61,8 @@ footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;c
 </style>
 </head>
 <body><main>
-<header><div><h1>候选评审册</h1><p id="summary"></p></div>
-<div class="switch" aria-label="候选类型"><button data-kind="components" aria-pressed="true">组件候选</button><button data-kind="layouts" aria-pressed="false">版式候选</button></div></header>
+<header><div><h1>候选评审与入库对照</h1><p id="summary"></p></div>
+<div class="switch" aria-label="契约类型"><button data-kind="components" aria-pressed="true">组件契约</button><button data-kind="layouts" aria-pressed="false">版式候选</button></div></header>
 <nav aria-label="筛选候选"><div class="filters" id="filters"></div><span id="count" aria-live="polite"></span></nav>
 <div class="pickbar">
 <div class="selection"><input id="picked" readonly aria-label="已选候选代号" placeholder="勾选想保留的候选"><button id="copy" type="button" disabled>复制代号</button><button id="export" type="button" disabled>导出</button><button id="clear" type="button" disabled>清空</button></div>
@@ -81,8 +81,10 @@ const gallery=document.querySelector("#gallery"),viewer=document.querySelector("
 const picked=document.querySelector("#picked"),copy=document.querySelector("#copy"),tabs=document.querySelector("#viewTabs");
 const exportBtn=document.querySelector("#export"),clearBtn=document.querySelector("#clear"),byCode=document.querySelector("#byCode"),pickMsg=document.querySelector("#pickMsg");
 const store="my-ppt:candidates:selection";
+const isCandidate=item=>item.status!=="formal";
+const selectable=new Set(DATA.filter(isCandidate).map(item=>item.id));
 let selected=new Set();
-try{selected=new Set(JSON.parse(localStorage.getItem(store)||"[]"))}catch{}
+try{selected=new Set(JSON.parse(localStorage.getItem(store)||"[]").filter(code=>selectable.has(code)))}catch{}
 let kind="components",filter="全部",active=null,viewIndex=0,visible=[];
 const resize=new ResizeObserver(entries=>entries.forEach(({target,contentRect})=>{
   target.firstElementChild.style.transform="scale("+contentRect.width/1280+")";
@@ -95,7 +97,7 @@ function frame(view){
 }
 function badge(text,cls){const b=document.createElement("span");b.className="badge"+(cls?" "+cls:"");b.textContent=text;return b}
 function updateSelection(){
-  const codes=DATA.filter(item=>selected.has(item.id)).map(item=>item.id);
+  const codes=DATA.filter(item=>isCandidate(item)&&selected.has(item.id)).map(item=>item.id);
   picked.value=codes.join("、");copy.textContent="复制代号";
   for(const b of [copy,exportBtn,clearBtn])b.disabled=!codes.length;
   try{localStorage.setItem(store,JSON.stringify(codes))}catch{}
@@ -105,7 +107,7 @@ copy.onclick=async()=>{
   catch{picked.select();copy.textContent="请按 Ctrl+C 复制"}
 };
 function parseCodes(text){
-  const known=new Set(DATA.map(item=>item.id)),found=new Set(),missing=[];
+  const known=selectable,found=new Set(),missing=[];
   for(const token of text.toUpperCase().match(/[CL]?\d+(?:\s*[-–—~至]\s*[CL]?\d+)?/g)||[]){
     const m=token.match(/^([CL]?)(\d+)(?:\s*[-–—~至]\s*([CL]?)(\d+))?$/);
     const prefix=m[1]||m[3]||"C",lo=+m[2],hi=m[4]?+m[4]:lo;
@@ -120,13 +122,13 @@ document.querySelector("#byCodeForm").onsubmit=event=>{
   event.preventDefault();
   const{found,missing}=parseCodes(byCode.value);
   for(const code of found)selected.add(code);
-  pickMsg.textContent=found.length?"已选中 "+found.length+" 个"+(missing.length?"；未识别："+missing.join("、"):""):(missing.length?"未识别："+missing.join("、"):"请输入编号，例如 C192-C201 C287");
+  pickMsg.textContent=found.length?"已选中 "+found.length+" 个"+(missing.length?"；未识别或已入库："+missing.join("、"):""):(missing.length?"未识别或已入库："+missing.join("、"):"请输入编号，例如 C192-C201 C287");
   byCode.value="";afterBatch();
 };
-document.querySelector("#selectVisible").onclick=()=>{for(const item of visible)selected.add(item.id);afterBatch()};
+document.querySelector("#selectVisible").onclick=()=>{for(const item of visible)if(isCandidate(item))selected.add(item.id);afterBatch()};
 clearBtn.onclick=()=>{selected.clear();afterBatch()};
 exportBtn.onclick=()=>{
-  const rows=DATA.filter(item=>selected.has(item.id)).map(item=>item.id+" "+item.name);
+  const rows=DATA.filter(item=>isCandidate(item)&&selected.has(item.id)).map(item=>item.id+" "+item.name);
   const url=URL.createObjectURL(new Blob([rows.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}));
   const a=document.createElement("a");a.href=url;a.download="candidates-selection.txt";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),0);
@@ -134,7 +136,7 @@ exportBtn.onclick=()=>{
 function items(){return DATA.filter(item=>item.kind===kind)}
 function render(){
   visible=items().filter(i=>filter==="全部"||(filter==="仅看已选"?selected.has(i.id):filter==="仅看通过"?i.ok:filter==="仅看有问题"?!i.ok:i.family===filter));
-  document.querySelector("#count").textContent=visible.length+" 个候选";
+  document.querySelector("#count").textContent=visible.length+(kind==="components"?" 份组件契约":" 个版式候选");
   clearFrames(gallery);
   for(const item of visible){
     const card=document.createElement("article");card.className="card";
@@ -147,14 +149,18 @@ function render(){
     const title=document.createElement("strong"),id=document.createElement("small"),sum=document.createElement("p");
     title.textContent=item.name;id.textContent=item.id;sum.textContent=item.summary;
     const badges=document.createElement("div");badges.className="badges";
-    badges.append(badge(item.family),badge(item.structure.text,"ok"===item.structure.level?"ok":"bad"),badge(item.render.label,item.render.level));
+    badges.append(badge(isCandidate(item)?"候选待评":"已入库 · "+item.formal_code,isCandidate(item)?"":"ok"),
+      badge(item.family),badge(item.structure.text,"ok"===item.structure.level?"ok":"bad"),badge(item.render.label,item.render.level));
     if(item.views.length>1)badges.append(badge(item.views.length+" 个视图"));
     info.append(title,id,sum,badges);
-    const pick=document.createElement("label");pick.className="pick";
-    const box=document.createElement("input");box.type="checkbox";box.checked=selected.has(item.id);
-    box.setAttribute("aria-label","选中"+item.name);
-    box.onchange=()=>{if(box.checked)selected.add(item.id);else selected.delete(item.id);updateSelection();if(filter==="仅看已选")render()};
-    pick.append(box,"选中");a.append(mat,info);card.append(a,pick);gallery.append(card);
+    const pick=document.createElement(isCandidate(item)?"label":"div");pick.className="pick";
+    if(isCandidate(item)){
+      const box=document.createElement("input");box.type="checkbox";box.checked=selected.has(item.id);
+      box.setAttribute("aria-label","选中"+item.name);
+      box.onchange=()=>{if(box.checked)selected.add(item.id);else selected.delete(item.id);updateSelection();if(filter==="仅看已选")render()};
+      pick.append(box,"选中");
+    }else pick.textContent="已入正式库，契约留作对照";
+    a.append(mat,info);card.append(a,pick);gallery.append(card);
   }
 }
 function renderFilters(){
@@ -210,10 +216,12 @@ viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer()});
 viewer.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
 window.addEventListener("hashchange",show);
 const total=DATA.length,passed=DATA.filter(i=>i.ok).length;
+const components=DATA.filter(i=>i.kind==="components");
+const formal=components.filter(i=>!isCandidate(i)).length;
 document.querySelector("#summary").textContent=
-  DATA.filter(i=>i.kind==="components").length+" 个组件候选 · "+
+  components.length+" 份组件契约（"+(components.length-formal)+" 待评，"+formal+" 已入库留档） · "+
   DATA.filter(i=>i.kind==="layouts").length+" 个版式候选 · 自检通过 "+passed+" / "+total+
-  " · 缩略图是 1280×720 渲染截图，点开看实页";
+  " · 只有待评候选可勾选 · 缩略图是 1280×720 渲染截图，点开看实页";
 updateSelection();renderFilters();render();show();
 </script>
 </body></html>

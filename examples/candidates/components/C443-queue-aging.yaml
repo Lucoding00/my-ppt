@@ -1,14 +1,16 @@
-# C443 积压账龄分布带 · 信息展示组件候选契约（示例内容为占位数据）
+# C443 → AG 积压账龄分布带 · 已入正式库；保留候选契约供对照（示例数据）
 id: C443
+status: formal
+formal_code: AG
 key: queue-aging
 name: 积压账龄分布带
 family: 运营监控
-relationship: 每行是一支队列的在办总量，分段长度表示不同账龄的件数；各队列同尺度，右侧汇总超时风险。
-content_shape: 3–5 个队列 × 3–5 个账龄段；每段标件数，条长使用全页统一的件数刻度；右侧标超时件数和占比。
+relationship: 每行是一支队列的在办总量，分段长度表示不同账龄的件数；各队列同尺度，SLA 明确时右侧汇总超时风险。
+content_shape: 3–5 个队列 × 3–5 个账龄段；每段标件数，条长使用全页统一的件数刻度；SLA 明确时标超时件数和占比。
 root: ppt-queue-aging
 use: 需要同时比较多个处理队列的积压量、账龄构成和超时风险时。
 not_for: 只比较负载与容量上限（用 C438 候选）；仅展示单项构成而无需区分队列及超时（用 ST）。
-variants: 队列 3–5 行、账龄 3–5 段；每段宽度＝该段件数 ÷ 全页统一刻度上限，超时占比＝超时件数 ÷ 该队列总量。
+variants: 队列 3–5 行、账龄 3–5 段；每段宽度＝该段件数 ÷ 全页统一刻度上限，超时占比＝超时件数 ÷ 该队列总量；无 SLA 时隐藏风险列，过窄或零值用明细展示。
 contexts:
   - layout: focus
     slot: main
@@ -18,7 +20,7 @@ slots:
   head: 读法与口径
   legend: 账龄区间图例
   axis: 全队列共享的件数刻度
-  rows: 队列、分段件数和超时风险
+  rows: 队列、分段件数和可选的超时风险
   foot: 积压判断与优先处置结论
 demo:
   topic: 运营时效
@@ -26,7 +28,7 @@ demo:
   takeaway: 共 243 件在办，78 件超过 3 天；跨系统核验超时占比 37%，应先清理该队列。
   note: 说明：数量与时限为结构演示值；账龄按整天统计，区间与 SLA 应按业务实际替换。
   html: |-
-    <div class="ppt-queue-aging">
+    <div class="ppt-queue-aging" data-scale-max="120" data-risk-from="c">
       <div class="ppt-queue-aging__head"><b>队列积压账龄</b><span>每段长度表示该账龄的在办件数；各队列使用同一刻度</span></div>
       <div class="ppt-queue-aging__legend">
         <span>账龄：</span>
@@ -40,7 +42,7 @@ demo:
         <div class="ppt-queue-aging__axis"><span>处理队列 / 总量</span><div class="ppt-queue-aging__scale"><span>0</span><span>60 件</span><span>120 件</span></div><span>超 3 天</span></div>
         <div class="ppt-queue-aging__row">
           <div class="ppt-queue-aging__queue"><b>线上审核</b><span>120 件在办</span></div>
-          <div class="ppt-queue-aging__track" aria-label="线上审核：0至1天54件、2至3天32件、4至7天22件、超过7天12件">
+          <div class="ppt-queue-aging__track">
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:45%">54</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:26.6667%">32</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:18.3333%">22</span>
@@ -50,7 +52,7 @@ demo:
         </div>
         <div class="ppt-queue-aging__row">
           <div class="ppt-queue-aging__queue"><b>跨系统核验</b><span>75 件在办</span></div>
-          <div class="ppt-queue-aging__track" aria-label="跨系统核验：0至1天20件、2至3天27件、4至7天18件、超过7天10件">
+          <div class="ppt-queue-aging__track">
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:16.6667%">20</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:22.5%">27</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:15%">18</span>
@@ -60,7 +62,7 @@ demo:
         </div>
         <div class="ppt-queue-aging__row">
           <div class="ppt-queue-aging__queue"><b>合规复核</b><span>48 件在办</span></div>
-          <div class="ppt-queue-aging__track" aria-label="合规复核：0至1天18件、2至3天14件、4至7天10件、超过7天6件">
+          <div class="ppt-queue-aging__track">
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--a" style="--w:15%">18</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--b" style="--w:11.6667%">14</span>
             <span class="ppt-queue-aging__segment ppt-queue-aging__segment--c" style="--w:8.3333%">10</span>
@@ -87,7 +89,7 @@ css: |-
   .ppt-queue-aging__swatch--e, .ppt-queue-aging__segment--e { background:#800000; color:#FFFFFF; }
   .ppt-queue-aging__legend-note { margin-left:auto; color:#9B2026; }
   .ppt-queue-aging__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:center; gap:7px; }
-  .ppt-queue-aging__axis, .ppt-queue-aging__row { display:grid; min-width:0; grid-template-columns:130px minmax(0,1fr) 92px; gap:8px; align-items:center; }
+  .ppt-queue-aging__axis, .ppt-queue-aging__row { display:grid; flex-shrink:0; min-width:0; grid-template-columns:130px minmax(0,1fr) 92px; gap:8px; align-items:center; }
   .ppt-queue-aging__axis { color:#666666; font-size:12px; font-weight:700; }
   .ppt-queue-aging__axis > span:last-child { text-align:center; }
   .ppt-queue-aging__scale { position:relative; display:flex; justify-content:space-between; }
@@ -101,3 +103,13 @@ css: |-
   .ppt-queue-aging__risk { display:flex; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:5px 3px; border:1px solid #D9B3AE; background:#FFF5F3; text-align:center; }
   .ppt-queue-aging__risk b { color:#C00000; font-size:15px; }
   .ppt-queue-aging__risk span { color:#666666; font-size:12px; }
+  .ppt-queue-aging--no-risk .ppt-queue-aging__axis,
+  .ppt-queue-aging--no-risk .ppt-queue-aging__row { grid-template-columns:130px minmax(0,1fr); }
+  .ppt-queue-aging__segment--tiny { min-width:0; border-right:0; }
+  .ppt-queue-aging__detail { grid-column:2 / -1; display:flex; flex-wrap:wrap; gap:4px 12px; color:#666666; font-size:12px; }
+  .ppt-queue-aging__detail-item { min-width:0; font-size:12px; }
+  .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__body { gap:4px; }
+  .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__row { min-height:0; row-gap:2px; }
+  .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__track { height:32px; }
+  .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__queue { gap:0; padding:1px 8px; }
+  .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__risk { gap:0; padding:0 3px; }
