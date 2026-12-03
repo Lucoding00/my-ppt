@@ -1,0 +1,48 @@
+# C428 带宽流量图 · 结构候选契约（示例内容为占位数据）
+id: "C428"
+key: "sankey"
+name: "带宽流量图"
+family: "结构"
+relationship: "条的宽窄＝流量大小，分流后各条宽度相加仍等于总量"
+content_shape: "2–3 个来源 + 2–3 个去向 + 4–6 条流带；每条流带写数值，两端写合计并做守恒对账"
+root: "ppt-sankey"
+use: "讲资金、客流、订单、工单在渠道之间怎么分、分了多少时"
+not_for: "只有先后顺序、不涉及数量的传递（用 DF 数据流图）；一对多但没有量（用 BB 能力辐射）"
+variants: "3 项（2×2 / 3×2 / 2×3；流带可按来源或按去向着色；可去掉数值只留粗细对比）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  stage: "流带画布"
+  bar: "两端合计条"
+  band: "流带（宽度＝流量）"
+  val: "流带数值"
+  foot: "守恒对账"
+demo:
+  topic: "渠道结构"
+  title: "柜面收缩的根因：零售已经全在线上"
+  takeaway: "结论：220 万笔里 168 万走线上，柜面只剩对公的 52 万；要再压柜面成本，得先动对公流程。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-sankey"><div class="ppt-sankey__head"><b>流量守恒</b><span>读法：条的宽窄就是笔数，左边流出的宽度加起来正好等于右边流入的宽度——分流不会凭空多出或丢掉</span></div><div class="ppt-sankey__stage"><i class="ppt-sankey__band ppt-sankey__band--a" style="--p:polygon(15.67% 18.75%,21.14% 18.75%,26.12% 18.75%,30.68% 18.75%,34.90% 18.75%,38.83% 18.75%,42.56% 18.75%,46.15% 18.75%,49.67% 18.75%,53.18% 18.75%,56.77% 18.75%,60.50% 18.75%,64.44% 18.75%,68.65% 18.75%,73.21% 18.75%,78.20% 18.75%,83.67% 18.75%,83.67% 30.94%,78.20% 30.94%,73.21% 30.94%,68.65% 30.94%,64.44% 30.94%,60.50% 30.94%,56.77% 30.94%,53.18% 30.94%,49.67% 30.94%,46.15% 30.94%,42.56% 30.94%,38.83% 30.94%,34.90% 30.94%,30.68% 30.94%,26.12% 30.94%,21.14% 30.94%,15.67% 30.94%)"></i><i class="ppt-sankey__band ppt-sankey__band--b" style="--p:polygon(15.67% 30.94%,21.14% 30.97%,26.12% 31.04%,30.68% 31.17%,34.90% 31.33%,38.83% 31.52%,42.56% 31.73%,46.15% 31.95%,49.67% 32.19%,53.18% 32.42%,56.77% 32.65%,60.50% 32.86%,64.44% 33.05%,68.65% 33.21%,73.21% 33.33%,78.20% 33.41%,83.67% 33.44%,83.67% 49.38%,78.20% 49.35%,73.21% 49.27%,68.65% 49.14%,64.44% 48.98%,60.50% 48.80%,56.77% 48.58%,53.18% 48.36%,49.67% 48.12%,46.15% 47.89%,42.56% 47.67%,38.83% 47.45%,34.90% 47.27%,30.68% 47.11%,26.12% 46.98%,21.14% 46.90%,15.67% 46.88%)"></i><i class="ppt-sankey__band ppt-sankey__band--c" style="--p:polygon(15.67% 49.38%,21.14% 49.38%,26.12% 49.38%,30.68% 49.38%,34.90% 49.38%,38.83% 49.38%,42.56% 49.38%,46.15% 49.38%,49.67% 49.38%,53.18% 49.38%,56.77% 49.38%,60.50% 49.38%,64.44% 49.38%,68.65% 49.38%,73.21% 49.38%,78.20% 49.38%,83.67% 49.38%,83.67% 72.81%,78.20% 72.81%,73.21% 72.81%,68.65% 72.81%,64.44% 72.81%,60.50% 72.81%,56.77% 72.81%,53.18% 72.81%,49.67% 72.81%,46.15% 72.81%,42.56% 72.81%,38.83% 72.81%,34.90% 72.81%,30.68% 72.81%,26.12% 72.81%,21.14% 72.81%,15.67% 72.81%)"></i><i class="ppt-sankey__bar" style="--x:14.67%;--y:18.75%;--h:28.12%"></i><div class="ppt-sankey__side" style="--y:32.81%"><b>对公</b><span>120 万笔</span></div><i class="ppt-sankey__bar" style="--x:14.67%;--y:49.38%;--h:23.44%"></i><div class="ppt-sankey__side" style="--y:61.09%"><b>零售</b><span>100 万笔</span></div><i class="ppt-sankey__bar" style="--x:83.67%;--y:18.75%;--h:12.19%"></i><div class="ppt-sankey__side ppt-sankey__side--right" style="--y:24.84%"><b>柜面</b><span>52 万笔</span></div><i class="ppt-sankey__bar" style="--x:83.67%;--y:33.44%;--h:39.38%"></i><div class="ppt-sankey__side ppt-sankey__side--right" style="--y:53.12%"><b>线上</b><span>168 万笔</span></div><span class="ppt-sankey__val" style="--x:53.33%;--y:25.00%">52</span><span class="ppt-sankey__val" style="--x:53.33%;--y:38.75%">68</span><span class="ppt-sankey__val" style="--x:53.33%;--y:61.25%">100</span><span class="ppt-sankey__axis">客群来源 · 日均 220 万笔</span><span class="ppt-sankey__axis ppt-sankey__axis--right">办理渠道</span></div><div class="ppt-sankey__foot"><b>对账</b><span>左边 120 + 100 = 220，右边 52 + 168 = 220。<strong style="color:#C00000">零售已全部线上化</strong>，柜面只剩对公——这才是柜面要收缩的直接原因。</span></div></div>
+css: |-
+  .ppt-sankey { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-sankey__head, .ppt-sankey__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-sankey__head b, .ppt-sankey__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-sankey__head span, .ppt-sankey__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-sankey__stage { position:relative; flex:1 1 auto; min-height:0; min-width:0; aspect-ratio:1200 / 320; align-self:center; width:100%; }
+  .ppt-sankey__band { position:absolute; inset:0; clip-path:var(--p); }
+  .ppt-sankey__band--a { background:#C00000; opacity:.20; }
+  .ppt-sankey__band--b { background:#1D1D1A; opacity:.14; }
+  .ppt-sankey__band--c { background:#1D1D1A; opacity:.24; }
+  .ppt-sankey__bar { position:absolute; left:var(--x); top:var(--y); width:12px; height:var(--h); background:#1D1D1A; }
+  .ppt-sankey__side { position:absolute; left:0; width:13.50%; top:var(--y); transform:translateY(-50%); display:flex; flex-direction:column; align-items:flex-end; gap:0; text-align:right; }
+  .ppt-sankey__side b { font-size:11pt; }
+  .ppt-sankey__side span { color:#77726C; font-size:9pt; white-space:nowrap; }
+  .ppt-sankey__side--right { left:85.50%; width:14.50%; align-items:flex-start; text-align:left; }
+  .ppt-sankey__val { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); padding:1px 7px; border:1px solid #D8D4CE; background:#FFFFFF; color:#3C3A36; font-size:9pt; white-space:nowrap; }
+  .ppt-sankey__axis { position:absolute; left:13.33%; top:2.5%; color:#9A948C; font-size:9pt; letter-spacing:.06em; white-space:nowrap; }
+  .ppt-sankey__axis--right { left:auto; right:1.67%; }

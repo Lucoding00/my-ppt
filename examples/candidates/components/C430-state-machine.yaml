@@ -1,0 +1,48 @@
+# C430 状态机（带回退） · 结构候选契约（示例内容为占位数据）
+id: "C430"
+key: "state-machine"
+name: "状态机（带回退）"
+family: "结构"
+relationship: "一个对象在几个状态之间走，正向推进之外还画得出退回与回滚，回退线上写触发条件"
+content_shape: "3–5 个状态 + 状态间触发 + 1–2 条回退；每个状态写停留时长与责任方，回退写条件与代价"
+root: "ppt-state-machine"
+use: "讲订单、工单、审批件、账号这类「会往回退」的生命周期时"
+not_for: "单向推进、没有退回的动作链（用 I 流程图）；一个判断点分岔到多条路（用 CO 条件路由）"
+variants: "3 项（4 状态 / 5 状态；回退带 1 条或 2 条；--done 标已完成、--end 标终态）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: compare
+    slot: left
+slots:
+  head: "读法说明"
+  stage: "状态画布"
+  node: "状态名 + 停留时长 + 责任方"
+  arrow: "正向流转与触发条件"
+  back: "回退线与回退原因"
+  foot: "规则或结论"
+demo:
+  topic: "审批流程"
+  title: "退回才是审批流程的真面目"
+  takeaway: "结论：回退集中在「审批中 → 待审」，占 8.4%，是时效最大漏点；把补件清单前置，回退率可降到 3%。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div>
+css: |-
+  .ppt-state-machine { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-state-machine__head, .ppt-state-machine__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-state-machine__head b, .ppt-state-machine__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-state-machine__head span, .ppt-state-machine__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-state-machine__stage { display:grid; grid-template-columns:1fr .38fr 1fr .38fr 1fr .38fr 1fr .38fr 1fr; grid-template-rows:auto 56px; align-content:center; flex:1 1 auto; min-height:0; min-width:0; width:100%; }
+  .ppt-state-machine__node { grid-row:1; grid-column:var(--c); display:flex; flex-direction:column; gap:1px; padding:9px 6px 8px; border:1px solid #C2C2C2; border-top:3px solid #1D1D1A; background:#FBFBFB; text-align:center; }
+  .ppt-state-machine__node b { font-size:12pt; }
+  .ppt-state-machine__node span { color:#666666; font-size:10pt; }
+  .ppt-state-machine__node em { font-style:normal; color:#8C8C8C; font-size:9.5pt; }
+  .ppt-state-machine__node--done { border-top-color:#1F7A46; background:#F4F8F5; }
+  .ppt-state-machine__node--end { border-top-color:#1D1D1A; background:#EDEBE7; }
+  .ppt-state-machine__arrow { grid-row:1; grid-column:var(--c); align-self:center; position:relative; height:0; border-top:1.5px solid #1D1D1A; }
+  .ppt-state-machine__arrow::after { content:""; position:absolute; right:-1px; top:-4.5px; border-left:7px solid #1D1D1A; border-top:4.5px solid transparent; border-bottom:4.5px solid transparent; }
+  .ppt-state-machine__arrow em { position:absolute; left:50%; top:4px; transform:translateX(-50%); font-style:normal; color:#77726C; font-size:9.5pt; white-space:nowrap; }
+  .ppt-state-machine__back { grid-row:2; grid-column:var(--c); position:relative; margin:10px 13% 0; border-left:1.5px dashed #C00000; border-right:1.5px dashed #C00000; border-bottom:1.5px dashed #C00000; }
+  .ppt-state-machine__back::before { content:""; position:absolute; left:-5.5px; top:-3px; border-bottom:8px solid #C00000; border-left:4.5px solid transparent; border-right:4.5px solid transparent; }
+  .ppt-state-machine__back span { position:absolute; left:50%; bottom:3px; transform:translateX(-50%); padding:0 6px; background:#FFFFFF; color:#C00000; font-size:9pt; white-space:nowrap; }

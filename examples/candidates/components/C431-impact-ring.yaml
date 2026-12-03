@@ -1,0 +1,64 @@
+# C431 影响圈层 · 结构候选契约（示例内容为占位数据）
+id: "C431"
+key: "impact-ring"
+name: "影响圈层"
+family: "结构"
+relationship: "变化源在圆心，影响按传导距离分圈，外圈是更晚才波及的对象"
+content_shape: "1 个变化源 + 3 圈影响；每圈写时滞、受影响方、影响方式与幅度"
+root: "ppt-impact-ring"
+use: "讲政策、价格、组织或系统变化会波及谁、多久到、先到谁时"
+not_for: "只有单向因果、没有传导范围（用 BI 鱼骨图）；讲 Why / How / What 三层（用 GC 黄金圈）"
+variants: "3 项（3 圈 / 4 圈；右栏可换「受影响方 + 幅度条」或「受影响方 + 应对动作」）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "圆圈与编号清单"
+  canvas: "同心圈画布"
+  badge: "圈层编号"
+  core: "变化源"
+  key: "编号清单"
+  row: "一圈影响（时滞 / 对象 / 方式 / 幅度）"
+demo:
+  topic: "利率政策"
+  title: "降息 25bp 的波及顺序"
+  takeaway: "结论：1 个月内先砸在按揭客户，6 个月后才轮到定价与考核；对客沟通要抢在第一圈之前。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-impact-ring"><div class="ppt-impact-ring__head"><b>波及范围</b><span>读法：圆心是变化源，越外圈影响越晚到；右边按编号写谁受影响、影响成什么样、到多大</span></div><div class="ppt-impact-ring__body"><div class="ppt-impact-ring__canvas"><div class="ppt-impact-ring__ring ppt-impact-ring__ring--3"></div><div class="ppt-impact-ring__ring ppt-impact-ring__ring--2"></div><div class="ppt-impact-ring__ring ppt-impact-ring__ring--1"></div><div class="ppt-impact-ring__core"><b>降息</b><span>25bp</span></div><span class="ppt-impact-ring__badge ppt-impact-ring__badge--1" style="--x:75.12%;--y:38.81%">1</span><span class="ppt-impact-ring__badge ppt-impact-ring__badge--2" style="--x:59.68%;--y:11.19%">2</span><span class="ppt-impact-ring__badge ppt-impact-ring__badge--3" style="--x:92.98%;--y:81.23%">3</span></div><div class="ppt-impact-ring__key"><div class="ppt-impact-ring__row"><span class="ppt-impact-ring__no ppt-impact-ring__no--1">1</span><b>1 个月内</b><span class="ppt-impact-ring__who">按揭客户 12.4 万户</span><span class="ppt-impact-ring__what">月供直接下降，客诉集中在重定价日</span><i class="ppt-impact-ring__bar ppt-impact-ring__bar--1"><u style="--w:38%"></u></i></div><div class="ppt-impact-ring__row"><span class="ppt-impact-ring__no ppt-impact-ring__no--2">2</span><b>3 个月内</b><span class="ppt-impact-ring__who">净息差</span><span class="ppt-impact-ring__what">资产端先降、负债端滞后，收窄 8bp</span><i class="ppt-impact-ring__bar ppt-impact-ring__bar--2"><u style="--w:62%"></u></i></div><div class="ppt-impact-ring__row"><span class="ppt-impact-ring__no ppt-impact-ring__no--3">3</span><b>6 个月后</b><span class="ppt-impact-ring__who">零售定价与考核</span><span class="ppt-impact-ring__what">定价策略与存款考核口径都要重写</span><i class="ppt-impact-ring__bar ppt-impact-ring__bar--3"><u style="--w:100%"></u></i></div></div></div><div class="ppt-impact-ring__foot"><b>用法</b><span>同一张图既讲「先动谁、后动谁」，也讲「第几圈还没传导到」——传导顺序本身就是结论。</span></div></div>
+css: |-
+  .ppt-impact-ring { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-impact-ring__head, .ppt-impact-ring__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-impact-ring__head b, .ppt-impact-ring__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-impact-ring__head span, .ppt-impact-ring__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-impact-ring__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:center; gap:24px; }
+  @container (max-width: 620px) { .ppt-impact-ring__body { flex-direction:column; align-items:stretch; gap:10px; } .ppt-impact-ring__canvas { align-self:center; width:min(100%, 210px); } }
+  .ppt-impact-ring__canvas { container-type:inline-size; position:relative; flex:0 0 auto; width:min(100%, 300px); aspect-ratio:1 / 1; }
+  .ppt-impact-ring__ring { position:absolute; border-radius:50%; box-sizing:border-box; }
+  .ppt-impact-ring__ring--3 { inset:0; border:1px solid #D8D4CE; background:#F7F5F2; }
+  .ppt-impact-ring__ring--2 { inset:12%; border:6px solid #FFFFFF; background:#EFECE7; }
+  .ppt-impact-ring__ring--1 { inset:24%; border:6px solid #FFFFFF; background:#FBE7E3; }
+  .ppt-impact-ring__core { position:absolute; inset:36%; border-radius:50%; background:#C00000; color:#FFFFFF; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+  .ppt-impact-ring__core b { font-size:10.5pt; }
+  .ppt-impact-ring__core span { color:#FFD9D3; font-size:9pt; }
+  .ppt-impact-ring__badge { position:absolute; left:var(--x); top:var(--y); width:22px; height:22px; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; border-radius:50%; border:1.5px solid #1D1D1A; background:#FFFFFF; color:#1D1D1A; font-size:9pt; font-weight:700; }
+  .ppt-impact-ring__badge--1 { border-color:#C00000; color:#C00000; }
+  .ppt-impact-ring__badge--2 { border-color:#1D1D1A; }
+  .ppt-impact-ring__badge--3 { border-color:#8C8C8C; color:#57534E; }
+  .ppt-impact-ring__key { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:8px; }
+  .ppt-impact-ring__row { display:flex; align-items:center; gap:8px; padding:8px 10px; border-left:2px solid #D8D4CE; background:#FBFBFB; }
+  .ppt-impact-ring__no { flex:0 0 auto; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1.5px solid #1D1D1A; font-size:9pt; font-weight:700; }
+  .ppt-impact-ring__no--1 { border-color:#C00000; color:#C00000; }
+  .ppt-impact-ring__no--2 { border-color:#1D1D1A; }
+  .ppt-impact-ring__no--3 { border-color:#8C8C8C; color:#57534E; }
+  .ppt-impact-ring__row b { flex:0 0 70px; font-size:10pt; }
+  .ppt-impact-ring__who { flex:0 0 108px; color:#3C3A36; font-size:9.5pt; }
+  .ppt-impact-ring__what { flex:1 1 0; min-width:0; color:#77726C; font-size:9pt; }
+  .ppt-impact-ring__bar { position:relative; flex:0 0 58px; height:4px; background:#E4E0DA; }
+  .ppt-impact-ring__bar u { display:block; width:var(--w); height:100%; text-decoration:none; background:#B9B3AA; }
+  .ppt-impact-ring__bar--1 u { background:#C00000; }
+  .ppt-impact-ring__bar--2 u { background:#8A8378; }
+  .ppt-impact-ring__bar--3 u { background:#C9C3B9; }

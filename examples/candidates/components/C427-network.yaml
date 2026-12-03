@@ -1,0 +1,44 @@
+# C427 网状关系图 · 结构候选契约（示例内容为占位数据）
+id: "C427"
+key: "network"
+name: "网状关系图"
+family: "结构"
+relationship: "多个对象之间任意连线，线本身带含义：粗线＝强依赖，虚线＝异步"
+content_shape: "5–8 个节点 + 6–10 条连线；节点写角色或连接数，连线写调用性质"
+root: "ppt-network"
+use: "讲系统间调用、组织间协作、生态伙伴关系等「多对多」时"
+not_for: "只有一个中心、其余都挂在它上面（用 BB 能力辐射）；有明确先后顺序（用 I 流程图）"
+variants: "3 项（节点 5–8 个；连线可加 --strong 粗红线 / --async 虚线；节点可换 --core 反白主节点）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  stage: "节点与连线画布"
+  node: "节点名 + 角色或连接数"
+  link: "连线（细实线 / 粗红线 / 虚线）"
+  foot: "读法规则"
+demo:
+  topic: "系统架构"
+  title: "六个系统之间的调用不是一对多"
+  takeaway: "结论：核心账务对信贷、支付是强同步依赖，任一方故障会连带核心；数据平台只走异步，可以最后补。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-network"><div class="ppt-network__head"><b>系统依赖</b><span>读法：不是「一个中心挂几个外围」的辐射图——六个系统之间任意两个都可能直连，线的粗细与虚实表示调用性质</span></div><div class="ppt-network__stage"><i class="ppt-network__link ppt-network__link--strong" style="--x:50.00%;--y:50.00%;--w:26.71%;--r:-159.36deg"></i><i class="ppt-network__link ppt-network__link--strong" style="--x:50.00%;--y:50.00%;--w:40.00%;--r:0.00deg"></i><i class="ppt-network__link" style="--x:50.00%;--y:50.00%;--w:25.16%;--r:-21.98deg"></i><i class="ppt-network__link" style="--x:25.00%;--y:17.71%;--w:48.33%;--r:0.00deg"></i><i class="ppt-network__link ppt-network__link--async" style="--x:90.00%;--y:50.00%;--w:19.14%;--r:150.53deg"></i><i class="ppt-network__link ppt-network__link--async" style="--x:73.33%;--y:17.71%;--w:18.83%;--r:90.00deg"></i><i class="ppt-network__link" style="--x:25.00%;--y:82.29%;--w:18.83%;--r:-90.00deg"></i><i class="ppt-network__link" style="--x:25.00%;--y:82.29%;--w:26.71%;--r:-20.64deg"></i><div class="ppt-network__node" style="--x:25.00%;--y:17.71%"><b>信贷系统</b><span>4 条连接</span></div><div class="ppt-network__node" style="--x:73.33%;--y:17.71%"><b>风控系统</b><span>5 条连接</span></div><div class="ppt-network__node" style="--x:90.00%;--y:50.00%"><b>支付网关</b><span>3 条连接</span></div><div class="ppt-network__node" style="--x:73.33%;--y:82.29%"><b>数据平台</b><span>2 条连接 · 只读</span></div><div class="ppt-network__node" style="--x:25.00%;--y:82.29%"><b>客服系统</b><span>2 条连接</span></div><div class="ppt-network__node ppt-network__node--core" style="--x:50.00%;--y:50.00%"><b>核心账务</b><span>7 条连接</span></div></div><div class="ppt-network__foot"><b>怎么读</b><span><strong style="color:#C00000">粗红线</strong>＝强依赖，同步强一致，对方挂了这边一起挂；细实线＝一般调用，可降级；虚线＝异步消息，可重试、不阻塞主链路。</span></div></div>
+css: |-
+  .ppt-network { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-network__head, .ppt-network__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-network__head b, .ppt-network__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-network__head span, .ppt-network__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-network__stage { position:relative; flex:1 1 auto; min-height:0; min-width:0; aspect-ratio:1200 / 350; align-self:center; width:100%; }
+  .ppt-network__link { position:absolute; left:var(--x); top:var(--y); width:var(--w); height:0; border-top:1.5px solid #A5A099; transform:rotate(var(--r)); transform-origin:0 0; }
+  .ppt-network__link--strong { border-top:2.5px solid #C00000; }
+  .ppt-network__link--async { border-top-style:dashed; border-top-color:#1D1D1A; }
+  .ppt-network__node { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; padding:6px 11px; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+  .ppt-network__node b { font-size:10.5pt; white-space:nowrap; }
+  .ppt-network__node span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+  .ppt-network__node--core { border:2px solid #1D1D1A; background:#1D1D1A; }
+  .ppt-network__node--core b { color:#FFFFFF; }
+  .ppt-network__node--core span { color:#C9C9C9; }
