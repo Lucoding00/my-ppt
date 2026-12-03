@@ -1477,6 +1477,142 @@ body {
 .ppt-valuechain__link span { color: #666666; font-size: 9pt; }
 .ppt-valuechain__link--end span { color: #FFF5F3; }
 
+/* -------------------------------------------------------------------------
+   QD 象限定位图（两条轴 + 四个象限）
+   1 个 __body（__y 纵轴 + __grid）与 1 个 __x 横轴；__grid 内 2 个 __row，每行 2 个 __cell；
+   每个 __cell 写 b 象限名 + __items（1–3 个 __item）；--hi 标优先象限（最多 1 个）
+   ------------------------------------------------------------------------- */
+.ppt-quadrant {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: #1D1D1A;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+.ppt-quadrant__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 10px; }
+.ppt-quadrant__grid { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+.ppt-quadrant__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 6px; }
+.ppt-quadrant__cell {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #C2C2C2;
+  background: #FBFBFB;
+}
+.ppt-quadrant__cell--hi { border-color: #C00000; background: #FFF5F3; }
+.ppt-quadrant__cell > b { color: #666666; font-size: 11pt; }
+.ppt-quadrant__cell--hi > b { color: #C00000; }
+.ppt-quadrant__items { display: flex; flex-wrap: wrap; gap: 6px; }
+.ppt-quadrant__item { padding: 4px 9px; border: 1px solid #C2C2C2; background: #FFFFFF; font-size: 10pt; }
+.ppt-quadrant__cell--hi .ppt-quadrant__item { border-color: #C00000; }
+.ppt-quadrant__x {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 34px;
+  color: #666666;
+  font-size: 10pt;
+}
+.ppt-quadrant__x b { position: relative; flex: 1 1 auto; padding-bottom: 7px; color: #1D1D1A; text-align: center; }
+.ppt-quadrant__x b::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1.5px solid #666666; }
+.ppt-quadrant__x b::after {
+  content: ""; position: absolute; right: -1px; bottom: -3.5px;
+  border-left: 7px solid #666666; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-quadrant__y {
+  position: relative;
+  display: flex;
+  flex: 0 0 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 0 12px;
+  color: #666666;
+  font-size: 10pt;
+}
+.ppt-quadrant__y b { color: #1D1D1A; letter-spacing: 2px; writing-mode: vertical-rl; }
+.ppt-quadrant__y::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; border-left: 1.5px solid #666666; }
+.ppt-quadrant__y::after {
+  content: ""; position: absolute; left: 1.5px; top: -1px;
+  border-bottom: 7px solid #666666; border-left: 4px solid transparent; border-right: 4px solid transparent;
+}
+
+/* -------------------------------------------------------------------------
+   DL 双循环（两条循环 + 两次交接）
+   1 个 __body 内放 2 个 __loop 与 1 个 __link；每个 __loop 含 __title、__nodes（固定 3 个 __node）
+   与 __return，第二个加 --tech；__link 内 2 个 __handoff；窄栏自动改为上下排列
+   ------------------------------------------------------------------------- */
+.ppt-dual-loop {
+  container-type: inline-size;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  color: #1D1D1A;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+.ppt-dual-loop__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; align-items: stretch; gap: 10px; }
+.ppt-dual-loop__loop {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed #C2C2C2;
+  border-radius: 16px;
+  background: #FBFBFB;
+}
+.ppt-dual-loop__loop--tech { border-color: #C00000; }
+.ppt-dual-loop__title { display: flex; align-items: baseline; gap: 8px; }
+.ppt-dual-loop__title b { font-size: 11.5pt; }
+.ppt-dual-loop__title span { color: #666666; font-size: 9pt; }
+.ppt-dual-loop__nodes { display: flex; gap: 16px; }
+.ppt-dual-loop__node {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid #C2C2C2;
+  background: #FFFFFF;
+}
+.ppt-dual-loop__node b { font-size: 10.5pt; }
+.ppt-dual-loop__node span { color: #666666; font-size: 9pt; }
+.ppt-dual-loop__node:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -16px; width: 16px; border-top: 1.5px solid #C00000; }
+.ppt-dual-loop__node:not(:last-child)::before {
+  content: ""; position: absolute; top: 50%; right: -16px; margin-top: -4px;
+  border-left: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-dual-loop__return { position: relative; display: flex; justify-content: center; padding-top: 10px; }
+.ppt-dual-loop__return::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; border-top: 1.5px solid #C00000; }
+.ppt-dual-loop__return::after {
+  content: ""; position: absolute; left: calc(12% - 6px); top: -4px;
+  border-right: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.ppt-dual-loop__return span { position: relative; padding: 0 8px; background: #FBFBFB; color: #C00000; font-size: 9pt; }
+.ppt-dual-loop__link { display: flex; flex: 0 0 150px; flex-direction: column; justify-content: center; gap: 10px; }
+.ppt-dual-loop__handoff { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-left: 3px solid #C00000; background: #FFF5F3; }
+.ppt-dual-loop__handoff b { font-size: 10pt; }
+.ppt-dual-loop__handoff span { color: #666666; font-size: 9pt; }
+@container (max-width: 820px) {
+  .ppt-dual-loop__body { flex-direction: column; }
+  .ppt-dual-loop__link { flex: 0 0 auto; flex-direction: row; }
+  .ppt-dual-loop__handoff { flex: 1 1 0; min-width: 0; }
+}
+
 /* =========================================================================
    图元层 primitives（不占组件名额；组件之外的信息一律用这 7 个图元承载）
    页面只写骨架 + 变量，尺寸与颜色在本文件内锁定。
@@ -2372,70 +2508,7 @@ border:2px dashed #bb6355;color:#723329;font:600 24px "Microsoft YaHei",sans-ser
 .wire .row-main>.row:nth-child(even) [data-slot]::after,
 .wire [data-slot]:nth-child(even)::after{background:#eeeae3;border-color:#9b8b78;color:#625744}
 </style>
-<style>/* C70 象限定位图 */
-.ppt-quadrant {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  color: #1D1D1A;
-  font-size: 10.5pt;
-  line-height: 1.35;
-}
-.ppt-quadrant__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 10px; }
-.ppt-quadrant__grid { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
-.ppt-quadrant__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 6px; }
-.ppt-quadrant__cell {
-  display: flex;
-  flex: 1 1 0;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid #C2C2C2;
-  background: #FBFBFB;
-}
-.ppt-quadrant__cell--hi { border-color: #C00000; background: #FFF5F3; }
-.ppt-quadrant__cell > b { color: #666666; font-size: 11pt; }
-.ppt-quadrant__cell--hi > b { color: #C00000; }
-.ppt-quadrant__items { display: flex; flex-wrap: wrap; gap: 6px; }
-.ppt-quadrant__item { padding: 4px 9px; border: 1px solid #C2C2C2; background: #FFFFFF; font-size: 10pt; }
-.ppt-quadrant__cell--hi .ppt-quadrant__item { border-color: #C00000; }
-.ppt-quadrant__x {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 34px;
-  color: #666666;
-  font-size: 10pt;
-}
-.ppt-quadrant__x b { position: relative; flex: 1 1 auto; padding-bottom: 7px; color: #1D1D1A; text-align: center; }
-.ppt-quadrant__x b::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1.5px solid #666666; }
-.ppt-quadrant__x b::after {
-  content: ""; position: absolute; right: -1px; bottom: -3.5px;
-  border-left: 7px solid #666666; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-quadrant__y {
-  position: relative;
-  display: flex;
-  flex: 0 0 30px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0 0 12px;
-  color: #666666;
-  font-size: 10pt;
-}
-.ppt-quadrant__y b { color: #1D1D1A; letter-spacing: 2px; writing-mode: vertical-rl; }
-.ppt-quadrant__y::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; border-left: 1.5px solid #666666; }
-.ppt-quadrant__y::after {
-  content: ""; position: absolute; left: 1.5px; top: -1px;
-  border-bottom: 7px solid #666666; border-left: 4px solid transparent; border-right: 4px solid transparent;
-}
-/* C71 目标达成条 */
+<style>/* C71 目标达成条 */
 .ppt-bullet {
   display: flex;
   flex: 1 1 auto;
@@ -2676,69 +2749,6 @@ border:2px dashed #bb6355;color:#723329;font:600 24px "Microsoft YaHei",sans-ser
 .ppt-gapboard__tile--gap b { color: #C00000; }
 .ppt-gapboard__tile--plan { border-style: dashed; background: #FFFFFF; }
 .ppt-gapboard__note { color: #666666; font-size: 9pt; }
-/* C77 双循环 */
-.ppt-dualloop {
-  container-type: inline-size;
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  color: #1D1D1A;
-  font-size: 10.5pt;
-  line-height: 1.35;
-}
-.ppt-dualloop__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; align-items: stretch; gap: 10px; }
-.ppt-dualloop__loop {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px dashed #C2C2C2;
-  border-radius: 16px;
-  background: #FBFBFB;
-}
-.ppt-dualloop__loop--tech { border-color: #C00000; }
-.ppt-dualloop__title { display: flex; align-items: baseline; gap: 8px; }
-.ppt-dualloop__title b { font-size: 11.5pt; }
-.ppt-dualloop__title span { color: #666666; font-size: 9pt; }
-.ppt-dualloop__nodes { display: flex; gap: 16px; }
-.ppt-dualloop__node {
-  position: relative;
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  padding: 8px 10px;
-  border: 1px solid #C2C2C2;
-  background: #FFFFFF;
-}
-.ppt-dualloop__node b { font-size: 10.5pt; }
-.ppt-dualloop__node span { color: #666666; font-size: 9pt; }
-.ppt-dualloop__node:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -16px; width: 16px; border-top: 1.5px solid #C00000; }
-.ppt-dualloop__node:not(:last-child)::before {
-  content: ""; position: absolute; top: 50%; right: -16px; margin-top: -4px;
-  border-left: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-dualloop__return { position: relative; display: flex; justify-content: center; padding-top: 10px; }
-.ppt-dualloop__return::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; border-top: 1.5px solid #C00000; }
-.ppt-dualloop__return::after {
-  content: ""; position: absolute; left: calc(12% - 6px); top: -4px;
-  border-right: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-dualloop__return span { position: relative; padding: 0 8px; background: #FBFBFB; color: #C00000; font-size: 9pt; }
-.ppt-dualloop__link { display: flex; flex: 0 0 150px; flex-direction: column; justify-content: center; gap: 10px; }
-.ppt-dualloop__handoff { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-left: 3px solid #C00000; background: #FFF5F3; }
-.ppt-dualloop__handoff b { font-size: 10pt; }
-.ppt-dualloop__handoff span { color: #666666; font-size: 9pt; }
-@container (max-width: 820px) {
-  .ppt-dualloop__body { flex-direction: column; }
-  .ppt-dualloop__link { flex: 0 0 auto; flex-direction: row; }
-  .ppt-dualloop__handoff { flex: 1 1 0; min-width: 0; }
-}
 /* C78 交接带 */
 .ppt-handoff {
   display: flex;
@@ -2906,126 +2916,10 @@ body { display: block; padding: 0; background: #F3F3F3; color: #1D1D1A;
 <body>
 <header class="ov-head">
   <h1>组件候选总览</h1>
-  <p>共 12 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
-  <nav class="ov-nav"><a href="#C70">C70 象限定位图</a><a href="#C71">C71 目标达成条</a><a href="#C72">C72 里程碑带</a><a href="#C73">C73 阶段门</a><a href="#C74">C74 驱动树</a><a href="#C75">C75 涟漪影响图</a><a href="#C76">C76 缺口板</a><a href="#C77">C77 双循环</a><a href="#C78">C78 交接带</a><a href="#C79">C79 检查清单</a><a href="#C80">C80 依据结论条</a><a href="#C81">C81 五问追问链</a></nav>
+  <p>共 10 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
+  <nav class="ov-nav"><a href="#C71">C71 目标达成条</a><a href="#C72">C72 里程碑带</a><a href="#C73">C73 阶段门</a><a href="#C74">C74 驱动树</a><a href="#C75">C75 涟漪影响图</a><a href="#C76">C76 缺口板</a><a href="#C78">C78 交接带</a><a href="#C79">C79 检查清单</a><a href="#C80">C80 依据结论条</a><a href="#C81">C81 五问追问链</a></nav>
 </header>
 <main class="ov-main">
-<section class="ov-cand" id="C70">
-  <div class="ov-title"><span class="ov-id">C70</span><h2>象限定位图</h2></div>
-  <p class="ov-rel">两条轴把对象分成四类，先做哪一类一目了然</p>
-  <p class="ov-meta">关系族：对比　·　适用：方案、客群、举措需要按两个维度排优先级时　·　不适用：只有一个维度排序（用序位条）、或需要精确数值（用图表）</p>
-  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">渠道建设</div><div class="main-title">网点改造：先做高影响、低投入的</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-quadrant">
-<div class="ppt-quadrant__body">
-<div class="ppt-quadrant__y"><span>高</span><b>客户影响</b><span>低</span></div>
-<div class="ppt-quadrant__grid">
-<div class="ppt-quadrant__row">
-<div class="ppt-quadrant__cell ppt-quadrant__cell--hi"><b>优先推进</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">分批改造</span><span class="ppt-quadrant__item">线上替代</span></div></div>
-<div class="ppt-quadrant__cell"><b>重点投入</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">集中改造</span></div></div>
-</div>
-<div class="ppt-quadrant__row">
-<div class="ppt-quadrant__cell"><b>暂缓</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">维持现状</span></div></div>
-<div class="ppt-quadrant__cell"><b>谨慎评估</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">全面升级</span></div></div>
-</div>
-</div>
-</div>
-<div class="ppt-quadrant__x"><span>低</span><b>投入强度</b><span>高</span></div>
-</div><div class="ppt-note">口径：示例数据；两条轴是定性判断，不表示精确数值。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>两条轴一摆，四类方案的位置和先后顺序就清楚了。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">渠道建设</div><div class="main-title">网点改造：先做高影响、低投入的</div></div><div class="row row-main" data-layout="compare" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="left" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-quadrant">
-<div class="ppt-quadrant__body">
-<div class="ppt-quadrant__y"><span>高</span><b>客户影响</b><span>低</span></div>
-<div class="ppt-quadrant__grid">
-<div class="ppt-quadrant__row">
-<div class="ppt-quadrant__cell ppt-quadrant__cell--hi"><b>优先推进</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">分批改造</span><span class="ppt-quadrant__item">线上替代</span></div></div>
-<div class="ppt-quadrant__cell"><b>重点投入</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">集中改造</span></div></div>
-</div>
-<div class="ppt-quadrant__row">
-<div class="ppt-quadrant__cell"><b>暂缓</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">维持现状</span></div></div>
-<div class="ppt-quadrant__cell"><b>谨慎评估</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">全面升级</span></div></div>
-</div>
-</div>
-</div>
-<div class="ppt-quadrant__x"><span>低</span><b>投入强度</b><span>高</span></div>
-</div><div class="ppt-note">口径：示例数据；两条轴是定性判断，不表示精确数值。</div></div><div class="col" data-region="对照栏" data-slot="right" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">两条轴怎么定</div><div class="ppt-facts"><div class="ppt-facts__heading">判断口径</div><div class="ppt-facts__row"><b>投入强度</b><span>一次性投入与改造工期</span></div><div class="ppt-facts__row"><b>客户影响</b><span>停业与动线变化对客户的影响</span></div></div><div class="ppt-numlist"><div class="ppt-numlist__item"><span class="ppt-numlist__no">01</span><div class="ppt-numlist__body" style="gap:6px;"><div class="ppt-numlist__name" style="font-size:18px;">分批改造</div><div class="ppt-numlist__desc" style="font-size:14px;">高影响、低投入，先行试点</div></div></div><div class="ppt-numlist__item"><span class="ppt-numlist__no">02</span><div class="ppt-numlist__body" style="gap:6px;"><div class="ppt-numlist__name" style="font-size:18px;">集中改造</div><div class="ppt-numlist__desc" style="font-size:14px;">高影响、高投入，按预算节奏推进</div></div></div><div class="ppt-numlist__item"><span class="ppt-numlist__no">03</span><div class="ppt-numlist__body" style="gap:6px;"><div class="ppt-numlist__name" style="font-size:18px;">维持现状</div><div class="ppt-numlist__desc" style="font-size:14px;">低影响、低投入，暂缓</div></div></div></div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>两条轴一摆，四类方案的位置和先后顺序就清楚了。</span></div></div></div></div><figcaption class="ov-cap"><span>compare 版式 · 1280×720</span></figcaption></figure></div>
-  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
-    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-quadrant&quot;&gt;
-  &lt;div class=&quot;ppt-quadrant__body&quot;&gt;
-    &lt;div class=&quot;ppt-quadrant__y&quot;&gt;&lt;span&gt;高&lt;/span&gt;&lt;b&gt;客户影响&lt;/b&gt;&lt;span&gt;低&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;ppt-quadrant__grid&quot;&gt;
-      &lt;div class=&quot;ppt-quadrant__row&quot;&gt;
-        &lt;div class=&quot;ppt-quadrant__cell ppt-quadrant__cell--hi&quot;&gt;&lt;b&gt;优先推进&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;分批改造&lt;/span&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;线上替代&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;重点投入&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;集中改造&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;ppt-quadrant__row&quot;&gt;
-        &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;暂缓&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;维持现状&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;谨慎评估&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;全面升级&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;ppt-quadrant__x&quot;&gt;&lt;span&gt;低&lt;/span&gt;&lt;b&gt;投入强度&lt;/b&gt;&lt;span&gt;高&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
-    <h3>CSS</h3><pre><code>.ppt-quadrant {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  color: #1D1D1A;
-  font-size: 10.5pt;
-  line-height: 1.35;
-}
-.ppt-quadrant__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 10px; }
-.ppt-quadrant__grid { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
-.ppt-quadrant__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 6px; }
-.ppt-quadrant__cell {
-  display: flex;
-  flex: 1 1 0;
-  min-height: 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid #C2C2C2;
-  background: #FBFBFB;
-}
-.ppt-quadrant__cell--hi { border-color: #C00000; background: #FFF5F3; }
-.ppt-quadrant__cell &gt; b { color: #666666; font-size: 11pt; }
-.ppt-quadrant__cell--hi &gt; b { color: #C00000; }
-.ppt-quadrant__items { display: flex; flex-wrap: wrap; gap: 6px; }
-.ppt-quadrant__item { padding: 4px 9px; border: 1px solid #C2C2C2; background: #FFFFFF; font-size: 10pt; }
-.ppt-quadrant__cell--hi .ppt-quadrant__item { border-color: #C00000; }
-.ppt-quadrant__x {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 34px;
-  color: #666666;
-  font-size: 10pt;
-}
-.ppt-quadrant__x b { position: relative; flex: 1 1 auto; padding-bottom: 7px; color: #1D1D1A; text-align: center; }
-.ppt-quadrant__x b::before { content: &quot;&quot;; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1.5px solid #666666; }
-.ppt-quadrant__x b::after {
-  content: &quot;&quot;; position: absolute; right: -1px; bottom: -3.5px;
-  border-left: 7px solid #666666; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-quadrant__y {
-  position: relative;
-  display: flex;
-  flex: 0 0 30px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0 0 12px;
-  color: #666666;
-  font-size: 10pt;
-}
-.ppt-quadrant__y b { color: #1D1D1A; letter-spacing: 2px; writing-mode: vertical-rl; }
-.ppt-quadrant__y::before { content: &quot;&quot;; position: absolute; left: 5px; top: 0; bottom: 0; border-left: 1.5px solid #666666; }
-.ppt-quadrant__y::after {
-  content: &quot;&quot;; position: absolute; left: 1.5px; top: -1px;
-  border-bottom: 7px solid #666666; border-left: 4px solid transparent; border-right: 4px solid transparent;
-}</code></pre>
-  </details>
-</section>
 <section class="ov-cand" id="C71">
   <div class="ov-title"><span class="ov-id">C71</span><h2>目标达成条</h2></div>
   <p class="ov-rel">一个值离目标多远，达成与未达成一眼可辨</p>
@@ -3613,152 +3507,6 @@ body { display: block; padding: 0; background: #F3F3F3; color: #1D1D1A;
 .ppt-gapboard__tile--gap b { color: #C00000; }
 .ppt-gapboard__tile--plan { border-style: dashed; background: #FFFFFF; }
 .ppt-gapboard__note { color: #666666; font-size: 9pt; }</code></pre>
-  </details>
-</section>
-<section class="ov-cand" id="C77">
-  <div class="ov-title"><span class="ov-id">C77</span><h2>双循环</h2></div>
-  <p class="ov-rel">两条循环各自转，靠两次交接咬合在一起</p>
-  <p class="ov-meta">关系族：循环　·　适用：两方互相依赖、既各自迭代又互相喂养时　·　不适用：只有一条循环（用闭环或飞轮）、或单向传递（用交接带）</p>
-  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">金融科技</div><div class="main-title">业务与科技两条循环，靠两次交接咬合</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-dualloop">
-<div class="ppt-dualloop__body">
-<div class="ppt-dualloop__loop">
-<div class="ppt-dualloop__title"><b>业务循环</b><span>从需求到复盘</span></div>
-<div class="ppt-dualloop__nodes">
-<div class="ppt-dualloop__node"><b>提出需求</b><span>场景与口径</span></div>
-<div class="ppt-dualloop__node"><b>验收上线</b><span>确认效果</span></div>
-<div class="ppt-dualloop__node"><b>运营复盘</b><span>看转化与反馈</span></div>
-</div>
-<div class="ppt-dualloop__return"><span>复盘结论进入下一轮需求</span></div>
-</div>
-<div class="ppt-dualloop__link">
-<div class="ppt-dualloop__handoff"><b>需求输入</b><span>场景 · 口径 · 优先级</span></div>
-<div class="ppt-dualloop__handoff"><b>能力输出</b><span>系统 · 数据 · 工具</span></div>
-</div>
-<div class="ppt-dualloop__loop ppt-dualloop__loop--tech">
-<div class="ppt-dualloop__title"><b>科技循环</b><span>从评审到优化</span></div>
-<div class="ppt-dualloop__nodes">
-<div class="ppt-dualloop__node"><b>需求评审</b><span>排期与方案</span></div>
-<div class="ppt-dualloop__node"><b>开发上线</b><span>交付可用能力</span></div>
-<div class="ppt-dualloop__node"><b>运行优化</b><span>监控与迭代</span></div>
-</div>
-<div class="ppt-dualloop__return"><span>运行数据反哺需求评审</span></div>
-</div>
-</div>
-</div><div class="ppt-note">口径：示例机制；交接内容以双方确认的清单为准。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>交接的颗粒度决定两条循环转得快不快。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">金融科技</div><div class="main-title">业务与科技两条循环，靠两次交接咬合</div></div><div class="row row-main" data-layout="compare" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="left" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-dualloop">
-<div class="ppt-dualloop__body">
-<div class="ppt-dualloop__loop">
-<div class="ppt-dualloop__title"><b>业务循环</b><span>从需求到复盘</span></div>
-<div class="ppt-dualloop__nodes">
-<div class="ppt-dualloop__node"><b>提出需求</b><span>场景与口径</span></div>
-<div class="ppt-dualloop__node"><b>验收上线</b><span>确认效果</span></div>
-<div class="ppt-dualloop__node"><b>运营复盘</b><span>看转化与反馈</span></div>
-</div>
-<div class="ppt-dualloop__return"><span>复盘结论进入下一轮需求</span></div>
-</div>
-<div class="ppt-dualloop__link">
-<div class="ppt-dualloop__handoff"><b>需求输入</b><span>场景 · 口径 · 优先级</span></div>
-<div class="ppt-dualloop__handoff"><b>能力输出</b><span>系统 · 数据 · 工具</span></div>
-</div>
-<div class="ppt-dualloop__loop ppt-dualloop__loop--tech">
-<div class="ppt-dualloop__title"><b>科技循环</b><span>从评审到优化</span></div>
-<div class="ppt-dualloop__nodes">
-<div class="ppt-dualloop__node"><b>需求评审</b><span>排期与方案</span></div>
-<div class="ppt-dualloop__node"><b>开发上线</b><span>交付可用能力</span></div>
-<div class="ppt-dualloop__node"><b>运行优化</b><span>监控与迭代</span></div>
-</div>
-<div class="ppt-dualloop__return"><span>运行数据反哺需求评审</span></div>
-</div>
-</div>
-</div><div class="ppt-note">口径：示例机制；交接内容以双方确认的清单为准。</div></div><div class="col" data-region="对照栏" data-slot="right" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">交接要写清什么</div><div class="ppt-facts"><div class="ppt-facts__heading">两次交接</div><div class="ppt-facts__row"><b>需求输入</b><span>场景、口径、优先级与验收标准</span></div><div class="ppt-facts__row"><b>能力输出</b><span>系统、数据、工具与使用说明</span></div></div><div class="ppt-note">交接清单每季度更新一次，新增场景先进清单再排期。</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>交接的颗粒度决定两条循环转得快不快。</span></div></div></div></div><figcaption class="ov-cap"><span>compare 版式 · 1280×720</span></figcaption></figure></div>
-  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
-    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-dualloop&quot;&gt;
-  &lt;div class=&quot;ppt-dualloop__body&quot;&gt;
-    &lt;div class=&quot;ppt-dualloop__loop&quot;&gt;
-      &lt;div class=&quot;ppt-dualloop__title&quot;&gt;&lt;b&gt;业务循环&lt;/b&gt;&lt;span&gt;从需求到复盘&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;ppt-dualloop__nodes&quot;&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;提出需求&lt;/b&gt;&lt;span&gt;场景与口径&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;验收上线&lt;/b&gt;&lt;span&gt;确认效果&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;运营复盘&lt;/b&gt;&lt;span&gt;看转化与反馈&lt;/span&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;ppt-dualloop__return&quot;&gt;&lt;span&gt;复盘结论进入下一轮需求&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;ppt-dualloop__link&quot;&gt;
-      &lt;div class=&quot;ppt-dualloop__handoff&quot;&gt;&lt;b&gt;需求输入&lt;/b&gt;&lt;span&gt;场景 · 口径 · 优先级&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;ppt-dualloop__handoff&quot;&gt;&lt;b&gt;能力输出&lt;/b&gt;&lt;span&gt;系统 · 数据 · 工具&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;ppt-dualloop__loop ppt-dualloop__loop--tech&quot;&gt;
-      &lt;div class=&quot;ppt-dualloop__title&quot;&gt;&lt;b&gt;科技循环&lt;/b&gt;&lt;span&gt;从评审到优化&lt;/span&gt;&lt;/div&gt;
-      &lt;div class=&quot;ppt-dualloop__nodes&quot;&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;需求评审&lt;/b&gt;&lt;span&gt;排期与方案&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;开发上线&lt;/b&gt;&lt;span&gt;交付可用能力&lt;/span&gt;&lt;/div&gt;
-        &lt;div class=&quot;ppt-dualloop__node&quot;&gt;&lt;b&gt;运行优化&lt;/b&gt;&lt;span&gt;监控与迭代&lt;/span&gt;&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;ppt-dualloop__return&quot;&gt;&lt;span&gt;运行数据反哺需求评审&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-    <h3>CSS</h3><pre><code>.ppt-dualloop {
-  container-type: inline-size;
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  color: #1D1D1A;
-  font-size: 10.5pt;
-  line-height: 1.35;
-}
-.ppt-dualloop__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; align-items: stretch; gap: 10px; }
-.ppt-dualloop__loop {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px dashed #C2C2C2;
-  border-radius: 16px;
-  background: #FBFBFB;
-}
-.ppt-dualloop__loop--tech { border-color: #C00000; }
-.ppt-dualloop__title { display: flex; align-items: baseline; gap: 8px; }
-.ppt-dualloop__title b { font-size: 11.5pt; }
-.ppt-dualloop__title span { color: #666666; font-size: 9pt; }
-.ppt-dualloop__nodes { display: flex; gap: 16px; }
-.ppt-dualloop__node {
-  position: relative;
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  padding: 8px 10px;
-  border: 1px solid #C2C2C2;
-  background: #FFFFFF;
-}
-.ppt-dualloop__node b { font-size: 10.5pt; }
-.ppt-dualloop__node span { color: #666666; font-size: 9pt; }
-.ppt-dualloop__node:not(:last-child)::after { content: &quot;&quot;; position: absolute; top: 50%; right: -16px; width: 16px; border-top: 1.5px solid #C00000; }
-.ppt-dualloop__node:not(:last-child)::before {
-  content: &quot;&quot;; position: absolute; top: 50%; right: -16px; margin-top: -4px;
-  border-left: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-dualloop__return { position: relative; display: flex; justify-content: center; padding-top: 10px; }
-.ppt-dualloop__return::before { content: &quot;&quot;; position: absolute; left: 12%; right: 12%; top: 0; border-top: 1.5px solid #C00000; }
-.ppt-dualloop__return::after {
-  content: &quot;&quot;; position: absolute; left: calc(12% - 6px); top: -4px;
-  border-right: 6px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
-}
-.ppt-dualloop__return span { position: relative; padding: 0 8px; background: #FBFBFB; color: #C00000; font-size: 9pt; }
-.ppt-dualloop__link { display: flex; flex: 0 0 150px; flex-direction: column; justify-content: center; gap: 10px; }
-.ppt-dualloop__handoff { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-left: 3px solid #C00000; background: #FFF5F3; }
-.ppt-dualloop__handoff b { font-size: 10pt; }
-.ppt-dualloop__handoff span { color: #666666; font-size: 9pt; }
-@container (max-width: 820px) {
-  .ppt-dualloop__body { flex-direction: column; }
-  .ppt-dualloop__link { flex: 0 0 auto; flex-direction: row; }
-  .ppt-dualloop__handoff { flex: 1 1 0; min-width: 0; }
-}</code></pre>
   </details>
 </section>
 <section class="ov-cand" id="C78">

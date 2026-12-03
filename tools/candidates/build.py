@@ -121,14 +121,19 @@ def main(argv: list[str]) -> int:
     only = {a for a in argv if not a.startswith("--")}
     do_render = "--no-render" not in argv
 
+    all_contracts = {kind: contracts.load(kind) for kind in ("components", "layouts")}
+    current = {c["id"] for items in all_contracts.values() for c in items}
+
     entries = {}
     if ENTRIES.exists():
-        entries = {e["id"]: e for e in json.loads(ENTRIES.read_text(encoding="utf-8"))}
+        # 契约被删除或收编后，旧条目不再留在评审册里
+        entries = {e["id"]: e for e in json.loads(ENTRIES.read_text(encoding="utf-8"))
+                   if e["id"] in current}
 
     views_by_id: dict[str, list[dict]] = {}
     failed = {}
     for kind in ("components", "layouts"):
-        for contract in contracts.load(kind):
+        for contract in all_contracts[kind]:
             if only and contract["id"] not in only:
                 continue
             try:
@@ -153,7 +158,7 @@ def main(argv: list[str]) -> int:
 
     for contract_id, views in views_by_id.items():
         kind = "components" if contract_id.startswith("C") else "layouts"
-        contract = next(c for c in contracts.load(kind) if c["id"] == contract_id)
+        contract = next(c for c in all_contracts[kind] if c["id"] == contract_id)
         entries[contract_id] = _entry(contract, kind, views)
     for contract_id, (contract, kind, exc) in failed.items():
         entries[contract_id] = _failed_entry(contract, kind, exc)

@@ -26,7 +26,7 @@ except ImportError:
 # ================================================================ 组件定义
 
 STRUCT_LETTERS = set("BIJNPV") | {"BI","BD","BE","BQ","BR","BT","BB","AV","AX","AY","AS","AP","AD","FW",
-                                  "PY","BU","DC","ST","FN","GC","GT","VC"}
+                                  "PY","BU","DC","ST","FN","GC","GT","VC","QD","DL"}
 DATA_LETTERS = {"A","BC","SL","WT"}
 AUX_LETTERS = {"AL","QA"}
 MAX_TOTAL = 3
@@ -65,6 +65,8 @@ COMPONENT_MAP = {
     "GC": ["ppt-golden-circle"],
     "GT": ["ppt-gantt"],
     "VC": ["ppt-valuechain"],
+    "QD": ["ppt-quadrant"],
+    "DL": ["ppt-dual-loop"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -1150,6 +1152,77 @@ def check(html: str) -> Report:
             r.err("R35", "VC 需要一个 --end 标最终增值环节")
         if keys > 1:
             r.err("R35", "VC 最多一个 --key 标关键环节")
+
+    for quadrant in scope.select(".ppt-quadrant"):
+        bodies = direct(quadrant, "ppt-quadrant__body")
+        axes_x = direct(quadrant, "ppt-quadrant__x")
+        if len(bodies) != 1 or len(axes_x) != 1:
+            r.err("R35", "QD 需要一个 __body 与一个 __x")
+            continue
+        axes_y = direct(bodies[0], "ppt-quadrant__y")
+        grids = direct(bodies[0], "ppt-quadrant__grid")
+        if len(axes_y) != 1 or len(grids) != 1:
+            r.err("R35", "QD __body 需要一个 __y 与一个 __grid")
+            continue
+        for axis, name in ((axes_x[0], "__x"), (axes_y[0], "__y")):
+            labels = [c for c in axis.find_all(recursive=False) if c.name == "span"]
+            if not (axis.find("b", recursive=False) and len(labels) == 2
+                    and all(label.get_text(strip=True) for label in labels)):
+                r.err("R35", f"QD {name} 需要 b 轴名与两个 span 高低方向")
+        rows = direct(grids[0], "ppt-quadrant__row")
+        if len(rows) != 2 or any(len(direct(row, "ppt-quadrant__cell")) != 2 for row in rows):
+            r.err("R35", "QD __grid 需要 2 个 __row，每行 2 个 __cell")
+            continue
+        highs = 0
+        for row in rows:
+            for cell in direct(row, "ppt-quadrant__cell"):
+                if has(cell, "ppt-quadrant__cell--hi"):
+                    highs += 1
+                groups = direct(cell, "ppt-quadrant__items")
+                if not cell.find("b", recursive=False) or len(groups) != 1:
+                    r.err("R35", "QD 每个 __cell 需要 b 象限名与一个 __items")
+                    continue
+                items = direct(groups[0], "ppt-quadrant__item")
+                if not 1 <= len(items) <= 3 or any(not item.get_text(strip=True) for item in items):
+                    r.err("R35", "QD 每个 __items 需要 1–3 个有内容的 __item")
+        if highs > 1:
+            r.err("R35", "QD 最多一个 --hi 标优先象限")
+
+    for dual in scope.select(".ppt-dual-loop"):
+        bodies = direct(dual, "ppt-dual-loop__body")
+        if len(bodies) != 1:
+            r.err("R35", "DL 需要一个 __body")
+            continue
+        loops = direct(bodies[0], "ppt-dual-loop__loop")
+        links = direct(bodies[0], "ppt-dual-loop__link")
+        if len(loops) != 2 or len(links) != 1:
+            r.err("R35", "DL __body 需要 2 个 __loop 与 1 个 __link")
+            continue
+        for index, loop in enumerate(loops, 1):
+            titles = direct(loop, "ppt-dual-loop__title")
+            nodes = direct(loop, "ppt-dual-loop__nodes")
+            returns = direct(loop, "ppt-dual-loop__return")
+            if len(titles) != 1 or len(nodes) != 1 or len(returns) != 1:
+                r.err("R35", "DL 每个 __loop 需要 __title、__nodes 与 __return")
+                continue
+            if not (titles[0].find("b", recursive=False) and titles[0].find("span", recursive=False)):
+                r.err("R35", "DL __title 需要 b 循环名与 span 说明")
+            steps = direct(nodes[0], "ppt-dual-loop__node")
+            if len(steps) != 3:
+                r.err("R35", f"DL __nodes 需要固定 3 个 __node（当前 {len(steps)} 个）")
+            for step in steps:
+                if not (step.find("b", recursive=False) and step.find("span", recursive=False)):
+                    r.err("R35", "DL 每个 __node 需要 b 环节名与 span 说明")
+            if not returns[0].get_text(strip=True):
+                r.err("R35", "DL __return 需要写回流说明")
+            if has(loop, "ppt-dual-loop__loop--tech") != (index == 2):
+                r.err("R35", "DL 只有第二个 __loop 加 --tech")
+        handoffs = direct(links[0], "ppt-dual-loop__handoff")
+        if len(handoffs) != 2:
+            r.err("R35", f"DL __link 需要 2 个 __handoff（当前 {len(handoffs)} 个）")
+        for handoff in handoffs:
+            if not (handoff.find("b", recursive=False) and handoff.find("span", recursive=False)):
+                r.err("R35", "DL 每个 __handoff 需要 b 交接名与 span 内容")
 
     # ------------------------------------------------ R19 骨架
     if body:

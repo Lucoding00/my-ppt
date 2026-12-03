@@ -418,3 +418,19 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 ```html
 <div class="ppt-valuechain"><div class="ppt-valuechain__head"><b>零售信贷价值链</b><span>主活动逐环增值，支撑活动贯穿全程</span></div><div class="ppt-valuechain__support"><span>科技与数据</span><span>风险与合规</span><span>组织与人才</span></div><div class="ppt-valuechain__chain"><div class="ppt-valuechain__link"><small>01</small><b>获客</b><span>名单与渠道</span></div><div class="ppt-valuechain__link ppt-valuechain__link--key"><small>02</small><b>授信</b><span>评分与定额</span></div><div class="ppt-valuechain__link"><small>03</small><b>用信</b><span>支用与放款</span></div><div class="ppt-valuechain__link"><small>04</small><b>留存</b><span>权益与频控</span></div><div class="ppt-valuechain__link ppt-valuechain__link--end"><small>05</small><b>增值</b><span>交叉销售</span></div></div></div>
 ```
+
+## QD 象限定位图
+
+两条轴把对象分成四个象限，标出优先象限。
+
+```html
+<div class="ppt-quadrant"> <div class="ppt-quadrant__body"> <div class="ppt-quadrant__y"><span>高</span><b>客户影响</b><span>低</span></div> <div class="ppt-quadrant__grid"> <div class="ppt-quadrant__row"> <div class="ppt-quadrant__cell ppt-quadrant__cell--hi"><b>优先推进</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">分批改造</span><span class="ppt-quadrant__item">线上替代</span></div></div> <div class="ppt-quadrant__cell"><b>重点投入</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">集中改造</span></div></div> </div> <div class="ppt-quadrant__row"> <div class="ppt-quadrant__cell"><b>暂缓</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">维持现状</span></div></div> <div class="ppt-quadrant__cell"><b>谨慎评估</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">全面升级</span></div></div> </div> </div> </div> <div class="ppt-quadrant__x"><span>低</span><b>投入强度</b><span>高</span></div> </div>
+```
+
+## DL 双循环
+
+两条循环各自运转，靠两次交接咬合。
+
+```html
+<div class="ppt-dual-loop"> <div class="ppt-dual-loop__body"> <div class="ppt-dual-loop__loop"> <div class="ppt-dual-loop__title"><b>业务循环</b><span>从需求到复盘</span></div> <div class="ppt-dual-loop__nodes"> <div class="ppt-dual-loop__node"><b>提出需求</b><span>场景与口径</span></div> <div class="ppt-dual-loop__node"><b>验收上线</b><span>确认效果</span></div> <div class="ppt-dual-loop__node"><b>运营复盘</b><span>看转化与反馈</span></div> </div> <div class="ppt-dual-loop__return"><span>复盘结论进入下一轮需求</span></div> </div> <div class="ppt-dual-loop__link"> <div class="ppt-dual-loop__handoff"><b>需求输入</b><span>场景 · 口径 · 优先级</span></div> <div class="ppt-dual-loop__handoff"><b>能力输出</b><span>系统 · 数据 · 工具</span></div> </div> <div class="ppt-dual-loop__loop ppt-dual-loop__loop--tech"> <div class="ppt-dual-loop__title"><b>科技循环</b><span>从评审到优化</span></div> <div class="ppt-dual-loop__nodes"> <div class="ppt-dual-loop__node"><b>需求评审</b><span>排期与方案</span></div> <div class="ppt-dual-loop__node"><b>开发上线</b><span>交付可用能力</span></div> <div class="ppt-dual-loop__node"><b>运行优化</b><span>监控与迭代</span></div> </div> <div class="ppt-dual-loop__return"><span>运行数据反哺需求评审</span></div> </div> </div> </div>
+```
