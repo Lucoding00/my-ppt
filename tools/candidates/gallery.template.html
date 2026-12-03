@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候选评审册</title>
+<style>
+:root{font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif;color:#242323;background:#f6f5f2;--red:#b51f24;--line:#dbd9d3;--ok:#2c6e49;--warn:#8a5a12}
+*{box-sizing:border-box}
+body{margin:0}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #c43939;outline-offset:4px}
+main{max-width:1540px;margin:auto;padding:44px clamp(18px,4vw,65px) 64px}
+header{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid #242323}
+h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.055em;line-height:1.12;margin:0 0 12px}
+header p{font-size:15px;color:#68645e;margin:0;line-height:1.6}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:7px;padding:3px;background:white;white-space:nowrap}
+.switch button,.filters button,.tabs button{border:0;background:transparent;border-radius:4px;color:#635f59;padding:8px 14px}
+.switch button[aria-pressed=true]{background:#2c2928;color:white}
+nav{display:flex;align-items:center;justify-content:space-between;margin:18px 0;gap:14px;flex-wrap:wrap}
+.filters{display:flex;flex-wrap:wrap;gap:4px}.filters button{font-size:14px;padding:7px 12px}
+.filters button[aria-pressed=true]{color:var(--red);background:#f3e1dc;font-weight:700}
+#count{color:#68645e;font-size:13px}
+.selection{display:flex;gap:9px;align-items:center;margin:0 0 18px}
+.selection input{flex:1;min-width:0;padding:6px 9px;font:14px Consolas,monospace;border:1px solid var(--line);border-radius:4px}
+.selection button{padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:white;color:inherit}
+.selection button:disabled{opacity:.5;cursor:default}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 20px}
+.card{display:block;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:inherit;background:white;overflow:hidden}
+.card:hover{border-color:#a49b8e;box-shadow:0 4px 16px #24232310}
+.card a{display:block;color:inherit;text-decoration:none}
+.pick{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding:7px 17px;font-size:14px}
+.pick input{accent-color:var(--red)}
+.mat{background:#e9e7e1;padding:clamp(10px,1.15vw,18px);border-bottom:1px solid var(--line)}
+.shot,.frame{position:relative;width:100%;aspect-ratio:16/9;background:white;overflow:hidden;box-shadow:0 1px 5px #2b211a1a}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}
+.frame iframe{position:absolute;top:0;left:0;width:1280px;height:720px;border:0;transform-origin:0 0;background:white}
+.info{padding:16px 18px 18px}.info strong{font-size:20px}.info small{float:right;color:#837a70;font:13px/24px Consolas,monospace}
+.info p{margin:6px 0 0;color:#716b63;font-size:14px;line-height:1.6}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:#68645e}
+.badge.ok{color:var(--ok);border-color:#b9d6c5;background:#eef6f1}
+.badge.bad{color:var(--bad);border-color:#e6c3bd;background:#fbeceb}
+dialog{width:min(1500px,96vw);max-height:96dvh;border:1px solid var(--line);border-radius:9px;padding:0;background:#f6f5f2;color:inherit}
+dialog::backdrop{background:#191716b8}
+.bar,footer{display:flex;align-items:center;gap:10px;padding:13px 18px}
+.bar{justify-content:space-between}.bar strong{font-size:20px}
+.bar button,footer button,footer a{border:1px solid var(--line);border-radius:5px;background:white;padding:7px 12px;color:inherit;text-decoration:none}
+.tabs{display:inline-flex;gap:4px;margin-left:auto}
+.tabs button[aria-pressed=true]{background:#2c2928;color:white}
+.body{display:flex;gap:18px;padding:0 18px;min-height:0}
+#stage{flex:1 1 auto;min-width:0;width:min(100%,calc((96dvh - 170px)*16/9));margin:0 auto}
+#side{flex:0 0 320px;overflow:auto;max-height:calc(96dvh - 170px);font-size:14px;line-height:1.6;color:#4d484b}
+#side h3{margin:14px 0 6px;font-size:14px;color:#242323}
+#side dl{margin:0}#side dt{font-weight:700;margin-top:8px}#side dd{margin:0}
+#side p{margin:4px 0;padding-left:14px;position:relative}
+#side p::before{content:"•";position:absolute;left:2px}
+#side p.bad{color:var(--red)}#side p.warn{color:var(--warn)}#side p.ok{color:var(--ok)}
+footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;color:#645e57;max-width:70%}footer div{display:flex;gap:6px}
+@media(max-width:900px){.body{flex-direction:column}#side{flex:none;max-height:none}#stage{width:100%}}
+@media(max-width:600px){main{padding-top:24px}.gallery{gap:16px}.bar strong{font-size:16px}dialog footer{gap:4px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>候选评审册</h1><p id="summary"></p></div>
+<div class="switch" aria-label="候选类型"><button data-kind="components" aria-pressed="true">组件候选</button><button data-kind="layouts" aria-pressed="false">版式候选</button></div></header>
+<nav aria-label="筛选候选"><div class="filters" id="filters"></div><span id="count" aria-live="polite"></span></nav>
+<div class="selection"><input id="picked" readonly aria-label="已选候选代号" placeholder="勾选想保留的候选"><button id="copy" type="button" disabled>复制代号</button></div>
+<div id="gallery" class="gallery"></div>
+</main>
+<dialog id="viewer" aria-labelledby="viewTitle">
+<div class="bar"><strong id="viewTitle"></strong><div class="tabs" id="viewTabs"></div><button id="closeBtn">关闭 ×</button></div>
+<div class="body"><div id="stage"></div><aside id="side"></aside></div>
+<footer><span id="viewUse"></span><div><button id="prev" aria-label="上一个候选">←</button><button id="next" aria-label="下一个候选">→</button><a id="original" target="_blank" rel="noopener">原尺寸 ↗</a></div></footer>
+</dialog>
+<script>
+const DATA=/*DATA*/[];
+const gallery=document.querySelector("#gallery"),viewer=document.querySelector("#viewer"),stage=document.querySelector("#stage"),side=document.querySelector("#side");
+const picked=document.querySelector("#picked"),copy=document.querySelector("#copy"),tabs=document.querySelector("#viewTabs");
+const store="my-ppt:candidates:selection";
+let selected=new Set();
+try{selected=new Set(JSON.parse(localStorage.getItem(store)||"[]"))}catch{}
+let kind="components",filter="全部",active=null,viewIndex=0,visible=[];
+const resize=new ResizeObserver(entries=>entries.forEach(({target,contentRect})=>{
+  target.firstElementChild.style.transform="scale("+contentRect.width/1280+")";
+}));
+function clearFrames(el){el.querySelectorAll(".frame").forEach(f=>resize.unobserve(f));el.replaceChildren()}
+function frame(view){
+  const wrap=document.createElement("div"),iframe=document.createElement("iframe");
+  wrap.className="frame";iframe.src=view.page;iframe.title=view.label;iframe.tabIndex=-1;
+  wrap.append(iframe);resize.observe(wrap);return wrap;
+}
+function badge(text,cls){const b=document.createElement("span");b.className="badge"+(cls?" "+cls:"");b.textContent=text;return b}
+function updateSelection(){
+  const codes=DATA.filter(item=>selected.has(item.id)).map(item=>item.id);
+  picked.value=codes.join("、");copy.disabled=!codes.length;copy.textContent="复制代号";
+  try{localStorage.setItem(store,JSON.stringify(codes))}catch{}
+}
+copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(picked.value);copy.textContent="已复制"}
+  catch{picked.select();copy.textContent="请按 Ctrl+C 复制"}
+};
+function items(){return DATA.filter(item=>item.kind===kind)}
+function render(){
+  visible=items().filter(i=>filter==="全部"||(filter==="仅看已选"?selected.has(i.id):filter==="仅看通过"?i.ok:filter==="仅看有问题"?!i.ok:i.family===filter));
+  document.querySelector("#count").textContent=visible.length+" 个候选";
+  clearFrames(gallery);
+  for(const item of visible){
+    const card=document.createElement("article");card.className="card";
+    const a=document.createElement("a");a.href="#"+item.id;a.setAttribute("aria-label","放大查看"+item.name);
+    const mat=document.createElement("div");mat.className="mat";
+    const shot=document.createElement("div");shot.className="shot";
+    const img=document.createElement("img");img.src=item.views[0].shot;img.alt=item.name+" 预览";img.loading="lazy";
+    shot.append(img);mat.append(shot);
+    const info=document.createElement("div");info.className="info";
+    const title=document.createElement("strong"),id=document.createElement("small"),sum=document.createElement("p");
+    title.textContent=item.name;id.textContent=item.id;sum.textContent=item.summary;
+    const badges=document.createElement("div");badges.className="badges";
+    badges.append(badge(item.family),badge(item.structure.text,"ok"===item.structure.level?"ok":"bad"),badge(item.render.label,item.render.level));
+    if(item.views.length>1)badges.append(badge(item.views.length+" 个视图"));
+    info.append(title,id,sum,badges);
+    const pick=document.createElement("label");pick.className="pick";
+    const box=document.createElement("input");box.type="checkbox";box.checked=selected.has(item.id);
+    box.setAttribute("aria-label","选中"+item.name);
+    box.onchange=()=>{if(box.checked)selected.add(item.id);else selected.delete(item.id);updateSelection();if(filter==="仅看已选")render()};
+    pick.append(box,"选中");a.append(mat,info);card.append(a,pick);gallery.append(card);
+  }
+}
+function renderFilters(){
+  const box=document.querySelector("#filters");box.replaceChildren();
+  for(const f of ["全部","仅看已选","仅看通过","仅看有问题",...new Set(items().map(i=>i.family))]){
+    const btn=document.createElement("button");btn.textContent=f;btn.setAttribute("aria-pressed",f===filter);
+    btn.onclick=()=>{filter=f;renderFilters();render()};
+    box.append(btn);
+  }
+}
+function setKind(value){
+  kind=value;filter="全部";
+  document.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===kind));
+  renderFilters();render();show();
+}
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
+function fillSide(item){
+  side.replaceChildren();
+  const dl=document.createElement("dl");
+  for(const [k,v] of item.detail){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}
+  const h=document.createElement("h3");h.textContent="自检";
+  side.append(dl,h);
+  for(const line of item.checks){const p=document.createElement("p");p.className=line.level;p.textContent=line.text;side.append(p)}
+}
+function showView(item,index){
+  viewIndex=index;clearFrames(stage);stage.append(frame(item.views[index]));
+  tabs.replaceChildren();
+  item.views.forEach((v,i)=>{
+    const btn=document.createElement("button");btn.textContent=v.label;btn.setAttribute("aria-pressed",i===index);
+    btn.onclick=()=>showView(item,i);tabs.append(btn);
+  });
+  document.querySelector("#original").href=item.views[index].page;
+}
+function show(){
+  const item=DATA.find(i=>i.id===location.hash.slice(1));
+  if(!item){if(viewer.open)viewer.close();active=null;return}
+  if(item.kind!==kind)setKind(item.kind);
+  active=item;
+  document.querySelector("#viewTitle").textContent=item.name+" · "+item.id;
+  document.querySelector("#viewUse").textContent=item.use;
+  fillSide(item);showView(item,0);
+  if(!viewer.open)viewer.showModal();
+}
+function move(step){
+  const sequence=visible.includes(active)?visible:items();
+  const next=sequence[(sequence.indexOf(active)+step+sequence.length)%sequence.length];
+  location.replace("#"+next.id);
+}
+function closeViewer(){history.replaceState(null,"",location.href.split("#")[0]);active=null;viewer.close();clearFrames(stage)}
+document.querySelector("#prev").onclick=()=>move(-1);document.querySelector("#next").onclick=()=>move(1);
+document.querySelector("#closeBtn").onclick=closeViewer;
+viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer()});
+viewer.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
+window.addEventListener("hashchange",show);
+const total=DATA.length,passed=DATA.filter(i=>i.ok).length;
+document.querySelector("#summary").textContent=
+  DATA.filter(i=>i.kind==="components").length+" 个组件候选 · "+
+  DATA.filter(i=>i.kind==="layouts").length+" 个版式候选 · 自检通过 "+passed+" / "+total+
+  " · 缩略图是 1280×720 渲染截图，点开看实页";
+updateSelection();renderFilters();render();show();
+</script>
+</body></html>

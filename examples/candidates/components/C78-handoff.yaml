@@ -1,0 +1,85 @@
+id: C78
+key: handoff
+name: 交接带
+family: 协作
+relationship: 谁把什么交给谁、限时多久，哪一次交接最脆
+content_shape: 3 个角色 + 2 次交接，每次交接写交付物与时限
+root: ppt-handoff
+use: 跨团队流程的瓶颈在交接点时
+not_for: 单向连续动作（用流程图）、或两个角色双向交换（用双向交换图）
+variants: 2–4 个角色；--risk 标最脆弱的一次交接
+slots:
+  role: 角色名称与职责
+  pass: 交付物 + 时限
+demo:
+  topic: 普惠金融
+  title: 两次交接，决定审批能不能当天清零
+  takeaway: 审批结论这一步最容易超时，先给它设时限和提醒。
+  note: 口径：示例流程；时限为内部承诺值。
+  html: |
+    <div class="ppt-handoff">
+      <div class="ppt-handoff__role"><b>业务团队</b><span>受理与补件</span><ul class="ppt-handoff__list"><li>核对材料完整性</li><li>一次性告知补件</li></ul></div>
+      <div class="ppt-handoff__pass"><b>申请材料</b><i></i><span>当日 17:00 前</span></div>
+      <div class="ppt-handoff__role"><b>审批部门</b><span>合规复核与额度审批</span><ul class="ppt-handoff__list"><li>合规与风险复核</li><li>出具审批结论</li></ul></div>
+      <div class="ppt-handoff__pass ppt-handoff__pass--risk"><b>审批结论</b><i></i><span>2 个工作日内</span></div>
+      <div class="ppt-handoff__role"><b>科技团队</b><span>系统校验与放款</span><ul class="ppt-handoff__list"><li>系统自动校验</li><li>放款并回传结果</li></ul></div>
+    </div>
+  companion:
+    right:
+      - panel:
+          title: 交接点怎么盯
+          body:
+            - facts:
+                title: 三个动作
+                rows:
+                  - [状态推送, 每个交接点自动提醒，超时升级]
+                  - [限时办结, 按环节设时限，按周看超时]
+                  - [留痕, 交接时间与责任人一并记录]
+css: |
+  .ppt-handoff {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    align-items: stretch;
+    color: #1D1D1A;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .ppt-handoff__role {
+    display: flex;
+    flex: 1.2 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid #C2C2C2;
+    background: #FBFBFB;
+  }
+  .ppt-handoff__role b { font-size: 11.5pt; }
+  .ppt-handoff__role span { color: #666666; font-size: 9.5pt; }
+  .ppt-handoff__list { display: flex; flex-direction: column; gap: 3px; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px dashed #EDEDED; list-style: none; color: #666666; font-size: 9.5pt; }
+  .ppt-handoff__list li { position: relative; padding-left: 10px; }
+  .ppt-handoff__list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 4px; height: 4px; background: #C2C2C2; }
+  .ppt-handoff__pass {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    text-align: center;
+  }
+  .ppt-handoff__pass b { font-size: 10pt; }
+  .ppt-handoff__pass span { color: #666666; font-size: 9pt; }
+  .ppt-handoff__pass i { position: relative; display: block; width: 100%; border-top: 2px solid #C00000; }
+  .ppt-handoff__pass i::after {
+    content: ""; position: absolute; right: -1px; top: -5px;
+    border-left: 8px solid #C00000; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  }
+  .ppt-handoff__pass--risk b { color: #C00000; }
+  .ppt-handoff__pass--risk i { border-top: 2px dashed #1D1D1A; }
+  .ppt-handoff__pass--risk i::after { border-left-color: #1D1D1A; }

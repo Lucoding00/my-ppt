@@ -1,0 +1,56 @@
+id: L29
+key: agenda-grid
+name: 议程页
+family: 全景与细节
+narrative: 一句导语 → 三组议题 → 本次要解决的问题
+use: 汇报开头交代结构
+not_for: 只有两三个议题、可以直接进入正文时
+density: medium
+rows:
+  - - [lead, 1]
+  - - [first, 1]
+    - [second, 1]
+    - [third, 1]
+  - - [goal, 1]
+compact: [0, 2]
+regions:
+  lead: 导语
+  first: 议题一
+  second: 议题二
+  third: 议题三
+  goal: 目标
+sample:
+  topic: 渠道转型
+  title: 今天汇报的三个问题
+  slots:
+    lead:
+      - callout: {mark: 议程, size: md, text: "分三部分：现状、方案、节奏，每部分给出结论和依据。"}
+    first:
+      - panel:
+          title: 一、现状
+          body:
+            - lines:
+                rows:
+                  - [线上替代率, 62%，离目标 18 个点]
+                  - [审批周期, 5.8 天，超承诺 2.8 天]
+                  - ["客户到店", "日均 1,200 笔"]
+    second:
+      - panel:
+          title: 二、方案
+          body:
+            - lines:
+                rows:
+                  - [分批改造, 投入可控，影响小]
+                  - [材料清单, 按客群固化]
+                  - [系统校验, 前置校验减少补件]
+    third:
+      - panel:
+          title: 三、节奏
+          body:
+            - lines:
+                rows:
+                  - [Q1, 试点复盘]
+                  - [Q2, 批量推广]
+                  - [Q3, 常态运营]
+    goal:
+      - callout: {mark: 目标, size: md, strong: true, text: "本次需要确认：Q2 推广名单与预算。"}

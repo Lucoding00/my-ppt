@@ -1,0 +1,133 @@
+# -*- coding: utf-8 -*-
+"""读取并校验候选契约（examples/candidates/{components,layouts}/*.yaml）。
+
+契约是候选的唯一事实来源：渲染器只读契约，评审册只展示契约，
+入库时也按契约把槽位、变量和校验规则搬进正式库。
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTRACT_DIR = ROOT / "examples" / "candidates"
+KEY_RE = re.compile(r"^[a-z][a-z0-9-]*$")
+ID_RE = {"components": re.compile(r"^C\d+$"), "layouts": re.compile(r"^L\d+$")}
+
+LAYOUT_REQUIRED = ("id", "key", "name", "family", "narrative", "use", "not_for", "rows", "sample")
+COMPONENT_REQUIRED = ("id", "key", "name", "family", "relationship", "content_shape",
+                      "root", "slots", "not_for", "demo", "css")
+DEFAULT_CONTEXTS = ({"layout": "focus", "slot": "main"},
+                    {"layout": "compare", "slot": "left"})
+
+
+class ContractError(ValueError):
+    pass
+
+
+def _require(path: Path, data: dict, fields) -> None:
+    missing = [f for f in fields if not data.get(f)]
+    if missing:
+        raise ContractError(f"{path.name}: 缺少字段 {', '.join(missing)}")
+
+
+def _rows(path: Path, raw) -> tuple:
+    """YAML 的行列表 → myppt.layouts 的 rows 结构。"""
+    rows = []
+    for r, row in enumerate(raw or []):
+        cells = []
+        for cell in row:
+            if not isinstance(cell, (list, tuple)) or len(cell) != 2:
+                raise ContractError(f"{path.name}: 第 {r + 1} 行的单元格应写成 [槽位, 宽度]")
+            slots, weight = cell
+            slots = (slots,) if isinstance(slots, str) else tuple(slots)
+            if not slots or not all(isinstance(s, str) and s for s in slots):
+                raise ContractError(f"{path.name}: 第 {r + 1} 行槽位名无效")
+            cells.append((slots, float(weight)))
+        rows.append(tuple(cells))
+    if not rows:
+        raise ContractError(f"{path.name}: rows 不能为空")
+    return tuple(rows)
+
+
+def _check_layout(path: Path, data: dict) -> dict:
+    _require(path, data, LAYOUT_REQUIRED)
+    if not ID_RE["layouts"].match(str(data["id"])):
+        raise ContractError(f"{path.name}: 版式 id 应为 L+数字")
+    if not KEY_RE.match(str(data["key"])):
+        raise ContractError(f"{path.name}: key 应为小写字母与连字符")
+    rows = _rows(path, data["rows"])
+    names = [name for row in rows for cell, _ in row for name in cell]
+    if len(names) != len(set(names)):
+        raise ContractError(f"{path.name}: 槽位重复 {names}")
+    sample = data["sample"]
+    if not sample.get("topic") or not sample.get("title") or not sample.get("slots"):
+        raise ContractError(f"{path.name}: sample 需要 topic / title / slots")
+    if set(sample["slots"]) != set(names):
+        raise ContractError(f"{path.name}: sample.slots {sorted(sample['slots'])} "
+                            f"与 rows 槽位 {sorted(names)} 不一致")
+    compact = [int(i) for i in data.get("compact", [])]
+    if any(not 0 <= i < len(rows) for i in compact):
+        raise ContractError(f"{path.name}: compact 行号越界")
+    regions = data.get("regions") or {}
+    unknown = sorted(set(regions) - set(names))
+    if unknown:
+        raise ContractError(f"{path.name}: regions 出现未知槽位 {unknown}")
+    data = dict(data, rows=rows, compact=compact, regions=regions, path=path)
+    return data
+
+
+def _check_component(path: Path, data: dict, layouts: dict) -> dict:
+    _require(path, data, COMPONENT_REQUIRED)
+    if not ID_RE["components"].match(str(data["id"])):
+        raise ContractError(f"{path.name}: 组件 id 应为 C+数字")
+    if not KEY_RE.match(str(data["key"])):
+        raise ContractError(f"{path.name}: key 应为小写字母与连字符")
+    root = str(data["root"])
+    if not root.startswith("ppt-"):
+        raise ContractError(f"{path.name}: root 应以 ppt- 开头")
+    demo = data["demo"]
+    if not demo.get("topic") or not demo.get("title") or not demo.get("html"):
+        raise ContractError(f"{path.name}: demo 需要 topic / title / html")
+    if f'class="{root}' not in demo["html"]:
+        raise ContractError(f"{path.name}: demo.html 里找不到根类名 {root}")
+    contexts = []
+    for ctx in data.get("contexts") or DEFAULT_CONTEXTS:
+        layout, slot = ctx["layout"], ctx["slot"]
+        if layout not in layouts:
+            raise ContractError(f"{path.name}: contexts 用了未知版式 {layout}")
+        if slot not in layouts[layout]:
+            raise ContractError(f"{path.name}: 版式 {layout} 没有槽位 {slot}")
+        contexts.append({"layout": layout, "slot": slot})
+    if len(contexts) < 2:
+        raise ContractError(f"{path.name}: 组件至少要在 2 个版式里落地")
+    data = dict(data, contexts=contexts, path=path)
+    return data
+
+
+def _layout_slots() -> dict:
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from myppt.layouts import LAYOUTS, slot_names
+    return {key: slot_names(rows) for key, (_, rows) in LAYOUTS.items()}
+
+
+def load(kind: str) -> list[dict]:
+    if kind not in ID_RE:
+        raise ValueError(f"未知契约类型 {kind}")
+    layouts = _layout_slots()
+    items, seen = [], set()
+    for path in sorted((CONTRACT_DIR / kind).glob("*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ContractError(f"{path.name}: 契约必须是映射")
+        item = _check_component(path, data, layouts) if kind == "components" else _check_layout(path, data)
+        for field in ("id", "key"):
+            if item[field] in seen:
+                raise ContractError(f"{path.name}: {field} {item[field]} 重复")
+            seen.add(item[field])
+        items.append(item)
+    return items

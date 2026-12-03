@@ -1,0 +1,79 @@
+id: C73
+key: stagegate
+name: 阶段门
+family: 时序
+relationship: 阶段之间设门槛，过门才进入下一段
+content_shape: 3 个阶段 + 2 道门槛；阶段写名称与交付，门槛写通过条件
+root: ppt-stagegate
+use: 流程有明确准入条件、需要说明卡在哪里时
+not_for: 没有门槛的连续流程（用流程图）、或一个判断分多路（用决策树）
+variants: 2–4 个阶段；--hi 标当前阶段；门槛条件 1 句
+slots:
+  stage: 阶段序号、名称与交付物
+  gate: 菱形门槛 + 通过条件
+demo:
+  topic: 科技项目
+  title: 上线分三段，两道门槛都要过
+  takeaway: 门槛不通过就不进下一段，避免把问题带到生产。
+  note: 口径：示例流程；门槛条件以评审记录为准。
+  html: |
+    <div class="ppt-stagegate">
+      <div class="ppt-stagegate__stage"><small>阶段一</small><b>需求确认</b><span>业务提出场景、口径与验收标准</span></div>
+      <div class="ppt-stagegate__gate"><div class="ppt-stagegate__mark"><i></i></div><b>门槛一</b><span>口径与可行性评审通过</span></div>
+      <div class="ppt-stagegate__stage ppt-stagegate__stage--hi"><small>阶段二</small><b>开发联调</b><span>完成开发、联调与功能验收</span></div>
+      <div class="ppt-stagegate__gate"><div class="ppt-stagegate__mark"><i></i></div><b>门槛二</b><span>迁移演练与回滚验证通过</span></div>
+      <div class="ppt-stagegate__stage"><small>阶段三</small><b>灰度上线</b><span>按 10% → 50% → 100% 放量</span></div>
+    </div>
+  companion:
+    right:
+      - panel:
+          title: 门槛看什么
+          body:
+            - facts:
+                title: 两道门槛
+                rows:
+                  - [门槛一, 口径、可行性与资源确认]
+                  - [门槛二, 演练记录、回滚验证与监控就绪]
+            - note: {text: 任一门槛不通过，只补当前段，不整体后移。}
+css: |
+  .ppt-stagegate {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    align-items: stretch;
+    color: #1D1D1A;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .ppt-stagegate__stage {
+    display: flex;
+    flex: 1.5 1 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 1px solid #C2C2C2;
+    background: #FBFBFB;
+  }
+  .ppt-stagegate__stage small { color: #C00000; font-size: 9pt; font-weight: 700; letter-spacing: .5px; }
+  .ppt-stagegate__stage b { font-size: 12pt; }
+  .ppt-stagegate__stage span { color: #666666; font-size: 10pt; overflow-wrap: anywhere; }
+  .ppt-stagegate__stage--hi { border-color: #C00000; background: #FFF5F3; }
+  .ppt-stagegate__gate {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px;
+    text-align: center;
+  }
+  .ppt-stagegate__mark { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 40px; }
+  .ppt-stagegate__mark::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid #C00000; }
+  .ppt-stagegate__mark i { position: relative; width: 24px; height: 24px; border: 2px solid #C00000; background: #FFFFFF; transform: rotate(45deg); }
+  .ppt-stagegate__gate b { color: #C00000; font-size: 10pt; }
+  .ppt-stagegate__gate span { color: #666666; font-size: 9.5pt; overflow-wrap: anywhere; }

@@ -1,0 +1,48 @@
+id: L28
+key: section-opener
+name: 章节页
+family: 全景与细节
+narrative: 章节号 → 章节主题 → 本节要点
+use: 汇报分几个部分时，用一页做过渡
+not_for: 短汇报或只有一页时
+density: low
+rows:
+  - - [num, 1]
+    - [head, 3]
+  - - [one, 1]
+    - [two, 1]
+    - [three, 1]
+compact: [1]
+regions:
+  num: 章节号
+  head: 章节主题
+  one: 要点一
+  two: 要点二
+  three: 要点三
+sample:
+  topic: 渠道转型
+  title: 第二部分：线上化改造路径
+  slots:
+    num:
+      - html:
+          markup: |
+            <div style="font-size:120px;font-weight:700;color:#C00000;line-height:1;margin:0;text-align:center;">02</div>
+    head:
+      - headline: {text: "试点、推广、常态三步走", size: 40}
+      - prose: {text: "从试点到推广分三步：先做高影响、低投入的改造，再补线上运营能力，最后重塑网点定位。", size: 20}
+      - callout: {mark: 本节, size: sm, text: "回答一个问题：线上化怎么改、改到哪一步。"}
+    one:
+      - panel:
+          title: 试点
+          body:
+            - prose: {text: "三家网点先行验证，看产能、等待时间与替代率三组数。"}
+    two:
+      - panel:
+          title: 推广
+          body:
+            - prose: {text: "复盘通过后按季度分批推广，优先高客流网点。"}
+    three:
+      - panel:
+          title: 常态
+          body:
+            - prose: {text: "纳入网点日常考核，线上运营能力同步建设。"}

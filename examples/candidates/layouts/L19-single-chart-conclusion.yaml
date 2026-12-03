@@ -1,0 +1,35 @@
+id: L19
+key: single-chart-conclusion
+name: 单图结论
+family: 结论先行
+narrative: 结论 → 一张主图 → 一句解读
+use: 只有一个核心数据要讲时，先给结论，再让主图占满中部，底部只留一句解读。
+not_for: 需要并列多组证据、或要同时对比多个对象的素材
+density: medium
+rows:
+  - - [conclusion, 1]
+  - - [chart, 1]
+  - - [read, 1]
+compact: [0, 2]
+regions:
+  conclusion: 结论
+  chart: 主图
+  read: 解读
+sample:
+  topic: 客户经营
+  title: 半年净增 60 万户，新客贡献八成
+  slots:
+    conclusion:
+      - callout: {mark: 结论, size: lg, strong: true, text: "对公客户从 1,500 万户增至 [[1,560 万户]]，半年净增 60 万户。"}
+    chart:
+      - component:
+          code: WT
+          note: 单位：万户；2026 年上半年对公客户净增拆解（示例数据）
+          cols:
+            - {name: 期初, value: "1,500", kind: edge, top: "58.3%", h: "41.7%"}
+            - {name: 新客, value: "+52", kind: up, top: "15%", h: "43.3%"}
+            - {name: 提额, value: "+18", kind: up, top: "0%", h: "15%"}
+            - {name: 流失, value: "-10", kind: down, top: "0%", h: "8.3%"}
+            - {name: 期末, value: "1,560", kind: edge, top: "8.3%", h: "91.7%"}
+    read:
+      - callout: {mark: 解读, size: md, text: "新客贡献 52 万户，占净增的八成以上；提额与流失基本相抵。"}

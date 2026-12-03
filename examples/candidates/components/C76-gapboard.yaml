@@ -1,0 +1,81 @@
+id: C76
+key: gapboard
+name: 缺口板
+family: 组合
+relationship: 整体由哪几块组成、缺哪几块
+content_shape: 8–12 块能力，每块写名称与承载方式；缺口块单独标出
+root: ppt-gapboard
+use: 盘点能力版图、说明还缺什么时
+not_for: 只有比例关系（用构成条）、或只讲目标拆解（用组成条）
+variants: 8–12 块；--gap 标缺口；--plan 标建设中
+slots:
+  head: 盘点名称与已有 / 缺口计数
+  tile: 一块能力的名称与承载方式
+  note: 缺口集中在哪、什么时候补
+demo:
+  topic: 渠道转型
+  title: 线上能力盘点：九项已有，三项待补
+  takeaway: 已有能力覆盖日常业务，剩下的是三类复杂业务。
+  note: 口径：示例盘点；承载方式以已上线渠道为准。
+  html: |
+    <div class="ppt-gapboard">
+      <div class="ppt-gapboard__head"><b>线上服务能力盘点</b><span>已有 9 项 · 缺口 3 项</span></div>
+      <div class="ppt-gapboard__board">
+        <div class="ppt-gapboard__tile"><b>账户查询</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>转账汇款</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>存款与理财</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>贷款申请</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>信用卡服务</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>预约取现</b><span>手机银行</span></div>
+        <div class="ppt-gapboard__tile"><b>账单与明细</b><span>企业网银</span></div>
+        <div class="ppt-gapboard__tile"><b>银企对账</b><span>企业网银</span></div>
+        <div class="ppt-gapboard__tile"><b>远程视频柜员</b><span>远程银行</span></div>
+        <div class="ppt-gapboard__tile ppt-gapboard__tile--gap"><b>跨境汇款</b><span>待建</span></div>
+        <div class="ppt-gapboard__tile ppt-gapboard__tile--gap"><b>组合业务办理</b><span>待建</span></div>
+        <div class="ppt-gapboard__tile ppt-gapboard__tile--gap"><b>复杂产品签约</b><span>待建</span></div>
+      </div>
+      <div class="ppt-gapboard__note">缺口集中在跨境、组合与复杂签约三类业务，计划 Q3 前补齐。</div>
+    </div>
+  companion:
+    right:
+      - panel:
+          title: 补齐顺序
+          body:
+            - numlist:
+                items:
+                  - [跨境汇款, 需求已明确，Q2 完成开发]
+                  - [组合业务, 依赖流程改造，Q3 上线]
+                  - [复杂签约, 需远程柜员与电子签章配合]
+css: |
+  .ppt-gapboard {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+    color: #1D1D1A;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .ppt-gapboard__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ppt-gapboard__head b { font-size: 12pt; }
+  .ppt-gapboard__head span { color: #666666; font-size: 9.5pt; }
+  .ppt-gapboard__board { display: flex; flex: 1 1 auto; min-height: 0; flex-wrap: wrap; align-content: stretch; gap: 8px; }
+  .ppt-gapboard__tile {
+    display: flex;
+    flex: 1 1 22%;
+    min-width: 120px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 10px;
+    border: 1px solid #C2C2C2;
+    background: #FBFBFB;
+  }
+  .ppt-gapboard__tile b { font-size: 10.5pt; }
+  .ppt-gapboard__tile span { color: #666666; font-size: 9pt; }
+  .ppt-gapboard__tile--gap { border: 1.5px dashed #C00000; background: #FFF5F3; }
+  .ppt-gapboard__tile--gap b { color: #C00000; }
+  .ppt-gapboard__tile--plan { border-style: dashed; background: #FFFFFF; }
+  .ppt-gapboard__note { color: #666666; font-size: 9pt; }

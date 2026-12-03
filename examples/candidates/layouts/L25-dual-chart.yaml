@@ -1,0 +1,44 @@
+id: L25
+key: dual-chart
+name: 双图对照
+family: 证据与回应
+narrative: 两张图并排 → 一句解读
+use: 两个不同角度的数据需要放在一起看时
+not_for: 两张图讲同一件事（合并成一张）
+density: medium
+rows:
+  - - [left, 1]
+    - [right, 1]
+  - - [read, 1]
+compact: [1]
+regions:
+  left: 左图
+  right: 右图
+  read: 解读
+sample:
+  topic: 渠道转型
+  title: 试点前后：产能与结构一起看
+  slots:
+    left:
+      - label: {text: 试点前后对比}
+      - component:
+          code: BC
+          scale: "口径：各项按满分 100 折算"
+          rows:
+            - {name: 人均日业务量, before: 62, after: 78}
+            - {name: 线上替代率, before: 41, after: 62}
+            - {name: 客户等待时长, before: 70, after: 45}
+      - note: {text: "数据来源：示例数据，试点网点 2026 年 10–12 月。"}
+    right:
+      - label: {text: 试点网点业务结构}
+      - component:
+          code: ST
+          title: 业务笔数结构
+          sub: "单位：%"
+          segs:
+            - {name: 线上办理, label: 线上 62%, w: 62}
+            - {name: 柜面办理, label: 柜面 28%, w: 28}
+            - {name: 远程协助, label: 远程 10%, w: 10}
+      - note: {text: "数据来源：示例数据，同期。"}
+    read:
+      - callout: {mark: 解读, size: md, strong: true, text: "产能提升的同时，线上占比过半；等待时长下降最明显。"}

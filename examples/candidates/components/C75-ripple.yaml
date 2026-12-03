@@ -1,0 +1,85 @@
+id: C75
+key: ripple
+name: 涟漪影响图
+family: 影响
+relationship: 一个事件向外扩散，一阶、二阶、三阶各影响谁
+content_shape: 1 个核心事件 + 3 层影响，每层 2–4 项
+root: ppt-ripple
+use: 讲一个变化会牵动哪些方面、影响有多远时
+not_for: 只讲直接影响（用列表）、或双向反馈（用闭环）
+variants: 固定 3 层；每层 2–4 项；层内可再分左右两栏
+slots:
+  core: 核心事件
+  ring: 一层影响：层名 + 影响项
+demo:
+  topic: 渠道转型
+  title: 网点线上化，影响会一圈圈扩散
+  takeaway: 先处理一阶的客流与人员，再补二阶的运营能力，三阶的定位要提前想。
+  note: 口径：示例分析；层级按影响出现的时间先后划分。
+  html: |
+    <div class="ppt-ripple">
+      <div class="ppt-ripple__ring ppt-ripple__ring--3">
+        <div class="ppt-ripple__label"><b>三阶 · 长期</b><span>12 个月以后</span></div>
+        <div class="ppt-ripple__ring ppt-ripple__ring--2">
+          <div class="ppt-ripple__label"><b>二阶 · 间接</b><span>3–12 个月</span></div>
+          <div class="ppt-ripple__ring ppt-ripple__ring--1">
+            <div class="ppt-ripple__label"><b>一阶 · 直接</b><span>0–3 个月</span></div>
+            <div class="ppt-ripple__core">网点线上化</div>
+            <div class="ppt-ripple__items"><span>柜面客流下降</span><span>客户经理转向线上</span><span>网点人员结构调整</span></div>
+          </div>
+          <div class="ppt-ripple__items"><span>线上渠道运营能力</span><span>远程服务与客服压力</span><span>网点运营成本</span></div>
+        </div>
+        <div class="ppt-ripple__items"><span>客户关系经营方式</span><span>同业竞争格局</span><span>网点定位重塑</span></div>
+      </div>
+    </div>
+  companion:
+    right:
+      - panel:
+          title: 每一层先做什么
+          body:
+            - numlist:
+                items:
+                  - [一阶, 稳住客流与人员，先做试点]
+                  - [二阶, 补线上运营与远程服务能力]
+                  - [三阶, 提前讨论网点定位与考核]
+css: |
+  .ppt-ripple {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    color: #1D1D1A;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .ppt-ripple__ring {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #C2C2C2;
+    border-radius: 18px;
+    background: #FFFFFF;
+  }
+  .ppt-ripple__ring--3 { background: #FFFFFF; }
+  .ppt-ripple__ring--2 { background: #FBFBFB; }
+  .ppt-ripple__ring--1 { border-color: #C00000; background: #FFF5F3; }
+  .ppt-ripple__label { display: flex; align-items: baseline; gap: 8px; color: #666666; font-size: 9pt; }
+  .ppt-ripple__label b { color: #C00000; font-size: 10pt; }
+  .ppt-ripple__core {
+    align-self: center;
+    padding: 8px 18px;
+    border-radius: 14px;
+    background: #C00000;
+    color: #FFFFFF;
+    font-size: 11pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ppt-ripple__ring--1 .ppt-ripple__core { margin-top: auto; }
+  .ppt-ripple__ring--1 .ppt-ripple__items { margin-bottom: auto; }
+  .ppt-ripple__items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ppt-ripple__items span { padding: 4px 9px; border: 1px solid #C2C2C2; background: #FFFFFF; font-size: 9.5pt; }

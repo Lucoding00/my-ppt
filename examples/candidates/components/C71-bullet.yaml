@@ -1,0 +1,79 @@
+id: C71
+key: bullet
+name: 目标达成条
+family: 量化
+relationship: 一个值离目标多远，达成与未达成一眼可辨
+content_shape: 3–5 个指标，每个写指标名、实际值、目标值与差距
+root: ppt-bullet
+use: 经营指标对照目标值，需要同时看达成与差距时
+not_for: 只有序位没有目标值（用序位条）、或前后两个时点对比（用前后双条）
+variants: 3–5 行；--miss 标未达成行；--legend 可选
+slots:
+  legend: 图例（实际值 / 目标值），可选
+  row: 指标名 + 口径、实际条、目标刻度、实际值与差距
+demo:
+  topic: 运营管理
+  title: 三项指标，两项达标、一项还差 18 个点
+  takeaway: 按时办结率与一次通过率已达标，线上替代率是下一步的重点。
+  note: 口径：示例数据；目标值为年度经营目标。
+  html: |
+    <div class="ppt-bullet">
+      <div class="ppt-bullet__legend"><span class="ppt-bullet__key ppt-bullet__key--fill">实际值</span><span class="ppt-bullet__key ppt-bullet__key--target">目标值</span></div>
+      <div class="ppt-bullet__row ppt-bullet__row--miss">
+        <div class="ppt-bullet__label"><b>线上替代率</b><span>常规业务线上办理占比</span></div>
+        <div class="ppt-bullet__track"><div class="ppt-bullet__fill" style="--w:62%"></div><div class="ppt-bullet__target" style="--x:80%"></div></div>
+        <div class="ppt-bullet__value"><b>62%</b><span>目标 80% · 差 18 个百分点</span></div>
+      </div>
+      <div class="ppt-bullet__row">
+        <div class="ppt-bullet__label"><b>按时办结率</b><span>在承诺时限内办结的占比</span></div>
+        <div class="ppt-bullet__track"><div class="ppt-bullet__fill" style="--w:84%"></div><div class="ppt-bullet__target" style="--x:80%"></div></div>
+        <div class="ppt-bullet__value"><b>84%</b><span>目标 80% · 超 4 个百分点</span></div>
+      </div>
+      <div class="ppt-bullet__row">
+        <div class="ppt-bullet__label"><b>一次通过率</b><span>首次提交即通过复核的占比</span></div>
+        <div class="ppt-bullet__track"><div class="ppt-bullet__fill" style="--w:88%"></div><div class="ppt-bullet__target" style="--x:85%"></div></div>
+        <div class="ppt-bullet__value"><b>88%</b><span>目标 85% · 超 3 个百分点</span></div>
+      </div>
+    </div>
+  companion:
+    right:
+      - panel:
+          title: 怎么读
+          body:
+            - facts:
+                title: 读法
+                rows:
+                  - [红条, 实际值，条长按 0–100% 刻度]
+                  - [黑线, 目标值所在位置]
+                  - [灰条, 未达成，差距写在右侧]
+            - note: {text: 三个指标用同一刻度，条长可以直接比。}
+css: |
+  .ppt-bullet {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    color: #1D1D1A;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+  .ppt-bullet__legend { display: flex; gap: 18px; color: #666666; font-size: 9.5pt; }
+  .ppt-bullet__key { display: inline-flex; align-items: center; gap: 6px; }
+  .ppt-bullet__key::before { content: ""; display: inline-block; }
+  .ppt-bullet__key--fill::before { width: 18px; height: 8px; background: #C00000; }
+  .ppt-bullet__key--target::before { width: 3px; height: 14px; background: #1D1D1A; }
+  .ppt-bullet__row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .ppt-bullet__label { display: flex; flex: 0 0 30%; min-width: 0; flex-direction: column; gap: 2px; }
+  .ppt-bullet__label b { font-size: 12pt; }
+  .ppt-bullet__label span { color: #666666; font-size: 9.5pt; }
+  .ppt-bullet__track { position: relative; flex: 1 1 auto; min-width: 0; height: 32px; background: #F2F2F2; }
+  .ppt-bullet__fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: #C00000; }
+  .ppt-bullet__target { position: absolute; top: -6px; bottom: -6px; left: var(--x); width: 3px; margin-left: -1.5px; background: #1D1D1A; }
+  .ppt-bullet__value { display: flex; flex: 0 0 24%; min-width: 0; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .ppt-bullet__value b { color: #C00000; font-size: 15pt; }
+  .ppt-bullet__value span { color: #666666; font-size: 9.5pt; }
+  .ppt-bullet__row--miss .ppt-bullet__fill { background: #C2C2C2; }
+  .ppt-bullet__row--miss .ppt-bullet__value b { color: #1D1D1A; }

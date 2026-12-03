@@ -1,0 +1,51 @@
+id: L20
+key: metric-wall
+name: 指标看板
+family: 结论先行
+narrative: 结论 → 关键数字 → 贡献排序与解读
+use: 汇报开头用一页把关键指标和它们的来源讲完
+not_for: 只有单一指标、或指标之间没有贡献关系时
+density: medium
+rows:
+  - - [conclusion, 1]
+  - - [metrics, 1]
+  - - [contribution, 1]
+    - [read, 1]
+compact: [0, 1]
+regions:
+  conclusion: 结论
+  metrics: 数字墙
+  contribution: 贡献排序
+  read: 解读
+sample:
+  topic: 客户经营
+  title: 上半年四个关键指标
+  slots:
+    conclusion:
+      - callout: {mark: 结论, size: lg, strong: true, text: "对公客户 [[+60 万户]]，线上替代率 [[62%]]，离 80% 的目标还差 18 个百分点。"}
+    metrics:
+      - stats:
+          items:
+            - ["60", "万户", "对公客户净增"]
+            - ["1,560", "万户", "对公客户总量"]
+            - ["62", "%", "线上替代率"]
+            - ["84", "%", "按时办结率"]
+    contribution:
+      - panel:
+          title: 净增来源排序
+          body:
+            - rankbar:
+                rows:
+                  - [新客拓展, 87%, 52 万户, 87]
+                  - [存量提额, 30%, 18 万户, 30]
+                  - [客户流失, 17%, 抵减 10 万户, 17]
+            - note: {text: "数据来源：示例数据；占比按净增 60 万户计算。"}
+    read:
+      - panel:
+          title: 怎么读
+          body:
+            - numlist:
+                items:
+                  - [线上替代率, 离目标差 18 个百分点，是下半年重点]
+                  - [按时办结率, 已超目标 4 个百分点]
+                  - [客户流失, 抵减 17%，需要单独盯]

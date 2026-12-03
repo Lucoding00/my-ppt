@@ -1,0 +1,46 @@
+id: L24
+key: root-cause-action
+name: 根因对策
+family: 问题与决策
+narrative: 问题 → 原因拆解 → 对策
+use: 问题页需要同时给出原因和对策时
+not_for: 原因已经明确、只需要讲对策时
+density: medium
+rows:
+  - - [problem, 1]
+  - - [cause, 1.4]
+    - [action, 1]
+compact: [0]
+regions:
+  problem: 问题
+  cause: 原因
+  action: 对策
+sample:
+  topic: 运营管理
+  title: 审批周期为什么是 5.8 天
+  slots:
+    problem:
+      - callout: {mark: 问题, size: lg, strong: true, text: "审批周期 [[5.8 天]]，超出 3 天承诺；其中补件占 40% 的时长。"}
+    cause:
+      - panel:
+          title: 原因拆解
+          body:
+            - component:
+                code: BI
+                effect: 审批周期长
+                style: "margin:auto 0;"
+                causes:
+                  - {name: 材料, detail: 清单不统一}
+                  - {name: 流程, detail: 串行复核}
+                  - {name: 人员, detail: 授权不足}
+                  - {name: 系统, detail: 无自动校验}
+    action:
+      - panel:
+          title: 对策
+          body:
+            - numlist:
+                items:
+                  - [固化清单, 按客群发布材料清单，明确责任人]
+                  - [并行复核, 合规与风险同步复核]
+                  - [系统校验, 上线前置校验，减少补件]
+            - note: {text: "目标：审批周期压缩到 3 天以内。"}
