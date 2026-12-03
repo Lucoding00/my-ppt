@@ -1,0 +1,99 @@
+# C442 响应处置闭环图 · 逻辑表达组件候选契约（示例内容为占位数据）
+id: "C442"
+key: "response-proof"
+name: "响应处置闭环图"
+family: "逻辑"
+relationship: "处置阶段说明先后，参与方说明交接，底部证据验证结果确实闭环"
+content_shape: "上层 4–6 个处置阶段 + 中层 3–5 个责任方/系统交接 + 下层 2–4 个结果证据"
+root: "ppt-response-proof"
+use: "讲故障响应、客户服务、问题整改如何从发现推进到恢复，并用系统记录或指标证明已完成时"
+not_for: "只画跨系统精确时序与调用方向（用泳道时序候选）；只讲单向步骤（用 I 流程图）；只讲状态回退（用 SF 状态机）"
+variants: "3 项（阶段可换为服务节点；中层可换为角色或系统；底层可换成工单、监控指标或客户反馈）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "阶段推进、参与交接、结果证据"
+  steps: "处置阶段"
+  actors: "参与方和交接动作"
+  proofs: "可核验结果"
+demo:
+  topic: "故障运维闭环"
+  title: "故障处理要有过程，也要有恢复证据"
+  takeaway: "一条完整的故障响应，不止是告警推送到工程师；还要能从工单、监控和状态复核中看到处理已经完成。"
+  note: "说明：告警、工单与健康度为示例占位数值，仅演示结构。"
+  html: |-
+    <div class="ppt-response-proof">
+      <div class="ppt-response-proof__head"><b>故障响应闭环</b><span>读法：上层看处置推进，中层看参与方交接，底层看结果有没有证据</span></div>
+      <div class="ppt-response-proof__body">
+        <div class="ppt-response-proof__section">
+          <div class="ppt-response-proof__label"><b>处置阶段</b><span>先后顺序</span></div>
+          <div class="ppt-response-proof__steps">
+            <div class="ppt-response-proof__step"><span>01</span><b>发生故障</b><small>设备异常</small></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__step"><span>02</span><b>上报告警</b><small>自动建单</small></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__step"><span>03</span><b>云端分析</b><small>定位原因</small></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__step"><span>04</span><b>通知工程师</b><small>派单跟进</small></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__step"><span>05</span><b>处理闭环</b><small>复核恢复</small></div>
+          </div>
+        </div>
+        <div class="ppt-response-proof__section">
+          <div class="ppt-response-proof__label"><b>参与交接</b><span>谁做什么</span></div>
+          <div class="ppt-response-proof__actors">
+            <div class="ppt-response-proof__actor"><b>设备</b><span>采集状态与异常码</span></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__actor"><b>运维客户端</b><span>汇总告警并创建工单</span></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__actor"><b>云端平台</b><span>分析、定位、派单</span></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__actor"><b>工程师</b><span>远程处理并确认恢复</span></div>
+          </div>
+        </div>
+        <div class="ppt-response-proof__section ppt-response-proof__section--proof">
+          <div class="ppt-response-proof__label"><b>闭环证据</b><span>结果可核对</span></div>
+          <div class="ppt-response-proof__proofs">
+            <div class="ppt-response-proof__proof"><span>告警看板</span><b>460</b><small>当前告警总数</small></div>
+            <div class="ppt-response-proof__proof"><span>工单管理</span><b>114</b><small>待跟进工单</small></div>
+            <div class="ppt-response-proof__proof"><span>设备监控</span><b>75 / 100</b><small>健康度评分</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="ppt-response-proof__foot"><b>闭环标准</b><span>处理完成不等于闭环：告警要消退、工单要留痕、设备状态要复核。</span></div>
+    </div>
+css: |-
+  .ppt-response-proof { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-response-proof *, .ppt-response-proof *::before, .ppt-response-proof *::after { box-sizing:border-box; }
+  .ppt-response-proof__head, .ppt-response-proof__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-response-proof__head b, .ppt-response-proof__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-response-proof__head span, .ppt-response-proof__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-response-proof { container-type:inline-size; }
+  .ppt-response-proof__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+  .ppt-response-proof__section { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+  .ppt-response-proof__section--proof { flex:1.05 1 0; }
+  .ppt-response-proof__label { display:flex; flex:0 0 98px; min-width:0; flex-direction:column; gap:3px; padding:8px 9px; border-left:3px solid #C00000; background:#F7F5F2; }
+  .ppt-response-proof__label b { font-size:10pt; }
+  .ppt-response-proof__label span { color:#8C8C8C; font-size:9pt; }
+  .ppt-response-proof__steps, .ppt-response-proof__actors { display:flex; flex:1 1 0; min-width:0; align-items:stretch; gap:5px; }
+  .ppt-response-proof__step { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:3px; padding:7px 8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+  .ppt-response-proof__step span { color:#C00000; font-size:9pt; font-weight:700; }
+  .ppt-response-proof__step b { font-size:9.5pt; }
+  .ppt-response-proof__step small { color:#77726C; font-size:9pt; }
+  .ppt-response-proof__arrow { position:relative; display:flex; flex:0 0 14px; min-width:0; align-items:center; font-style:normal; }
+  .ppt-response-proof__arrow::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
+  .ppt-response-proof__arrow::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #A8A29A; }
+  .ppt-response-proof__actor { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #E4E0DA; background:#FBFBFB; }
+  .ppt-response-proof__actor b { font-size:9.5pt; }
+  .ppt-response-proof__actor span { color:#77726C; font-size:9pt; }
+  .ppt-response-proof__proofs { display:grid; flex:1 1 0; min-width:0; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .ppt-response-proof__proof { display:flex; min-width:0; flex-direction:column; gap:3px; padding:7px 10px; border:1px solid #D8D4CE; background:#FFFFFF; }
+  .ppt-response-proof__proof span { color:#77726C; font-size:9pt; }
+  .ppt-response-proof__proof b { color:#C00000; font-size:12pt; }
+  .ppt-response-proof__proof small { color:#8C8C8C; font-size:9pt; }
+  @container (max-width:730px) {
+    .ppt-response-proof__section { gap:7px; }
+    .ppt-response-proof__label { flex-basis:82px; padding:7px; }
+    .ppt-response-proof__steps, .ppt-response-proof__actors { gap:3px; }
+    .ppt-response-proof__step, .ppt-response-proof__actor { padding:6px; }
+    .ppt-response-proof__arrow { flex-basis:9px; }
+    .ppt-response-proof__proofs { gap:5px; }
+    .ppt-response-proof__proof { padding:6px; }
+  }

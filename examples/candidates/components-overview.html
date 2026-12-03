@@ -3438,7 +3438,275 @@ border:2px dashed #bb6355;color:#723329;font:600 24px "Microsoft YaHei",sans-ser
 .ppt-impact-ring__bar u { display:block; width:var(--w); height:100%; text-decoration:none; background:#B9B3AA; }
 .ppt-impact-ring__bar--1 u { background:#C00000; }
 .ppt-impact-ring__bar--2 u { background:#8A8378; }
-.ppt-impact-ring__bar--3 u { background:#C9C3B9; }</style>
+.ppt-impact-ring__bar--3 u { background:#C9C3B9; }
+/* C434 成本构成环 */
+.ppt-cost-ring { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cost-ring__head, .ppt-cost-ring__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cost-ring__head b, .ppt-cost-ring__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cost-ring__head span, .ppt-cost-ring__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cost-ring__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:center; gap:30px; }
+.ppt-cost-ring__canvas { position:relative; flex:0 0 auto; width:min(44%, 292px); aspect-ratio:1 / 1; }
+.ppt-cost-ring__seg { position:absolute; inset:0; }
+.ppt-cost-ring__seg--a { background:#C00000; }
+.ppt-cost-ring__seg--a2 { background:#E8837A; }
+.ppt-cost-ring__seg--b { background:#1D1D1A; }
+.ppt-cost-ring__seg--b2 { background:#6E6862; }
+.ppt-cost-ring__seg--c { background:#B9B3AA; }
+.ppt-cost-ring__seg--c2 { background:#DCD6CE; }
+.ppt-cost-ring__seg--in { opacity:1; }
+/* 内环换更亮的同色系，与外环拉开 */
+.ppt-cost-ring__seg--a2 { background:#EF9A8E; }
+.ppt-cost-ring__seg--b2 { background:#9A938C; }
+.ppt-cost-ring__seg--c2 { background:#E8E2D9; }
+.ppt-cost-ring__core { position:absolute; inset:31.5%; border-radius:50%; background:#FFFFFF; border:1px solid #EDE9E5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+.ppt-cost-ring__core b { font-size:11pt; white-space:nowrap; }
+.ppt-cost-ring__core span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+.ppt-cost-ring__legend { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:2px; }
+.ppt-cost-ring__item { display:flex; align-items:baseline; gap:8px; padding:5px 0; border-bottom:1px solid #F2EEEA; }
+.ppt-cost-ring__item b { display:flex; align-items:center; gap:7px; flex:0 0 178px; font-size:10.5pt; }
+.ppt-cost-ring__item span { flex:1 1 0; min-width:0; color:#77726C; font-size:9.5pt; }
+.ppt-cost-ring__item--sub { padding-left:16px; padding-top:2px; padding-bottom:2px; border-bottom:none; }
+.ppt-cost-ring__item--sub b { font-weight:400; font-size:9.5pt; flex-basis:162px; }
+.ppt-cost-ring__dot { flex:0 0 auto; width:9px; height:9px; }
+.ppt-cost-ring__dot--a { background:#C00000; }
+.ppt-cost-ring__dot--a2 { background:#E8837A; }
+.ppt-cost-ring__dot--b { background:#1D1D1A; }
+.ppt-cost-ring__dot--b2 { background:#6E6862; }
+.ppt-cost-ring__dot--c { background:#B9B3AA; }
+.ppt-cost-ring__dot--c2 { background:#DCD6CE; }
+/* C435 能力热力格 */
+.ppt-cap-heat { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cap-heat__head, .ppt-cap-heat__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cap-heat__head b, .ppt-cap-heat__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cap-heat__head span, .ppt-cap-heat__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cap-heat__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+.ppt-cap-heat__row { display:flex; flex:1 1 0; min-height:0; align-items:stretch; gap:4px; }
+.ppt-cap-heat__row--head { flex:0 0 auto; }
+.ppt-cap-heat__lane { flex:0 0 88px; display:flex; align-items:center; font-size:10pt; font-weight:700; }
+.ppt-cap-heat__row--head .ppt-cap-heat__lane { justify-content:flex-start; }
+.ppt-cap-heat__col { flex:1 1 0; min-width:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:2px; color:#77726C; font-size:9.5pt; }
+.ppt-cap-heat__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; border:1px solid #FFFFFF; }
+.ppt-cap-heat__cell span { font-style:normal; font-size:9pt; }
+.ppt-cap-heat__cell--0 { background:#FFFFFF; border:1px dashed #D8D4CE; }
+.ppt-cap-heat__cell--0 span { color:#B9B3AA; }
+.ppt-cap-heat__cell--1 { background:#FBE7E3; }
+.ppt-cap-heat__cell--1 span { color:#9A4A40; }
+.ppt-cap-heat__cell--2 { background:#E8A79C; }
+.ppt-cap-heat__cell--2 span { color:#5C2620; }
+.ppt-cap-heat__cell--3 { background:#C00000; }
+.ppt-cap-heat__cell--3 span { color:#FFFFFF; }
+/* C436 分诊矩阵 */
+.ppt-dispatch-quad { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-dispatch-quad__head, .ppt-dispatch-quad__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-dispatch-quad__head b, .ppt-dispatch-quad__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-dispatch-quad__head span, .ppt-dispatch-quad__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-dispatch-quad__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+.ppt-dispatch-quad__y { display:flex; flex:0 0 34px; flex-direction:column; justify-content:space-between; align-items:center; padding:42px 0 6px; }
+.ppt-dispatch-quad__y span { writing-mode:vertical-rl; color:#8C8C8C; font-size:9pt; letter-spacing:.1em; }
+.ppt-dispatch-quad__grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:6px; flex:1 1 0; min-width:0; }
+.ppt-dispatch-quad__cell { display:flex; flex-direction:column; gap:7px; padding:10px 12px; border:1px solid #E4E0DA; background:#FBFBFB; min-height:0; }
+.ppt-dispatch-quad__cell--a { border-color:#C00000; border-left:4px solid #C00000; background:#FFF5F3; }
+.ppt-dispatch-quad__cell--b { border-left:4px solid #E8837A; }
+.ppt-dispatch-quad__cell--c { border-left:4px solid #B9B3AA; }
+.ppt-dispatch-quad__cell--d { border-left:4px solid #1D1D1A; background:#F5F4F2; }
+.ppt-dispatch-quad__cap { display:flex; align-items:baseline; gap:8px; }
+.ppt-dispatch-quad__cap b { font-size:10.5pt; }
+.ppt-dispatch-quad__cap span { color:#8C8C8C; font-size:9pt; }
+.ppt-dispatch-quad__items { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-evenly; gap:3px; }
+.ppt-dispatch-quad__items i { display:flex; align-items:baseline; gap:8px; padding:5px 8px; background:#FFFFFF; border:1px solid #EDE9E5; font-style:normal; }
+.ppt-dispatch-quad__items b { font-size:10pt; font-weight:400; }
+.ppt-dispatch-quad__items span { margin-left:auto; color:#9A948C; font-size:9pt; white-space:nowrap; }
+.ppt-dispatch-quad__x { display:flex; justify-content:space-between; padding:0 4px 0 42px; color:#8C8C8C; font-size:9pt; }
+/* C437 泳道时序图 */
+.ppt-lanes { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-lanes__head, .ppt-lanes__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-lanes__head b, .ppt-lanes__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-lanes__head span, .ppt-lanes__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-lanes__body { position:relative; display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; }
+.ppt-lanes__axis { display:flex; flex:0 0 22px; align-items:center; }
+.ppt-lanes__axis b { flex:0 0 118px; }
+.ppt-lanes__axis span { flex:1 1 0; min-width:0; text-align:center; color:#8C8C8C; font-size:9pt; }
+.ppt-lanes__lane { display:flex; flex:1 1 0; min-height:0; align-items:center; }
+.ppt-lanes__lane b { flex:0 0 76px; font-size:10pt; }
+.ppt-lanes__kind { flex:0 0 42px; color:#A8A29A; font-size:9pt; }
+.ppt-lanes__track { position:relative; display:flex; flex:1 1 0; min-width:0; align-self:stretch; border-bottom:1px dashed #E2DDD7; }
+.ppt-lanes__ev { position:absolute; left:var(--l); top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; padding:4px 10px; background:#FFFFFF; border:1px solid #1D1D1A; color:#1D1D1A; font-style:normal; font-size:9pt; white-space:nowrap; z-index:3; }
+.ppt-lanes__ev em { color:#8C8C8C; font-style:normal; font-size:9pt; }
+.ppt-lanes__flow { position:absolute; left:118px; right:0; top:22px; bottom:0; pointer-events:none; }
+.ppt-lanes__arrow { position:absolute; left:var(--x); top:var(--y1); height:calc(var(--y2) - var(--y1)); border-left:2px solid #C00000; opacity:.5; z-index:2; }
+.ppt-lanes__arrow--up { top:var(--y2); height:calc(var(--y1) - var(--y2)); }
+.ppt-lanes__arrow--up::after { content:""; position:absolute; left:-6px; top:-1px; border:5px solid transparent; border-bottom:9px solid #C00000; }
+.ppt-lanes__arrow--down::after { content:""; position:absolute; left:-6px; bottom:-1px; border:5px solid transparent; border-top:9px solid #C00000; }
+.ppt-lanes__arrow em { position:absolute; left:7px; top:50%; transform:translateY(-50%); background:#FFFFFF; padding:0 3px; color:#8C8C8C; font-style:normal; font-size:9pt; white-space:nowrap; }
+/* C438 容量负载条 */
+.ppt-cap { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cap__head, .ppt-cap__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cap__head b, .ppt-cap__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cap__head span, .ppt-cap__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cap__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:space-between; padding:10px 0; }
+.ppt-cap__row { display:flex; flex:1 1 0; min-height:0; align-items:center; gap:14px; }
+.ppt-cap__row b { flex:0 0 108px; font-size:11pt; }
+.ppt-cap__bar { position:relative; flex:1 1 0; min-width:0; align-self:stretch; margin:6px 0; background:#F4F1ED; border:1px solid #E4E0DA; }
+.ppt-cap__fill { display:block; width:var(--v); height:100%; }
+.ppt-cap__fill--a { background:#C00000; }
+.ppt-cap__fill--b { background:#D9736A; }
+.ppt-cap__fill--c { background:#1D1D1A; }
+.ppt-cap__mark { position:absolute; left:var(--m); top:-4px; bottom:-4px; width:0; border-left:2px dashed #8C8C8C; }
+.ppt-cap__num { flex:0 0 54px; text-align:right; font-style:normal; font-size:12pt; font-weight:700; }
+.ppt-cap__unit { flex:0 0 148px; color:#8C8C8C; font-size:9.5pt; }
+/* C439 分散到统一转型图 */
+.ppt-transform-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-transform-map *, .ppt-transform-map *::before, .ppt-transform-map *::after { box-sizing:border-box; }
+.ppt-transform-map__head, .ppt-transform-map__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-transform-map__head b, .ppt-transform-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-transform-map__head span, .ppt-transform-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-transform-map { container-type:inline-size; }
+.ppt-transform-map__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+.ppt-transform-map__zone { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:8px; padding:10px; border:1px solid #D8D4CE; background:#FCFBFA; }
+.ppt-transform-map__before { flex:1.05 1 0; }
+.ppt-transform-map__after { flex:.95 1 0; border-color:#C00000; background:#FFFDFD; }
+.ppt-transform-map__zone-head { display:flex; align-items:baseline; gap:8px; padding-bottom:5px; border-bottom:1px solid #E7E3DE; }
+.ppt-transform-map__zone-head b { font-size:10.5pt; white-space:nowrap; }
+.ppt-transform-map__zone-head span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+.ppt-transform-map__items { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:7px; }
+.ppt-transform-map__legacy { display:flex; min-width:0; flex-direction:column; gap:5px; padding:8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-transform-map__legacy b { font-size:10pt; }
+.ppt-transform-map__legacy span { color:#77726C; font-size:9pt; }
+.ppt-transform-map__zone-note { padding-top:5px; border-top:1px dashed #D8D4CE; color:#77726C; font-size:9pt; }
+.ppt-transform-map__bridge { display:flex; flex:0 0 76px; min-width:0; flex-direction:column; align-items:stretch; gap:5px; padding-top:26px; }
+.ppt-transform-map__bridge span { color:#C00000; font-size:9.5pt; font-weight:700; line-height:1.25; text-align:center; }
+.ppt-transform-map__bridge i { position:relative; display:flex; flex:1 1 auto; min-height:20px; align-items:center; font-style:normal; }
+.ppt-transform-map__bridge i::before { content:""; display:block; width:100%; border-top:3px solid #C00000; }
+.ppt-transform-map__bridge i::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:10px solid #C00000; }
+.ppt-transform-map__bridge small { color:#8C8C8C; font-size:9pt; text-align:center; }
+.ppt-transform-map__platform { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:6px; padding:12px; border-left:4px solid #C00000; background:#FBE7E3; }
+.ppt-transform-map__platform span { color:#C00000; font-size:12pt; font-weight:700; }
+.ppt-transform-map__platform b { font-size:10pt; }
+.ppt-transform-map__platform small { color:#77726C; font-size:9pt; }
+.ppt-transform-map__functions { display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; }
+.ppt-transform-map__functions span { padding:4px 7px; border:1px solid #E8837A; background:#FFFFFF; color:#6A2924; font-size:9pt; white-space:nowrap; }
+.ppt-transform-map__resource-head { color:#77726C; font-size:9pt; }
+.ppt-transform-map__resources { display:flex; flex-wrap:wrap; gap:5px; }
+.ppt-transform-map__resources span { padding:4px 8px; border:1px solid #D8D4CE; background:#FFFFFF; font-size:9pt; white-space:nowrap; }
+@container (max-width:700px) {
+  .ppt-transform-map__body { gap:6px; }
+  .ppt-transform-map__zone { padding:7px; gap:6px; }
+  .ppt-transform-map__bridge { flex-basis:58px; }
+  .ppt-transform-map__legacy { padding:6px; }
+  .ppt-transform-map__legacy span { font-size:9pt; }
+}
+/* C440 平台能力价值转化图 */
+.ppt-value-bridge { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-value-bridge *, .ppt-value-bridge *::before, .ppt-value-bridge *::after { box-sizing:border-box; }
+.ppt-value-bridge__head, .ppt-value-bridge__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-value-bridge__head b, .ppt-value-bridge__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-value-bridge__head span, .ppt-value-bridge__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-value-bridge { container-type:inline-size; }
+.ppt-value-bridge__body { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:minmax(128px,.78fr) 34px minmax(150px,.9fr) 34px minmax(250px,1.55fr); gap:8px; align-items:stretch; }
+.ppt-value-bridge__stage { display:flex; min-width:0; flex-direction:column; gap:8px; padding:10px; border:1px solid #D8D4CE; background:#FCFBFA; }
+.ppt-value-bridge__base { border-top:3px solid #8A8378; }
+.ppt-value-bridge__stage-head { display:flex; align-items:center; gap:7px; padding-bottom:6px; border-bottom:1px solid #E7E3DE; }
+.ppt-value-bridge__stage-head span { display:flex; flex:0 0 auto; width:22px; height:22px; align-items:center; border-radius:50%; background:#EEEAE3; color:#625744; font-size:9pt; font-weight:700; }
+.ppt-value-bridge__stage-head b { font-size:10pt; }
+.ppt-value-bridge__resources { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:7px; }
+.ppt-value-bridge__resource { display:flex; flex:1 1 0; min-height:0; flex-direction:column; gap:4px; padding:8px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-value-bridge__resource b { font-size:10pt; }
+.ppt-value-bridge__resource span { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__link { position:relative; display:flex; min-width:0; align-items:center; font-style:normal; }
+.ppt-value-bridge__link::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-value-bridge__link::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #A8A29A; }
+.ppt-value-bridge__platform { border-color:#C00000; background:#FFFDFD; }
+.ppt-value-bridge__platform-card { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:5px; padding:12px 9px; border-left:4px solid #C00000; background:#FBE7E3; }
+.ppt-value-bridge__platform-card b { color:#C00000; font-size:11pt; }
+.ppt-value-bridge__platform-card span { color:#3C3A36; font-size:10pt; font-weight:700; }
+.ppt-value-bridge__platform-card small, .ppt-value-bridge__platform-note { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__capabilities { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; }
+.ppt-value-bridge__capabilities span { padding:3px 5px; border:1px solid #E8837A; background:#FFFFFF; color:#6A2924; font-size:9pt; white-space:nowrap; }
+.ppt-value-bridge__outcomes { gap:6px; }
+.ppt-value-bridge__outcome { display:flex; flex:1 1 0; min-height:0; align-items:center; gap:8px; padding:7px 8px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-value-bridge__no { display:flex; flex:0 0 auto; width:23px; height:23px; align-items:center; border-radius:50%; background:#FBE7E3; color:#C00000; font-size:9pt; font-weight:700; }
+.ppt-value-bridge__outcome div { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:3px; }
+.ppt-value-bridge__outcome b { font-size:9.5pt; }
+.ppt-value-bridge__outcome small { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__outcome em { flex:0 0 auto; color:#C00000; font-size:9pt; font-style:normal; white-space:nowrap; }
+@container (max-width:760px) {
+  .ppt-value-bridge__body { grid-template-columns:minmax(112px,.7fr) 24px minmax(130px,.8fr) 24px minmax(215px,1.4fr); gap:5px; }
+  .ppt-value-bridge__stage { padding:7px; gap:6px; }
+  .ppt-value-bridge__outcome { gap:5px; padding:5px; }
+  .ppt-value-bridge__outcome em { display:none; }
+}
+/* C441 证据推导结论图 */
+.ppt-inference-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-inference-map *, .ppt-inference-map *::before, .ppt-inference-map *::after { box-sizing:border-box; }
+.ppt-inference-map__head, .ppt-inference-map__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-inference-map__head b, .ppt-inference-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-inference-map__head span, .ppt-inference-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-inference-map { container-type:inline-size; }
+.ppt-inference-map__body { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:minmax(218px,1.12fr) 30px minmax(165px,.83fr) 30px minmax(200px,1fr); gap:7px; align-items:stretch; }
+.ppt-inference-map__evidence, .ppt-inference-map__reason, .ppt-inference-map__conclusion { display:flex; min-width:0; flex-direction:column; gap:7px; }
+.ppt-inference-map__section-head { display:flex; min-height:28px; align-items:center; gap:7px; padding-bottom:5px; border-bottom:1px solid #E4E0DA; }
+.ppt-inference-map__section-head b { font-size:10.5pt; }
+.ppt-inference-map__section-head span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__fact { display:flex; flex:1 1 0; min-height:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-inference-map__fact span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__fact b { font-size:10pt; }
+.ppt-inference-map__fact small { color:#77726C; font-size:9pt; }
+.ppt-inference-map__link { position:relative; display:flex; min-width:0; align-items:center; font-style:normal; }
+.ppt-inference-map__link::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-inference-map__link::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #A8A29A; }
+.ppt-inference-map__reason-card { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:8px; padding:12px; border:1px solid #D8D4CE; border-left:4px solid #625744; background:#F5F3F0; }
+.ppt-inference-map__reason-card span, .ppt-inference-map__decision span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__reason-card b { font-size:11pt; }
+.ppt-inference-map__reason-card small, .ppt-inference-map__decision small { color:#666666; font-size:9pt; }
+.ppt-inference-map__confidence { display:flex; align-items:center; gap:7px; padding:5px 8px; background:#FBFBFB; color:#625744; font-size:9pt; }
+.ppt-inference-map__confidence i { display:block; flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#78936B; }
+.ppt-inference-map__decision { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:8px; padding:12px; border:1px solid #C00000; border-left:4px solid #C00000; background:#FFF5F3; }
+.ppt-inference-map__decision b { color:#9F1717; font-size:11pt; }
+.ppt-inference-map__target { display:flex; flex-direction:column; gap:4px; padding:8px 10px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-inference-map__target b { color:#C00000; font-size:9.5pt; }
+.ppt-inference-map__target span { color:#5B5651; font-size:9pt; }
+@container (max-width:720px) {
+  .ppt-inference-map__body { grid-template-columns:minmax(190px,1.1fr) 23px minmax(145px,.83fr) 23px minmax(180px,1fr); gap:5px; }
+  .ppt-inference-map__fact, .ppt-inference-map__reason-card, .ppt-inference-map__decision { padding:7px; }
+}
+/* C442 响应处置闭环图 */
+.ppt-response-proof { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-response-proof *, .ppt-response-proof *::before, .ppt-response-proof *::after { box-sizing:border-box; }
+.ppt-response-proof__head, .ppt-response-proof__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-response-proof__head b, .ppt-response-proof__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-response-proof__head span, .ppt-response-proof__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-response-proof { container-type:inline-size; }
+.ppt-response-proof__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+.ppt-response-proof__section { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+.ppt-response-proof__section--proof { flex:1.05 1 0; }
+.ppt-response-proof__label { display:flex; flex:0 0 98px; min-width:0; flex-direction:column; gap:3px; padding:8px 9px; border-left:3px solid #C00000; background:#F7F5F2; }
+.ppt-response-proof__label b { font-size:10pt; }
+.ppt-response-proof__label span { color:#8C8C8C; font-size:9pt; }
+.ppt-response-proof__steps, .ppt-response-proof__actors { display:flex; flex:1 1 0; min-width:0; align-items:stretch; gap:5px; }
+.ppt-response-proof__step { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:3px; padding:7px 8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-response-proof__step span { color:#C00000; font-size:9pt; font-weight:700; }
+.ppt-response-proof__step b { font-size:9.5pt; }
+.ppt-response-proof__step small { color:#77726C; font-size:9pt; }
+.ppt-response-proof__arrow { position:relative; display:flex; flex:0 0 14px; min-width:0; align-items:center; font-style:normal; }
+.ppt-response-proof__arrow::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-response-proof__arrow::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #A8A29A; }
+.ppt-response-proof__actor { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #E4E0DA; background:#FBFBFB; }
+.ppt-response-proof__actor b { font-size:9.5pt; }
+.ppt-response-proof__actor span { color:#77726C; font-size:9pt; }
+.ppt-response-proof__proofs { display:grid; flex:1 1 0; min-width:0; grid-template-columns:repeat(3,1fr); gap:8px; }
+.ppt-response-proof__proof { display:flex; min-width:0; flex-direction:column; gap:3px; padding:7px 10px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-response-proof__proof span { color:#77726C; font-size:9pt; }
+.ppt-response-proof__proof b { color:#C00000; font-size:12pt; }
+.ppt-response-proof__proof small { color:#8C8C8C; font-size:9pt; }
+@container (max-width:730px) {
+  .ppt-response-proof__section { gap:7px; }
+  .ppt-response-proof__label { flex-basis:82px; padding:7px; }
+  .ppt-response-proof__steps, .ppt-response-proof__actors { gap:3px; }
+  .ppt-response-proof__step, .ppt-response-proof__actor { padding:6px; }
+  .ppt-response-proof__arrow { flex-basis:9px; }
+  .ppt-response-proof__proofs { gap:5px; }
+  .ppt-response-proof__proof { padding:6px; }
+}</style>
 <style>
 html { scroll-behavior: smooth; }
 body { display: block; padding: 0; background: #F3F3F3; color: #1D1D1A;
@@ -3523,7 +3791,7 @@ body.ov-only .ov-cand:not(.ov-sel), body.ov-only .ov-nav a:not(.ov-sel) { displa
 <body>
 <header class="ov-head">
   <h1>组件候选总览</h1>
-  <p>共 5 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
+  <p>共 14 个组件候选。每个候选在两个正式版式里各渲染一次，下面的页面是 1280×720 的真实渲染结果，按窗口宽度等比缩小；示例内容为占位数据。</p>
 </header>
 <div class="ov-pick" id="ovPick" role="group" aria-label="按编号多选候选">
   <details class="ov-picklist" id="ovPickList">
@@ -3545,7 +3813,7 @@ body.ov-only .ov-cand:not(.ov-sel), body.ov-only .ov-nav a:not(.ov-sel) { displa
   <input class="ov-picked" id="ovPicked" type="text" readonly aria-label="已选候选编号" placeholder="勾选或输入编号后在此汇总">
   <span class="ov-pickmsg" id="ovPickMsg" role="status" aria-live="polite"></span>
 </div>
-<div class="ov-navwrap"><nav class="ov-nav" aria-label="候选编号导航"><a href="#C411">C411 对比差异标注</a><a href="#C427">C427 网状关系图</a><a href="#C428">C428 带宽流量图</a><a href="#C430">C430 状态机（带回退）</a><a href="#C431">C431 影响圈层</a></nav></div>
+<div class="ov-navwrap"><nav class="ov-nav" aria-label="候选编号导航"><a href="#C411">C411 对比差异标注</a><a href="#C427">C427 网状关系图</a><a href="#C428">C428 带宽流量图</a><a href="#C430">C430 状态机（带回退）</a><a href="#C431">C431 影响圈层</a><a href="#C434">C434 成本构成环</a><a href="#C435">C435 能力热力格</a><a href="#C436">C436 分诊矩阵</a><a href="#C437">C437 泳道时序图</a><a href="#C438">C438 容量负载条</a><a href="#C439">C439 分散到统一转型图</a><a href="#C440">C440 平台能力价值转化图</a><a href="#C441">C441 证据推导结论图</a><a href="#C442">C442 响应处置闭环图</a></nav></div>
 <main class="ov-main">
 <p class="ov-empty" id="ovEmpty" hidden>还没有选中任何候选。取消「只看已选」后，用上面的下拉列表或编号输入框来选。</p>
 <section class="ov-cand" id="C411">
@@ -3672,6 +3940,658 @@ body.ov-only .ov-cand:not(.ov-sel), body.ov-only .ov-nav a:not(.ov-sel) { displa
 .ppt-impact-ring__bar--1 u { background:#C00000; }
 .ppt-impact-ring__bar--2 u { background:#8A8378; }
 .ppt-impact-ring__bar--3 u { background:#C9C3B9; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C434">
+  <div class="ov-title"><span class="ov-id">C434</span><h2>成本构成环</h2></div>
+  <p class="ov-rel">总量在圆心，外环是表层构成，内环把每一块再拆一层，角度即占比</p>
+  <p class="ov-meta">关系族：量化　·　适用：讲成本、预算、收入、人力怎么一层层拆开、哪一块最值得动时　·　不适用：只有一层构成（用 ST 构成条）；要看层级归属而不是占比（用 MT 构成树）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">成本管理</div><div class="main-title">降本该先看科技人力，不是先砍采购</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cost-ring"><div class="ppt-cost-ring__head"><b>成本结构</b><span>读法：外环是一级拆分，内环是二级——内环每块都落在它所属的扇区里，角度就是占比</span></div><div class="ppt-cost-ring__body"><div class="ppt-cost-ring__canvas"><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a" style="clip-path:polygon(50.86% 0.67%,58.07% 1.33%,65.11% 3.04%,71.82% 5.76%,78.07% 9.43%,83.70% 13.97%,88.61% 19.30%,92.69% 25.28%,95.85% 31.80%,98.02% 38.70%,99.16% 45.86%,99.24% 53.10%,98.25% 60.27%,96.23% 67.23%,93.21% 73.81%,89.26% 79.88%,84.46% 85.30%,78.92% 89.97%,72.76% 93.77%,66.11% 96.63%,59.11% 98.49%,51.91% 99.30%,44.67% 99.04%,46.26% 84.46%,51.34% 84.64%,56.40% 84.07%,61.32% 82.77%,65.99% 80.76%,70.32% 78.08%,74.22% 74.81%,77.59% 70.99%,80.36% 66.73%,82.48% 62.10%,83.91% 57.22%,84.60% 52.18%,84.54% 47.09%,83.75% 42.06%,82.22% 37.21%,80.00% 32.63%,77.13% 28.42%,73.68% 24.68%,69.72% 21.49%,65.34% 18.91%,60.62% 17.00%,55.67% 15.80%,50.61% 15.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(50.58% 16.67%,52.75% 16.78%,54.91% 17.03%,57.05% 17.42%,59.16% 17.95%,61.23% 18.62%,63.25% 19.41%,65.22% 20.34%,67.12% 21.40%,68.95% 22.58%,70.70% 23.87%,72.36% 25.28%,73.92% 26.79%,75.38% 28.39%,76.74% 30.10%,77.98% 31.88%,79.10% 33.74%,80.10% 35.68%,80.97% 37.67%,81.71% 39.71%,82.31% 41.80%,82.78% 43.93%,83.10% 46.08%,68.54% 47.80%,68.35% 46.60%,68.09% 45.41%,67.76% 44.24%,67.34% 43.09%,66.86% 41.98%,66.30% 40.90%,65.67% 39.85%,64.97% 38.85%,64.21% 37.90%,63.40% 37.00%,62.52% 36.15%,61.59% 35.37%,60.61% 34.64%,59.59% 33.98%,58.52% 33.39%,57.42% 32.87%,56.29% 32.42%,55.13% 32.05%,53.95% 31.76%,52.75% 31.54%,51.54% 31.40%,50.33% 31.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(83.22% 47.23%,83.33% 49.90%,83.23% 52.57%,82.92% 55.22%,82.40% 57.84%,81.67% 60.40%,80.73% 62.90%,79.60% 65.32%,78.28% 67.64%,76.78% 69.85%,75.11% 71.93%,73.27% 73.86%,71.29% 75.65%,69.17% 77.27%,66.92% 78.72%,64.57% 79.98%,62.13% 81.05%,59.60% 81.92%,57.02% 82.59%,54.39% 83.04%,51.73% 83.29%,49.06% 83.32%,46.40% 83.14%,47.98% 68.56%,49.48% 68.66%,50.97% 68.64%,52.46% 68.50%,53.93% 68.25%,55.38% 67.88%,56.79% 67.39%,58.16% 66.79%,59.48% 66.08%,60.73% 65.27%,61.92% 64.36%,63.03% 63.36%,64.06% 62.28%,65.00% 61.11%,65.84% 59.88%,66.58% 58.58%,67.21% 57.23%,67.73% 55.83%,68.14% 54.39%,68.44% 52.92%,68.61% 51.44%,68.67% 49.94%,68.60% 48.45%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b" style="clip-path:polygon(42.96% 98.83%,38.75% 98.03%,34.62% 96.88%,30.61% 95.36%,26.74% 93.51%,23.05% 91.32%,19.57% 88.83%,16.31% 86.04%,13.31% 82.98%,10.58% 79.66%,8.15% 76.13%,6.04% 72.40%,4.26% 68.50%,2.83% 64.45%,1.75% 60.30%,1.04% 56.07%,0.70% 51.80%,0.73% 47.51%,1.13% 43.24%,1.90% 39.02%,3.04% 34.89%,4.53% 30.87%,6.36% 26.99%,19.33% 33.83%,18.05% 36.56%,17.00% 39.38%,16.20% 42.29%,15.66% 45.25%,15.38% 48.25%,15.36% 51.26%,15.60% 54.27%,16.10% 57.24%,16.85% 60.16%,17.86% 63.00%,19.11% 65.74%,20.60% 68.36%,22.30% 70.85%,24.22% 73.17%,26.33% 75.32%,28.61% 77.28%,31.06% 79.04%,33.66% 80.57%,36.37% 81.88%,39.19% 82.94%,42.09% 83.75%,45.06% 84.31%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(45.25% 82.99%,43.76% 82.74%,42.28% 82.43%,40.82% 82.04%,39.37% 81.59%,37.95% 81.08%,36.56% 80.50%,35.19% 79.86%,33.85% 79.16%,32.54% 78.40%,31.28% 77.58%,30.04% 76.70%,28.86% 75.77%,27.71% 74.78%,26.61% 73.75%,25.56% 72.66%,24.55% 71.53%,23.60% 70.36%,22.71% 69.14%,21.87% 67.88%,21.09% 66.59%,20.37% 65.26%,19.70% 63.90%,33.03% 57.79%,33.40% 58.55%,33.81% 59.29%,34.25% 60.01%,34.72% 60.72%,35.22% 61.40%,35.75% 62.06%,36.31% 62.69%,36.90% 63.30%,37.52% 63.88%,38.16% 64.43%,38.83% 64.95%,39.51% 65.44%,40.22% 65.90%,40.96% 66.33%,41.70% 66.72%,42.47% 67.08%,43.25% 67.40%,44.05% 67.69%,44.86% 67.94%,45.68% 68.16%,46.50% 68.34%,47.34% 68.48%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(19.24% 62.84%,18.75% 61.60%,18.31% 60.34%,17.92% 59.06%,17.58% 57.77%,17.30% 56.47%,17.07% 55.15%,16.89% 53.83%,16.76% 52.50%,16.69% 51.17%,16.67% 49.84%,16.70% 48.50%,16.79% 47.17%,16.93% 45.84%,17.12% 44.52%,17.36% 43.21%,17.66% 41.91%,18.01% 40.63%,18.41% 39.35%,18.86% 38.10%,19.37% 36.86%,19.92% 35.65%,20.51% 34.45%,33.49% 41.29%,33.15% 41.96%,32.84% 42.64%,32.56% 43.33%,32.31% 44.04%,32.09% 44.75%,31.89% 45.47%,31.72% 46.20%,31.59% 46.93%,31.48% 47.67%,31.40% 48.42%,31.35% 49.16%,31.33% 49.91%,31.34% 50.66%,31.39% 51.40%,31.46% 52.15%,31.56% 52.89%,31.69% 53.62%,31.85% 54.35%,32.04% 55.07%,32.25% 55.79%,32.50% 56.49%,32.77% 57.19%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--c" style="clip-path:polygon(7.19% 25.48%,8.39% 23.50%,9.68% 21.58%,11.06% 19.71%,12.52% 17.92%,14.07% 16.19%,15.70% 14.55%,17.40% 12.97%,19.17% 11.48%,21.02% 10.08%,22.92% 8.76%,24.89% 7.54%,26.91% 6.40%,28.98% 5.37%,31.10% 4.43%,33.26% 3.59%,35.46% 2.86%,37.69% 2.23%,39.94% 1.70%,42.22% 1.28%,44.52% 0.97%,46.82% 0.77%,49.14% 0.67%,49.39% 15.34%,47.77% 15.41%,46.15% 15.55%,44.53% 15.77%,42.93% 16.06%,41.35% 16.43%,39.78% 16.87%,38.24% 17.39%,36.72% 17.98%,35.23% 18.64%,33.77% 19.37%,32.35% 20.16%,30.97% 21.02%,29.63% 21.95%,28.34% 22.93%,27.09% 23.98%,25.89% 25.09%,24.75% 26.24%,23.66% 27.46%,22.63% 28.72%,21.67% 30.03%,20.76% 31.38%,19.92% 32.77%)"></i><div class="ppt-cost-ring__core"><b>1.28 亿</b><span>年运营成本</span></div></div><div class="ppt-cost-ring__legend"><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a"></i>人力 52%</b><span>6,656 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 科技人力 45%</b><span>3,000 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 业务人力 55%</b><span>3,656 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b"></i>科技投入 31%</b><span>3,968 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 软件与许可 53%</b><span>2,100 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 云与机房 47%</b><span>1,868 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--c"></i>运营 17%</b><span>2,176 万 · 外环</span></div></div></div><div class="ppt-cost-ring__foot"><b>结论</b><span>人力占 52%，其中科技人力又拿走一半——降本先看「科技人力花在维护还是新建」，不是先砍软件许可。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：人力占 52%，其中科技人力又拿走一半——降本先看科技人力花在维护还是新建，不是先砍软件许可。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">成本管理</div><div class="main-title">降本该先看科技人力，不是先砍采购</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cost-ring"><div class="ppt-cost-ring__head"><b>成本结构</b><span>读法：外环是一级拆分，内环是二级——内环每块都落在它所属的扇区里，角度就是占比</span></div><div class="ppt-cost-ring__body"><div class="ppt-cost-ring__canvas"><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a" style="clip-path:polygon(50.86% 0.67%,58.07% 1.33%,65.11% 3.04%,71.82% 5.76%,78.07% 9.43%,83.70% 13.97%,88.61% 19.30%,92.69% 25.28%,95.85% 31.80%,98.02% 38.70%,99.16% 45.86%,99.24% 53.10%,98.25% 60.27%,96.23% 67.23%,93.21% 73.81%,89.26% 79.88%,84.46% 85.30%,78.92% 89.97%,72.76% 93.77%,66.11% 96.63%,59.11% 98.49%,51.91% 99.30%,44.67% 99.04%,46.26% 84.46%,51.34% 84.64%,56.40% 84.07%,61.32% 82.77%,65.99% 80.76%,70.32% 78.08%,74.22% 74.81%,77.59% 70.99%,80.36% 66.73%,82.48% 62.10%,83.91% 57.22%,84.60% 52.18%,84.54% 47.09%,83.75% 42.06%,82.22% 37.21%,80.00% 32.63%,77.13% 28.42%,73.68% 24.68%,69.72% 21.49%,65.34% 18.91%,60.62% 17.00%,55.67% 15.80%,50.61% 15.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(50.58% 16.67%,52.75% 16.78%,54.91% 17.03%,57.05% 17.42%,59.16% 17.95%,61.23% 18.62%,63.25% 19.41%,65.22% 20.34%,67.12% 21.40%,68.95% 22.58%,70.70% 23.87%,72.36% 25.28%,73.92% 26.79%,75.38% 28.39%,76.74% 30.10%,77.98% 31.88%,79.10% 33.74%,80.10% 35.68%,80.97% 37.67%,81.71% 39.71%,82.31% 41.80%,82.78% 43.93%,83.10% 46.08%,68.54% 47.80%,68.35% 46.60%,68.09% 45.41%,67.76% 44.24%,67.34% 43.09%,66.86% 41.98%,66.30% 40.90%,65.67% 39.85%,64.97% 38.85%,64.21% 37.90%,63.40% 37.00%,62.52% 36.15%,61.59% 35.37%,60.61% 34.64%,59.59% 33.98%,58.52% 33.39%,57.42% 32.87%,56.29% 32.42%,55.13% 32.05%,53.95% 31.76%,52.75% 31.54%,51.54% 31.40%,50.33% 31.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(83.22% 47.23%,83.33% 49.90%,83.23% 52.57%,82.92% 55.22%,82.40% 57.84%,81.67% 60.40%,80.73% 62.90%,79.60% 65.32%,78.28% 67.64%,76.78% 69.85%,75.11% 71.93%,73.27% 73.86%,71.29% 75.65%,69.17% 77.27%,66.92% 78.72%,64.57% 79.98%,62.13% 81.05%,59.60% 81.92%,57.02% 82.59%,54.39% 83.04%,51.73% 83.29%,49.06% 83.32%,46.40% 83.14%,47.98% 68.56%,49.48% 68.66%,50.97% 68.64%,52.46% 68.50%,53.93% 68.25%,55.38% 67.88%,56.79% 67.39%,58.16% 66.79%,59.48% 66.08%,60.73% 65.27%,61.92% 64.36%,63.03% 63.36%,64.06% 62.28%,65.00% 61.11%,65.84% 59.88%,66.58% 58.58%,67.21% 57.23%,67.73% 55.83%,68.14% 54.39%,68.44% 52.92%,68.61% 51.44%,68.67% 49.94%,68.60% 48.45%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b" style="clip-path:polygon(42.96% 98.83%,38.75% 98.03%,34.62% 96.88%,30.61% 95.36%,26.74% 93.51%,23.05% 91.32%,19.57% 88.83%,16.31% 86.04%,13.31% 82.98%,10.58% 79.66%,8.15% 76.13%,6.04% 72.40%,4.26% 68.50%,2.83% 64.45%,1.75% 60.30%,1.04% 56.07%,0.70% 51.80%,0.73% 47.51%,1.13% 43.24%,1.90% 39.02%,3.04% 34.89%,4.53% 30.87%,6.36% 26.99%,19.33% 33.83%,18.05% 36.56%,17.00% 39.38%,16.20% 42.29%,15.66% 45.25%,15.38% 48.25%,15.36% 51.26%,15.60% 54.27%,16.10% 57.24%,16.85% 60.16%,17.86% 63.00%,19.11% 65.74%,20.60% 68.36%,22.30% 70.85%,24.22% 73.17%,26.33% 75.32%,28.61% 77.28%,31.06% 79.04%,33.66% 80.57%,36.37% 81.88%,39.19% 82.94%,42.09% 83.75%,45.06% 84.31%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(45.25% 82.99%,43.76% 82.74%,42.28% 82.43%,40.82% 82.04%,39.37% 81.59%,37.95% 81.08%,36.56% 80.50%,35.19% 79.86%,33.85% 79.16%,32.54% 78.40%,31.28% 77.58%,30.04% 76.70%,28.86% 75.77%,27.71% 74.78%,26.61% 73.75%,25.56% 72.66%,24.55% 71.53%,23.60% 70.36%,22.71% 69.14%,21.87% 67.88%,21.09% 66.59%,20.37% 65.26%,19.70% 63.90%,33.03% 57.79%,33.40% 58.55%,33.81% 59.29%,34.25% 60.01%,34.72% 60.72%,35.22% 61.40%,35.75% 62.06%,36.31% 62.69%,36.90% 63.30%,37.52% 63.88%,38.16% 64.43%,38.83% 64.95%,39.51% 65.44%,40.22% 65.90%,40.96% 66.33%,41.70% 66.72%,42.47% 67.08%,43.25% 67.40%,44.05% 67.69%,44.86% 67.94%,45.68% 68.16%,46.50% 68.34%,47.34% 68.48%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(19.24% 62.84%,18.75% 61.60%,18.31% 60.34%,17.92% 59.06%,17.58% 57.77%,17.30% 56.47%,17.07% 55.15%,16.89% 53.83%,16.76% 52.50%,16.69% 51.17%,16.67% 49.84%,16.70% 48.50%,16.79% 47.17%,16.93% 45.84%,17.12% 44.52%,17.36% 43.21%,17.66% 41.91%,18.01% 40.63%,18.41% 39.35%,18.86% 38.10%,19.37% 36.86%,19.92% 35.65%,20.51% 34.45%,33.49% 41.29%,33.15% 41.96%,32.84% 42.64%,32.56% 43.33%,32.31% 44.04%,32.09% 44.75%,31.89% 45.47%,31.72% 46.20%,31.59% 46.93%,31.48% 47.67%,31.40% 48.42%,31.35% 49.16%,31.33% 49.91%,31.34% 50.66%,31.39% 51.40%,31.46% 52.15%,31.56% 52.89%,31.69% 53.62%,31.85% 54.35%,32.04% 55.07%,32.25% 55.79%,32.50% 56.49%,32.77% 57.19%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--c" style="clip-path:polygon(7.19% 25.48%,8.39% 23.50%,9.68% 21.58%,11.06% 19.71%,12.52% 17.92%,14.07% 16.19%,15.70% 14.55%,17.40% 12.97%,19.17% 11.48%,21.02% 10.08%,22.92% 8.76%,24.89% 7.54%,26.91% 6.40%,28.98% 5.37%,31.10% 4.43%,33.26% 3.59%,35.46% 2.86%,37.69% 2.23%,39.94% 1.70%,42.22% 1.28%,44.52% 0.97%,46.82% 0.77%,49.14% 0.67%,49.39% 15.34%,47.77% 15.41%,46.15% 15.55%,44.53% 15.77%,42.93% 16.06%,41.35% 16.43%,39.78% 16.87%,38.24% 17.39%,36.72% 17.98%,35.23% 18.64%,33.77% 19.37%,32.35% 20.16%,30.97% 21.02%,29.63% 21.95%,28.34% 22.93%,27.09% 23.98%,25.89% 25.09%,24.75% 26.24%,23.66% 27.46%,22.63% 28.72%,21.67% 30.03%,20.76% 31.38%,19.92% 32.77%)"></i><div class="ppt-cost-ring__core"><b>1.28 亿</b><span>年运营成本</span></div></div><div class="ppt-cost-ring__legend"><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a"></i>人力 52%</b><span>6,656 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 科技人力 45%</b><span>3,000 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 业务人力 55%</b><span>3,656 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b"></i>科技投入 31%</b><span>3,968 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 软件与许可 53%</b><span>2,100 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 云与机房 47%</b><span>1,868 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--c"></i>运营 17%</b><span>2,176 万 · 外环</span></div></div></div><div class="ppt-cost-ring__foot"><b>结论</b><span>人力占 52%，其中科技人力又拿走一半——降本先看「科技人力花在维护还是新建」，不是先砍软件许可。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">成本构成环</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>总量在圆心，外环是表层构成，内环把每一块再拆一层，角度即占比</span></div><div class="ppt-facts__row"><b>内容形状</b><span>1 个总量 + 2 层构成：外环 3 块，其中两块在内环各拆 2 块；每块写占比与绝对值</span></div></div><div class="ppt-note">不适用：只有一层构成（用 ST 构成条）；要看层级归属而不是占比（用 MT 构成树）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：人力占 52%，其中科技人力又拿走一半——降本先看科技人力花在维护还是新建，不是先砍软件许可。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-cost-ring&quot;&gt;&lt;div class=&quot;ppt-cost-ring__head&quot;&gt;&lt;b&gt;成本结构&lt;/b&gt;&lt;span&gt;读法：外环是一级拆分，内环是二级——内环每块都落在它所属的扇区里，角度就是占比&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__body&quot;&gt;&lt;div class=&quot;ppt-cost-ring__canvas&quot;&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--a&quot; style=&quot;clip-path:polygon(50.86% 0.67%,58.07% 1.33%,65.11% 3.04%,71.82% 5.76%,78.07% 9.43%,83.70% 13.97%,88.61% 19.30%,92.69% 25.28%,95.85% 31.80%,98.02% 38.70%,99.16% 45.86%,99.24% 53.10%,98.25% 60.27%,96.23% 67.23%,93.21% 73.81%,89.26% 79.88%,84.46% 85.30%,78.92% 89.97%,72.76% 93.77%,66.11% 96.63%,59.11% 98.49%,51.91% 99.30%,44.67% 99.04%,46.26% 84.46%,51.34% 84.64%,56.40% 84.07%,61.32% 82.77%,65.99% 80.76%,70.32% 78.08%,74.22% 74.81%,77.59% 70.99%,80.36% 66.73%,82.48% 62.10%,83.91% 57.22%,84.60% 52.18%,84.54% 47.09%,83.75% 42.06%,82.22% 37.21%,80.00% 32.63%,77.13% 28.42%,73.68% 24.68%,69.72% 21.49%,65.34% 18.91%,60.62% 17.00%,55.67% 15.80%,50.61% 15.34%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in&quot; style=&quot;clip-path:polygon(50.58% 16.67%,52.75% 16.78%,54.91% 17.03%,57.05% 17.42%,59.16% 17.95%,61.23% 18.62%,63.25% 19.41%,65.22% 20.34%,67.12% 21.40%,68.95% 22.58%,70.70% 23.87%,72.36% 25.28%,73.92% 26.79%,75.38% 28.39%,76.74% 30.10%,77.98% 31.88%,79.10% 33.74%,80.10% 35.68%,80.97% 37.67%,81.71% 39.71%,82.31% 41.80%,82.78% 43.93%,83.10% 46.08%,68.54% 47.80%,68.35% 46.60%,68.09% 45.41%,67.76% 44.24%,67.34% 43.09%,66.86% 41.98%,66.30% 40.90%,65.67% 39.85%,64.97% 38.85%,64.21% 37.90%,63.40% 37.00%,62.52% 36.15%,61.59% 35.37%,60.61% 34.64%,59.59% 33.98%,58.52% 33.39%,57.42% 32.87%,56.29% 32.42%,55.13% 32.05%,53.95% 31.76%,52.75% 31.54%,51.54% 31.40%,50.33% 31.34%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in&quot; style=&quot;clip-path:polygon(83.22% 47.23%,83.33% 49.90%,83.23% 52.57%,82.92% 55.22%,82.40% 57.84%,81.67% 60.40%,80.73% 62.90%,79.60% 65.32%,78.28% 67.64%,76.78% 69.85%,75.11% 71.93%,73.27% 73.86%,71.29% 75.65%,69.17% 77.27%,66.92% 78.72%,64.57% 79.98%,62.13% 81.05%,59.60% 81.92%,57.02% 82.59%,54.39% 83.04%,51.73% 83.29%,49.06% 83.32%,46.40% 83.14%,47.98% 68.56%,49.48% 68.66%,50.97% 68.64%,52.46% 68.50%,53.93% 68.25%,55.38% 67.88%,56.79% 67.39%,58.16% 66.79%,59.48% 66.08%,60.73% 65.27%,61.92% 64.36%,63.03% 63.36%,64.06% 62.28%,65.00% 61.11%,65.84% 59.88%,66.58% 58.58%,67.21% 57.23%,67.73% 55.83%,68.14% 54.39%,68.44% 52.92%,68.61% 51.44%,68.67% 49.94%,68.60% 48.45%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--b&quot; style=&quot;clip-path:polygon(42.96% 98.83%,38.75% 98.03%,34.62% 96.88%,30.61% 95.36%,26.74% 93.51%,23.05% 91.32%,19.57% 88.83%,16.31% 86.04%,13.31% 82.98%,10.58% 79.66%,8.15% 76.13%,6.04% 72.40%,4.26% 68.50%,2.83% 64.45%,1.75% 60.30%,1.04% 56.07%,0.70% 51.80%,0.73% 47.51%,1.13% 43.24%,1.90% 39.02%,3.04% 34.89%,4.53% 30.87%,6.36% 26.99%,19.33% 33.83%,18.05% 36.56%,17.00% 39.38%,16.20% 42.29%,15.66% 45.25%,15.38% 48.25%,15.36% 51.26%,15.60% 54.27%,16.10% 57.24%,16.85% 60.16%,17.86% 63.00%,19.11% 65.74%,20.60% 68.36%,22.30% 70.85%,24.22% 73.17%,26.33% 75.32%,28.61% 77.28%,31.06% 79.04%,33.66% 80.57%,36.37% 81.88%,39.19% 82.94%,42.09% 83.75%,45.06% 84.31%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in&quot; style=&quot;clip-path:polygon(45.25% 82.99%,43.76% 82.74%,42.28% 82.43%,40.82% 82.04%,39.37% 81.59%,37.95% 81.08%,36.56% 80.50%,35.19% 79.86%,33.85% 79.16%,32.54% 78.40%,31.28% 77.58%,30.04% 76.70%,28.86% 75.77%,27.71% 74.78%,26.61% 73.75%,25.56% 72.66%,24.55% 71.53%,23.60% 70.36%,22.71% 69.14%,21.87% 67.88%,21.09% 66.59%,20.37% 65.26%,19.70% 63.90%,33.03% 57.79%,33.40% 58.55%,33.81% 59.29%,34.25% 60.01%,34.72% 60.72%,35.22% 61.40%,35.75% 62.06%,36.31% 62.69%,36.90% 63.30%,37.52% 63.88%,38.16% 64.43%,38.83% 64.95%,39.51% 65.44%,40.22% 65.90%,40.96% 66.33%,41.70% 66.72%,42.47% 67.08%,43.25% 67.40%,44.05% 67.69%,44.86% 67.94%,45.68% 68.16%,46.50% 68.34%,47.34% 68.48%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in&quot; style=&quot;clip-path:polygon(19.24% 62.84%,18.75% 61.60%,18.31% 60.34%,17.92% 59.06%,17.58% 57.77%,17.30% 56.47%,17.07% 55.15%,16.89% 53.83%,16.76% 52.50%,16.69% 51.17%,16.67% 49.84%,16.70% 48.50%,16.79% 47.17%,16.93% 45.84%,17.12% 44.52%,17.36% 43.21%,17.66% 41.91%,18.01% 40.63%,18.41% 39.35%,18.86% 38.10%,19.37% 36.86%,19.92% 35.65%,20.51% 34.45%,33.49% 41.29%,33.15% 41.96%,32.84% 42.64%,32.56% 43.33%,32.31% 44.04%,32.09% 44.75%,31.89% 45.47%,31.72% 46.20%,31.59% 46.93%,31.48% 47.67%,31.40% 48.42%,31.35% 49.16%,31.33% 49.91%,31.34% 50.66%,31.39% 51.40%,31.46% 52.15%,31.56% 52.89%,31.69% 53.62%,31.85% 54.35%,32.04% 55.07%,32.25% 55.79%,32.50% 56.49%,32.77% 57.19%)&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cost-ring__seg ppt-cost-ring__seg--c&quot; style=&quot;clip-path:polygon(7.19% 25.48%,8.39% 23.50%,9.68% 21.58%,11.06% 19.71%,12.52% 17.92%,14.07% 16.19%,15.70% 14.55%,17.40% 12.97%,19.17% 11.48%,21.02% 10.08%,22.92% 8.76%,24.89% 7.54%,26.91% 6.40%,28.98% 5.37%,31.10% 4.43%,33.26% 3.59%,35.46% 2.86%,37.69% 2.23%,39.94% 1.70%,42.22% 1.28%,44.52% 0.97%,46.82% 0.77%,49.14% 0.67%,49.39% 15.34%,47.77% 15.41%,46.15% 15.55%,44.53% 15.77%,42.93% 16.06%,41.35% 16.43%,39.78% 16.87%,38.24% 17.39%,36.72% 17.98%,35.23% 18.64%,33.77% 19.37%,32.35% 20.16%,30.97% 21.02%,29.63% 21.95%,28.34% 22.93%,27.09% 23.98%,25.89% 25.09%,24.75% 26.24%,23.66% 27.46%,22.63% 28.72%,21.67% 30.03%,20.76% 31.38%,19.92% 32.77%)&quot;&gt;&lt;/i&gt;&lt;div class=&quot;ppt-cost-ring__core&quot;&gt;&lt;b&gt;1.28 亿&lt;/b&gt;&lt;span&gt;年运营成本&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__legend&quot;&gt;&lt;div class=&quot;ppt-cost-ring__item&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--a&quot;&gt;&lt;/i&gt;人力 52%&lt;/b&gt;&lt;span&gt;6,656 万 · 外环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item ppt-cost-ring__item--sub&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--a2&quot;&gt;&lt;/i&gt;├ 科技人力 45%&lt;/b&gt;&lt;span&gt;3,000 万 · 内环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item ppt-cost-ring__item--sub&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--a2&quot;&gt;&lt;/i&gt;├ 业务人力 55%&lt;/b&gt;&lt;span&gt;3,656 万 · 内环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--b&quot;&gt;&lt;/i&gt;科技投入 31%&lt;/b&gt;&lt;span&gt;3,968 万 · 外环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item ppt-cost-ring__item--sub&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--b2&quot;&gt;&lt;/i&gt;├ 软件与许可 53%&lt;/b&gt;&lt;span&gt;2,100 万 · 内环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item ppt-cost-ring__item--sub&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--b2&quot;&gt;&lt;/i&gt;├ 云与机房 47%&lt;/b&gt;&lt;span&gt;1,868 万 · 内环&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__item&quot;&gt;&lt;b&gt;&lt;i class=&quot;ppt-cost-ring__dot ppt-cost-ring__dot--c&quot;&gt;&lt;/i&gt;运营 17%&lt;/b&gt;&lt;span&gt;2,176 万 · 外环&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cost-ring__foot&quot;&gt;&lt;b&gt;结论&lt;/b&gt;&lt;span&gt;人力占 52%，其中科技人力又拿走一半——降本先看「科技人力花在维护还是新建」，不是先砍软件许可。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-cost-ring { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cost-ring__head, .ppt-cost-ring__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cost-ring__head b, .ppt-cost-ring__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cost-ring__head span, .ppt-cost-ring__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cost-ring__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:center; gap:30px; }
+.ppt-cost-ring__canvas { position:relative; flex:0 0 auto; width:min(44%, 292px); aspect-ratio:1 / 1; }
+.ppt-cost-ring__seg { position:absolute; inset:0; }
+.ppt-cost-ring__seg--a { background:#C00000; }
+.ppt-cost-ring__seg--a2 { background:#E8837A; }
+.ppt-cost-ring__seg--b { background:#1D1D1A; }
+.ppt-cost-ring__seg--b2 { background:#6E6862; }
+.ppt-cost-ring__seg--c { background:#B9B3AA; }
+.ppt-cost-ring__seg--c2 { background:#DCD6CE; }
+.ppt-cost-ring__seg--in { opacity:1; }
+/* 内环换更亮的同色系，与外环拉开 */
+.ppt-cost-ring__seg--a2 { background:#EF9A8E; }
+.ppt-cost-ring__seg--b2 { background:#9A938C; }
+.ppt-cost-ring__seg--c2 { background:#E8E2D9; }
+.ppt-cost-ring__core { position:absolute; inset:31.5%; border-radius:50%; background:#FFFFFF; border:1px solid #EDE9E5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+.ppt-cost-ring__core b { font-size:11pt; white-space:nowrap; }
+.ppt-cost-ring__core span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+.ppt-cost-ring__legend { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:2px; }
+.ppt-cost-ring__item { display:flex; align-items:baseline; gap:8px; padding:5px 0; border-bottom:1px solid #F2EEEA; }
+.ppt-cost-ring__item b { display:flex; align-items:center; gap:7px; flex:0 0 178px; font-size:10.5pt; }
+.ppt-cost-ring__item span { flex:1 1 0; min-width:0; color:#77726C; font-size:9.5pt; }
+.ppt-cost-ring__item--sub { padding-left:16px; padding-top:2px; padding-bottom:2px; border-bottom:none; }
+.ppt-cost-ring__item--sub b { font-weight:400; font-size:9.5pt; flex-basis:162px; }
+.ppt-cost-ring__dot { flex:0 0 auto; width:9px; height:9px; }
+.ppt-cost-ring__dot--a { background:#C00000; }
+.ppt-cost-ring__dot--a2 { background:#E8837A; }
+.ppt-cost-ring__dot--b { background:#1D1D1A; }
+.ppt-cost-ring__dot--b2 { background:#6E6862; }
+.ppt-cost-ring__dot--c { background:#B9B3AA; }
+.ppt-cost-ring__dot--c2 { background:#DCD6CE; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C435">
+  <div class="ov-title"><span class="ov-id">C435</span><h2>能力热力格</h2></div>
+  <p class="ov-rel">层级 × 能力域，格子的等级直接比出来，空白就是空白</p>
+  <p class="ov-meta">关系族：结构　·　适用：讲组织能力、渠道覆盖、系统支撑在各层级/各区域上的强弱时　·　不适用：要看具体数值而不是等级（用 DH 变化率热力格）；只有一层对象（用 ST 构成条）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">能力盘点</div><div class="main-title">短板不在人，在支行和网点的作业方式</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cap-heat"><div class="ppt-cap-heat__head"><b>能力覆盖</b><span>读法：横向是能力域，纵向是层级；格子的深浅就是这一层在这个域上的能力强度——空白格是要补的，不是没有</span></div><div class="ppt-cap-heat__main"><div class="ppt-cap-heat__row ppt-cap-heat__row--head"><b class="ppt-cap-heat__lane"></b><span class="ppt-cap-heat__col">渠道</span><span class="ppt-cap-heat__col">产品</span><span class="ppt-cap-heat__col">数据</span><span class="ppt-cap-heat__col">风控</span><span class="ppt-cap-heat__col">运营</span></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">总行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">一级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">二级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">支行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">网点</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div></div><div class="ppt-cap-heat__foot"><b>结论</b><span>支行与网点的「产品 / 数据」两列大面积空白——不是培训问题，是这两层的作业方式还停在人工，得先把系统托底。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：支行与网点的产品、数据两列大面积空白，是作业方式还停在人工，得先系统托底而不是先培训。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">能力盘点</div><div class="main-title">短板不在人，在支行和网点的作业方式</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cap-heat"><div class="ppt-cap-heat__head"><b>能力覆盖</b><span>读法：横向是能力域，纵向是层级；格子的深浅就是这一层在这个域上的能力强度——空白格是要补的，不是没有</span></div><div class="ppt-cap-heat__main"><div class="ppt-cap-heat__row ppt-cap-heat__row--head"><b class="ppt-cap-heat__lane"></b><span class="ppt-cap-heat__col">渠道</span><span class="ppt-cap-heat__col">产品</span><span class="ppt-cap-heat__col">数据</span><span class="ppt-cap-heat__col">风控</span><span class="ppt-cap-heat__col">运营</span></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">总行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">一级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">二级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">支行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">网点</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div></div><div class="ppt-cap-heat__foot"><b>结论</b><span>支行与网点的「产品 / 数据」两列大面积空白——不是培训问题，是这两层的作业方式还停在人工，得先把系统托底。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">能力热力格</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>层级 × 能力域，格子的等级直接比出来，空白就是空白</span></div><div class="ppt-facts__row"><b>内容形状</b><span>3–6 个层级 × 4–6 个能力域，每格 0–3 级；左下空白最集中，结论从空白的形状里来</span></div></div><div class="ppt-note">不适用：要看具体数值而不是等级（用 DH 变化率热力格）；只有一层对象（用 ST 构成条）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：支行与网点的产品、数据两列大面积空白，是作业方式还停在人工，得先系统托底而不是先培训。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-cap-heat&quot;&gt;&lt;div class=&quot;ppt-cap-heat__head&quot;&gt;&lt;b&gt;能力覆盖&lt;/b&gt;&lt;span&gt;读法：横向是能力域，纵向是层级；格子的深浅就是这一层在这个域上的能力强度——空白格是要补的，不是没有&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__main&quot;&gt;&lt;div class=&quot;ppt-cap-heat__row ppt-cap-heat__row--head&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;&lt;/b&gt;&lt;span class=&quot;ppt-cap-heat__col&quot;&gt;渠道&lt;/span&gt;&lt;span class=&quot;ppt-cap-heat__col&quot;&gt;产品&lt;/span&gt;&lt;span class=&quot;ppt-cap-heat__col&quot;&gt;数据&lt;/span&gt;&lt;span class=&quot;ppt-cap-heat__col&quot;&gt;风控&lt;/span&gt;&lt;span class=&quot;ppt-cap-heat__col&quot;&gt;运营&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__row&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;总行&lt;/b&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__row&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;一级分行&lt;/b&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--3&quot;&gt;&lt;span&gt;强&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__row&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;二级分行&lt;/b&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__row&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;支行&lt;/b&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--2&quot;&gt;&lt;span&gt;中&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__row&quot;&gt;&lt;b class=&quot;ppt-cap-heat__lane&quot;&gt;网点&lt;/b&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--0&quot;&gt;&lt;span&gt;空白&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--0&quot;&gt;&lt;span&gt;空白&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;i class=&quot;ppt-cap-heat__cell ppt-cap-heat__cell--1&quot;&gt;&lt;span&gt;弱&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap-heat__foot&quot;&gt;&lt;b&gt;结论&lt;/b&gt;&lt;span&gt;支行与网点的「产品 / 数据」两列大面积空白——不是培训问题，是这两层的作业方式还停在人工，得先把系统托底。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-cap-heat { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cap-heat__head, .ppt-cap-heat__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cap-heat__head b, .ppt-cap-heat__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cap-heat__head span, .ppt-cap-heat__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cap-heat__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+.ppt-cap-heat__row { display:flex; flex:1 1 0; min-height:0; align-items:stretch; gap:4px; }
+.ppt-cap-heat__row--head { flex:0 0 auto; }
+.ppt-cap-heat__lane { flex:0 0 88px; display:flex; align-items:center; font-size:10pt; font-weight:700; }
+.ppt-cap-heat__row--head .ppt-cap-heat__lane { justify-content:flex-start; }
+.ppt-cap-heat__col { flex:1 1 0; min-width:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:2px; color:#77726C; font-size:9.5pt; }
+.ppt-cap-heat__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; border:1px solid #FFFFFF; }
+.ppt-cap-heat__cell span { font-style:normal; font-size:9pt; }
+.ppt-cap-heat__cell--0 { background:#FFFFFF; border:1px dashed #D8D4CE; }
+.ppt-cap-heat__cell--0 span { color:#B9B3AA; }
+.ppt-cap-heat__cell--1 { background:#FBE7E3; }
+.ppt-cap-heat__cell--1 span { color:#9A4A40; }
+.ppt-cap-heat__cell--2 { background:#E8A79C; }
+.ppt-cap-heat__cell--2 span { color:#5C2620; }
+.ppt-cap-heat__cell--3 { background:#C00000; }
+.ppt-cap-heat__cell--3 span { color:#FFFFFF; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C436">
+  <div class="ov-title"><span class="ov-id">C436</span><h2>分诊矩阵</h2></div>
+  <p class="ov-rel">按影响面 × 紧急度分四格，每格给出处理时限，工单落到格子里就有 SLA</p>
+  <p class="ov-meta">关系族：流程　·　适用：讲工单分诊、问题分级、缺陷优先级这类「先处理谁」时　·　不适用：只是列清单不需要排先后（用 IL 问题清单）；只有一条判断轴（用 PM 优先级矩阵）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">运维分诊</div><div class="main-title">同一批工单，时限差 20 倍</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-dispatch-quad"><div class="ppt-dispatch-quad__head"><b>工单分诊</b><span>读法：横轴是影响面，纵轴是紧急度；每一格给出处理时限，右上角就是今天就得出结果的那一批</span></div><div class="ppt-dispatch-quad__body"><div class="ppt-dispatch-quad__y"><span>紧急</span><span>不急</span></div><div class="ppt-dispatch-quad__grid"><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--a"><div class="ppt-dispatch-quad__cap"><b>立刻处理</b><span>P0 · 2 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>额度冻结</b><span>系统·客户</span></i><i><b>重复扣款</b><span>系统·客户</span></i><i><b>支付失败</b><span>系统·客户</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--b"><div class="ppt-dispatch-quad__cap"><b>当日处理</b><span>P1 · 8 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>对账差异</b><span>财务</span></i><i><b>权限开通</b><span>内部</span></i><i><b>报表取数</b><span>业务</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--c"><div class="ppt-dispatch-quad__cap"><b>排期处理</b><span>P2 · 2 个工作日内</span></div><div class="ppt-dispatch-quad__items"><i><b>口径争议</b><span>业务</span></i><i><b>界面调整</b><span>体验</span></i><i><b>文案修订</b><span>运营</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--d"><div class="ppt-dispatch-quad__cap"><b>转派他团队</b><span>S2 · 24 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>机房施工</b><span>基础架构</span></i><i><b>数据合规</b><span>法务</span></i><i><b>合同用印</b><span>合规</span></i></div></div></div></div><div class="ppt-dispatch-quad__x"><span>影响面小</span><span>影响面大</span></div><div class="ppt-dispatch-quad__foot"><b>规则</b><span>每张工单只能落一格；同一张单子在格子里挪动一次就要写原因，挪两次进复盘。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：四格里 12 张单，「立刻处理」只占 3 张却吃掉一半值班人力——把「重复扣款」做成自动核对，就能省出半个人。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">运维分诊</div><div class="main-title">同一批工单，时限差 20 倍</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-dispatch-quad"><div class="ppt-dispatch-quad__head"><b>工单分诊</b><span>读法：横轴是影响面，纵轴是紧急度；每一格给出处理时限，右上角就是今天就得出结果的那一批</span></div><div class="ppt-dispatch-quad__body"><div class="ppt-dispatch-quad__y"><span>紧急</span><span>不急</span></div><div class="ppt-dispatch-quad__grid"><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--a"><div class="ppt-dispatch-quad__cap"><b>立刻处理</b><span>P0 · 2 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>额度冻结</b><span>系统·客户</span></i><i><b>重复扣款</b><span>系统·客户</span></i><i><b>支付失败</b><span>系统·客户</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--b"><div class="ppt-dispatch-quad__cap"><b>当日处理</b><span>P1 · 8 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>对账差异</b><span>财务</span></i><i><b>权限开通</b><span>内部</span></i><i><b>报表取数</b><span>业务</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--c"><div class="ppt-dispatch-quad__cap"><b>排期处理</b><span>P2 · 2 个工作日内</span></div><div class="ppt-dispatch-quad__items"><i><b>口径争议</b><span>业务</span></i><i><b>界面调整</b><span>体验</span></i><i><b>文案修订</b><span>运营</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--d"><div class="ppt-dispatch-quad__cap"><b>转派他团队</b><span>S2 · 24 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>机房施工</b><span>基础架构</span></i><i><b>数据合规</b><span>法务</span></i><i><b>合同用印</b><span>合规</span></i></div></div></div></div><div class="ppt-dispatch-quad__x"><span>影响面小</span><span>影响面大</span></div><div class="ppt-dispatch-quad__foot"><b>规则</b><span>每张工单只能落一格；同一张单子在格子里挪动一次就要写原因，挪两次进复盘。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">分诊矩阵</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>按影响面 × 紧急度分四格，每格给出处理时限，工单落到格子里就有 SLA</span></div><div class="ppt-facts__row"><b>内容形状</b><span>4 格 × 每格 0–3 张工单；每格写处理动作与时限，每张单子写名称与归属</span></div></div><div class="ppt-note">不适用：只是列清单不需要排先后（用 IL 问题清单）；只有一条判断轴（用 PM 优先级矩阵）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：四格里 12 张单，「立刻处理」只占 3 张却吃掉一半值班人力——把「重复扣款」做成自动核对，就能省出半个人。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-dispatch-quad&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__head&quot;&gt;&lt;b&gt;工单分诊&lt;/b&gt;&lt;span&gt;读法：横轴是影响面，纵轴是紧急度；每一格给出处理时限，右上角就是今天就得出结果的那一批&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__body&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__y&quot;&gt;&lt;span&gt;紧急&lt;/span&gt;&lt;span&gt;不急&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__grid&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__cell ppt-dispatch-quad__cell--a&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__cap&quot;&gt;&lt;b&gt;立刻处理&lt;/b&gt;&lt;span&gt;P0 · 2 小时内&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__items&quot;&gt;&lt;i&gt;&lt;b&gt;额度冻结&lt;/b&gt;&lt;span&gt;系统·客户&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;重复扣款&lt;/b&gt;&lt;span&gt;系统·客户&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;支付失败&lt;/b&gt;&lt;span&gt;系统·客户&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__cell ppt-dispatch-quad__cell--b&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__cap&quot;&gt;&lt;b&gt;当日处理&lt;/b&gt;&lt;span&gt;P1 · 8 小时内&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__items&quot;&gt;&lt;i&gt;&lt;b&gt;对账差异&lt;/b&gt;&lt;span&gt;财务&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;权限开通&lt;/b&gt;&lt;span&gt;内部&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;报表取数&lt;/b&gt;&lt;span&gt;业务&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__cell ppt-dispatch-quad__cell--c&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__cap&quot;&gt;&lt;b&gt;排期处理&lt;/b&gt;&lt;span&gt;P2 · 2 个工作日内&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__items&quot;&gt;&lt;i&gt;&lt;b&gt;口径争议&lt;/b&gt;&lt;span&gt;业务&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;界面调整&lt;/b&gt;&lt;span&gt;体验&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;文案修订&lt;/b&gt;&lt;span&gt;运营&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__cell ppt-dispatch-quad__cell--d&quot;&gt;&lt;div class=&quot;ppt-dispatch-quad__cap&quot;&gt;&lt;b&gt;转派他团队&lt;/b&gt;&lt;span&gt;S2 · 24 小时内&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__items&quot;&gt;&lt;i&gt;&lt;b&gt;机房施工&lt;/b&gt;&lt;span&gt;基础架构&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;数据合规&lt;/b&gt;&lt;span&gt;法务&lt;/span&gt;&lt;/i&gt;&lt;i&gt;&lt;b&gt;合同用印&lt;/b&gt;&lt;span&gt;合规&lt;/span&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__x&quot;&gt;&lt;span&gt;影响面小&lt;/span&gt;&lt;span&gt;影响面大&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dispatch-quad__foot&quot;&gt;&lt;b&gt;规则&lt;/b&gt;&lt;span&gt;每张工单只能落一格；同一张单子在格子里挪动一次就要写原因，挪两次进复盘。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-dispatch-quad { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-dispatch-quad__head, .ppt-dispatch-quad__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-dispatch-quad__head b, .ppt-dispatch-quad__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-dispatch-quad__head span, .ppt-dispatch-quad__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-dispatch-quad__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+.ppt-dispatch-quad__y { display:flex; flex:0 0 34px; flex-direction:column; justify-content:space-between; align-items:center; padding:42px 0 6px; }
+.ppt-dispatch-quad__y span { writing-mode:vertical-rl; color:#8C8C8C; font-size:9pt; letter-spacing:.1em; }
+.ppt-dispatch-quad__grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:6px; flex:1 1 0; min-width:0; }
+.ppt-dispatch-quad__cell { display:flex; flex-direction:column; gap:7px; padding:10px 12px; border:1px solid #E4E0DA; background:#FBFBFB; min-height:0; }
+.ppt-dispatch-quad__cell--a { border-color:#C00000; border-left:4px solid #C00000; background:#FFF5F3; }
+.ppt-dispatch-quad__cell--b { border-left:4px solid #E8837A; }
+.ppt-dispatch-quad__cell--c { border-left:4px solid #B9B3AA; }
+.ppt-dispatch-quad__cell--d { border-left:4px solid #1D1D1A; background:#F5F4F2; }
+.ppt-dispatch-quad__cap { display:flex; align-items:baseline; gap:8px; }
+.ppt-dispatch-quad__cap b { font-size:10.5pt; }
+.ppt-dispatch-quad__cap span { color:#8C8C8C; font-size:9pt; }
+.ppt-dispatch-quad__items { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-evenly; gap:3px; }
+.ppt-dispatch-quad__items i { display:flex; align-items:baseline; gap:8px; padding:5px 8px; background:#FFFFFF; border:1px solid #EDE9E5; font-style:normal; }
+.ppt-dispatch-quad__items b { font-size:10pt; font-weight:400; }
+.ppt-dispatch-quad__items span { margin-left:auto; color:#9A948C; font-size:9pt; white-space:nowrap; }
+.ppt-dispatch-quad__x { display:flex; justify-content:space-between; padding:0 4px 0 42px; color:#8C8C8C; font-size:9pt; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C437">
+  <div class="ov-title"><span class="ov-id">C437</span><h2>泳道时序图</h2></div>
+  <p class="ov-rel">每个参与方一条泳道，横轴是时间，竖箭头是跨系统的一次调用</p>
+  <p class="ov-meta">关系族：流程　·　适用：讲一笔交易、一次审批、一个故障在多个系统/角色之间怎么走、卡在哪一跳时　·　不适用：只看先后顺序不关心谁跟谁交互（用 FL 流程图）；只看系统之间的数据量（用 C428 带宽流量）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">链路分析</div><div class="main-title">一笔转账穿过 4 个系统</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-lanes"><div class="ppt-lanes__head"><b>转账链路</b><span>读法：每条泳道是一个参与方，横轴是时间；竖箭头是一次跨系统调用，箭头越多、越往下，链路越长</span></div><div class="ppt-lanes__body"><div class="ppt-lanes__axis"><b></b><span>T0</span><span>T0+2s</span><span>T0+5s</span><span>T0+1m</span></div><div class="ppt-lanes__lane"><b>客户</b><span class="ppt-lanes__kind">客户侧</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">提交转账<em>1 笔</em></i><i class="ppt-lanes__ev" style="--l:37.50%">收到受理<em></em></i></div></div><div class="ppt-lanes__lane"><b>App / 网银</b><span class="ppt-lanes__kind">渠道</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">校验要素<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">转发核心<em></em></i></div></div><div class="ppt-lanes__lane"><b>账户核心</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">记账·借方<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">受理成功<em></em></i><i class="ppt-lanes__ev" style="--l:62.50%">记账·贷方<em></em></i></div></div><div class="ppt-lanes__lane"><b>风控</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:37.50%">风险评分<em>同步</em></i></div></div><div class="ppt-lanes__lane"><b>清算</b><span class="ppt-lanes__kind">外部</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:62.50%">提交清算<em></em></i><i class="ppt-lanes__ev" style="--l:87.50%">清算回执<em>T+0</em></i></div></div><div class="ppt-lanes__flow"><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:13.20%;--y2:26.80%"><em>转账请求</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:33.20%;--y2:46.80%"><em>记账</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:37.50%;--y1:33.20%;--y2:66.80%"><em>查风险</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:62.50%;--y1:33.20%;--y2:86.80%"><em>清算</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:87.50%;--y1:86.80%;--y2:33.20%"><em>回执</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:37.50%;--y1:26.80%;--y2:13.20%"><em>受理</em></i></div></div><div class="ppt-lanes__foot"><b>结论</b><span>一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉「慢」，慢在这两根竖箭头里。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉慢，就慢在这两根竖箭头里。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">链路分析</div><div class="main-title">一笔转账穿过 4 个系统</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-lanes"><div class="ppt-lanes__head"><b>转账链路</b><span>读法：每条泳道是一个参与方，横轴是时间；竖箭头是一次跨系统调用，箭头越多、越往下，链路越长</span></div><div class="ppt-lanes__body"><div class="ppt-lanes__axis"><b></b><span>T0</span><span>T0+2s</span><span>T0+5s</span><span>T0+1m</span></div><div class="ppt-lanes__lane"><b>客户</b><span class="ppt-lanes__kind">客户侧</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">提交转账<em>1 笔</em></i><i class="ppt-lanes__ev" style="--l:37.50%">收到受理<em></em></i></div></div><div class="ppt-lanes__lane"><b>App / 网银</b><span class="ppt-lanes__kind">渠道</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">校验要素<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">转发核心<em></em></i></div></div><div class="ppt-lanes__lane"><b>账户核心</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">记账·借方<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">受理成功<em></em></i><i class="ppt-lanes__ev" style="--l:62.50%">记账·贷方<em></em></i></div></div><div class="ppt-lanes__lane"><b>风控</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:37.50%">风险评分<em>同步</em></i></div></div><div class="ppt-lanes__lane"><b>清算</b><span class="ppt-lanes__kind">外部</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:62.50%">提交清算<em></em></i><i class="ppt-lanes__ev" style="--l:87.50%">清算回执<em>T+0</em></i></div></div><div class="ppt-lanes__flow"><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:13.20%;--y2:26.80%"><em>转账请求</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:33.20%;--y2:46.80%"><em>记账</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:37.50%;--y1:33.20%;--y2:66.80%"><em>查风险</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:62.50%;--y1:33.20%;--y2:86.80%"><em>清算</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:87.50%;--y1:86.80%;--y2:33.20%"><em>回执</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:37.50%;--y1:26.80%;--y2:13.20%"><em>受理</em></i></div></div><div class="ppt-lanes__foot"><b>结论</b><span>一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉「慢」，慢在这两根竖箭头里。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">泳道时序图</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>每个参与方一条泳道，横轴是时间，竖箭头是跨系统的一次调用</span></div><div class="ppt-facts__row"><b>内容形状</b><span>3–6 条泳道 × 3–5 个时间刻度；每条泳道 1–3 个事件，跨泳道箭头 4–10 条</span></div></div><div class="ppt-note">不适用：只看先后顺序不关心谁跟谁交互（用 FL 流程图）；只看系统之间的数据量（用 C428 带宽流量）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉慢，就慢在这两根竖箭头里。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-lanes&quot;&gt;&lt;div class=&quot;ppt-lanes__head&quot;&gt;&lt;b&gt;转账链路&lt;/b&gt;&lt;span&gt;读法：每条泳道是一个参与方，横轴是时间；竖箭头是一次跨系统调用，箭头越多、越往下，链路越长&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__body&quot;&gt;&lt;div class=&quot;ppt-lanes__axis&quot;&gt;&lt;b&gt;&lt;/b&gt;&lt;span&gt;T0&lt;/span&gt;&lt;span&gt;T0+2s&lt;/span&gt;&lt;span&gt;T0+5s&lt;/span&gt;&lt;span&gt;T0+1m&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__lane&quot;&gt;&lt;b&gt;客户&lt;/b&gt;&lt;span class=&quot;ppt-lanes__kind&quot;&gt;客户侧&lt;/span&gt;&lt;div class=&quot;ppt-lanes__track&quot;&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:12.50%&quot;&gt;提交转账&lt;em&gt;1 笔&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:37.50%&quot;&gt;收到受理&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__lane&quot;&gt;&lt;b&gt;App / 网银&lt;/b&gt;&lt;span class=&quot;ppt-lanes__kind&quot;&gt;渠道&lt;/span&gt;&lt;div class=&quot;ppt-lanes__track&quot;&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:12.50%&quot;&gt;校验要素&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:37.50%&quot;&gt;转发核心&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__lane&quot;&gt;&lt;b&gt;账户核心&lt;/b&gt;&lt;span class=&quot;ppt-lanes__kind&quot;&gt;系统&lt;/span&gt;&lt;div class=&quot;ppt-lanes__track&quot;&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:12.50%&quot;&gt;记账·借方&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:37.50%&quot;&gt;受理成功&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:62.50%&quot;&gt;记账·贷方&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__lane&quot;&gt;&lt;b&gt;风控&lt;/b&gt;&lt;span class=&quot;ppt-lanes__kind&quot;&gt;系统&lt;/span&gt;&lt;div class=&quot;ppt-lanes__track&quot;&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:37.50%&quot;&gt;风险评分&lt;em&gt;同步&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__lane&quot;&gt;&lt;b&gt;清算&lt;/b&gt;&lt;span class=&quot;ppt-lanes__kind&quot;&gt;外部&lt;/span&gt;&lt;div class=&quot;ppt-lanes__track&quot;&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:62.50%&quot;&gt;提交清算&lt;em&gt;&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__ev&quot; style=&quot;--l:87.50%&quot;&gt;清算回执&lt;em&gt;T+0&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__flow&quot;&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--down&quot; style=&quot;--x:12.50%;--y1:13.20%;--y2:26.80%&quot;&gt;&lt;em&gt;转账请求&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--down&quot; style=&quot;--x:12.50%;--y1:33.20%;--y2:46.80%&quot;&gt;&lt;em&gt;记账&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--down&quot; style=&quot;--x:37.50%;--y1:33.20%;--y2:66.80%&quot;&gt;&lt;em&gt;查风险&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--down&quot; style=&quot;--x:62.50%;--y1:33.20%;--y2:86.80%&quot;&gt;&lt;em&gt;清算&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--up&quot; style=&quot;--x:87.50%;--y1:86.80%;--y2:33.20%&quot;&gt;&lt;em&gt;回执&lt;/em&gt;&lt;/i&gt;&lt;i class=&quot;ppt-lanes__arrow ppt-lanes__arrow--up&quot; style=&quot;--x:37.50%;--y1:26.80%;--y2:13.20%&quot;&gt;&lt;em&gt;受理&lt;/em&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-lanes__foot&quot;&gt;&lt;b&gt;结论&lt;/b&gt;&lt;span&gt;一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉「慢」，慢在这两根竖箭头里。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-lanes { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-lanes__head, .ppt-lanes__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-lanes__head b, .ppt-lanes__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-lanes__head span, .ppt-lanes__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-lanes__body { position:relative; display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; }
+.ppt-lanes__axis { display:flex; flex:0 0 22px; align-items:center; }
+.ppt-lanes__axis b { flex:0 0 118px; }
+.ppt-lanes__axis span { flex:1 1 0; min-width:0; text-align:center; color:#8C8C8C; font-size:9pt; }
+.ppt-lanes__lane { display:flex; flex:1 1 0; min-height:0; align-items:center; }
+.ppt-lanes__lane b { flex:0 0 76px; font-size:10pt; }
+.ppt-lanes__kind { flex:0 0 42px; color:#A8A29A; font-size:9pt; }
+.ppt-lanes__track { position:relative; display:flex; flex:1 1 0; min-width:0; align-self:stretch; border-bottom:1px dashed #E2DDD7; }
+.ppt-lanes__ev { position:absolute; left:var(--l); top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; padding:4px 10px; background:#FFFFFF; border:1px solid #1D1D1A; color:#1D1D1A; font-style:normal; font-size:9pt; white-space:nowrap; z-index:3; }
+.ppt-lanes__ev em { color:#8C8C8C; font-style:normal; font-size:9pt; }
+.ppt-lanes__flow { position:absolute; left:118px; right:0; top:22px; bottom:0; pointer-events:none; }
+.ppt-lanes__arrow { position:absolute; left:var(--x); top:var(--y1); height:calc(var(--y2) - var(--y1)); border-left:2px solid #C00000; opacity:.5; z-index:2; }
+.ppt-lanes__arrow--up { top:var(--y2); height:calc(var(--y1) - var(--y2)); }
+.ppt-lanes__arrow--up::after { content:&quot;&quot;; position:absolute; left:-6px; top:-1px; border:5px solid transparent; border-bottom:9px solid #C00000; }
+.ppt-lanes__arrow--down::after { content:&quot;&quot;; position:absolute; left:-6px; bottom:-1px; border:5px solid transparent; border-top:9px solid #C00000; }
+.ppt-lanes__arrow em { position:absolute; left:7px; top:50%; transform:translateY(-50%); background:#FFFFFF; padding:0 3px; color:#8C8C8C; font-style:normal; font-size:9pt; white-space:nowrap; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C438">
+  <div class="ov-title"><span class="ov-id">C438</span><h2>容量负载条</h2></div>
+  <p class="ov-rel">每个资源一根条，长度就是负载占容量的比例，竖线是预警线</p>
+  <p class="ov-meta">关系族：量化　·　适用：讲系统容量、人力负荷、预算使用率这类「离上限还有多少」时　·　不适用：要比较多个体的绝对量（用 BC 条形对比）；要讲占比构成（用 ST 构成条）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">容量管理</div><div class="main-title">有两项不是优化问题，是扩容问题</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cap"><div class="ppt-cap__head"><b>容量水位</b><span>读法：每一根条是「当前负载 ÷ 容量上限」，竖线是预警线；条越长越接近上限，超过竖线就要扩容或限流</span></div><div class="ppt-cap__body"><div class="ppt-cap__row"><b>交易网关</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:72%"></i><span class="ppt-cap__mark" style="--m:78%"></span></div><em class="ppt-cap__num">72%</em><span class="ppt-cap__unit">预警线 78% · 台</span></div><div class="ppt-cap__row"><b>账户核心</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:91%"></i><span class="ppt-cap__mark" style="--m:94%"></span></div><em class="ppt-cap__num">91%</em><span class="ppt-cap__unit">预警线 94% · TPS 千</span></div><div class="ppt-cap__row"><b>风控引擎</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:58%"></i><span class="ppt-cap__mark" style="--m:63%"></span></div><em class="ppt-cap__num">58%</em><span class="ppt-cap__unit">预警线 63% · 核</span></div><div class="ppt-cap__row"><b>数据仓库</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--b" style="--v:84%"></i><span class="ppt-cap__mark" style="--m:88%"></span></div><em class="ppt-cap__num">84%</em><span class="ppt-cap__unit">预警线 88% · TB/天</span></div><div class="ppt-cap__row"><b>批处理窗口</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:97%"></i><span class="ppt-cap__mark" style="--m:99%"></span></div><em class="ppt-cap__num">97%</em><span class="ppt-cap__unit">预警线 99% · 小时</span></div></div><div class="ppt-cap__foot"><b>结论</b><span>批处理窗口已到 97%、账户核心 91%——这两项不是「再优化一下」，是按季度扩容排在前面。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：批处理窗口 97%、账户核心 91%，都已越过预警线——这两项要按季度排扩容，不是再调一次参数。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">容量管理</div><div class="main-title">有两项不是优化问题，是扩容问题</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-cap"><div class="ppt-cap__head"><b>容量水位</b><span>读法：每一根条是「当前负载 ÷ 容量上限」，竖线是预警线；条越长越接近上限，超过竖线就要扩容或限流</span></div><div class="ppt-cap__body"><div class="ppt-cap__row"><b>交易网关</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:72%"></i><span class="ppt-cap__mark" style="--m:78%"></span></div><em class="ppt-cap__num">72%</em><span class="ppt-cap__unit">预警线 78% · 台</span></div><div class="ppt-cap__row"><b>账户核心</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:91%"></i><span class="ppt-cap__mark" style="--m:94%"></span></div><em class="ppt-cap__num">91%</em><span class="ppt-cap__unit">预警线 94% · TPS 千</span></div><div class="ppt-cap__row"><b>风控引擎</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:58%"></i><span class="ppt-cap__mark" style="--m:63%"></span></div><em class="ppt-cap__num">58%</em><span class="ppt-cap__unit">预警线 63% · 核</span></div><div class="ppt-cap__row"><b>数据仓库</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--b" style="--v:84%"></i><span class="ppt-cap__mark" style="--m:88%"></span></div><em class="ppt-cap__num">84%</em><span class="ppt-cap__unit">预警线 88% · TB/天</span></div><div class="ppt-cap__row"><b>批处理窗口</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:97%"></i><span class="ppt-cap__mark" style="--m:99%"></span></div><em class="ppt-cap__num">97%</em><span class="ppt-cap__unit">预警线 99% · 小时</span></div></div><div class="ppt-cap__foot"><b>结论</b><span>批处理窗口已到 97%、账户核心 91%——这两项不是「再优化一下」，是按季度扩容排在前面。</span></div></div><div class="ppt-note">口径：示例数据，仅用于演示组件结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">容量负载条</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>每个资源一根条，长度就是负载占容量的比例，竖线是预警线</span></div><div class="ppt-facts__row"><b>内容形状</b><span>4–7 个资源；每根条写负载百分比、预警线位置与单位</span></div></div><div class="ppt-note">不适用：要比较多个体的绝对量（用 BC 条形对比）；要讲占比构成（用 ST 构成条）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>结论：批处理窗口 97%、账户核心 91%，都已越过预警线——这两项要按季度排扩容，不是再调一次参数。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-cap&quot;&gt;&lt;div class=&quot;ppt-cap__head&quot;&gt;&lt;b&gt;容量水位&lt;/b&gt;&lt;span&gt;读法：每一根条是「当前负载 ÷ 容量上限」，竖线是预警线；条越长越接近上限，超过竖线就要扩容或限流&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__body&quot;&gt;&lt;div class=&quot;ppt-cap__row&quot;&gt;&lt;b&gt;交易网关&lt;/b&gt;&lt;div class=&quot;ppt-cap__bar&quot;&gt;&lt;i class=&quot;ppt-cap__fill ppt-cap__fill--c&quot; style=&quot;--v:72%&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ppt-cap__mark&quot; style=&quot;--m:78%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;em class=&quot;ppt-cap__num&quot;&gt;72%&lt;/em&gt;&lt;span class=&quot;ppt-cap__unit&quot;&gt;预警线 78% · 台&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__row&quot;&gt;&lt;b&gt;账户核心&lt;/b&gt;&lt;div class=&quot;ppt-cap__bar&quot;&gt;&lt;i class=&quot;ppt-cap__fill ppt-cap__fill--a&quot; style=&quot;--v:91%&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ppt-cap__mark&quot; style=&quot;--m:94%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;em class=&quot;ppt-cap__num&quot;&gt;91%&lt;/em&gt;&lt;span class=&quot;ppt-cap__unit&quot;&gt;预警线 94% · TPS 千&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__row&quot;&gt;&lt;b&gt;风控引擎&lt;/b&gt;&lt;div class=&quot;ppt-cap__bar&quot;&gt;&lt;i class=&quot;ppt-cap__fill ppt-cap__fill--c&quot; style=&quot;--v:58%&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ppt-cap__mark&quot; style=&quot;--m:63%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;em class=&quot;ppt-cap__num&quot;&gt;58%&lt;/em&gt;&lt;span class=&quot;ppt-cap__unit&quot;&gt;预警线 63% · 核&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__row&quot;&gt;&lt;b&gt;数据仓库&lt;/b&gt;&lt;div class=&quot;ppt-cap__bar&quot;&gt;&lt;i class=&quot;ppt-cap__fill ppt-cap__fill--b&quot; style=&quot;--v:84%&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ppt-cap__mark&quot; style=&quot;--m:88%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;em class=&quot;ppt-cap__num&quot;&gt;84%&lt;/em&gt;&lt;span class=&quot;ppt-cap__unit&quot;&gt;预警线 88% · TB/天&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__row&quot;&gt;&lt;b&gt;批处理窗口&lt;/b&gt;&lt;div class=&quot;ppt-cap__bar&quot;&gt;&lt;i class=&quot;ppt-cap__fill ppt-cap__fill--a&quot; style=&quot;--v:97%&quot;&gt;&lt;/i&gt;&lt;span class=&quot;ppt-cap__mark&quot; style=&quot;--m:99%&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;em class=&quot;ppt-cap__num&quot;&gt;97%&lt;/em&gt;&lt;span class=&quot;ppt-cap__unit&quot;&gt;预警线 99% · 小时&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cap__foot&quot;&gt;&lt;b&gt;结论&lt;/b&gt;&lt;span&gt;批处理窗口已到 97%、账户核心 91%——这两项不是「再优化一下」，是按季度扩容排在前面。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-cap { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-cap__head, .ppt-cap__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-cap__head b, .ppt-cap__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-cap__head span, .ppt-cap__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-cap__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:space-between; padding:10px 0; }
+.ppt-cap__row { display:flex; flex:1 1 0; min-height:0; align-items:center; gap:14px; }
+.ppt-cap__row b { flex:0 0 108px; font-size:11pt; }
+.ppt-cap__bar { position:relative; flex:1 1 0; min-width:0; align-self:stretch; margin:6px 0; background:#F4F1ED; border:1px solid #E4E0DA; }
+.ppt-cap__fill { display:block; width:var(--v); height:100%; }
+.ppt-cap__fill--a { background:#C00000; }
+.ppt-cap__fill--b { background:#D9736A; }
+.ppt-cap__fill--c { background:#1D1D1A; }
+.ppt-cap__mark { position:absolute; left:var(--m); top:-4px; bottom:-4px; width:0; border-left:2px dashed #8C8C8C; }
+.ppt-cap__num { flex:0 0 54px; text-align:right; font-style:normal; font-size:12pt; font-weight:700; }
+.ppt-cap__unit { flex:0 0 148px; color:#8C8C8C; font-size:9.5pt; }</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C439">
+  <div class="ov-title"><span class="ov-id">C439</span><h2>分散到统一转型图</h2></div>
+  <p class="ov-rel">多个分散的旧模式经过整合动作，转为一个统一目标模式；箭头表达转型而非单纯流向</p>
+  <p class="ov-meta">关系族：逻辑　·　适用：说明多套系统、团队或管理方式如何被整合为统一模式，并点出整合前后的差异时　·　不适用：只画数据从多源汇入单一数据仓（用 DV 数据汇聚图）；只比较两个数值或指标（用 P / DN）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">运维模式演进</div><div class="main-title">四套运维平台正在收拢成一个入口</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-transform-map">
+<div class="ppt-transform-map__head"><b>管理模式演进</b><span>读法：左侧多套系统各自运维，经统一纳管后，右侧共用一个管理入口</span></div>
+<div class="ppt-transform-map__body">
+<section class="ppt-transform-map__zone ppt-transform-map__before">
+<div class="ppt-transform-map__zone-head"><b>传统分散管理</b><span>4 套独立平台</span></div>
+<div class="ppt-transform-map__items">
+<div class="ppt-transform-map__legacy"><b>边缘节点</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>数据中心 A</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>数据中心 B</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>公有云</b><span>独立监控 · 各自告警</span></div>
+</div>
+<div class="ppt-transform-map__zone-note">多入口 · 多标准 · 状态分散</div>
+</section>
+<div class="ppt-transform-map__bridge"><span>整合<br/>纳管</span><i></i><small>统一接入</small></div>
+<section class="ppt-transform-map__zone ppt-transform-map__after">
+<div class="ppt-transform-map__zone-head"><b>统一云端管理</b><span>一个入口</span></div>
+<div class="ppt-transform-map__platform"><span>统一智能管理平台</span><b>统一视图 · 统一策略</b><small>实时掌握资源状态</small><div class="ppt-transform-map__functions"><span>统一监控</span><span>集中告警</span><span>远程运维</span></div></div>
+<div class="ppt-transform-map__resource-head">纳管资源</div>
+<div class="ppt-transform-map__resources"><span>存储</span><span>服务器</span><span>虚拟化</span><span>云资源</span></div>
+<div class="ppt-transform-map__zone-note">一套平台 · 一致运维 · 集中管控</div>
+</section>
+</div>
+<div class="ppt-transform-map__foot"><b>变化</b><span>把分散在 4 套平台的监控与告警收拢到同一入口，资源不再靠人工逐个平台巡查。</span></div>
+</div><div class="ppt-note">说明：示例结构用于表达管理模式转型；系统名称与规模为占位数据。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>转型重点不是把资源搬到同一朵云，而是把分散的监控、告警和运维动作收拢到统一管理入口。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">运维模式演进</div><div class="main-title">四套运维平台正在收拢成一个入口</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-transform-map">
+<div class="ppt-transform-map__head"><b>管理模式演进</b><span>读法：左侧多套系统各自运维，经统一纳管后，右侧共用一个管理入口</span></div>
+<div class="ppt-transform-map__body">
+<section class="ppt-transform-map__zone ppt-transform-map__before">
+<div class="ppt-transform-map__zone-head"><b>传统分散管理</b><span>4 套独立平台</span></div>
+<div class="ppt-transform-map__items">
+<div class="ppt-transform-map__legacy"><b>边缘节点</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>数据中心 A</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>数据中心 B</b><span>独立监控 · 各自告警</span></div>
+<div class="ppt-transform-map__legacy"><b>公有云</b><span>独立监控 · 各自告警</span></div>
+</div>
+<div class="ppt-transform-map__zone-note">多入口 · 多标准 · 状态分散</div>
+</section>
+<div class="ppt-transform-map__bridge"><span>整合<br/>纳管</span><i></i><small>统一接入</small></div>
+<section class="ppt-transform-map__zone ppt-transform-map__after">
+<div class="ppt-transform-map__zone-head"><b>统一云端管理</b><span>一个入口</span></div>
+<div class="ppt-transform-map__platform"><span>统一智能管理平台</span><b>统一视图 · 统一策略</b><small>实时掌握资源状态</small><div class="ppt-transform-map__functions"><span>统一监控</span><span>集中告警</span><span>远程运维</span></div></div>
+<div class="ppt-transform-map__resource-head">纳管资源</div>
+<div class="ppt-transform-map__resources"><span>存储</span><span>服务器</span><span>虚拟化</span><span>云资源</span></div>
+<div class="ppt-transform-map__zone-note">一套平台 · 一致运维 · 集中管控</div>
+</section>
+</div>
+<div class="ppt-transform-map__foot"><b>变化</b><span>把分散在 4 套平台的监控与告警收拢到同一入口，资源不再靠人工逐个平台巡查。</span></div>
+</div><div class="ppt-note">说明：示例结构用于表达管理模式转型；系统名称与规模为占位数据。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">分散到统一转型图</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>多个分散的旧模式经过整合动作，转为一个统一目标模式；箭头表达转型而非单纯流向</span></div><div class="ppt-facts__row"><b>内容形状</b><span>左侧 3–6 个分散对象 + 中间 1 个整合动作 + 右侧 1 个统一平台及其纳管范围</span></div></div><div class="ppt-note">不适用：只画数据从多源汇入单一数据仓（用 DV 数据汇聚图）；只比较两个数值或指标（用 P / DN）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>转型重点不是把资源搬到同一朵云，而是把分散的监控、告警和运维动作收拢到统一管理入口。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-transform-map&quot;&gt;
+  &lt;div class=&quot;ppt-transform-map__head&quot;&gt;&lt;b&gt;管理模式演进&lt;/b&gt;&lt;span&gt;读法：左侧多套系统各自运维，经统一纳管后，右侧共用一个管理入口&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-transform-map__body&quot;&gt;
+    &lt;section class=&quot;ppt-transform-map__zone ppt-transform-map__before&quot;&gt;
+      &lt;div class=&quot;ppt-transform-map__zone-head&quot;&gt;&lt;b&gt;传统分散管理&lt;/b&gt;&lt;span&gt;4 套独立平台&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__items&quot;&gt;
+        &lt;div class=&quot;ppt-transform-map__legacy&quot;&gt;&lt;b&gt;边缘节点&lt;/b&gt;&lt;span&gt;独立监控 · 各自告警&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-transform-map__legacy&quot;&gt;&lt;b&gt;数据中心 A&lt;/b&gt;&lt;span&gt;独立监控 · 各自告警&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-transform-map__legacy&quot;&gt;&lt;b&gt;数据中心 B&lt;/b&gt;&lt;span&gt;独立监控 · 各自告警&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-transform-map__legacy&quot;&gt;&lt;b&gt;公有云&lt;/b&gt;&lt;span&gt;独立监控 · 各自告警&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__zone-note&quot;&gt;多入口 · 多标准 · 状态分散&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;div class=&quot;ppt-transform-map__bridge&quot;&gt;&lt;span&gt;整合&lt;br&gt;纳管&lt;/span&gt;&lt;i&gt;&lt;/i&gt;&lt;small&gt;统一接入&lt;/small&gt;&lt;/div&gt;
+    &lt;section class=&quot;ppt-transform-map__zone ppt-transform-map__after&quot;&gt;
+      &lt;div class=&quot;ppt-transform-map__zone-head&quot;&gt;&lt;b&gt;统一云端管理&lt;/b&gt;&lt;span&gt;一个入口&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__platform&quot;&gt;&lt;span&gt;统一智能管理平台&lt;/span&gt;&lt;b&gt;统一视图 · 统一策略&lt;/b&gt;&lt;small&gt;实时掌握资源状态&lt;/small&gt;&lt;div class=&quot;ppt-transform-map__functions&quot;&gt;&lt;span&gt;统一监控&lt;/span&gt;&lt;span&gt;集中告警&lt;/span&gt;&lt;span&gt;远程运维&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__resource-head&quot;&gt;纳管资源&lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__resources&quot;&gt;&lt;span&gt;存储&lt;/span&gt;&lt;span&gt;服务器&lt;/span&gt;&lt;span&gt;虚拟化&lt;/span&gt;&lt;span&gt;云资源&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-transform-map__zone-note&quot;&gt;一套平台 · 一致运维 · 集中管控&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-transform-map__foot&quot;&gt;&lt;b&gt;变化&lt;/b&gt;&lt;span&gt;把分散在 4 套平台的监控与告警收拢到同一入口，资源不再靠人工逐个平台巡查。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-transform-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-transform-map *, .ppt-transform-map *::before, .ppt-transform-map *::after { box-sizing:border-box; }
+.ppt-transform-map__head, .ppt-transform-map__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-transform-map__head b, .ppt-transform-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-transform-map__head span, .ppt-transform-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-transform-map { container-type:inline-size; }
+.ppt-transform-map__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+.ppt-transform-map__zone { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:8px; padding:10px; border:1px solid #D8D4CE; background:#FCFBFA; }
+.ppt-transform-map__before { flex:1.05 1 0; }
+.ppt-transform-map__after { flex:.95 1 0; border-color:#C00000; background:#FFFDFD; }
+.ppt-transform-map__zone-head { display:flex; align-items:baseline; gap:8px; padding-bottom:5px; border-bottom:1px solid #E7E3DE; }
+.ppt-transform-map__zone-head b { font-size:10.5pt; white-space:nowrap; }
+.ppt-transform-map__zone-head span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+.ppt-transform-map__items { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:7px; }
+.ppt-transform-map__legacy { display:flex; min-width:0; flex-direction:column; gap:5px; padding:8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-transform-map__legacy b { font-size:10pt; }
+.ppt-transform-map__legacy span { color:#77726C; font-size:9pt; }
+.ppt-transform-map__zone-note { padding-top:5px; border-top:1px dashed #D8D4CE; color:#77726C; font-size:9pt; }
+.ppt-transform-map__bridge { display:flex; flex:0 0 76px; min-width:0; flex-direction:column; align-items:stretch; gap:5px; padding-top:26px; }
+.ppt-transform-map__bridge span { color:#C00000; font-size:9.5pt; font-weight:700; line-height:1.25; text-align:center; }
+.ppt-transform-map__bridge i { position:relative; display:flex; flex:1 1 auto; min-height:20px; align-items:center; font-style:normal; }
+.ppt-transform-map__bridge i::before { content:&quot;&quot;; display:block; width:100%; border-top:3px solid #C00000; }
+.ppt-transform-map__bridge i::after { content:&quot;&quot;; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:10px solid #C00000; }
+.ppt-transform-map__bridge small { color:#8C8C8C; font-size:9pt; text-align:center; }
+.ppt-transform-map__platform { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:6px; padding:12px; border-left:4px solid #C00000; background:#FBE7E3; }
+.ppt-transform-map__platform span { color:#C00000; font-size:12pt; font-weight:700; }
+.ppt-transform-map__platform b { font-size:10pt; }
+.ppt-transform-map__platform small { color:#77726C; font-size:9pt; }
+.ppt-transform-map__functions { display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; }
+.ppt-transform-map__functions span { padding:4px 7px; border:1px solid #E8837A; background:#FFFFFF; color:#6A2924; font-size:9pt; white-space:nowrap; }
+.ppt-transform-map__resource-head { color:#77726C; font-size:9pt; }
+.ppt-transform-map__resources { display:flex; flex-wrap:wrap; gap:5px; }
+.ppt-transform-map__resources span { padding:4px 8px; border:1px solid #D8D4CE; background:#FFFFFF; font-size:9pt; white-space:nowrap; }
+@container (max-width:700px) {
+  .ppt-transform-map__body { gap:6px; }
+  .ppt-transform-map__zone { padding:7px; gap:6px; }
+  .ppt-transform-map__bridge { flex-basis:58px; }
+  .ppt-transform-map__legacy { padding:6px; }
+  .ppt-transform-map__legacy span { font-size:9pt; }
+}</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C440">
+  <div class="ov-title"><span class="ov-id">C440</span><h2>平台能力价值转化图</h2></div>
+  <p class="ov-rel">基础资源汇入统一平台，平台能力逐项转化为客户或业务可感知的结果</p>
+  <p class="ov-meta">关系族：逻辑　·　适用：说明技术底座、产品能力或服务机制如何落成业务收益，并把收益与能力一一对应时　·　不适用：只从一个中心列出并列能力（用 BB 能力辐射图）；讲 4–6 个连续增值环节（用 VC 价值链）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">云端运维服务</div><div class="main-title">统一平台把资源投入转成三类运维价值</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-value-bridge">
+<div class="ppt-value-bridge__head"><b>平台价值转化</b><span>读法：基础资源支撑统一平台，平台能力再转成可感知的服务结果</span></div>
+<div class="ppt-value-bridge__body">
+<section class="ppt-value-bridge__stage ppt-value-bridge__base">
+<div class="ppt-value-bridge__stage-head"><span>01</span><b>基础资源</b></div>
+<div class="ppt-value-bridge__resources">
+<div class="ppt-value-bridge__resource"><b>存储</b><span>数据与日志</span></div>
+<div class="ppt-value-bridge__resource"><b>服务器</b><span>计算与承载</span></div>
+<div class="ppt-value-bridge__resource"><b>虚拟化</b><span>资源池化</span></div>
+</div>
+</section>
+<i aria-hidden="true" class="ppt-value-bridge__link"></i>
+<section class="ppt-value-bridge__stage ppt-value-bridge__platform">
+<div class="ppt-value-bridge__stage-head"><span>02</span><b>统一平台</b></div>
+<div class="ppt-value-bridge__platform-card"><b>iMasterCloud</b><span>DME IQ</span><small>统一接入 · 集中管理</small><div class="ppt-value-bridge__capabilities"><span>接入</span><span>监控</span><span>协同处置</span></div></div>
+<div class="ppt-value-bridge__platform-note">把资源状态汇成统一视图</div>
+</section>
+<i aria-hidden="true" class="ppt-value-bridge__link"></i>
+<section class="ppt-value-bridge__stage ppt-value-bridge__outcomes">
+<div class="ppt-value-bridge__stage-head"><span>03</span><b>客户可感知的结果</b></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">A</span><div><b>实时统一管</b><small>4,000+ 台设备状态集中可见</small></div><em>随时掌握</em></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">B</span><div><b>事前主动防</b><small>容量与性能风险提前识别</small></div><em>少出故障</em></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">C</span><div><b>事后快速闭环</b><small>告警、工单与远程支持联动</small></div><em>响应更快</em></div>
+</section>
+</div>
+<div class="ppt-value-bridge__foot"><b>价值链</b><span>资源本身不是客户价值；只有转成可见、可预防、可闭环的运维服务，平台投入才有业务意义。</span></div>
+</div><div class="ppt-note">说明：示例规模为占位数据；每项能力与结果是一一对应关系。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>平台的价值不在“把资源放到云上”，而在于让客户能实时看见状态、提前发现风险，并在故障后更快闭环。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">云端运维服务</div><div class="main-title">统一平台把资源投入转成三类运维价值</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-value-bridge">
+<div class="ppt-value-bridge__head"><b>平台价值转化</b><span>读法：基础资源支撑统一平台，平台能力再转成可感知的服务结果</span></div>
+<div class="ppt-value-bridge__body">
+<section class="ppt-value-bridge__stage ppt-value-bridge__base">
+<div class="ppt-value-bridge__stage-head"><span>01</span><b>基础资源</b></div>
+<div class="ppt-value-bridge__resources">
+<div class="ppt-value-bridge__resource"><b>存储</b><span>数据与日志</span></div>
+<div class="ppt-value-bridge__resource"><b>服务器</b><span>计算与承载</span></div>
+<div class="ppt-value-bridge__resource"><b>虚拟化</b><span>资源池化</span></div>
+</div>
+</section>
+<i aria-hidden="true" class="ppt-value-bridge__link"></i>
+<section class="ppt-value-bridge__stage ppt-value-bridge__platform">
+<div class="ppt-value-bridge__stage-head"><span>02</span><b>统一平台</b></div>
+<div class="ppt-value-bridge__platform-card"><b>iMasterCloud</b><span>DME IQ</span><small>统一接入 · 集中管理</small><div class="ppt-value-bridge__capabilities"><span>接入</span><span>监控</span><span>协同处置</span></div></div>
+<div class="ppt-value-bridge__platform-note">把资源状态汇成统一视图</div>
+</section>
+<i aria-hidden="true" class="ppt-value-bridge__link"></i>
+<section class="ppt-value-bridge__stage ppt-value-bridge__outcomes">
+<div class="ppt-value-bridge__stage-head"><span>03</span><b>客户可感知的结果</b></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">A</span><div><b>实时统一管</b><small>4,000+ 台设备状态集中可见</small></div><em>随时掌握</em></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">B</span><div><b>事前主动防</b><small>容量与性能风险提前识别</small></div><em>少出故障</em></div>
+<div class="ppt-value-bridge__outcome"><span class="ppt-value-bridge__no">C</span><div><b>事后快速闭环</b><small>告警、工单与远程支持联动</small></div><em>响应更快</em></div>
+</section>
+</div>
+<div class="ppt-value-bridge__foot"><b>价值链</b><span>资源本身不是客户价值；只有转成可见、可预防、可闭环的运维服务，平台投入才有业务意义。</span></div>
+</div><div class="ppt-note">说明：示例规模为占位数据；每项能力与结果是一一对应关系。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">平台能力价值转化图</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>基础资源汇入统一平台，平台能力逐项转化为客户或业务可感知的结果</span></div><div class="ppt-facts__row"><b>内容形状</b><span>左侧 2–4 项基础资源 → 中间 1 个平台/机制 → 右侧 2–4 项能力结果，每项结果带可验证的收益或证据</span></div></div><div class="ppt-note">不适用：只从一个中心列出并列能力（用 BB 能力辐射图）；讲 4–6 个连续增值环节（用 VC 价值链）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>平台的价值不在“把资源放到云上”，而在于让客户能实时看见状态、提前发现风险，并在故障后更快闭环。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-value-bridge&quot;&gt;
+  &lt;div class=&quot;ppt-value-bridge__head&quot;&gt;&lt;b&gt;平台价值转化&lt;/b&gt;&lt;span&gt;读法：基础资源支撑统一平台，平台能力再转成可感知的服务结果&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-value-bridge__body&quot;&gt;
+    &lt;section class=&quot;ppt-value-bridge__stage ppt-value-bridge__base&quot;&gt;
+      &lt;div class=&quot;ppt-value-bridge__stage-head&quot;&gt;&lt;span&gt;01&lt;/span&gt;&lt;b&gt;基础资源&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__resources&quot;&gt;
+        &lt;div class=&quot;ppt-value-bridge__resource&quot;&gt;&lt;b&gt;存储&lt;/b&gt;&lt;span&gt;数据与日志&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-value-bridge__resource&quot;&gt;&lt;b&gt;服务器&lt;/b&gt;&lt;span&gt;计算与承载&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-value-bridge__resource&quot;&gt;&lt;b&gt;虚拟化&lt;/b&gt;&lt;span&gt;资源池化&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;i class=&quot;ppt-value-bridge__link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;section class=&quot;ppt-value-bridge__stage ppt-value-bridge__platform&quot;&gt;
+      &lt;div class=&quot;ppt-value-bridge__stage-head&quot;&gt;&lt;span&gt;02&lt;/span&gt;&lt;b&gt;统一平台&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__platform-card&quot;&gt;&lt;b&gt;iMasterCloud&lt;/b&gt;&lt;span&gt;DME IQ&lt;/span&gt;&lt;small&gt;统一接入 · 集中管理&lt;/small&gt;&lt;div class=&quot;ppt-value-bridge__capabilities&quot;&gt;&lt;span&gt;接入&lt;/span&gt;&lt;span&gt;监控&lt;/span&gt;&lt;span&gt;协同处置&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__platform-note&quot;&gt;把资源状态汇成统一视图&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;i class=&quot;ppt-value-bridge__link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;section class=&quot;ppt-value-bridge__stage ppt-value-bridge__outcomes&quot;&gt;
+      &lt;div class=&quot;ppt-value-bridge__stage-head&quot;&gt;&lt;span&gt;03&lt;/span&gt;&lt;b&gt;客户可感知的结果&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__outcome&quot;&gt;&lt;span class=&quot;ppt-value-bridge__no&quot;&gt;A&lt;/span&gt;&lt;div&gt;&lt;b&gt;实时统一管&lt;/b&gt;&lt;small&gt;4,000+ 台设备状态集中可见&lt;/small&gt;&lt;/div&gt;&lt;em&gt;随时掌握&lt;/em&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__outcome&quot;&gt;&lt;span class=&quot;ppt-value-bridge__no&quot;&gt;B&lt;/span&gt;&lt;div&gt;&lt;b&gt;事前主动防&lt;/b&gt;&lt;small&gt;容量与性能风险提前识别&lt;/small&gt;&lt;/div&gt;&lt;em&gt;少出故障&lt;/em&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-value-bridge__outcome&quot;&gt;&lt;span class=&quot;ppt-value-bridge__no&quot;&gt;C&lt;/span&gt;&lt;div&gt;&lt;b&gt;事后快速闭环&lt;/b&gt;&lt;small&gt;告警、工单与远程支持联动&lt;/small&gt;&lt;/div&gt;&lt;em&gt;响应更快&lt;/em&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-value-bridge__foot&quot;&gt;&lt;b&gt;价值链&lt;/b&gt;&lt;span&gt;资源本身不是客户价值；只有转成可见、可预防、可闭环的运维服务，平台投入才有业务意义。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-value-bridge { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-value-bridge *, .ppt-value-bridge *::before, .ppt-value-bridge *::after { box-sizing:border-box; }
+.ppt-value-bridge__head, .ppt-value-bridge__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-value-bridge__head b, .ppt-value-bridge__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-value-bridge__head span, .ppt-value-bridge__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-value-bridge { container-type:inline-size; }
+.ppt-value-bridge__body { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:minmax(128px,.78fr) 34px minmax(150px,.9fr) 34px minmax(250px,1.55fr); gap:8px; align-items:stretch; }
+.ppt-value-bridge__stage { display:flex; min-width:0; flex-direction:column; gap:8px; padding:10px; border:1px solid #D8D4CE; background:#FCFBFA; }
+.ppt-value-bridge__base { border-top:3px solid #8A8378; }
+.ppt-value-bridge__stage-head { display:flex; align-items:center; gap:7px; padding-bottom:6px; border-bottom:1px solid #E7E3DE; }
+.ppt-value-bridge__stage-head span { display:flex; flex:0 0 auto; width:22px; height:22px; align-items:center; border-radius:50%; background:#EEEAE3; color:#625744; font-size:9pt; font-weight:700; }
+.ppt-value-bridge__stage-head b { font-size:10pt; }
+.ppt-value-bridge__resources { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:7px; }
+.ppt-value-bridge__resource { display:flex; flex:1 1 0; min-height:0; flex-direction:column; gap:4px; padding:8px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-value-bridge__resource b { font-size:10pt; }
+.ppt-value-bridge__resource span { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__link { position:relative; display:flex; min-width:0; align-items:center; font-style:normal; }
+.ppt-value-bridge__link::before { content:&quot;&quot;; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-value-bridge__link::after { content:&quot;&quot;; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #A8A29A; }
+.ppt-value-bridge__platform { border-color:#C00000; background:#FFFDFD; }
+.ppt-value-bridge__platform-card { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:5px; padding:12px 9px; border-left:4px solid #C00000; background:#FBE7E3; }
+.ppt-value-bridge__platform-card b { color:#C00000; font-size:11pt; }
+.ppt-value-bridge__platform-card span { color:#3C3A36; font-size:10pt; font-weight:700; }
+.ppt-value-bridge__platform-card small, .ppt-value-bridge__platform-note { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__capabilities { display:flex; flex-wrap:wrap; gap:4px; margin-top:auto; }
+.ppt-value-bridge__capabilities span { padding:3px 5px; border:1px solid #E8837A; background:#FFFFFF; color:#6A2924; font-size:9pt; white-space:nowrap; }
+.ppt-value-bridge__outcomes { gap:6px; }
+.ppt-value-bridge__outcome { display:flex; flex:1 1 0; min-height:0; align-items:center; gap:8px; padding:7px 8px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-value-bridge__no { display:flex; flex:0 0 auto; width:23px; height:23px; align-items:center; border-radius:50%; background:#FBE7E3; color:#C00000; font-size:9pt; font-weight:700; }
+.ppt-value-bridge__outcome div { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:3px; }
+.ppt-value-bridge__outcome b { font-size:9.5pt; }
+.ppt-value-bridge__outcome small { color:#77726C; font-size:9pt; }
+.ppt-value-bridge__outcome em { flex:0 0 auto; color:#C00000; font-size:9pt; font-style:normal; white-space:nowrap; }
+@container (max-width:760px) {
+  .ppt-value-bridge__body { grid-template-columns:minmax(112px,.7fr) 24px minmax(130px,.8fr) 24px minmax(215px,1.4fr); gap:5px; }
+  .ppt-value-bridge__stage { padding:7px; gap:6px; }
+  .ppt-value-bridge__outcome { gap:5px; padding:5px; }
+  .ppt-value-bridge__outcome em { display:none; }
+}</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C441">
+  <div class="ov-title"><span class="ov-id">C441</span><h2>证据推导结论图</h2></div>
+  <p class="ov-rel">多条可核验事实汇成判断，判断再推出建议；每个结论都能回指支撑证据</p>
+  <p class="ov-meta">关系族：逻辑　·　适用：向管理层说明结论从何而来、为什么建议采取某项动作时　·　不适用：分析单一结果的多种根因（用 BI 鱼骨归因图）；设备故障输入进入专用分析引擎（用 AD 诊断推理链）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">服务体验诊断</div><div class="main-title">三项证据指向月末跨系统等待</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-inference-map">
+<div class="ppt-inference-map__head"><b>证据推导结论</b><span>读法：左侧可核验事实共同支撑中间判断，再由判断推出右侧建议</span></div>
+<div class="ppt-inference-map__body">
+<section class="ppt-inference-map__evidence">
+<div class="ppt-inference-map__section-head"><b>事实证据</b><span>先看数据，不先下结论</span></div>
+<div class="ppt-inference-map__fact"><span>证据 01 · 客服记录</span><b>相关投诉环比增加 42%</b><small>连续两个月上升</small></div>
+<div class="ppt-inference-map__fact"><span>证据 02 · 交易日志</span><b>转账平均耗时 8.6 分钟</b><small>高于 3.2 分钟目标</small></div>
+<div class="ppt-inference-map__fact"><span>证据 03 · 失败明细</span><b>68% 失败集中在月末高峰</b><small>集中于跨系统等待</small></div>
+</section>
+<i aria-hidden="true" class="ppt-inference-map__link"></i>
+<section class="ppt-inference-map__reason">
+<div class="ppt-inference-map__section-head"><b>综合判断</b></div>
+<div class="ppt-inference-map__reason-card"><span>共同指向</span><b>瓶颈集中在月末跨系统处理链路</b><small>投诉、耗时与失败高峰相互印证</small></div>
+<div class="ppt-inference-map__confidence"><i></i><span>判断置信度：高</span></div>
+</section>
+<i aria-hidden="true" class="ppt-inference-map__link"></i>
+<section class="ppt-inference-map__conclusion">
+<div class="ppt-inference-map__section-head"><b>结论与建议</b></div>
+<div class="ppt-inference-map__decision"><span>优先动作</span><b>先打通月末高峰的跨系统调用</b><small>统一交易入口，并对等待时长设预警</small></div>
+<div class="ppt-inference-map__target"><b>验证指标</b><span>平均耗时回到 3.2 分钟以内</span></div>
+</section>
+</div>
+<div class="ppt-inference-map__foot"><b>推导规则</b><span>结论必须能回指到证据；相关性只能支持判断，因果结论还需验证。</span></div>
+</div><div class="ppt-note">说明：例示数据为占位值；判断与建议仅演示证据链结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>先处理月末高峰的跨系统调用；用平均处理时长验证，若未回到目标区间，再继续拆解系统侧原因。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">服务体验诊断</div><div class="main-title">三项证据指向月末跨系统等待</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-inference-map">
+<div class="ppt-inference-map__head"><b>证据推导结论</b><span>读法：左侧可核验事实共同支撑中间判断，再由判断推出右侧建议</span></div>
+<div class="ppt-inference-map__body">
+<section class="ppt-inference-map__evidence">
+<div class="ppt-inference-map__section-head"><b>事实证据</b><span>先看数据，不先下结论</span></div>
+<div class="ppt-inference-map__fact"><span>证据 01 · 客服记录</span><b>相关投诉环比增加 42%</b><small>连续两个月上升</small></div>
+<div class="ppt-inference-map__fact"><span>证据 02 · 交易日志</span><b>转账平均耗时 8.6 分钟</b><small>高于 3.2 分钟目标</small></div>
+<div class="ppt-inference-map__fact"><span>证据 03 · 失败明细</span><b>68% 失败集中在月末高峰</b><small>集中于跨系统等待</small></div>
+</section>
+<i aria-hidden="true" class="ppt-inference-map__link"></i>
+<section class="ppt-inference-map__reason">
+<div class="ppt-inference-map__section-head"><b>综合判断</b></div>
+<div class="ppt-inference-map__reason-card"><span>共同指向</span><b>瓶颈集中在月末跨系统处理链路</b><small>投诉、耗时与失败高峰相互印证</small></div>
+<div class="ppt-inference-map__confidence"><i></i><span>判断置信度：高</span></div>
+</section>
+<i aria-hidden="true" class="ppt-inference-map__link"></i>
+<section class="ppt-inference-map__conclusion">
+<div class="ppt-inference-map__section-head"><b>结论与建议</b></div>
+<div class="ppt-inference-map__decision"><span>优先动作</span><b>先打通月末高峰的跨系统调用</b><small>统一交易入口，并对等待时长设预警</small></div>
+<div class="ppt-inference-map__target"><b>验证指标</b><span>平均耗时回到 3.2 分钟以内</span></div>
+</section>
+</div>
+<div class="ppt-inference-map__foot"><b>推导规则</b><span>结论必须能回指到证据；相关性只能支持判断，因果结论还需验证。</span></div>
+</div><div class="ppt-note">说明：例示数据为占位值；判断与建议仅演示证据链结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">证据推导结论图</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>多条可核验事实汇成判断，判断再推出建议；每个结论都能回指支撑证据</span></div><div class="ppt-facts__row"><b>内容形状</b><span>左侧 2–4 条事实证据 → 中间 1 个综合判断 → 右侧 1 个结论/建议及验证指标</span></div></div><div class="ppt-note">不适用：分析单一结果的多种根因（用 BI 鱼骨归因图）；设备故障输入进入专用分析引擎（用 AD 诊断推理链）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>先处理月末高峰的跨系统调用；用平均处理时长验证，若未回到目标区间，再继续拆解系统侧原因。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-inference-map&quot;&gt;
+  &lt;div class=&quot;ppt-inference-map__head&quot;&gt;&lt;b&gt;证据推导结论&lt;/b&gt;&lt;span&gt;读法：左侧可核验事实共同支撑中间判断，再由判断推出右侧建议&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-inference-map__body&quot;&gt;
+    &lt;section class=&quot;ppt-inference-map__evidence&quot;&gt;
+      &lt;div class=&quot;ppt-inference-map__section-head&quot;&gt;&lt;b&gt;事实证据&lt;/b&gt;&lt;span&gt;先看数据，不先下结论&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__fact&quot;&gt;&lt;span&gt;证据 01 · 客服记录&lt;/span&gt;&lt;b&gt;相关投诉环比增加 42%&lt;/b&gt;&lt;small&gt;连续两个月上升&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__fact&quot;&gt;&lt;span&gt;证据 02 · 交易日志&lt;/span&gt;&lt;b&gt;转账平均耗时 8.6 分钟&lt;/b&gt;&lt;small&gt;高于 3.2 分钟目标&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__fact&quot;&gt;&lt;span&gt;证据 03 · 失败明细&lt;/span&gt;&lt;b&gt;68% 失败集中在月末高峰&lt;/b&gt;&lt;small&gt;集中于跨系统等待&lt;/small&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;i class=&quot;ppt-inference-map__link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;section class=&quot;ppt-inference-map__reason&quot;&gt;
+      &lt;div class=&quot;ppt-inference-map__section-head&quot;&gt;&lt;b&gt;综合判断&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__reason-card&quot;&gt;&lt;span&gt;共同指向&lt;/span&gt;&lt;b&gt;瓶颈集中在月末跨系统处理链路&lt;/b&gt;&lt;small&gt;投诉、耗时与失败高峰相互印证&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__confidence&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span&gt;判断置信度：高&lt;/span&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;i class=&quot;ppt-inference-map__link&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;section class=&quot;ppt-inference-map__conclusion&quot;&gt;
+      &lt;div class=&quot;ppt-inference-map__section-head&quot;&gt;&lt;b&gt;结论与建议&lt;/b&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__decision&quot;&gt;&lt;span&gt;优先动作&lt;/span&gt;&lt;b&gt;先打通月末高峰的跨系统调用&lt;/b&gt;&lt;small&gt;统一交易入口，并对等待时长设预警&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-inference-map__target&quot;&gt;&lt;b&gt;验证指标&lt;/b&gt;&lt;span&gt;平均耗时回到 3.2 分钟以内&lt;/span&gt;&lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-inference-map__foot&quot;&gt;&lt;b&gt;推导规则&lt;/b&gt;&lt;span&gt;结论必须能回指到证据；相关性只能支持判断，因果结论还需验证。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-inference-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-inference-map *, .ppt-inference-map *::before, .ppt-inference-map *::after { box-sizing:border-box; }
+.ppt-inference-map__head, .ppt-inference-map__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-inference-map__head b, .ppt-inference-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-inference-map__head span, .ppt-inference-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-inference-map { container-type:inline-size; }
+.ppt-inference-map__body { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:minmax(218px,1.12fr) 30px minmax(165px,.83fr) 30px minmax(200px,1fr); gap:7px; align-items:stretch; }
+.ppt-inference-map__evidence, .ppt-inference-map__reason, .ppt-inference-map__conclusion { display:flex; min-width:0; flex-direction:column; gap:7px; }
+.ppt-inference-map__section-head { display:flex; min-height:28px; align-items:center; gap:7px; padding-bottom:5px; border-bottom:1px solid #E4E0DA; }
+.ppt-inference-map__section-head b { font-size:10.5pt; }
+.ppt-inference-map__section-head span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__fact { display:flex; flex:1 1 0; min-height:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-inference-map__fact span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__fact b { font-size:10pt; }
+.ppt-inference-map__fact small { color:#77726C; font-size:9pt; }
+.ppt-inference-map__link { position:relative; display:flex; min-width:0; align-items:center; font-style:normal; }
+.ppt-inference-map__link::before { content:&quot;&quot;; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-inference-map__link::after { content:&quot;&quot;; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #A8A29A; }
+.ppt-inference-map__reason-card { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:8px; padding:12px; border:1px solid #D8D4CE; border-left:4px solid #625744; background:#F5F3F0; }
+.ppt-inference-map__reason-card span, .ppt-inference-map__decision span { color:#8C8C8C; font-size:9pt; }
+.ppt-inference-map__reason-card b { font-size:11pt; }
+.ppt-inference-map__reason-card small, .ppt-inference-map__decision small { color:#666666; font-size:9pt; }
+.ppt-inference-map__confidence { display:flex; align-items:center; gap:7px; padding:5px 8px; background:#FBFBFB; color:#625744; font-size:9pt; }
+.ppt-inference-map__confidence i { display:block; flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#78936B; }
+.ppt-inference-map__decision { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:8px; padding:12px; border:1px solid #C00000; border-left:4px solid #C00000; background:#FFF5F3; }
+.ppt-inference-map__decision b { color:#9F1717; font-size:11pt; }
+.ppt-inference-map__target { display:flex; flex-direction:column; gap:4px; padding:8px 10px; border:1px solid #E4E0DA; background:#FFFFFF; }
+.ppt-inference-map__target b { color:#C00000; font-size:9.5pt; }
+.ppt-inference-map__target span { color:#5B5651; font-size:9pt; }
+@container (max-width:720px) {
+  .ppt-inference-map__body { grid-template-columns:minmax(190px,1.1fr) 23px minmax(145px,.83fr) 23px minmax(180px,1fr); gap:5px; }
+  .ppt-inference-map__fact, .ppt-inference-map__reason-card, .ppt-inference-map__decision { padding:7px; }
+}</code></pre>
+  </details>
+</section>
+<section class="ov-cand" id="C442">
+  <div class="ov-title"><span class="ov-id">C442</span><h2>响应处置闭环图</h2></div>
+  <p class="ov-rel">处置阶段说明先后，参与方说明交接，底部证据验证结果确实闭环</p>
+  <p class="ov-meta">关系族：逻辑　·　适用：讲故障响应、客户服务、问题整改如何从发现推进到恢复，并用系统记录或指标证明已完成时　·　不适用：只画跨系统精确时序与调用方向（用泳道时序候选）；只讲单向步骤（用 I 流程图）；只讲状态回退（用 SF 状态机）</p>
+  <div class="ov-views"><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">故障运维闭环</div><div class="main-title">故障处理要有过程，也要有恢复证据</div></div><div class="row row-main" data-layout="focus" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-response-proof">
+<div class="ppt-response-proof__head"><b>故障响应闭环</b><span>读法：上层看处置推进，中层看参与方交接，底层看结果有没有证据</span></div>
+<div class="ppt-response-proof__body">
+<div class="ppt-response-proof__section">
+<div class="ppt-response-proof__label"><b>处置阶段</b><span>先后顺序</span></div>
+<div class="ppt-response-proof__steps">
+<div class="ppt-response-proof__step"><span>01</span><b>发生故障</b><small>设备异常</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>02</span><b>上报告警</b><small>自动建单</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>03</span><b>云端分析</b><small>定位原因</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>04</span><b>通知工程师</b><small>派单跟进</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>05</span><b>处理闭环</b><small>复核恢复</small></div>
+</div>
+</div>
+<div class="ppt-response-proof__section">
+<div class="ppt-response-proof__label"><b>参与交接</b><span>谁做什么</span></div>
+<div class="ppt-response-proof__actors">
+<div class="ppt-response-proof__actor"><b>设备</b><span>采集状态与异常码</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>运维客户端</b><span>汇总告警并创建工单</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>云端平台</b><span>分析、定位、派单</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>工程师</b><span>远程处理并确认恢复</span></div>
+</div>
+</div>
+<div class="ppt-response-proof__section ppt-response-proof__section--proof">
+<div class="ppt-response-proof__label"><b>闭环证据</b><span>结果可核对</span></div>
+<div class="ppt-response-proof__proofs">
+<div class="ppt-response-proof__proof"><span>告警看板</span><b>460</b><small>当前告警总数</small></div>
+<div class="ppt-response-proof__proof"><span>工单管理</span><b>114</b><small>待跟进工单</small></div>
+<div class="ppt-response-proof__proof"><span>设备监控</span><b>75 / 100</b><small>健康度评分</small></div>
+</div>
+</div>
+</div>
+<div class="ppt-response-proof__foot"><b>闭环标准</b><span>处理完成不等于闭环：告警要消退、工单要留痕、设备状态要复核。</span></div>
+</div><div class="ppt-note">说明：告警、工单与健康度为示例占位数值，仅演示结构。</div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>一条完整的故障响应，不止是告警推送到工程师；还要能从工单、监控和状态复核中看到处理已经完成。</span></div></div></div></div><figcaption class="ov-cap"><span>focus 版式 · 1280×720</span></figcaption></figure><figure class="ov-view"><div class="ov-stage"><!-- components: none --><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">故障运维闭环</div><div class="main-title">故障处理要有过程，也要有恢复证据</div></div><div class="row row-main" data-layout="sidebar" style="flex: 1; min-height: 0; gap: 14px;"><div class="row" style="flex: 1; min-height: 0; gap: 14px;"><div class="col" data-region="组件" data-slot="main" style="flex: 2; min-height: 0; min-width: 0; gap: 12px;"><div class="ppt-response-proof">
+<div class="ppt-response-proof__head"><b>故障响应闭环</b><span>读法：上层看处置推进，中层看参与方交接，底层看结果有没有证据</span></div>
+<div class="ppt-response-proof__body">
+<div class="ppt-response-proof__section">
+<div class="ppt-response-proof__label"><b>处置阶段</b><span>先后顺序</span></div>
+<div class="ppt-response-proof__steps">
+<div class="ppt-response-proof__step"><span>01</span><b>发生故障</b><small>设备异常</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>02</span><b>上报告警</b><small>自动建单</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>03</span><b>云端分析</b><small>定位原因</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>04</span><b>通知工程师</b><small>派单跟进</small></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__step"><span>05</span><b>处理闭环</b><small>复核恢复</small></div>
+</div>
+</div>
+<div class="ppt-response-proof__section">
+<div class="ppt-response-proof__label"><b>参与交接</b><span>谁做什么</span></div>
+<div class="ppt-response-proof__actors">
+<div class="ppt-response-proof__actor"><b>设备</b><span>采集状态与异常码</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>运维客户端</b><span>汇总告警并创建工单</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>云端平台</b><span>分析、定位、派单</span></div><i class="ppt-response-proof__arrow"></i>
+<div class="ppt-response-proof__actor"><b>工程师</b><span>远程处理并确认恢复</span></div>
+</div>
+</div>
+<div class="ppt-response-proof__section ppt-response-proof__section--proof">
+<div class="ppt-response-proof__label"><b>闭环证据</b><span>结果可核对</span></div>
+<div class="ppt-response-proof__proofs">
+<div class="ppt-response-proof__proof"><span>告警看板</span><b>460</b><small>当前告警总数</small></div>
+<div class="ppt-response-proof__proof"><span>工单管理</span><b>114</b><small>待跟进工单</small></div>
+<div class="ppt-response-proof__proof"><span>设备监控</span><b>75 / 100</b><small>健康度评分</small></div>
+</div>
+</div>
+</div>
+<div class="ppt-response-proof__foot"><b>闭环标准</b><span>处理完成不等于闭环：告警要消退、工单要留痕、设备状态要复核。</span></div>
+</div><div class="ppt-note">说明：告警、工单与健康度为示例占位数值，仅演示结构。</div></div><div class="col" data-region="对照栏" data-slot="aside" style="flex: 1; min-height: 0; min-width: 0; gap: 12px;"><div class="layout-panel" style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;padding:24px 28px;gap:14px;background:#fff;"><div class="text-sm" style="font-size:24px;font-weight:700;line-height:1.2;">响应处置闭环图</div><div class="ppt-facts"><div class="ppt-facts__heading">候选契约</div><div class="ppt-facts__row"><b>关系</b><span>处置阶段说明先后，参与方说明交接，底部证据验证结果确实闭环</span></div><div class="ppt-facts__row"><b>内容形状</b><span>上层 4–6 个处置阶段 + 中层 3–5 个责任方/系统交接 + 下层 2–4 个结果证据</span></div></div><div class="ppt-note">不适用：只画跨系统精确时序与调用方向（用泳道时序候选）；只讲单向步骤（用 I 流程图）；只讲状态回退（用 SF 状态机）</div></div></div></div></div><div class="ppt-callout" style="font-size:16px;padding:12px 16px;gap:12px;"><span class="ppt-callout__mark">结论</span><span>一条完整的故障响应，不止是告警推送到工程师；还要能从工单、监控和状态复核中看到处理已经完成。</span></div></div></div></div><figcaption class="ov-cap"><span>sidebar 版式 · 1280×720</span></figcaption></figure></div>
+  <details class="ov-code"><summary>HTML 骨架与 CSS</summary>
+    <h3>HTML</h3><pre><code>&lt;div class=&quot;ppt-response-proof&quot;&gt;
+  &lt;div class=&quot;ppt-response-proof__head&quot;&gt;&lt;b&gt;故障响应闭环&lt;/b&gt;&lt;span&gt;读法：上层看处置推进，中层看参与方交接，底层看结果有没有证据&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-response-proof__body&quot;&gt;
+    &lt;div class=&quot;ppt-response-proof__section&quot;&gt;
+      &lt;div class=&quot;ppt-response-proof__label&quot;&gt;&lt;b&gt;处置阶段&lt;/b&gt;&lt;span&gt;先后顺序&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-response-proof__steps&quot;&gt;
+        &lt;div class=&quot;ppt-response-proof__step&quot;&gt;&lt;span&gt;01&lt;/span&gt;&lt;b&gt;发生故障&lt;/b&gt;&lt;small&gt;设备异常&lt;/small&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__step&quot;&gt;&lt;span&gt;02&lt;/span&gt;&lt;b&gt;上报告警&lt;/b&gt;&lt;small&gt;自动建单&lt;/small&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__step&quot;&gt;&lt;span&gt;03&lt;/span&gt;&lt;b&gt;云端分析&lt;/b&gt;&lt;small&gt;定位原因&lt;/small&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__step&quot;&gt;&lt;span&gt;04&lt;/span&gt;&lt;b&gt;通知工程师&lt;/b&gt;&lt;small&gt;派单跟进&lt;/small&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__step&quot;&gt;&lt;span&gt;05&lt;/span&gt;&lt;b&gt;处理闭环&lt;/b&gt;&lt;small&gt;复核恢复&lt;/small&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ppt-response-proof__section&quot;&gt;
+      &lt;div class=&quot;ppt-response-proof__label&quot;&gt;&lt;b&gt;参与交接&lt;/b&gt;&lt;span&gt;谁做什么&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-response-proof__actors&quot;&gt;
+        &lt;div class=&quot;ppt-response-proof__actor&quot;&gt;&lt;b&gt;设备&lt;/b&gt;&lt;span&gt;采集状态与异常码&lt;/span&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__actor&quot;&gt;&lt;b&gt;运维客户端&lt;/b&gt;&lt;span&gt;汇总告警并创建工单&lt;/span&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__actor&quot;&gt;&lt;b&gt;云端平台&lt;/b&gt;&lt;span&gt;分析、定位、派单&lt;/span&gt;&lt;/div&gt;&lt;i class=&quot;ppt-response-proof__arrow&quot;&gt;&lt;/i&gt;
+        &lt;div class=&quot;ppt-response-proof__actor&quot;&gt;&lt;b&gt;工程师&lt;/b&gt;&lt;span&gt;远程处理并确认恢复&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ppt-response-proof__section ppt-response-proof__section--proof&quot;&gt;
+      &lt;div class=&quot;ppt-response-proof__label&quot;&gt;&lt;b&gt;闭环证据&lt;/b&gt;&lt;span&gt;结果可核对&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ppt-response-proof__proofs&quot;&gt;
+        &lt;div class=&quot;ppt-response-proof__proof&quot;&gt;&lt;span&gt;告警看板&lt;/span&gt;&lt;b&gt;460&lt;/b&gt;&lt;small&gt;当前告警总数&lt;/small&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-response-proof__proof&quot;&gt;&lt;span&gt;工单管理&lt;/span&gt;&lt;b&gt;114&lt;/b&gt;&lt;small&gt;待跟进工单&lt;/small&gt;&lt;/div&gt;
+        &lt;div class=&quot;ppt-response-proof__proof&quot;&gt;&lt;span&gt;设备监控&lt;/span&gt;&lt;b&gt;75 / 100&lt;/b&gt;&lt;small&gt;健康度评分&lt;/small&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-response-proof__foot&quot;&gt;&lt;b&gt;闭环标准&lt;/b&gt;&lt;span&gt;处理完成不等于闭环：告警要消退、工单要留痕、设备状态要复核。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    <h3>CSS</h3><pre><code>.ppt-response-proof { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+.ppt-response-proof *, .ppt-response-proof *::before, .ppt-response-proof *::after { box-sizing:border-box; }
+.ppt-response-proof__head, .ppt-response-proof__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-response-proof__head b, .ppt-response-proof__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+.ppt-response-proof__head span, .ppt-response-proof__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+.ppt-response-proof { container-type:inline-size; }
+.ppt-response-proof__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+.ppt-response-proof__section { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+.ppt-response-proof__section--proof { flex:1.05 1 0; }
+.ppt-response-proof__label { display:flex; flex:0 0 98px; min-width:0; flex-direction:column; gap:3px; padding:8px 9px; border-left:3px solid #C00000; background:#F7F5F2; }
+.ppt-response-proof__label b { font-size:10pt; }
+.ppt-response-proof__label span { color:#8C8C8C; font-size:9pt; }
+.ppt-response-proof__steps, .ppt-response-proof__actors { display:flex; flex:1 1 0; min-width:0; align-items:stretch; gap:5px; }
+.ppt-response-proof__step { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:3px; padding:7px 8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-response-proof__step span { color:#C00000; font-size:9pt; font-weight:700; }
+.ppt-response-proof__step b { font-size:9.5pt; }
+.ppt-response-proof__step small { color:#77726C; font-size:9pt; }
+.ppt-response-proof__arrow { position:relative; display:flex; flex:0 0 14px; min-width:0; align-items:center; font-style:normal; }
+.ppt-response-proof__arrow::before { content:&quot;&quot;; display:block; width:100%; border-top:2px solid #A8A29A; }
+.ppt-response-proof__arrow::after { content:&quot;&quot;; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #A8A29A; }
+.ppt-response-proof__actor { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #E4E0DA; background:#FBFBFB; }
+.ppt-response-proof__actor b { font-size:9.5pt; }
+.ppt-response-proof__actor span { color:#77726C; font-size:9pt; }
+.ppt-response-proof__proofs { display:grid; flex:1 1 0; min-width:0; grid-template-columns:repeat(3,1fr); gap:8px; }
+.ppt-response-proof__proof { display:flex; min-width:0; flex-direction:column; gap:3px; padding:7px 10px; border:1px solid #D8D4CE; background:#FFFFFF; }
+.ppt-response-proof__proof span { color:#77726C; font-size:9pt; }
+.ppt-response-proof__proof b { color:#C00000; font-size:12pt; }
+.ppt-response-proof__proof small { color:#8C8C8C; font-size:9pt; }
+@container (max-width:730px) {
+  .ppt-response-proof__section { gap:7px; }
+  .ppt-response-proof__label { flex-basis:82px; padding:7px; }
+  .ppt-response-proof__steps, .ppt-response-proof__actors { gap:3px; }
+  .ppt-response-proof__step, .ppt-response-proof__actor { padding:6px; }
+  .ppt-response-proof__arrow { flex-basis:9px; }
+  .ppt-response-proof__proofs { gap:5px; }
+  .ppt-response-proof__proof { padding:6px; }
+}</code></pre>
   </details>
 </section>
 </main>

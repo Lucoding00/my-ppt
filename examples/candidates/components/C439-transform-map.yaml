@@ -1,0 +1,94 @@
+# C439 分散到统一转型图 · 逻辑表达组件候选契约（示例内容为占位数据）
+id: "C439"
+key: "transform-map"
+name: "分散到统一转型图"
+family: "逻辑"
+relationship: "多个分散的旧模式经过整合动作，转为一个统一目标模式；箭头表达转型而非单纯流向"
+content_shape: "左侧 3–6 个分散对象 + 中间 1 个整合动作 + 右侧 1 个统一平台及其纳管范围"
+root: "ppt-transform-map"
+use: "说明多套系统、团队或管理方式如何被整合为统一模式，并点出整合前后的差异时"
+not_for: "只画数据从多源汇入单一数据仓（用 DV 数据汇聚图）；只比较两个数值或指标（用 P / DN）"
+variants: "3 项（3–6 个旧对象；整合动作可写迁移、合并或统一标准；目标侧可列资源范围或管理能力）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "关系说明"
+  body: "旧模式、转型动作与新模式"
+  before: "分散状态分组"
+  bridge: "转型动作"
+  after: "统一目标平台"
+  resource: "纳管范围"
+demo:
+  topic: "运维模式演进"
+  title: "四套运维平台正在收拢成一个入口"
+  takeaway: "转型重点不是把资源搬到同一朵云，而是把分散的监控、告警和运维动作收拢到统一管理入口。"
+  note: "说明：示例结构用于表达管理模式转型；系统名称与规模为占位数据。"
+  html: |-
+    <div class="ppt-transform-map">
+      <div class="ppt-transform-map__head"><b>管理模式演进</b><span>读法：左侧多套系统各自运维，经统一纳管后，右侧共用一个管理入口</span></div>
+      <div class="ppt-transform-map__body">
+        <section class="ppt-transform-map__zone ppt-transform-map__before">
+          <div class="ppt-transform-map__zone-head"><b>传统分散管理</b><span>4 套独立平台</span></div>
+          <div class="ppt-transform-map__items">
+            <div class="ppt-transform-map__legacy"><b>边缘节点</b><span>独立监控 · 各自告警</span></div>
+            <div class="ppt-transform-map__legacy"><b>数据中心 A</b><span>独立监控 · 各自告警</span></div>
+            <div class="ppt-transform-map__legacy"><b>数据中心 B</b><span>独立监控 · 各自告警</span></div>
+            <div class="ppt-transform-map__legacy"><b>公有云</b><span>独立监控 · 各自告警</span></div>
+          </div>
+          <div class="ppt-transform-map__zone-note">多入口 · 多标准 · 状态分散</div>
+        </section>
+        <div class="ppt-transform-map__bridge"><span>整合<br>纳管</span><i></i><small>统一接入</small></div>
+        <section class="ppt-transform-map__zone ppt-transform-map__after">
+          <div class="ppt-transform-map__zone-head"><b>统一云端管理</b><span>一个入口</span></div>
+          <div class="ppt-transform-map__platform"><span>统一智能管理平台</span><b>统一视图 · 统一策略</b><small>实时掌握资源状态</small><div class="ppt-transform-map__functions"><span>统一监控</span><span>集中告警</span><span>远程运维</span></div></div>
+          <div class="ppt-transform-map__resource-head">纳管资源</div>
+          <div class="ppt-transform-map__resources"><span>存储</span><span>服务器</span><span>虚拟化</span><span>云资源</span></div>
+          <div class="ppt-transform-map__zone-note">一套平台 · 一致运维 · 集中管控</div>
+        </section>
+      </div>
+      <div class="ppt-transform-map__foot"><b>变化</b><span>把分散在 4 套平台的监控与告警收拢到同一入口，资源不再靠人工逐个平台巡查。</span></div>
+    </div>
+css: |-
+  .ppt-transform-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-transform-map *, .ppt-transform-map *::before, .ppt-transform-map *::after { box-sizing:border-box; }
+  .ppt-transform-map__head, .ppt-transform-map__foot { display:flex; align-items:center; gap:10px; padding:8px 13px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-transform-map__head b, .ppt-transform-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-transform-map__head span, .ppt-transform-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-transform-map { container-type:inline-size; }
+  .ppt-transform-map__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:stretch; gap:10px; }
+  .ppt-transform-map__zone { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:8px; padding:10px; border:1px solid #D8D4CE; background:#FCFBFA; }
+  .ppt-transform-map__before { flex:1.05 1 0; }
+  .ppt-transform-map__after { flex:.95 1 0; border-color:#C00000; background:#FFFDFD; }
+  .ppt-transform-map__zone-head { display:flex; align-items:baseline; gap:8px; padding-bottom:5px; border-bottom:1px solid #E7E3DE; }
+  .ppt-transform-map__zone-head b { font-size:10.5pt; white-space:nowrap; }
+  .ppt-transform-map__zone-head span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+  .ppt-transform-map__items { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:7px; }
+  .ppt-transform-map__legacy { display:flex; min-width:0; flex-direction:column; gap:5px; padding:8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+  .ppt-transform-map__legacy b { font-size:10pt; }
+  .ppt-transform-map__legacy span { color:#77726C; font-size:9pt; }
+  .ppt-transform-map__zone-note { padding-top:5px; border-top:1px dashed #D8D4CE; color:#77726C; font-size:9pt; }
+  .ppt-transform-map__bridge { display:flex; flex:0 0 76px; min-width:0; flex-direction:column; align-items:stretch; gap:5px; padding-top:26px; }
+  .ppt-transform-map__bridge span { color:#C00000; font-size:9.5pt; font-weight:700; line-height:1.25; text-align:center; }
+  .ppt-transform-map__bridge i { position:relative; display:flex; flex:1 1 auto; min-height:20px; align-items:center; font-style:normal; }
+  .ppt-transform-map__bridge i::before { content:""; display:block; width:100%; border-top:3px solid #C00000; }
+  .ppt-transform-map__bridge i::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:10px solid #C00000; }
+  .ppt-transform-map__bridge small { color:#8C8C8C; font-size:9pt; text-align:center; }
+  .ppt-transform-map__platform { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:6px; padding:12px; border-left:4px solid #C00000; background:#FBE7E3; }
+  .ppt-transform-map__platform span { color:#C00000; font-size:12pt; font-weight:700; }
+  .ppt-transform-map__platform b { font-size:10pt; }
+  .ppt-transform-map__platform small { color:#77726C; font-size:9pt; }
+  .ppt-transform-map__functions { display:flex; flex-wrap:wrap; gap:5px; margin-top:auto; }
+  .ppt-transform-map__functions span { padding:4px 7px; border:1px solid #E8837A; background:#FFFFFF; color:#6A2924; font-size:9pt; white-space:nowrap; }
+  .ppt-transform-map__resource-head { color:#77726C; font-size:9pt; }
+  .ppt-transform-map__resources { display:flex; flex-wrap:wrap; gap:5px; }
+  .ppt-transform-map__resources span { padding:4px 8px; border:1px solid #D8D4CE; background:#FFFFFF; font-size:9pt; white-space:nowrap; }
+  @container (max-width:700px) {
+    .ppt-transform-map__body { gap:6px; }
+    .ppt-transform-map__zone { padding:7px; gap:6px; }
+    .ppt-transform-map__bridge { flex-basis:58px; }
+    .ppt-transform-map__legacy { padding:6px; }
+    .ppt-transform-map__legacy span { font-size:9pt; }
+  }
