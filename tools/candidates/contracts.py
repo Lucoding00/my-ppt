@@ -120,7 +120,11 @@ def load(kind: str) -> list[dict]:
         raise ValueError(f"未知契约类型 {kind}")
     layouts = _layout_slots()
     items, seen = [], set()
-    for path in sorted((CONTRACT_DIR / kind).glob("*.yaml")):
+    def _id_key(path):
+        digits = "".join(ch for ch in path.name.split("-", 1)[0] if ch.isdigit())
+        return (int(digits) if digits else 0, path.name)
+
+    for path in sorted((CONTRACT_DIR / kind).glob("*.yaml"), key=_id_key):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ContractError(f"{path.name}: 契约必须是映射")

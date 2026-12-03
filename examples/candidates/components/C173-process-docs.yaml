@@ -1,0 +1,54 @@
+# C173 流程文档清单 · 治理候选契约（示例内容为占位数据）
+id: C173
+key: process-docs
+name: 流程文档清单
+family: 治理
+relationship: 这个流程有哪些文档、谁维护、多久更新、放在哪
+content_shape: 3–5 份文档，每份写责任人、更新频率、最近更新与位置
+root: ppt-process-docs
+use: 文档管理、审计准备、新人上手
+not_for: 文档还没建立（用流程版本记录）、或没有责任人
+variants: 3–5 份；--old 标超过更新周期的文档
+slots:
+  head: 读法说明
+  item: 文档、责任人、更新频率、最近更新与位置
+  foot: 更新规则
+demo:
+  topic: 文档管理
+  title: 4 份文档，1 份超期未更新
+  takeaway: 培训材料上次更新是 2025 年 12 月，已超过半年周期。
+  note: 口径：示例数据；更新记录按知识库填写。
+  html: '<div class="ppt-process-docs"><div class="ppt-process-docs__head"><b>文档清单</b><span>每份文档都要有责任人和更新频率</span></div><div class="ppt-process-docs__list"><div class="ppt-process-docs__item"><b>流程说明</b><span class="ppt-process-docs__owner">运营岗</span><span class="ppt-process-docs__freq">每半年</span><span class="ppt-process-docs__last">最近：2026-01</span><span class="ppt-process-docs__where">位置：知识库</span></div><div class="ppt-process-docs__item"><b>作业指导书</b><span class="ppt-process-docs__owner">运营岗</span><span class="ppt-process-docs__freq">每季度</span><span class="ppt-process-docs__last">最近：2026-03</span><span class="ppt-process-docs__where">位置：知识库</span></div><div class="ppt-process-docs__item"><b>操作手册</b><span class="ppt-process-docs__owner">科技部</span><span class="ppt-process-docs__freq">随版本</span><span class="ppt-process-docs__last">最近：2026-05</span><span class="ppt-process-docs__where">位置：系统帮助</span></div><div class="ppt-process-docs__item ppt-process-docs__item--old"><b>培训材料</b><span class="ppt-process-docs__owner">人力部</span><span class="ppt-process-docs__freq">每半年</span><span class="ppt-process-docs__last">最近：2025-12</span><span class="ppt-process-docs__where">位置：学习平台</span></div></div><div class="ppt-process-docs__foot"><b>更新规则</b><span>流程版本变化时同步更新文档；超过更新周期未更新的要说明原因。</span></div></div>
+
+    '
+css: '.ppt-process-docs { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-process-docs__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-docs__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-docs__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-docs__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-docs__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-docs__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-docs__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-process-docs__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-docs__item--old { border-color: #C00000; }
+
+  .ppt-process-docs__item > b { flex: 1.1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-process-docs__owner { flex: 0 0 90px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-docs__freq { flex: 0 0 90px; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-process-docs__last { flex: 0 0 110px; font-size: 10pt; color: #C00000; font-weight: 700; }
+
+  .ppt-process-docs__where { flex: 1.1 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  '

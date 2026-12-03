@@ -1,0 +1,52 @@
+# C125 值班轮换 · 协作候选契约（示例内容为占位数据）
+id: C125
+key: oncall-rotation
+name: 值班轮换
+family: 协作
+relationship: 谁在哪一周值班、备份是谁、负责哪些系统
+content_shape: 3–4 周，每周写值班人、备份与范围
+root: ppt-oncall-rotation
+use: 值班安排、应急响应、避免单点依赖
+not_for: 只有一个人值班（用角色职责卡）、或轮换超过 6 周
+variants: 3–4 周；--alt 隔周底色
+slots:
+  head: 读法说明
+  week: 周次、值班人、备份与范围
+  foot: 交接要求
+demo:
+  topic: 应急值守
+  title: 4 周轮换，每周一次交接
+  takeaway: 值班人和备份都排清楚，夜里出问题有人接。
+  note: 口径：示例数据；值班安排按排班表填写。
+  html: '<div class="ppt-oncall-rotation"><div class="ppt-oncall-rotation__head"><b>值班轮换</b><span>每人一周，备份跟着轮换</span></div><div class="ppt-oncall-rotation__row"><div class="ppt-oncall-rotation__week"><span class="ppt-oncall-rotation__w">第 1 周</span><b>张伟</b><span class="ppt-oncall-rotation__backup">备份：李娜</span><span class="ppt-oncall-rotation__scope">范围：核心系统</span></div><div class="ppt-oncall-rotation__week ppt-oncall-rotation__week--alt"><span class="ppt-oncall-rotation__w">第 2 周</span><b>李娜</b><span class="ppt-oncall-rotation__backup">备份：王强</span><span class="ppt-oncall-rotation__scope">范围：信贷系统</span></div><div class="ppt-oncall-rotation__week"><span class="ppt-oncall-rotation__w">第 3 周</span><b>王强</b><span class="ppt-oncall-rotation__backup">备份：陈静</span><span class="ppt-oncall-rotation__scope">范围：核心系统</span></div><div class="ppt-oncall-rotation__week ppt-oncall-rotation__week--alt"><span class="ppt-oncall-rotation__w">第 4 周</span><b>陈静</b><span class="ppt-oncall-rotation__backup">备份：张伟</span><span class="ppt-oncall-rotation__scope">范围：全部系统</span></div></div><div class="ppt-oncall-rotation__foot"><b>交接要求</b><span>每周一 9:00 交接，未关闭问题必须当面说明。</span></div></div>
+
+    '
+css: '.ppt-oncall-rotation { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-oncall-rotation__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-oncall-rotation__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-oncall-rotation__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-oncall-rotation__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-oncall-rotation__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-oncall-rotation__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-oncall-rotation__row { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 16px; }
+
+  .ppt-oncall-rotation__week { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-oncall-rotation__week--alt { background: #F2F2F2; }
+
+  .ppt-oncall-rotation__w { color: #666666; font-size: 9.5pt; }
+
+  .ppt-oncall-rotation__week > b { font-size: 13pt; color: #C00000; }
+
+  .ppt-oncall-rotation__backup { color: #666666; font-size: 9.5pt; }
+
+  .ppt-oncall-rotation__scope { color: #1D1D1A; font-size: 9.5pt; }
+
+  '

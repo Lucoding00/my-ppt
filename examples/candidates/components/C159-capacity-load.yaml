@@ -1,0 +1,62 @@
+# C159 产能负荷 · 流程候选契约（示例内容为占位数据）
+id: C159
+key: capacity-load
+name: 产能负荷
+family: 流程
+relationship: 每个环节每天能处理多少、实际要处理多少、负荷多高
+content_shape: 3–5 个环节，每个写产能、需求、负荷条与状态
+root: ppt-capacity-load
+use: 产能规划、旺季预案、瓶颈预判
+not_for: 没有产能数据（用瓶颈定位）、或需求波动太大
+variants: 3–5 个环节；条长按负荷；--over 标超负荷
+slots:
+  head: 读法说明
+  item: 环节、产能、需求、负荷与状态
+  foot: 应对
+demo:
+  topic: 产能规划
+  title: 4 个环节，审批超负荷 58%
+  takeaway: 审批产能 60 笔、需求 95 笔，旺季前必须先分流。
+  note: 口径：示例数据；产能按近 3 个月峰值日的处理量测算。
+  html: '<div class="ppt-capacity-load"><div class="ppt-capacity-load__head"><b>产能负荷</b><span>负荷 = 需求 ÷ 产能，超过 100% 就是超负荷</span></div><div class="ppt-capacity-load__list"><div class="ppt-capacity-load__item"><b>受理</b><span class="ppt-capacity-load__cap">产能 120 笔/日</span><span class="ppt-capacity-load__dem">需求 100 笔/日</span><div class="ppt-capacity-load__load"><div class="ppt-capacity-load__bar"><i style="--w:83%"></i></div><span>83%</span></div><span class="ppt-capacity-load__state">正常</span></div><div class="ppt-capacity-load__item"><b>预审</b><span class="ppt-capacity-load__cap">产能 100 笔/日</span><span class="ppt-capacity-load__dem">需求 100 笔/日</span><div class="ppt-capacity-load__load"><div class="ppt-capacity-load__bar"><i style="--w:100%"></i></div><span>100%</span></div><span class="ppt-capacity-load__state ppt-capacity-load__state--wait">满负荷</span></div><div class="ppt-capacity-load__item ppt-capacity-load__item--over"><b>审批</b><span class="ppt-capacity-load__cap">产能 60 笔/日</span><span class="ppt-capacity-load__dem">需求 95 笔/日</span><div class="ppt-capacity-load__load"><div class="ppt-capacity-load__bar"><i style="--w:100%"></i></div><span>100%</span></div><span class="ppt-capacity-load__state ppt-capacity-load__state--bad">超负荷</span></div><div class="ppt-capacity-load__item"><b>放款</b><span class="ppt-capacity-load__cap">产能 90 笔/日</span><span class="ppt-capacity-load__dem">需求 95 笔/日</span><div class="ppt-capacity-load__load"><div class="ppt-capacity-load__bar"><i style="--w:100%"></i></div><span>100%</span></div><span class="ppt-capacity-load__state ppt-capacity-load__state--wait">略超</span></div></div><div class="ppt-capacity-load__foot"><b>应对</b><span>审批环节长期超负荷，先做错峰和分档，再考虑加人。</span></div></div>
+
+    '
+css: '.ppt-capacity-load { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-capacity-load__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-capacity-load__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-capacity-load__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-capacity-load__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-capacity-load__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-capacity-load__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-capacity-load__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-capacity-load__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-capacity-load__item--over { border-color: #C00000; }
+
+  .ppt-capacity-load__item > b { flex: 0 0 80px; font-size: 11pt; }
+
+  .ppt-capacity-load__cap { flex: 0 0 120px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-capacity-load__dem { flex: 0 0 120px; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-capacity-load__load { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; color: #1D1D1A; font-size: 10pt; }
+
+  .ppt-capacity-load__bar { height: 8px; background: #F2F2F2; flex: 1 1 0; min-width: 0; }
+
+  .ppt-capacity-load__bar i { display: block; width: var(--w); height: 100%; background: #C00000; }
+
+  .ppt-capacity-load__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-capacity-load__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-capacity-load__state--bad { border-color: #C00000; background: #C00000; color: #FFFFFF; }
+
+  '

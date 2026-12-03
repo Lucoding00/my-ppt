@@ -1,0 +1,52 @@
+# C175 外部依赖卡 · 风险候选契约（示例内容为占位数据）
+id: C175
+key: external-dependency
+name: 外部依赖卡
+family: 风险
+relationship: 流程依赖哪些外部系统或机构、响应多快、断了怎么办
+content_shape: 3–4 项依赖，每项写依赖内容、响应时限、替代方案与风险
+root: ppt-external-dependency
+use: 风险评估、应急预案、供应商管理
+not_for: 内部系统依赖（用系统触点）、或没有替代方案
+variants: 3–4 项；--risk 标没有替代方案的依赖
+slots:
+  head: 读法说明
+  item: 依赖方、依赖内容、响应时限、替代方案与风险
+  foot: 监控
+demo:
+  topic: 依赖管理
+  title: 3 项外部依赖，都有替代方案
+  takeaway: 影像系统归档延迟会影响留痕，本地暂存只是临时手段。
+  note: 口径：示例数据；依赖与时限按服务协议填写。
+  html: '<div class="ppt-external-dependency"><div class="ppt-external-dependency__head"><b>外部依赖</b><span>每项依赖都要有替代方案</span></div><div class="ppt-external-dependency__list"><div class="ppt-external-dependency__item"><b>征信系统</b><span class="ppt-external-dependency__what">依赖：客户征信查询</span><span class="ppt-external-dependency__resp">实时</span><span class="ppt-external-dependency__alt">替代：人工核查</span><span class="ppt-external-dependency__risk">风险：查询失败则转人工</span></div><div class="ppt-external-dependency__item"><b>短信平台</b><span class="ppt-external-dependency__what">依赖：审批结果通知</span><span class="ppt-external-dependency__resp">5 分钟</span><span class="ppt-external-dependency__alt">替代：电话通知</span><span class="ppt-external-dependency__risk">风险：延迟影响客户体验</span></div><div class="ppt-external-dependency__item"><b>影像系统</b><span class="ppt-external-dependency__what">依赖：合同归档</span><span class="ppt-external-dependency__resp">当日</span><span class="ppt-external-dependency__alt">替代：本地暂存</span><span class="ppt-external-dependency__risk">风险：归档延迟影响留痕</span></div></div><div class="ppt-external-dependency__foot"><b>监控</b><span>每月统计外部依赖的可用率，低于约定水平的要约谈供应商。</span></div></div>
+
+    '
+css: '.ppt-external-dependency { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-external-dependency__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-external-dependency__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-external-dependency__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-external-dependency__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-external-dependency__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-external-dependency__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-external-dependency__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-external-dependency__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-external-dependency__item > b { flex: 0 0 110px; font-size: 11pt; }
+
+  .ppt-external-dependency__what { flex: 1.1 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-external-dependency__resp { flex: 0 0 80px; font-size: 10pt; color: #C00000; font-weight: 700; }
+
+  .ppt-external-dependency__alt { flex: 1 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-external-dependency__risk { flex: 1.2 1 0; font-size: 9.5pt; color: #1D1D1A; font-weight: 400; }
+
+  '

@@ -1,0 +1,52 @@
+# C123 发布日历 · 治理候选契约（示例内容为占位数据）
+id: C123
+key: release-calendar
+name: 发布日历
+family: 治理
+relationship: 一段时间内有哪些版本发布、什么时候封网
+content_shape: 4–6 个月，每个月写版本号、内容或封网状态
+root: ppt-release-calendar
+use: 发布计划沟通、研发与业务对齐
+not_for: 没有固定发布节奏（用发布计划）、或版本超过 8 个
+variants: 4–6 格；--freeze 标封网期
+slots:
+  head: 读法说明
+  cell: 月份、版本与内容
+  foot: 规则
+demo:
+  topic: 发布管理
+  title: 上半年 6 个月，4 次发布、2 次封网
+  takeaway: 2 月和 5 月封网，常规版本要避开这两个月。
+  note: 口径：示例数据；版本与封网期按发布计划填写。
+  html: '<div class="ppt-release-calendar"><div class="ppt-release-calendar__head"><b>发布日历</b><span>版本、内容和封网期排在一张表上</span></div><div class="ppt-release-calendar__grid"><div class="ppt-release-calendar__cell"><span class="ppt-release-calendar__mon">1 月</span><b>v1.2</b><span class="ppt-release-calendar__what">统一受理入口</span></div><div class="ppt-release-calendar__cell ppt-release-calendar__cell--freeze"><span class="ppt-release-calendar__mon">2 月</span><b>封网</b><span class="ppt-release-calendar__what">只放紧急修复</span></div><div class="ppt-release-calendar__cell"><span class="ppt-release-calendar__mon">3 月</span><b>v1.3</b><span class="ppt-release-calendar__what">自动留痕</span></div><div class="ppt-release-calendar__cell"><span class="ppt-release-calendar__mon">4 月</span><b>v1.4</b><span class="ppt-release-calendar__what">回访模板</span></div><div class="ppt-release-calendar__cell ppt-release-calendar__cell--freeze"><span class="ppt-release-calendar__mon">5 月</span><b>封网</b><span class="ppt-release-calendar__what">只放紧急修复</span></div><div class="ppt-release-calendar__cell"><span class="ppt-release-calendar__mon">6 月</span><b>v2.0</b><span class="ppt-release-calendar__what">预审上线</span></div></div><div class="ppt-release-calendar__foot"><b>规则</b><span>封网期只允许紧急修复，不排常规版本。</span></div></div>
+
+    '
+css: '.ppt-release-calendar { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-release-calendar__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-release-calendar__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-release-calendar__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-release-calendar__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-release-calendar__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-release-calendar__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-release-calendar__grid { display: flex; flex: 1 1 auto; min-height: 0; flex-wrap: wrap; align-content: stretch; gap: 6px; }
+
+  .ppt-release-calendar__cell { flex: 0 0 calc(33.333% - 4px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 10px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-release-calendar__cell--freeze { border-style: dashed; background: #F2F2F2; }
+
+  .ppt-release-calendar__mon { color: #666666; font-size: 9.5pt; }
+
+  .ppt-release-calendar__cell > b { font-size: 11pt; }
+
+  .ppt-release-calendar__cell--freeze > b { color: #666666; }
+
+  .ppt-release-calendar__what { color: #666666; font-size: 9.5pt; }
+
+  '

@@ -1,0 +1,63 @@
+# C119 回滚路径 · 治理候选契约（示例内容为占位数据）
+id: C119
+key: rollback-path
+name: 回滚路径
+family: 治理
+relationship: 发布出了问题怎么退回去、什么条件触发回滚
+content_shape: 发布 2–4 步 + 触发条件 + 回滚 2–4 步
+root: ppt-rollback-path
+use: 系统发布、策略变更、需要预案时
+not_for: 发布不可回滚（用发布计划）、或没有触发条件
+variants: 2–4 步；--warn 标回滚步骤
+slots:
+  head: 读法说明
+  lane: 发布步骤
+  trig: 触发条件
+  foot: 原则
+demo:
+  topic: 发布管理
+  title: 发布 3 步，回滚 3 步，触发条件写死
+  takeaway: 错误率超过 1% 就回滚，不靠现场判断。
+  note: 口径：示例数据；阈值按发布方案填写。
+  html: '<div class="ppt-rollback-path"><div class="ppt-rollback-path__head"><b>回滚路径</b><span>左边是发布，右边是回滚，中间是触发条件</span></div><div class="ppt-rollback-path__body"><div class="ppt-rollback-path__lane"><span class="ppt-rollback-path__tag">发布</span><div class="ppt-rollback-path__step"><b>灰度</b><span class="ppt-rollback-path__desc">1% 用户</span></div><div class="ppt-rollback-path__step"><b>全量</b><span class="ppt-rollback-path__desc">全部用户</span></div><div class="ppt-rollback-path__step"><b>观察</b><span class="ppt-rollback-path__desc">2 天</span></div></div><div class="ppt-rollback-path__trig"><b>触发回滚</b><span>错误率 ＞ 1%</span><span>核心功能不可用</span></div><div class="ppt-rollback-path__lane"><span class="ppt-rollback-path__tag ppt-rollback-path__tag--warn">回滚</span><div class="ppt-rollback-path__step ppt-rollback-path__step--warn"><b>停止发布</b><span class="ppt-rollback-path__desc">冻结变更</span></div><div class="ppt-rollback-path__step ppt-rollback-path__step--warn"><b>恢复旧版</b><span class="ppt-rollback-path__desc">回退版本</span></div><div class="ppt-rollback-path__step ppt-rollback-path__step--warn"><b>验证</b><span class="ppt-rollback-path__desc">确认恢复</span></div></div></div><div class="ppt-rollback-path__foot"><b>原则</b><span>回滚路径和发布路径一样重要，触发条件必须提前写死。</span></div></div>
+
+    '
+css: '.ppt-rollback-path { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-rollback-path__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollback-path__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-rollback-path__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-rollback-path__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollback-path__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-rollback-path__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-rollback-path__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 20px; }
+
+  .ppt-rollback-path__lane { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; }
+
+  .ppt-rollback-path__tag { align-self: flex-start; padding: 2px 10px; background: #F2F2F2; color: #1D1D1A; font-size: 9.5pt; font-weight: 700; }
+
+  .ppt-rollback-path__tag--warn { background: #C00000; color: #FFFFFF; }
+
+  .ppt-rollback-path__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollback-path__step > b { font-size: 11pt; }
+
+  .ppt-rollback-path__desc { color: #666666; font-size: 9.5pt; }
+
+  .ppt-rollback-path__step { flex: 1 1 0; }
+
+  .ppt-rollback-path__step--warn { border: 1px dashed #C00000; background: #FFF5F3; }
+
+  .ppt-rollback-path__trig { position: relative; display: flex; flex: 0 0 150px; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C00000; background: #FFF5F3; justify-content: center; text-align: center; }
+
+  .ppt-rollback-path__trig b { color: #C00000; font-size: 11pt; }
+
+  .ppt-rollback-path__trig span { font-size: 9.5pt; }
+
+  '

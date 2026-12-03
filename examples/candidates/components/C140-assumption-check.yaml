@@ -1,0 +1,54 @@
+# C140 前提假设卡 · 决策候选契约（示例内容为占位数据）
+id: C140
+key: assumption-check
+name: 前提假设卡
+family: 决策
+relationship: 这个决定依赖哪些假设、怎么验证、验证不了会怎样
+content_shape: 3–4 条，每条写假设、验证方式、状态与影响
+root: ppt-assumption-check
+use: 方案评审前排查前提、防止决策建立在未验证的假设上
+not_for: 假设已经全部验证（用决策请求卡）、或没有可验证的方法
+variants: 3–4 条；--risk 标影响大的未验证假设
+slots:
+  head: 读法说明
+  item: 假设、验证方式、状态与影响
+  foot: 原则
+demo:
+  topic: 方案评审
+  title: 3 条前提假设，1 条尚未验证
+  takeaway: 客户是否接受线上预审还没验证，方案里要保留线下通道。
+  note: 口径：示例数据；验证方式按评审计划填写。
+  html: '<div class="ppt-assumption-check"><div class="ppt-assumption-check__head"><b>前提假设</b><span>每条假设都要有验证方式和验证不了的影响</span></div><div class="ppt-assumption-check__list"><div class="ppt-assumption-check__item"><b>月末审批量可被错峰分流</b><span class="ppt-assumption-check__how">验证：抽取近 6 个月数据</span><span class="ppt-assumption-check__state">已验证</span><span class="ppt-assumption-check__impact">影响：成立则方案 A 可行</span></div><div class="ppt-assumption-check__item"><b>试点分行具备系统条件</b><span class="ppt-assumption-check__how">验证：现场核查 2 家分行</span><span class="ppt-assumption-check__state ppt-assumption-check__state--wait">验证中</span><span class="ppt-assumption-check__impact">影响：不成立需更换试点</span></div><div class="ppt-assumption-check__item ppt-assumption-check__item--risk"><b>客户接受线上预审</b><span class="ppt-assumption-check__how">验证：访谈 20 位客户</span><span class="ppt-assumption-check__state">未验证</span><span class="ppt-assumption-check__impact">影响：不成立需保留线下通道</span></div></div><div class="ppt-assumption-check__foot"><b>原则</b><span>未验证的假设不能作为决策的唯一依据，要同时准备备选方案。</span></div></div>
+
+    '
+css: '.ppt-assumption-check { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-assumption-check__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-assumption-check__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-assumption-check__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-assumption-check__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-assumption-check__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-assumption-check__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-assumption-check__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-assumption-check__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-assumption-check__item--risk { border-color: #C00000; }
+
+  .ppt-assumption-check__item > b { flex: 1.2 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-assumption-check__how { flex: 1.1 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-assumption-check__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-assumption-check__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-assumption-check__impact { flex: 1.4 1 0; font-size: 9.5pt; color: #1D1D1A; font-weight: 400; }
+
+  '

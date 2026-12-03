@@ -1,0 +1,56 @@
+# C103 授权矩阵 · 决策候选契约（示例内容为占位数据）
+id: C103
+key: delegation-matrix
+name: 授权矩阵
+family: 决策
+relationship: 每类事项在各层级能批多少、超限归谁
+content_shape: 3–5 类事项 × 3–4 个层级，每格写权限上限
+root: ppt-delegation-matrix
+use: 授权管理、审批权限梳理、超限审批解释
+not_for: 权限只有一档（用审批链）、或事项无法量化
+variants: 3–5 行；--top 标最高层级；--none 标无权限
+slots:
+  head: 读法说明
+  grid: 事项 × 层级的权限上限
+  foot: 超限规则
+demo:
+  topic: 授权管理
+  title: 4 类事项的权限上限，按层级逐级放大
+  takeaway: 额度 500 万以上必须上委员会，拆分审批是违规的。
+  note: 口径：示例数据；权限上限按授权制度填写。
+  html: '<div class="ppt-delegation-matrix"><div class="ppt-delegation-matrix__head"><b>授权矩阵</b><span>每类事项写清各层级的权限上限</span></div><div class="ppt-delegation-matrix__grid"><div class="ppt-delegation-matrix__row ppt-delegation-matrix__row--head"><span class="ppt-delegation-matrix__corner">事项 / 层级</span><span class="ppt-delegation-matrix__col">经办</span><span class="ppt-delegation-matrix__col">部门负责人</span><span class="ppt-delegation-matrix__col">分管领导</span><span class="ppt-delegation-matrix__col">委员会</span></div><div class="ppt-delegation-matrix__row"><b class="ppt-delegation-matrix__name">额度审批</b><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--none">—</span><span class="ppt-delegation-matrix__cell">≤50 万</span><span class="ppt-delegation-matrix__cell">≤500 万</span><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--top">＞500 万</span></div><div class="ppt-delegation-matrix__row"><b class="ppt-delegation-matrix__name">利率定价</b><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--none">—</span><span class="ppt-delegation-matrix__cell">≤1%</span><span class="ppt-delegation-matrix__cell">≤2%</span><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--top">＞2%</span></div><div class="ppt-delegation-matrix__row"><b class="ppt-delegation-matrix__name">费用减免</b><span class="ppt-delegation-matrix__cell">≤500 元</span><span class="ppt-delegation-matrix__cell">≤5000 元</span><span class="ppt-delegation-matrix__cell">≤2 万元</span><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--top">＞2 万元</span></div><div class="ppt-delegation-matrix__row"><b class="ppt-delegation-matrix__name">展期</b><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--none">—</span><span class="ppt-delegation-matrix__cell">≤3 个月</span><span class="ppt-delegation-matrix__cell">≤6 个月</span><span class="ppt-delegation-matrix__cell ppt-delegation-matrix__cell--top">＞6 个月</span></div></div><div class="ppt-delegation-matrix__foot"><b>超限规则</b><span>超限事项必须上一级审批，不得拆分金额规避。</span></div></div>
+
+    '
+css: '.ppt-delegation-matrix { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-delegation-matrix__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-delegation-matrix__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-delegation-matrix__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-delegation-matrix__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-delegation-matrix__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-delegation-matrix__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-delegation-matrix__grid { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; }
+
+  .ppt-delegation-matrix__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 4px; }
+
+  .ppt-delegation-matrix__row--head { flex: 0 0 auto; }
+
+  .ppt-delegation-matrix__corner { flex: 0 0 120px; color: #666666; font-size: 9pt; padding: 2px 0; }
+
+  .ppt-delegation-matrix__col { flex: 1 1 0; min-width: 0; text-align: center; color: #666666; font-size: 9.5pt; padding: 2px; }
+
+  .ppt-delegation-matrix__name { flex: 0 0 120px; display: flex; align-items: center; font-size: 10.5pt; }
+
+  .ppt-delegation-matrix__cell { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #EDEDED; background: #FFFFFF; font-size: 10pt; text-align: center; }
+
+  .ppt-delegation-matrix__cell--none { color: #C2C2C2; }
+
+  .ppt-delegation-matrix__cell--top { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

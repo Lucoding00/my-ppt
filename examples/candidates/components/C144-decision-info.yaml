@@ -1,0 +1,54 @@
+# C144 决策信息清单 · 决策候选契约（示例内容为占位数据）
+id: C144
+key: decision-info
+name: 决策信息清单
+family: 决策
+relationship: 做这个决定需要哪些信息、从哪来、谁负责提供
+content_shape: 3–4 项决策，每项写必需信息、来源、责任人与状态
+root: ppt-decision-info
+use: 决策前准备材料、避免信息不全就上会
+not_for: 信息已经齐备（用决策请求卡）、或决策人只看结论
+variants: 3–4 项；--wait 标待补信息
+slots:
+  head: 读法说明
+  item: 决策、信息、来源、责任人与状态
+  foot: 补齐规则
+demo:
+  topic: 决策准备
+  title: 3 项决策，需要的信息和来源
+  takeaway: 审批权限调整还缺各层级审批量分布，由风险岗在会前补齐。
+  note: 口径：示例数据；信息来源按系统与报告填写。
+  html: '<div class="ppt-decision-info"><div class="ppt-decision-info__head"><b>决策信息</b><span>信息齐了再上会，不在会上临时找数据</span></div><div class="ppt-decision-info__list"><div class="ppt-decision-info__item"><b>是否扩大试点</b><span class="ppt-decision-info__need">信息：试点分行达标数据</span><span class="ppt-decision-info__src">来源：试点报告</span><span class="ppt-decision-info__who">运营岗</span><span class="ppt-decision-info__state">已齐备</span></div><div class="ppt-decision-info__item"><b>是否调整审批权限</b><span class="ppt-decision-info__need">信息：各层级审批量分布</span><span class="ppt-decision-info__src">来源：系统导出</span><span class="ppt-decision-info__who">风险岗</span><span class="ppt-decision-info__state ppt-decision-info__state--wait">待补</span></div><div class="ppt-decision-info__item"><b>是否全量上线</b><span class="ppt-decision-info__need">信息：回访满意度与投诉量</span><span class="ppt-decision-info__src">来源：客服系统</span><span class="ppt-decision-info__who">客服部</span><span class="ppt-decision-info__state">已齐备</span></div></div><div class="ppt-decision-info__foot"><b>补齐规则</b><span>待补信息由责任人在上会前 1 个工作日提供，否则议题顺延。</span></div></div>
+
+    '
+css: '.ppt-decision-info { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-decision-info__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-info__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-info__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-info__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-info__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-info__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-info__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-decision-info__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-info__item > b { flex: 1.1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-decision-info__need { flex: 1.3 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-decision-info__src { flex: 1 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-decision-info__who { flex: 0 0 70px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-decision-info__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-decision-info__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

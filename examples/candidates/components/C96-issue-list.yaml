@@ -1,0 +1,60 @@
+# C96 问题清单 · 治理候选契约（示例内容为占位数据）
+id: C96
+key: issue-list
+name: 问题清单
+family: 治理
+relationship: 当前有哪些问题、多严重、谁在处理
+content_shape: 3–5 条，每条写问题、严重程度、说明、负责人与状态
+root: ppt-issue-list
+use: 问题管理、例会通报、专项整改前盘点时
+not_for: 问题还在排查（用鱼骨图）、或没有负责人
+variants: 3–5 条；--high 高优先级；--mid 中优先级
+slots:
+  head: 读法说明
+  item: 严重程度、问题、说明、负责人与状态
+  foot: 处理原则
+demo:
+  topic: 问题管理
+  title: 3 个问题，2 个高优先级
+  takeaway: 两个高优先级问题都指向月末集中，先做错峰排期。
+  note: 口径：示例数据；严重程度按问题管理规则定级。
+  html: '<div class="ppt-issue-list"><div class="ppt-issue-list__head"><b>问题清单</b><span>按严重程度排序，高优先级先处理</span></div><div class="ppt-issue-list__list"><div class="ppt-issue-list__item ppt-issue-list__item--high"><span class="ppt-issue-list__sev">高</span><b>审批超时</b><span class="ppt-issue-list__desc">大额业务集中在月末</span><span class="ppt-issue-list__who">风险岗</span><span class="ppt-issue-list__state ppt-issue-list__state--wait">处理中</span></div><div class="ppt-issue-list__item ppt-issue-list__item--high"><span class="ppt-issue-list__sev">高</span><b>重复录入</b><span class="ppt-issue-list__desc">两套系统各录一次</span><span class="ppt-issue-list__who">产品组</span><span class="ppt-issue-list__state ppt-issue-list__state--wait">处理中</span></div><div class="ppt-issue-list__item ppt-issue-list__item--mid"><span class="ppt-issue-list__sev">中</span><b>回访不及时</b><span class="ppt-issue-list__desc">放款后 3 日未回访</span><span class="ppt-issue-list__who">运营岗</span><span class="ppt-issue-list__state">已解决</span></div></div><div class="ppt-issue-list__foot"><b>处理原则</b><span>高优先级问题 3 个工作日内给出方案，逾期进升级阶梯。</span></div></div>
+
+    '
+css: '.ppt-issue-list { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-issue-list__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-issue-list__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-issue-list__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-issue-list__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-issue-list__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-issue-list__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-issue-list__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-issue-list__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-issue-list__item--high { border-left: 3px solid #C00000; }
+
+  .ppt-issue-list__item--mid { border-left: 3px solid #C2C2C2; }
+
+  .ppt-issue-list__sev { flex: 0 0 auto; padding: 2px 8px; background: #C00000; color: #FFFFFF; font-size: 9.5pt; }
+
+  .ppt-issue-list__item--mid .ppt-issue-list__sev { background: #666666; }
+
+  .ppt-issue-list__item > b { flex: 1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-issue-list__desc { flex: 1.5 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-issue-list__who { flex: 0 0 80px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-issue-list__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-issue-list__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

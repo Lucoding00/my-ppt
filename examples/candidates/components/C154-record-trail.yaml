@@ -1,0 +1,52 @@
+# C154 留痕清单 · 治理候选契约（示例内容为占位数据）
+id: C154
+key: record-trail
+name: 留痕清单
+family: 治理
+relationship: 流程会产生哪些记录、谁产生、存多久、存在哪
+content_shape: 3–5 条记录，每条写产生环节、责任人、保存期限与存放位置
+root: ppt-record-trail
+use: 合规检查、档案管理、内控验收
+not_for: 记录要求还没定（用控制点分布）、或没有存放位置
+variants: 3–5 条；--long 标长期保存
+slots:
+  head: 读法说明
+  item: 记录、环节、责任人、期限与位置
+  foot: 检查方式
+demo:
+  topic: 档案合规
+  title: 4 类记录，保存期限 3 到 10 年
+  takeaway: 合同文本保存 10 年最长，放款环节的留痕最容易缺失。
+  note: 口径：示例数据；保存期限按档案管理办法填写。
+  html: '<div class="ppt-record-trail"><div class="ppt-record-trail__head"><b>留痕清单</b><span>每条记录写清谁产生、存多久、存在哪</span></div><div class="ppt-record-trail__list"><div class="ppt-record-trail__item"><b>受理登记</b><span class="ppt-record-trail__step">环节：受理</span><span class="ppt-record-trail__who">客户经理</span><span class="ppt-record-trail__keep">5 年</span><span class="ppt-record-trail__where">存放：业务系统</span></div><div class="ppt-record-trail__item"><b>审批意见</b><span class="ppt-record-trail__step">环节：审批</span><span class="ppt-record-trail__who">审批人</span><span class="ppt-record-trail__keep">5 年</span><span class="ppt-record-trail__where">存放：审批系统</span></div><div class="ppt-record-trail__item"><b>合同文本</b><span class="ppt-record-trail__step">环节：放款</span><span class="ppt-record-trail__who">运营岗</span><span class="ppt-record-trail__keep">10 年</span><span class="ppt-record-trail__where">存放：影像系统</span></div><div class="ppt-record-trail__item"><b>回访记录</b><span class="ppt-record-trail__step">环节：回访</span><span class="ppt-record-trail__who">客户经理</span><span class="ppt-record-trail__keep">3 年</span><span class="ppt-record-trail__where">存放：客服系统</span></div></div><div class="ppt-record-trail__foot"><b>检查方式</b><span>内控岗每季度抽查 20 笔，核对记录是否齐全、可追溯。</span></div></div>
+
+    '
+css: '.ppt-record-trail { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-record-trail__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-record-trail__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-record-trail__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-record-trail__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-record-trail__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-record-trail__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-record-trail__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-record-trail__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-record-trail__item > b { flex: 1.1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-record-trail__step { flex: 1 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-record-trail__who { flex: 0 0 90px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-record-trail__keep { flex: 0 0 70px; font-size: 10.5pt; color: #C00000; font-weight: 700; }
+
+  .ppt-record-trail__where { flex: 1.1 1 0; font-size: 9.5pt; color: #1D1D1A; font-weight: 400; }
+
+  '

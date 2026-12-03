@@ -1,0 +1,50 @@
+# C94 决策日志 · 决策候选契约（示例内容为占位数据）
+id: C94
+key: decision-log
+name: 决策日志
+family: 决策
+relationship: 什么时候做了什么决定、依据是什么、谁拍的板
+content_shape: 3–5 条，每条写日期、决定、依据与决策人
+root: ppt-decision-log
+use: 决策过程需要留痕、后续要复盘时
+not_for: 决定还在讨论中（用方案对比）、或没有明确依据
+variants: 3–5 条；--rev 标已推翻的决定
+slots:
+  head: 读法说明
+  item: 日期、决定、依据与决策人
+  foot: 复盘方式
+demo:
+  topic: 决策治理
+  title: 3 条决策，都写清了依据和决策人
+  takeaway: 决定、依据、决策人三样齐全，事后复盘时不用靠回忆。
+  note: 口径：示例数据；日期与依据按会议纪要填写。
+  html: '<div class="ppt-decision-log"><div class="ppt-decision-log__head"><b>决策日志</b><span>每条写清依据和决策人，便于事后追溯</span></div><div class="ppt-decision-log__list"><div class="ppt-decision-log__item"><span class="ppt-decision-log__date">3 月 12 日</span><b>先做线上预审</b><span class="ppt-decision-log__basis">依据：试点数据</span><span class="ppt-decision-log__who">决策人：分管领导</span></div><div class="ppt-decision-log__item"><span class="ppt-decision-log__date">4 月 2 日</span><b>暂缓网点改造</b><span class="ppt-decision-log__basis">依据：预算评估</span><span class="ppt-decision-log__who">决策人：财务部</span></div><div class="ppt-decision-log__item"><span class="ppt-decision-log__date">5 月 20 日</span><b>扩大试点范围</b><span class="ppt-decision-log__basis">依据：复盘结论</span><span class="ppt-decision-log__who">决策人：分管领导</span></div></div><div class="ppt-decision-log__foot"><b>复盘</b><span>季度末回看每条决定是否仍然成立，失效的及时推翻。</span></div></div>
+
+    '
+css: '.ppt-decision-log { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-decision-log__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-log__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-log__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-log__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-log__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-log__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-log__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-decision-log__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-log__date { flex: 0 0 92px; padding-right: 10px; border-right: 1px solid #EDEDED; color: #666666; font-size: 9.5pt; }
+
+  .ppt-decision-log__item > b { flex: 1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-decision-log__basis { flex: 1.4 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-decision-log__who { flex: 1 1 0; min-width: 0; font-size: 9.5pt; color: #666666; font-weight: 400; flex: 0 0 auto; }
+
+  '

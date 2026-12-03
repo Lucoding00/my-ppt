@@ -1,0 +1,60 @@
+# C149 瓶颈定位 · 流程候选契约（示例内容为占位数据）
+id: C149
+key: bottleneck
+name: 瓶颈定位
+family: 流程
+relationship: 哪个环节最慢、慢多少、它卡住了什么
+content_shape: 4–5 个环节，条长按单笔耗时，瓶颈环节标红
+root: ppt-bottleneck
+use: 流程优化、产能提升、时效改进
+not_for: 各环节耗时接近（用耗时构成）、或没有耗时数据
+variants: 4–5 个环节；--bn 标瓶颈
+slots:
+  head: 读法说明
+  step: 环节、耗时与条
+  foot: 优化方向
+demo:
+  topic: 流程优化
+  title: 5 个环节，审批是瓶颈
+  takeaway: 审批占单笔耗时的一半以上，优化先从这里下手。
+  note: 口径：示例数据；耗时取近 3 个月平均值。
+  html: '<div class="ppt-bottleneck"><div class="ppt-bottleneck__head"><b>瓶颈定位</b><span>条长是单笔耗时，最长的环节决定整体速度</span></div><div class="ppt-bottleneck__row"><div class="ppt-bottleneck__step"><b>受理</b><span class="ppt-bottleneck__time">5 分钟</span><div class="ppt-bottleneck__bar"><i style="--w:12%"></i></div><span class="ppt-bottleneck__tag ppt-bottleneck__tag--none">—</span></div><div class="ppt-bottleneck__step"><b>预审</b><span class="ppt-bottleneck__time">10 分钟</span><div class="ppt-bottleneck__bar"><i style="--w:24%"></i></div><span class="ppt-bottleneck__tag ppt-bottleneck__tag--none">—</span></div><div class="ppt-bottleneck__step ppt-bottleneck__step--bn"><b>审批</b><span class="ppt-bottleneck__time">45 分钟</span><div class="ppt-bottleneck__bar"><i style="--w:100%"></i></div><span class="ppt-bottleneck__tag">瓶颈</span></div><div class="ppt-bottleneck__step"><b>放款</b><span class="ppt-bottleneck__time">15 分钟</span><div class="ppt-bottleneck__bar"><i style="--w:36%"></i></div><span class="ppt-bottleneck__tag ppt-bottleneck__tag--none">—</span></div><div class="ppt-bottleneck__step"><b>回访</b><span class="ppt-bottleneck__time">5 分钟</span><div class="ppt-bottleneck__bar"><i style="--w:12%"></i></div><span class="ppt-bottleneck__tag ppt-bottleneck__tag--none">—</span></div></div><div class="ppt-bottleneck__foot"><b>优化方向</b><span>先给审批环节加人或分档，再看其他环节。</span></div></div>
+
+    '
+css: '.ppt-bottleneck { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-bottleneck__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-bottleneck__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-bottleneck__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-bottleneck__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-bottleneck__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-bottleneck__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-bottleneck__row { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-bottleneck__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-bottleneck__step:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-bottleneck__step:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-bottleneck__step--bn { border-color: #C00000; background: #FFF5F3; }
+
+  .ppt-bottleneck__step > b { font-size: 11pt; }
+
+  .ppt-bottleneck__time { color: #1D1D1A; font-size: 10pt; }
+
+  .ppt-bottleneck__bar { height: 6px; background: #F2F2F2; }
+
+  .ppt-bottleneck__bar i { display: block; width: var(--w); height: 100%; background: #C00000; }
+
+  .ppt-bottleneck__tag { align-self: flex-start; padding: 2px 8px; background: #C00000; color: #FFFFFF; font-size: 9pt; }
+
+  .ppt-bottleneck__tag--none { background: transparent; color: #C2C2C2; }
+
+  '

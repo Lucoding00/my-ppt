@@ -1,0 +1,55 @@
+# C137 迭代周期条 · 流程候选契约（示例内容为占位数据）
+id: C137
+key: sprint-cycle
+name: 迭代周期条
+family: 流程
+relationship: 一轮迭代固定多少天、每个阶段占几天
+content_shape: 4 个阶段，条长按天数，末尾回到下一轮
+root: ppt-sprint-cycle
+use: 研发节奏、敏捷迭代、交付节拍
+not_for: 没有固定周期（用流程图）、或阶段超过 5 个
+variants: 4 个阶段；--now 标当前阶段
+slots:
+  head: 读法说明
+  seg: 阶段与天数
+  back: 下一轮迭代
+  foot: 原则
+demo:
+  topic: 研发节奏
+  title: 一轮 10 天，4 个阶段固定节拍
+  takeaway: 周期固定、范围可调，团队才能形成稳定的交付节奏。
+  note: 口径：示例数据；天数按迭代制度填写。
+  html: '<div class="ppt-sprint-cycle"><div class="ppt-sprint-cycle__head"><b>迭代周期</b><span>条长按天数，固定 10 个工作日一轮</span></div><div class="ppt-sprint-cycle__bar"><div class="ppt-sprint-cycle__seg" style="flex: 20 1 0"><b>规划</b><span>2 天</span></div><div class="ppt-sprint-cycle__seg" style="flex: 60 1 0"><b>开发</b><span>6 天</span></div><div class="ppt-sprint-cycle__seg" style="flex: 10 1 0"><b>评审</b><span>1 天</span></div><div class="ppt-sprint-cycle__seg" style="flex: 10 1 0"><b>回顾</b><span>1 天</span></div></div><div class="ppt-sprint-cycle__back"><span>下一轮迭代</span></div><div class="ppt-sprint-cycle__foot"><b>原则</b><span>周期固定，范围可以调整；不要为了塞内容而延长周期。</span></div></div>
+
+    '
+css: '.ppt-sprint-cycle { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-sprint-cycle__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-sprint-cycle__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-sprint-cycle__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-sprint-cycle__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-sprint-cycle__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-sprint-cycle__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-sprint-cycle__bar { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 2px; }
+
+  .ppt-sprint-cycle__seg { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border: 1px solid #C2C2C2; background: #FBFBFB; text-align: center; }
+
+  .ppt-sprint-cycle__seg b { font-size: 10.5pt; }
+
+  .ppt-sprint-cycle__seg span { color: #C00000; font-size: 9.5pt; }
+
+  .ppt-sprint-cycle__back { position: relative; display: flex; justify-content: center; padding-top: 8px; }
+
+  .ppt-sprint-cycle__back::before { content: ""; position: absolute; left: 10%; right: 10%; top: 0; border-top: 1.5px solid #C00000; }
+
+  .ppt-sprint-cycle__back::after { content: ""; position: absolute; left: calc(10% - 7px); top: -4px; border-right: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-sprint-cycle__back span { position: relative; padding: 0 8px; background: #FFFFFF; color: #C00000; font-size: 9.5pt; }
+
+  '

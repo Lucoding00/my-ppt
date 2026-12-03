@@ -1,0 +1,60 @@
+# C110 变更影响矩阵 · 治理候选契约（示例内容为占位数据）
+id: C110
+key: change-impact
+name: 变更影响矩阵
+family: 治理
+relationship: 一次变更会波及哪些系统、在哪些维度上影响最大
+content_shape: 3–5 个系统 × 3–4 个维度，每格填高 / 中 / 低
+root: ppt-change-impact
+use: 变更评估、发布评审、上线准备
+not_for: 只涉及一个系统（用变更请求）、或影响无法判断
+variants: 3–5 行；--high 标高影响
+slots:
+  head: 读法说明
+  grid: 系统 × 维度的影响等级
+  foot: 结论
+demo:
+  topic: 变更评估
+  title: 4 个系统，信贷系统受影响的维度最多
+  takeaway: 信贷系统的流程、数据、权限都要改，先做它的方案。
+  note: 口径：示例数据；影响等级按变更评估会结论填写。
+  html: '<div class="ppt-change-impact"><div class="ppt-change-impact__head"><b>变更影响</b><span>按系统和影响维度评估这次变更的波及面</span></div><div class="ppt-change-impact__grid"><div class="ppt-change-impact__row ppt-change-impact__row--head"><span class="ppt-change-impact__corner">系统 / 维度</span><span class="ppt-change-impact__col">流程</span><span class="ppt-change-impact__col">数据</span><span class="ppt-change-impact__col">权限</span><span class="ppt-change-impact__col">培训</span></div><div class="ppt-change-impact__row"><b class="ppt-change-impact__name">CRM</b><span class="ppt-change-impact__cell ppt-change-impact__cell--high">高</span><span class="ppt-change-impact__cell ppt-change-impact__cell--mid">中</span><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span><span class="ppt-change-impact__cell ppt-change-impact__cell--mid">中</span></div><div class="ppt-change-impact__row"><b class="ppt-change-impact__name">信贷系统</b><span class="ppt-change-impact__cell ppt-change-impact__cell--high">高</span><span class="ppt-change-impact__cell ppt-change-impact__cell--high">高</span><span class="ppt-change-impact__cell ppt-change-impact__cell--high">高</span><span class="ppt-change-impact__cell ppt-change-impact__cell--mid">中</span></div><div class="ppt-change-impact__row"><b class="ppt-change-impact__name">核心系统</b><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span><span class="ppt-change-impact__cell ppt-change-impact__cell--mid">中</span><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span></div><div class="ppt-change-impact__row"><b class="ppt-change-impact__name">企业微信</b><span class="ppt-change-impact__cell ppt-change-impact__cell--mid">中</span><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span><span class="ppt-change-impact__cell ppt-change-impact__cell--low">低</span><span class="ppt-change-impact__cell ppt-change-impact__cell--high">高</span></div></div><div class="ppt-change-impact__foot"><b>结论</b><span>信贷系统四项里有三项为高，是本次变更的重点。</span></div></div>
+
+    '
+css: '.ppt-change-impact { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-change-impact__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-change-impact__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-change-impact__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-change-impact__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-change-impact__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-change-impact__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-change-impact__grid { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; }
+
+  .ppt-change-impact__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 4px; }
+
+  .ppt-change-impact__row--head { flex: 0 0 auto; }
+
+  .ppt-change-impact__corner { flex: 0 0 110px; color: #666666; font-size: 9pt; padding: 2px 0; }
+
+  .ppt-change-impact__col { flex: 1 1 0; min-width: 0; text-align: center; color: #666666; font-size: 9.5pt; padding: 2px; }
+
+  .ppt-change-impact__name { flex: 0 0 110px; display: flex; align-items: center; font-size: 10.5pt; }
+
+  .ppt-change-impact__cell { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #EDEDED; background: #FFFFFF; font-size: 10pt; text-align: center; }
+
+  .ppt-change-impact__cell--high { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-change-impact__cell--mid { background: #F2F2F2; }
+
+  .ppt-change-impact__cell--low { color: #666666; }
+
+  .ppt-change-impact__cell--none { color: #C2C2C2; }
+
+  '

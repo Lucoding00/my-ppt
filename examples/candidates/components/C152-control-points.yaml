@@ -1,0 +1,54 @@
+# C152 控制点分布 · 治理候选契约（示例内容为占位数据）
+id: C152
+key: control-points
+name: 控制点分布
+family: 治理
+relationship: 流程里在哪些环节设了控制点、是什么类型、多久做一次
+content_shape: 3–5 个控制点，每个写环节、控制动作、类型、频率与证据
+root: ppt-control-points
+use: 内控设计、流程评审、合规检查
+not_for: 只有审批没有控制点（用审批链）、或控制点没有证据
+variants: 3–5 个；--det 标发现型控制
+slots:
+  head: 读法说明
+  item: 环节、控制动作、类型、频率与证据
+  foot: 设计原则
+demo:
+  topic: 内控设计
+  title: 4 个控制点，2 个预防、2 个发现
+  takeaway: 受理和审批靠系统预防，放款和回访靠人工发现，两类都要留证据。
+  note: 口径：示例数据；控制点按内控手册填写。
+  html: '<div class="ppt-control-points"><div class="ppt-control-points__head"><b>控制点</b><span>预防型在事前拦，发现型在事后查</span></div><div class="ppt-control-points__list"><div class="ppt-control-points__item"><b>受理</b><span class="ppt-control-points__ctrl">资料完整性校验</span><span class="ppt-control-points__type">预防型</span><span class="ppt-control-points__freq">每笔</span><span class="ppt-control-points__ev">证据：系统校验记录</span></div><div class="ppt-control-points__item"><b>审批</b><span class="ppt-control-points__ctrl">权限与额度核对</span><span class="ppt-control-points__type">预防型</span><span class="ppt-control-points__freq">每笔</span><span class="ppt-control-points__ev">证据：审批留痕</span></div><div class="ppt-control-points__item"><b>放款</b><span class="ppt-control-points__ctrl">合同与审批一致性复核</span><span class="ppt-control-points__type ppt-control-points__type--det">发现型</span><span class="ppt-control-points__freq">每笔</span><span class="ppt-control-points__ev">证据：复核记录</span></div><div class="ppt-control-points__item"><b>回访</b><span class="ppt-control-points__ctrl">回访记录抽查</span><span class="ppt-control-points__type ppt-control-points__type--det">发现型</span><span class="ppt-control-points__freq">每周 20 笔</span><span class="ppt-control-points__ev">证据：抽查台账</span></div></div><div class="ppt-control-points__foot"><b>设计原则</b><span>每个控制点都要有证据留痕；没有证据的控制点等于没有。</span></div></div>
+
+    '
+css: '.ppt-control-points { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-control-points__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-control-points__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-control-points__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-control-points__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-control-points__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-control-points__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-control-points__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-control-points__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-control-points__item > b { flex: 0 0 70px; font-size: 11pt; }
+
+  .ppt-control-points__ctrl { flex: 1.3 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-control-points__type { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C00000; color: #C00000; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-control-points__type--det { border-color: #666666; color: #666666; }
+
+  .ppt-control-points__freq { flex: 0 0 100px; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-control-points__ev { flex: 1.1 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  '

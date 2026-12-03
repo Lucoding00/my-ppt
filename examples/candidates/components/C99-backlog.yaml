@@ -1,0 +1,60 @@
+# C99 需求池 · 需求候选契约（示例内容为占位数据）
+id: C99
+key: backlog
+name: 需求池
+family: 需求
+relationship: 有哪些需求、优先级多高、现在什么状态
+content_shape: 3–5 条，每条写优先级、需求、说明、提出方与状态
+root: ppt-backlog
+use: 需求评审、排期沟通、产研对齐时
+not_for: 需求还在收集（用议题清单）、或优先级没有共识
+variants: 3–5 条；--p0 / --p1 / --p2 三档优先级
+slots:
+  head: 读法说明
+  item: 优先级、需求、说明、提出方与状态
+  foot: 排期规则
+demo:
+  topic: 需求管理
+  title: 3 条需求，1 条 P0 优先排期
+  takeaway: 统一受理入口是 P0，评审通过后当周排期。
+  note: 口径：示例数据；优先级按需求评审会结论填写。
+  html: '<div class="ppt-backlog"><div class="ppt-backlog__head"><b>需求池</b><span>按优先级排序，P0 先排期</span></div><div class="ppt-backlog__list"><div class="ppt-backlog__item"><span class="ppt-backlog__pri ppt-backlog__pri--p0">P0</span><b>统一受理入口</b><span class="ppt-backlog__desc">合并两套系统的录入</span><span class="ppt-backlog__who">产品组</span><span class="ppt-backlog__state ppt-backlog__state--wait">评审中</span></div><div class="ppt-backlog__item"><span class="ppt-backlog__pri ppt-backlog__pri--p1">P1</span><b>自动留痕</b><span class="ppt-backlog__desc">审批后自动生成记录</span><span class="ppt-backlog__who">科技部</span><span class="ppt-backlog__state">排期中</span></div><div class="ppt-backlog__item"><span class="ppt-backlog__pri ppt-backlog__pri--p2">P2</span><b>回访模板</b><span class="ppt-backlog__desc">统一话术与记录项</span><span class="ppt-backlog__who">运营岗</span><span class="ppt-backlog__state">待评审</span></div></div><div class="ppt-backlog__foot"><b>排期规则</b><span>每两周评审一次；P0 需求当周进入排期，P2 视资源安排。</span></div></div>
+
+    '
+css: '.ppt-backlog { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-backlog__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-backlog__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-backlog__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-backlog__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-backlog__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-backlog__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-backlog__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-backlog__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-backlog__pri { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; color: #666666; font-size: 9.5pt; font-weight: 700; }
+
+  .ppt-backlog__pri--p0 { border-color: #C00000; color: #C00000; }
+
+  .ppt-backlog__pri--p1 { border-color: #1D1D1A; color: #1D1D1A; }
+
+  .ppt-backlog__pri--p2 { border-color: #C2C2C2; color: #666666; }
+
+  .ppt-backlog__item > b { flex: 1 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-backlog__desc { flex: 1.5 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-backlog__who { flex: 0 0 80px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-backlog__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-backlog__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

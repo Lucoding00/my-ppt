@@ -1,0 +1,58 @@
+# C112 决策门 · 决策候选契约（示例内容为占位数据）
+id: C112
+key: decision-gate
+name: 决策门
+family: 决策
+relationship: 每个阶段结束时要过什么门、满足什么条件才能进下一阶段
+content_shape: 3–4 道门，每道写通过条件、决策人与结论
+root: ppt-decision-gate
+use: 阶段推进缺少判断标准、评审流于形式时
+not_for: 没有阶段划分（用流程图）、或每道门条件相同
+variants: 3–4 道门；--wait 待定；--stop 不通过
+slots:
+  head: 读法说明
+  item: 门、通过条件、决策人与结论
+  foot: 推进规则
+demo:
+  topic: 阶段评审
+  title: 3 道决策门，每道写清通过条件
+  takeaway: 三道门都通过才进入实施；任一道不通过就退回上一阶段。
+  note: 口径：示例数据；通过条件按评审制度填写。
+  html: '<div class="ppt-decision-gate"><div class="ppt-decision-gate__head"><b>决策门</b><span>每道门写清通过条件和决策人，不通过就退回</span></div><div class="ppt-decision-gate__list"><div class="ppt-decision-gate__item"><i class="ppt-decision-gate__dia"></i><b>方案评审</b><span class="ppt-decision-gate__cond">通过条件：方案完整 · 预算明确</span><span class="ppt-decision-gate__who">决策人：分管领导</span><span class="ppt-decision-gate__state">通过</span></div><div class="ppt-decision-gate__item"><i class="ppt-decision-gate__dia"></i><b>上线评审</b><span class="ppt-decision-gate__cond">通过条件：测试通过 · 回滚方案</span><span class="ppt-decision-gate__who">决策人：科技部</span><span class="ppt-decision-gate__state ppt-decision-gate__state--wait">待定</span></div><div class="ppt-decision-gate__item"><i class="ppt-decision-gate__dia"></i><b>投产决策</b><span class="ppt-decision-gate__cond">通过条件：验收完成 · 培训到位</span><span class="ppt-decision-gate__who">决策人：行长</span><span class="ppt-decision-gate__state">未开始</span></div></div><div class="ppt-decision-gate__foot"><b>规则</b><span>上一道门不通过，不得进入下一阶段。</span></div></div>
+
+    '
+css: '.ppt-decision-gate { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-decision-gate__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-gate__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-gate__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-gate__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-gate__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-gate__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-gate__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; }
+
+  .ppt-decision-gate__list { position: relative; }
+
+  .ppt-decision-gate__list::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; border-left: 1.5px solid #C2C2C2; }
+
+  .ppt-decision-gate__item { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px 8px 40px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-gate__dia { position: absolute; left: 9px; top: 50%; width: 12px; height: 12px; margin-top: -6px; transform: rotate(45deg); border: 1.5px solid #C00000; background: #FFFFFF; }
+
+  .ppt-decision-gate__item > b { flex: 0 0 100px; font-size: 11pt; }
+
+  .ppt-decision-gate__cond { flex: 1 1 0; min-width: 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-decision-gate__who { flex: 1 1 0; min-width: 0; font-size: 9.5pt; color: #666666; font-weight: 400; flex: 0 0 auto; }
+
+  .ppt-decision-gate__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-decision-gate__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

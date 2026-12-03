@@ -1,0 +1,52 @@
+# C148 标准作业卡 · 流程候选契约（示例内容为占位数据）
+id: C148
+key: sop-steps
+name: 标准作业卡
+family: 流程
+relationship: 一个流程有哪几步、每步做什么、做到什么标准、要多久
+content_shape: 4–5 步，每步写动作、标准与耗时
+root: ppt-sop-steps
+use: 新人培训、作业标准化、流程写实
+not_for: 步骤之间有分支（用流程图）、或标准还不统一
+variants: 4–5 步；--key 标最关键的一步
+slots:
+  head: 读法说明
+  item: 步骤、动作、标准与耗时
+  foot: 执行要求
+demo:
+  topic: 作业标准
+  title: 5 步作业，每步都有标准
+  takeaway: 审批一步占 2 小时，是全流程里最重的一步。
+  note: 口径：示例数据；标准与耗时按作业指导书填写。
+  html: '<div class="ppt-sop-steps"><div class="ppt-sop-steps__head"><b>标准作业</b><span>每步写清动作、标准和耗时</span></div><div class="ppt-sop-steps__list"><div class="ppt-sop-steps__item"><span class="ppt-sop-steps__no">1</span><b>受理</b><span class="ppt-sop-steps__act">核对资料并录入</span><span class="ppt-sop-steps__std">标准：资料齐全、字段无空缺</span><span class="ppt-sop-steps__time">5 分钟</span></div><div class="ppt-sop-steps__item"><span class="ppt-sop-steps__no">2</span><b>预审</b><span class="ppt-sop-steps__act">系统校验额度与规则</span><span class="ppt-sop-steps__std">标准：预审通过率 ≥ 95%</span><span class="ppt-sop-steps__time">10 分钟</span></div><div class="ppt-sop-steps__item"><span class="ppt-sop-steps__no">3</span><b>审批</b><span class="ppt-sop-steps__act">按权限分档送审</span><span class="ppt-sop-steps__std">标准：审批意见完整</span><span class="ppt-sop-steps__time">2 小时</span></div><div class="ppt-sop-steps__item"><span class="ppt-sop-steps__no">4</span><b>放款</b><span class="ppt-sop-steps__act">生成合同并放款</span><span class="ppt-sop-steps__std">标准：合同与审批一致</span><span class="ppt-sop-steps__time">15 分钟</span></div><div class="ppt-sop-steps__item"><span class="ppt-sop-steps__no">5</span><b>回访</b><span class="ppt-sop-steps__act">3 日内电话回访</span><span class="ppt-sop-steps__std">标准：回访记录完整</span><span class="ppt-sop-steps__time">3 日</span></div></div><div class="ppt-sop-steps__foot"><b>执行要求</b><span>标准达不到就停下来，不带着问题往下走。</span></div></div>
+
+    '
+css: '.ppt-sop-steps { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-sop-steps__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-sop-steps__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-sop-steps__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-sop-steps__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-sop-steps__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-sop-steps__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-sop-steps__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-sop-steps__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-sop-steps__no { flex: 0 0 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: #C00000; color: #FFFFFF; font-size: 9.5pt; font-weight: 700; }
+
+  .ppt-sop-steps__item > b { flex: 0 0 70px; font-size: 11pt; }
+
+  .ppt-sop-steps__act { flex: 1.2 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-sop-steps__std { flex: 1.5 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-sop-steps__time { flex: 0 0 70px; font-size: 10pt; color: #C00000; font-weight: 700; }
+
+  '

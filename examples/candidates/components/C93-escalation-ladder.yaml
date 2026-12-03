@@ -1,0 +1,56 @@
+# C93 升级阶梯 · 决策候选契约（示例内容为占位数据）
+id: C93
+key: escalation-ladder
+name: 升级阶梯
+family: 决策
+relationship: 问题多久没解决就升级、升到谁、时限怎么变
+content_shape: 3–4 级，每级写触发条件、响应人与响应时限
+root: ppt-escalation-ladder
+use: 问题处理没有升级机制、层层上报时
+not_for: 只有一级处理（用责任链）、或升级靠临时决定
+variants: 3–4 级；层级越高缩进越深；--top 标最高级
+slots:
+  head: 读法说明
+  item: 层级、触发条件、响应人与时限
+  foot: 升级后的归属
+demo:
+  topic: 应急机制
+  title: 3 级升级：15 分钟不响应就上升一级
+  takeaway: 把升级条件写死，问题不会停在班组，也不会越级上报。
+  note: 口径：示例数据；时限按现行应急预案填写。
+  html: '<div class="ppt-escalation-ladder"><div class="ppt-escalation-ladder__head"><b>升级阶梯</b><span>问题越久没解决，处理的层级越高</span></div><div class="ppt-escalation-ladder__list"><div class="ppt-escalation-ladder__item"><span class="ppt-escalation-ladder__lv">L1</span><b>班组自处理</b><span class="ppt-escalation-ladder__trig">触发：15 分钟内未响应</span><span class="ppt-escalation-ladder__who">值班经理</span><span class="ppt-escalation-ladder__limit">30 分钟</span></div><div class="ppt-escalation-ladder__item ppt-escalation-ladder__item--l2"><span class="ppt-escalation-ladder__lv">L2</span><b>部门协调</b><span class="ppt-escalation-ladder__trig">触发：30 分钟未解决</span><span class="ppt-escalation-ladder__who">部门负责人</span><span class="ppt-escalation-ladder__limit">2 小时</span></div><div class="ppt-escalation-ladder__item ppt-escalation-ladder__item--l3"><span class="ppt-escalation-ladder__lv">L3</span><b>专项处置</b><span class="ppt-escalation-ladder__trig">触发：2 小时未解决</span><span class="ppt-escalation-ladder__who">分管领导</span><span class="ppt-escalation-ladder__limit">当日</span></div></div><div class="ppt-escalation-ladder__foot"><b>升级后</b><span>原处理人继续跟进，直到问题关闭；升级记录留痕。</span></div></div>
+
+    '
+css: '.ppt-escalation-ladder { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-escalation-ladder__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-escalation-ladder__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-escalation-ladder__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-escalation-ladder__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-escalation-ladder__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-escalation-ladder__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-escalation-ladder__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-escalation-ladder__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-escalation-ladder__item--l2 { margin-left: 24px; }
+
+  .ppt-escalation-ladder__item--l3 { margin-left: 48px; border-color: #C00000; }
+
+  .ppt-escalation-ladder__lv { flex: 0 0 44px; padding: 2px 0; text-align: center; background: #F2F2F2; color: #1D1D1A; font-size: 9.5pt; font-weight: 700; }
+
+  .ppt-escalation-ladder__item > b { flex: 0 0 120px; font-size: 11pt; }
+
+  .ppt-escalation-ladder__trig { flex: 1 1 0; min-width: 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-escalation-ladder__who { flex: 0 0 90px; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-escalation-ladder__limit { flex: 0 0 70px; font-size: 10pt; color: #C00000; font-weight: 700; }
+
+  '

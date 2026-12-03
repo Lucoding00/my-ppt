@@ -1,0 +1,52 @@
+# C84 系统落点 · 流程候选契约（示例内容为占位数据）
+id: C84
+key: system-touchpoints
+name: 系统落点
+family: 流程
+relationship: 每一步落在哪个系统、跨系统断点在哪
+content_shape: 3–5 步，每步写动作与所在系统
+root: ppt-system-touchpoints
+use: 梳理系统边界、找重复录入时
+not_for: 系统与流程一一对应、没有断点时
+variants: 3–5 步；--dup 标重复录入的步骤
+slots:
+  head: 读法说明
+  step: 步骤名、动作与所在系统
+  foot: 跨系统断点与处理方向
+demo:
+  topic: 系统整合
+  title: 4 步落在 4 个系统，重复录入 2 处
+  takeaway: 受理与审批各录一次客户信息，合并入口后可以少录一遍。
+  note: 口径：示例数据；系统名称按实际环境填写。
+  html: '<div class="ppt-system-touchpoints"><div class="ppt-system-touchpoints__head"><b>系统落点</b><span>每步只落在一个系统，跨系统切换就是断点</span></div><div class="ppt-system-touchpoints__row"><div class="ppt-system-touchpoints__step"><b>受理</b><span class="ppt-system-touchpoints__act">录入申请信息</span><span class="ppt-system-touchpoints__sys">CRM</span></div><div class="ppt-system-touchpoints__step"><b>审批</b><span class="ppt-system-touchpoints__act">调取征信与额度</span><span class="ppt-system-touchpoints__sys">信贷系统</span></div><div class="ppt-system-touchpoints__step"><b>放款</b><span class="ppt-system-touchpoints__act">生成借据并放款</span><span class="ppt-system-touchpoints__sys">核心系统</span></div><div class="ppt-system-touchpoints__step"><b>回访</b><span class="ppt-system-touchpoints__act">推送进度并回访</span><span class="ppt-system-touchpoints__sys">企业微信</span></div></div><div class="ppt-system-touchpoints__foot"><b>断点</b><span>跨系统重复录入 2 处，下一步合并到统一入口。</span></div></div>
+
+    '
+css: '.ppt-system-touchpoints { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-system-touchpoints__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-system-touchpoints__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-system-touchpoints__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-system-touchpoints__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-system-touchpoints__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-system-touchpoints__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-system-touchpoints__row { display: flex; flex: 0 0 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-system-touchpoints__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-system-touchpoints__step:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-system-touchpoints__step:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-system-touchpoints__step > b { font-size: 11.5pt; }
+
+  .ppt-system-touchpoints__act { color: #666666; font-size: 10pt; }
+
+  .ppt-system-touchpoints__sys { margin-top: auto; padding: 4px 8px; background: #F2F2F2; color: #1D1D1A; font-size: 9pt; }
+
+  '

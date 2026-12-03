@@ -1,0 +1,54 @@
+# C126 推广波次 · 治理候选契约（示例内容为占位数据）
+id: C126
+key: rollout-waves
+name: 推广波次
+family: 治理
+relationship: 分几波推广、每波覆盖多少、什么条件才能开下一波
+content_shape: 3–4 波，每波写覆盖范围、时间与准入条件
+root: ppt-rollout-waves
+use: 试点推广、方案落地、风险控制
+not_for: 一次性全量推广（用发布计划）、或没有准入条件
+variants: 3–4 波；条长按覆盖范围；--hold 标暂停的波次
+slots:
+  head: 读法说明
+  item: 波次、覆盖范围、时间与准入条件
+  foot: 规则
+demo:
+  topic: 试点推广
+  title: 3 波推广，从 2 家试点到 30 家全量
+  takeaway: 每波都有准入条件，达标才开下一波。
+  note: 口径：示例数据；波次与条件按推广方案填写。
+  html: '<div class="ppt-rollout-waves"><div class="ppt-rollout-waves__head"><b>推广波次</b><span>条长是覆盖范围，每波达标才开下一波</span></div><div class="ppt-rollout-waves__list"><div class="ppt-rollout-waves__item"><span class="ppt-rollout-waves__wave">第 1 波</span><div class="ppt-rollout-waves__track"><i style="--w:20%"></i></div><b>2 家分行</b><span class="ppt-rollout-waves__when">3 月</span><span class="ppt-rollout-waves__gate">准入：试点达标</span></div><div class="ppt-rollout-waves__item"><span class="ppt-rollout-waves__wave">第 2 波</span><div class="ppt-rollout-waves__track"><i style="--w:50%"></i></div><b>10 家分行</b><span class="ppt-rollout-waves__when">5 月</span><span class="ppt-rollout-waves__gate">准入：第 1 波无重大问题</span></div><div class="ppt-rollout-waves__item"><span class="ppt-rollout-waves__wave">第 3 波</span><div class="ppt-rollout-waves__track"><i style="--w:100%"></i></div><b>全部 30 家</b><span class="ppt-rollout-waves__when">8 月</span><span class="ppt-rollout-waves__gate">准入：第 2 波达标</span></div></div><div class="ppt-rollout-waves__foot"><b>规则</b><span>任一波出现重大问题，暂停后续波次并复盘。</span></div></div>
+
+    '
+css: '.ppt-rollout-waves { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-rollout-waves__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollout-waves__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-rollout-waves__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-rollout-waves__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollout-waves__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-rollout-waves__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-rollout-waves__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; }
+
+  .ppt-rollout-waves__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-rollout-waves__wave { flex: 0 0 70px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-rollout-waves__track { flex: 1 1 0; min-width: 0; height: 14px; background: #F2F2F2; }
+
+  .ppt-rollout-waves__track i { display: block; width: var(--w); height: 100%; background: #C00000; }
+
+  .ppt-rollout-waves__item > b { flex: 0 0 100px; font-size: 10.5pt; }
+
+  .ppt-rollout-waves__when { flex: 0 0 56px; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-rollout-waves__gate { flex: 1 1 0; min-width: 0; font-size: 9.5pt; color: #1D1D1A; font-weight: 400; }
+
+  '

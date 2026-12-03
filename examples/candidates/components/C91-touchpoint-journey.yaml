@@ -1,0 +1,60 @@
+# C91 触点旅程 · 流程候选契约（示例内容为占位数据）
+id: C91
+key: touchpoint-journey
+name: 触点旅程
+family: 流程
+relationship: 客户在每个触点做什么、我们怎么响应
+content_shape: 3–5 个触点，每个触点写渠道、客户动作与我们的动作
+root: ppt-touchpoint-journey
+use: 客户体验断点、渠道协同梳理时
+not_for: 只讲内部流程（用流程图）、或触点超过 6 个
+variants: 3–5 个触点；--break 标体验断点
+slots:
+  head: 读法说明
+  stage: 渠道、客户动作与我们的动作
+  foot: 体验断点与处理
+demo:
+  topic: 客户体验
+  title: 4 个触点，客户与我们各 4 次动作
+  takeaway: 每个触点都有客户动作和我们的响应，缺一个就会断链。
+  note: 口径：示例数据；触点按渠道实际记录填写。
+  html: '<div class="ppt-touchpoint-journey"><div class="ppt-touchpoint-journey__head"><b>客户旅程</b><span>每个触点上排是客户动作，下排是我们的响应</span></div><div class="ppt-touchpoint-journey__row"><div class="ppt-touchpoint-journey__stage"><span class="ppt-touchpoint-journey__chan">线上</span><div class="ppt-touchpoint-journey__cust"><small>客户</small><b>提交申请</b></div><div class="ppt-touchpoint-journey__ours"><small>我们</small><b>系统校验并反馈</b></div></div><div class="ppt-touchpoint-journey__stage"><span class="ppt-touchpoint-journey__chan">网点</span><div class="ppt-touchpoint-journey__cust"><small>客户</small><b>补充资料</b></div><div class="ppt-touchpoint-journey__ours"><small>我们</small><b>客户经理协助</b></div></div><div class="ppt-touchpoint-journey__stage"><span class="ppt-touchpoint-journey__chan">手机银行</span><div class="ppt-touchpoint-journey__cust"><small>客户</small><b>查看进度</b></div><div class="ppt-touchpoint-journey__ours"><small>我们</small><b>推送节点提醒</b></div></div><div class="ppt-touchpoint-journey__stage"><span class="ppt-touchpoint-journey__chan">电话</span><div class="ppt-touchpoint-journey__cust"><small>客户</small><b>确认到账</b></div><div class="ppt-touchpoint-journey__ours"><small>我们</small><b>回访并归档</b></div></div></div><div class="ppt-touchpoint-journey__foot"><b>断点</b><span>网点补充资料耗时最长，可改为线上预审。</span></div></div>
+
+    '
+css: '.ppt-touchpoint-journey { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-touchpoint-journey__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-touchpoint-journey__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-touchpoint-journey__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-touchpoint-journey__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-touchpoint-journey__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-touchpoint-journey__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-touchpoint-journey__row { display: flex; flex: 0 0 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-touchpoint-journey__stage { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-touchpoint-journey__stage:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-touchpoint-journey__stage:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-touchpoint-journey__chan { align-self: flex-start; padding: 2px 8px; border: 1px solid #C00000; background: #FFF5F3; color: #C00000; font-size: 9pt; }
+
+  .ppt-touchpoint-journey__cust { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #FFF5F3; }
+
+  .ppt-touchpoint-journey__ours { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #F2F2F2; }
+
+  .ppt-touchpoint-journey__cust small { color: #666666; font-size: 9pt; }
+
+  .ppt-touchpoint-journey__ours small { color: #666666; font-size: 9pt; }
+
+  .ppt-touchpoint-journey__cust b { font-size: 10pt; }
+
+  .ppt-touchpoint-journey__ours b { font-size: 10pt; }
+
+  '

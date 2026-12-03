@@ -1,0 +1,58 @@
+# C147 待决队列 · 决策候选契约（示例内容为占位数据）
+id: C147
+key: decision-queue
+name: 待决队列
+family: 决策
+relationship: 哪些事在等决策、等了多久、卡在哪里
+content_shape: 3–5 项，每项写等待天数、决策人、截止日与阻塞点
+root: ppt-decision-queue
+use: 决策积压清理、周例会盯办、防止议而不决
+not_for: 决策已全部做出（用决策日志）、或没有截止日
+variants: 3–5 项；条长按等待天数；--over 标已超期
+slots:
+  head: 读法说明
+  item: 事项、等待天数、决策人、截止日与阻塞点
+  foot: 清理规则
+demo:
+  topic: 决策积压
+  title: 3 项待决，1 项已超过时限
+  takeaway: 审批权限分档方案已等 12 天且数据齐备，应优先上会。
+  note: 口径：示例数据；等待天数按提交决策请求的日期计算。
+  html: '<div class="ppt-decision-queue"><div class="ppt-decision-queue__head"><b>待决队列</b><span>按等待时间排序，条越长等得越久</span></div><div class="ppt-decision-queue__list"><div class="ppt-decision-queue__item ppt-decision-queue__item--over"><b>审批权限分档方案</b><div class="ppt-decision-queue__wait"><span>已等 12 天</span><div class="ppt-decision-queue__bar"><i style="--w:100%"></i></div></div><span class="ppt-decision-queue__who">分管领导</span><span class="ppt-decision-queue__due">6 月 20 日</span><span class="ppt-decision-queue__block">阻塞：试点数据已齐</span></div><div class="ppt-decision-queue__item"><b>扩大试点范围</b><div class="ppt-decision-queue__wait"><span>已等 7 天</span><div class="ppt-decision-queue__bar"><i style="--w:58%"></i></div></div><span class="ppt-decision-queue__who">分管领导</span><span class="ppt-decision-queue__due">6 月 25 日</span><span class="ppt-decision-queue__block">阻塞：等第 1 波评估</span></div><div class="ppt-decision-queue__item"><b>回访模板上线</b><div class="ppt-decision-queue__wait"><span>已等 3 天</span><div class="ppt-decision-queue__bar"><i style="--w:25%"></i></div></div><span class="ppt-decision-queue__who">运营部</span><span class="ppt-decision-queue__due">6 月 30 日</span><span class="ppt-decision-queue__block">阻塞：无</span></div></div><div class="ppt-decision-queue__foot"><b>清理规则</b><span>等待超过 10 天的事项单独说明原因，并在周例会上优先处理。</span></div></div>
+
+    '
+css: '.ppt-decision-queue { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-decision-queue__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-queue__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-queue__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-queue__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-queue__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-decision-queue__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-decision-queue__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-decision-queue__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-decision-queue__item--over { border-color: #C00000; }
+
+  .ppt-decision-queue__item > b { flex: 1.2 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-decision-queue__wait { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #666666; font-size: 9.5pt; }
+
+  .ppt-decision-queue__bar { height: 5px; background: #F2F2F2; }
+
+  .ppt-decision-queue__bar i { display: block; width: var(--w); height: 100%; background: #C00000; }
+
+  .ppt-decision-queue__who { flex: 0 0 80px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-decision-queue__due { flex: 0 0 86px; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-decision-queue__block { flex: 1.2 1 0; font-size: 9.5pt; color: #1D1D1A; font-weight: 400; }
+
+  '

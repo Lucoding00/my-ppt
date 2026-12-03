@@ -1,0 +1,56 @@
+# C181 关键岗位备份 · 风险候选契约（示例内容为占位数据）
+id: C181
+key: key-role-backup
+name: 关键岗位备份
+family: 风险
+relationship: 关键岗位有没有备份人、交叉培训做没做、是不是单点
+content_shape: 3–4 个岗位，每个写主岗、备份人、交叉培训与状态
+root: ppt-key-role-backup
+use: 人员风险排查、休假安排、连续性管理
+not_for: 岗位不关键（用技能矩阵）、或备份人已确认
+variants: 3–4 个；--single 标单点岗位
+slots:
+  head: 读法说明
+  item: 岗位、主岗、备份人、交叉培训与状态
+  foot: 要求
+demo:
+  topic: 人员风险
+  title: 3 个关键岗位，1 个是单点
+  takeaway: 预审规则维护只有王强一个人，休假或离职都会卡住流程。
+  note: 口径：示例数据；备份安排按岗位清单填写。
+  html: '<div class="ppt-key-role-backup"><div class="ppt-key-role-backup__head"><b>关键岗位备份</b><span>没有备份人的岗位就是单点</span></div><div class="ppt-key-role-backup__list"><div class="ppt-key-role-backup__item"><b>审批岗</b><span class="ppt-key-role-backup__main">主岗：张伟</span><span class="ppt-key-role-backup__backup">备份：李娜</span><span class="ppt-key-role-backup__train">交叉培训：已完成</span><span class="ppt-key-role-backup__state">已备份</span></div><div class="ppt-key-role-backup__item ppt-key-role-backup__item--single"><b>预审规则维护</b><span class="ppt-key-role-backup__main">主岗：王强</span><span class="ppt-key-role-backup__backup">备份：—</span><span class="ppt-key-role-backup__train">交叉培训：未安排</span><span class="ppt-key-role-backup__state ppt-key-role-backup__state--wait">单点</span></div><div class="ppt-key-role-backup__item"><b>回访主管</b><span class="ppt-key-role-backup__main">主岗：陈静</span><span class="ppt-key-role-backup__backup">备份：赵敏</span><span class="ppt-key-role-backup__train">交叉培训：进行中</span><span class="ppt-key-role-backup__state ppt-key-role-backup__state--wait">培训中</span></div></div><div class="ppt-key-role-backup__foot"><b>要求</b><span>关键岗位必须有备份人并完成交叉培训；单点岗位限期整改。</span></div></div>
+
+    '
+css: '.ppt-key-role-backup { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-key-role-backup__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-key-role-backup__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-key-role-backup__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-key-role-backup__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-key-role-backup__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-key-role-backup__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-key-role-backup__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-key-role-backup__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-key-role-backup__item--single { border-color: #C00000; }
+
+  .ppt-key-role-backup__item > b { flex: 0 0 130px; font-size: 11pt; }
+
+  .ppt-key-role-backup__main { flex: 0 0 110px; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-key-role-backup__backup { flex: 0 0 110px; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-key-role-backup__train { flex: 1 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-key-role-backup__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-key-role-backup__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

@@ -2,7 +2,7 @@
 """契约 → 页面 → 自检 → 评审册。
 
     python -m tools.candidates.build              # 全部候选
-    python -m tools.candidates.build C70 L19      # 只重建指定候选，评审册仍含全部
+    python -m tools.candidates.build C82 C112     # 只重建指定候选，评审册仍含全部
     python -m tools.candidates.build --no-render  # 只跑结构校验，不开无头浏览器
     python -m tools.candidates.build --publish    # 另把组件总览写一份到 examples/candidates/（入库、随仓库推送）
 
@@ -163,7 +163,11 @@ def main(argv: list[str]) -> int:
     for contract_id, (contract, kind, exc) in failed.items():
         entries[contract_id] = _failed_entry(contract, kind, exc)
 
-    ordered = sorted(entries.values(), key=lambda e: (e["kind"] != "components", e["id"]))
+    def _order_key(entry):
+        digits = "".join(ch for ch in entry["id"] if ch.isdigit())
+        return (entry["kind"] != "components", int(digits) if digits else 0, entry["id"])
+
+    ordered = sorted(entries.values(), key=_order_key)
     _write(ENTRIES, json.dumps(ordered, ensure_ascii=False, indent=1))
     _write(REPORT, json.dumps({
         "render_checked": bool(results),

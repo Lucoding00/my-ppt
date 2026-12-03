@@ -1,0 +1,54 @@
+# C82 责任链 · 流程候选契约（示例内容为占位数据）
+id: C82
+key: owner-chain
+name: 责任链
+family: 流程
+relationship: 每一步由谁负责、做什么动作、按什么标准完成
+content_shape: 3–5 步，每步写责任角色、动作与完成标准
+root: ppt-owner-chain
+use: 流程职责不清、交接扯皮时
+not_for: 只讲顺序不讲责任（用流程图）、或一人包办全流程
+variants: 3–5 步；--key 标关键岗位
+slots:
+  head: 读法说明
+  step: 责任角色、动作与完成标准
+  foot: 交接规则
+demo:
+  topic: 流程优化
+  title: 受理到放款 4 步，每步只认一个责任人
+  takeaway: 客户经理受理后 2 小时内完成录入，审批与放款各有一个明确责任人。
+  note: 口径：示例数据；角色与时限按现行制度填写。
+  html: '<div class="ppt-owner-chain"><div class="ppt-owner-chain__head"><b>责任链</b><span>每步只认一个责任人，完成标准写在卡底</span></div><div class="ppt-owner-chain__row"><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">客户经理</span><b>受理</b><span class="ppt-owner-chain__act">核对资料并录入</span><span class="ppt-owner-chain__pin">标准：2 小时内</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">风险岗</span><b>审批</b><span class="ppt-owner-chain__act">出具合规意见</span><span class="ppt-owner-chain__pin">标准：1 个工作日</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">运营岗</span><b>放款</b><span class="ppt-owner-chain__act">执行放款并登记</span><span class="ppt-owner-chain__pin">标准：当日</span></div><div class="ppt-owner-chain__step"><span class="ppt-owner-chain__role">客户经理</span><b>回访</b><span class="ppt-owner-chain__act">确认到账并归档</span><span class="ppt-owner-chain__pin">标准：3 日内</span></div></div><div class="ppt-owner-chain__foot"><b>交接规则</b><span>上一步完成并留痕后，下一步才能开始；超时由系统自动提醒。</span></div></div>
+
+    '
+css: '.ppt-owner-chain { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-owner-chain__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-owner-chain__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-owner-chain__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-owner-chain__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-owner-chain__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-owner-chain__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-owner-chain__row { display: flex; flex: 0 0 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-owner-chain__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-owner-chain__step:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-owner-chain__step:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-owner-chain__step > b { font-size: 11.5pt; }
+
+  .ppt-owner-chain__act { color: #666666; font-size: 10pt; }
+
+  .ppt-owner-chain__role { align-self: flex-start; padding: 2px 8px; border: 1px solid #C00000; background: #FFF5F3; color: #C00000; font-size: 9.5pt; }
+
+  .ppt-owner-chain__pin { margin-top: auto; padding-top: 8px; border-top: 1px dashed #EDEDED; color: #666666; font-size: 9.5pt; }
+
+  '

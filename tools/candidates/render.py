@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """契约 → 1280×720 页面（body 片段 + 可直接打开的整页 HTML）。
 
-版式候选沿用现有候选页的外壳（tools/layout_candidates.py 的那套字号与留白），
+版式候选沿用现有候选页的外壳（tools/layout_gallery.py 的那套字号与留白），
 组件候选额外注入自己的 CSS，并在两个正式版式里各落一次地。
 """
 from __future__ import annotations

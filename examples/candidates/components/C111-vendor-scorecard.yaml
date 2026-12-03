@@ -1,0 +1,62 @@
+# C111 供应商评估矩阵 · 决策候选契约（示例内容为占位数据）
+id: C111
+key: vendor-scorecard
+name: 供应商评估矩阵
+family: 决策
+relationship: 几家供应商按同一组标准打分、谁的综合得分最高
+content_shape: 3–5 项标准（带权重）× 2–4 家供应商，末行写加权总分
+root: ppt-vendor-scorecard
+use: 采购评审、供应商比选、年度评估
+not_for: 只有一家供应商（用角色职责卡）、或标准无法打分
+variants: 3–5 行；--best 标每行最高分；--win 标总分最高
+slots:
+  head: 评分口径
+  grid: 标准 × 供应商的得分与加权总分
+  foot: 结论
+demo:
+  topic: 采购评审
+  title: 3 家供应商，甲公司综合得分最高
+  takeaway: 甲公司 3.8 分领先，乙公司价格最好但交付偏弱。
+  note: 口径：示例数据；权重与评分由采购评审确定。
+  html: '<div class="ppt-vendor-scorecard"><div class="ppt-vendor-scorecard__head"><b>评分口径</b><span>1 分最差、5 分最好，按权重加权后比较</span></div><div class="ppt-vendor-scorecard__grid"><div class="ppt-vendor-scorecard__row ppt-vendor-scorecard__row--head"><span class="ppt-vendor-scorecard__corner">标准 / 供应商</span><span class="ppt-vendor-scorecard__col">甲公司</span><span class="ppt-vendor-scorecard__col">乙公司</span><span class="ppt-vendor-scorecard__col">丙公司</span></div><div class="ppt-vendor-scorecard__row"><b class="ppt-vendor-scorecard__name">交付能力 40%</b><span class="ppt-vendor-scorecard__cell">4</span><span class="ppt-vendor-scorecard__cell">3</span><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--best">5</span></div><div class="ppt-vendor-scorecard__row"><b class="ppt-vendor-scorecard__name">价格 30%</b><span class="ppt-vendor-scorecard__cell">3</span><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--best">5</span><span class="ppt-vendor-scorecard__cell">2</span></div><div class="ppt-vendor-scorecard__row"><b class="ppt-vendor-scorecard__name">服务响应 20%</b><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--best">4</span><span class="ppt-vendor-scorecard__cell">3</span><span class="ppt-vendor-scorecard__cell">3</span></div><div class="ppt-vendor-scorecard__row"><b class="ppt-vendor-scorecard__name">合规 10%</b><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--best">5</span><span class="ppt-vendor-scorecard__cell">4</span><span class="ppt-vendor-scorecard__cell">4</span></div><div class="ppt-vendor-scorecard__row ppt-vendor-scorecard__row--total"><b class="ppt-vendor-scorecard__name">加权总分</b><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--win">3.8</span><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--total">3.7</span><span class="ppt-vendor-scorecard__cell ppt-vendor-scorecard__cell--total">3.6</span></div></div><div class="ppt-vendor-scorecard__foot"><b>结论</b><span>甲公司综合最高，但价格不是最优，需要谈价。</span></div></div>
+
+    '
+css: '.ppt-vendor-scorecard { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-vendor-scorecard__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-vendor-scorecard__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-vendor-scorecard__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-vendor-scorecard__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-vendor-scorecard__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-vendor-scorecard__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-vendor-scorecard__grid { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; }
+
+  .ppt-vendor-scorecard__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 4px; }
+
+  .ppt-vendor-scorecard__row--head { flex: 0 0 auto; }
+
+  .ppt-vendor-scorecard__corner { flex: 0 0 120px; color: #666666; font-size: 9pt; padding: 2px 0; }
+
+  .ppt-vendor-scorecard__col { flex: 1 1 0; min-width: 0; text-align: center; color: #666666; font-size: 9.5pt; padding: 2px; }
+
+  .ppt-vendor-scorecard__name { flex: 0 0 120px; display: flex; align-items: center; font-size: 10.5pt; }
+
+  .ppt-vendor-scorecard__cell { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #EDEDED; background: #FFFFFF; font-size: 10pt; text-align: center; }
+
+  .ppt-vendor-scorecard__cell { font-weight: 700; }
+
+  .ppt-vendor-scorecard__cell--best { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-vendor-scorecard__cell--total { border-color: #C2C2C2; background: #F2F2F2; }
+
+  .ppt-vendor-scorecard__cell--win { border-color: #C00000; background: #C00000; color: #FFFFFF; }
+
+  .ppt-vendor-scorecard__row--total { border-top: 1.5px solid #C2C2C2; }
+
+  '

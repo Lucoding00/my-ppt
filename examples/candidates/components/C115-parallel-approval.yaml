@@ -1,0 +1,70 @@
+# C115 并行审批 · 决策候选契约（示例内容为占位数据）
+id: C115
+key: parallel-approval
+name: 并行审批
+family: 决策
+relationship: 一份申请要同时送哪些部门会签、多久能汇齐
+content_shape: 1 个发起 + 2–4 个并行会签 + 1 个汇总
+root: ppt-parallel-approval
+use: 多部门会签、并行审批、缩短串行等待时
+not_for: 只有一个部门审批（用审批链）、或必须串行
+variants: 2–4 个会签部门；--slow 标最慢的部门
+slots:
+  head: 读法说明
+  start: 发起说明
+  lane: 会签部门与时限
+  end: 汇总条件
+  foot: 结论
+demo:
+  topic: 会签管理
+  title: 1 份申请同时送 3 个部门会签
+  takeaway: 并行会签把串行的 6 个工作日压到 3 个工作日。
+  note: 口径：示例数据；会签部门与时限按制度填写。
+  html: '<div class="ppt-parallel-approval"><div class="ppt-parallel-approval__head"><b>并行审批</b><span>一次发起、同时会签，意见齐全后再汇总</span></div><div class="ppt-parallel-approval__body"><div class="ppt-parallel-approval__start"><b>发起申请</b><span>提交后同时送 3 个部门</span></div><div class="ppt-parallel-approval__lanes"><div class="ppt-parallel-approval__lane"><b>风险部</b><span>合规意见 · 2 个工作日</span></div><div class="ppt-parallel-approval__lane"><b>财务部</b><span>预算核对 · 1 个工作日</span></div><div class="ppt-parallel-approval__lane"><b>科技部</b><span>系统影响 · 3 个工作日</span></div></div><div class="ppt-parallel-approval__end"><b>汇总决策</b><span>三方意见齐全后进入审批</span></div></div><div class="ppt-parallel-approval__foot"><b>结论</b><span>并行会签把串行的 6 个工作日压到 3 个工作日。</span></div></div>
+
+    '
+css: '.ppt-parallel-approval { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-parallel-approval__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-parallel-approval__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-parallel-approval__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-parallel-approval__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-parallel-approval__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-parallel-approval__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-parallel-approval__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-parallel-approval__start { position: relative; display: flex; flex: 0 0 150px; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; justify-content: center; }
+
+  .ppt-parallel-approval__start:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-parallel-approval__start:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-parallel-approval__start b { font-size: 11pt; }
+
+  .ppt-parallel-approval__start span { color: #666666; font-size: 9.5pt; }
+
+  .ppt-parallel-approval__lanes { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; }
+
+  .ppt-parallel-approval__lane { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 2px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-parallel-approval__lane b { font-size: 10.5pt; }
+
+  .ppt-parallel-approval__lane span { color: #666666; font-size: 9.5pt; }
+
+  .ppt-parallel-approval__end { position: relative; display: flex; flex: 0 0 150px; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C00000; background: #FFF5F3; justify-content: center; }
+
+  .ppt-parallel-approval__end::before { content: ""; position: absolute; top: 50%; left: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-parallel-approval__end::after { content: ""; position: absolute; top: calc(50% - 4px); left: -18px; border-right: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-parallel-approval__end b { color: #C00000; font-size: 11pt; }
+
+  .ppt-parallel-approval__end span { color: #666666; font-size: 9.5pt; }
+
+  '

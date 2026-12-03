@@ -1,0 +1,54 @@
+# C171 流程验收卡 · 治理候选契约（示例内容为占位数据）
+id: C171
+key: process-acceptance
+name: 流程验收卡
+family: 治理
+relationship: 新流程上线前要验哪些项、标准是什么、谁验、结果如何
+content_shape: 3–5 项，每项写标准、验收方式、验收人与结果
+root: ppt-process-acceptance
+use: 上线验收、改造结项、推广前确认
+not_for: 还在开发中（用行动项）、或验收标准不明确
+variants: 3–5 项；--wait 标未通过
+slots:
+  head: 读法说明
+  item: 验收项、标准、方式、验收人与结果
+  foot: 放行规则
+demo:
+  topic: 上线验收
+  title: 4 项验收，1 项未通过
+  takeaway: 时效未达标，先优化审批环节再推广。
+  note: 口径：示例数据；验收标准按上线方案填写。
+  html: '<div class="ppt-process-acceptance"><div class="ppt-process-acceptance__head"><b>流程验收</b><span>每项验收都要有标准、方式和验收人</span></div><div class="ppt-process-acceptance__list"><div class="ppt-process-acceptance__item"><b>功能完整</b><span class="ppt-process-acceptance__std">标准：预审规则覆盖全部场景</span><span class="ppt-process-acceptance__how">方式：测试用例通过</span><span class="ppt-process-acceptance__who">产品组</span><span class="ppt-process-acceptance__state">通过</span></div><div class="ppt-process-acceptance__item"><b>时效达标</b><span class="ppt-process-acceptance__std">标准：单笔审批 ≤ 4 小时</span><span class="ppt-process-acceptance__how">方式：试运行数据</span><span class="ppt-process-acceptance__who">运营岗</span><span class="ppt-process-acceptance__state ppt-process-acceptance__state--wait">未通过</span></div><div class="ppt-process-acceptance__item"><b>留痕齐全</b><span class="ppt-process-acceptance__std">标准：每笔都有审批记录</span><span class="ppt-process-acceptance__how">方式：抽查 50 笔</span><span class="ppt-process-acceptance__who">内控岗</span><span class="ppt-process-acceptance__state">通过</span></div><div class="ppt-process-acceptance__item"><b>培训完成</b><span class="ppt-process-acceptance__std">标准：100% 人员通过考核</span><span class="ppt-process-acceptance__how">方式：考核记录</span><span class="ppt-process-acceptance__who">人力部</span><span class="ppt-process-acceptance__state">通过</span></div></div><div class="ppt-process-acceptance__foot"><b>放行规则</b><span>任一项未通过不得推广；整改后重新验收，不做口头放行。</span></div></div>
+
+    '
+css: '.ppt-process-acceptance { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-process-acceptance__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-acceptance__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-acceptance__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-acceptance__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-acceptance__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-acceptance__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-acceptance__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-process-acceptance__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-acceptance__item > b { flex: 0 0 100px; font-size: 11pt; }
+
+  .ppt-process-acceptance__std { flex: 1.3 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-process-acceptance__how { flex: 1.1 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-acceptance__who { flex: 0 0 80px; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-acceptance__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-process-acceptance__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

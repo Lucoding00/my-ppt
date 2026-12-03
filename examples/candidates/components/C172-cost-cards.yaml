@@ -1,0 +1,50 @@
+# C172 流程成本卡 · 治理候选契约（示例内容为占位数据）
+id: C172
+key: cost-cards
+name: 流程成本卡
+family: 治理
+relationship: 跑这个流程一年要花多少钱、花在哪、单笔摊多少
+content_shape: 4 类成本，每类写年金额、单笔成本与占比
+root: ppt-cost-cards
+use: 流程成本核算、改造收益评估、预算沟通
+not_for: 没有成本数据（用耗时构成）、或成本口径不一致
+variants: 4 类成本；--key 标最大的成本项
+slots:
+  head: 读法说明
+  cost: 成本项、年金额、单笔成本与占比
+  foot: 口径
+demo:
+  topic: 成本核算
+  title: 一年 62 万元，人力占六成
+  takeaway: 单笔成本约 31 元，人力是最大的一块。
+  note: 口径：示例数据；成本按年度核算口径填写。
+  html: '<div class="ppt-cost-cards"><div class="ppt-cost-cards__head"><b>流程成本</b><span>单笔成本 = 年成本 ÷ 年业务量</span></div><div class="ppt-cost-cards__row"><div class="ppt-cost-cards__cost"><b>人力</b><span class="ppt-cost-cards__amt">38 万元/年</span><span class="ppt-cost-cards__per">单笔 19 元/笔</span><span class="ppt-cost-cards__share">占 61%</span></div><div class="ppt-cost-cards__cost"><b>系统</b><span class="ppt-cost-cards__amt">12 万元/年</span><span class="ppt-cost-cards__per">单笔 6 元/笔</span><span class="ppt-cost-cards__share">占 19%</span></div><div class="ppt-cost-cards__cost"><b>差错处理</b><span class="ppt-cost-cards__amt">8 万元/年</span><span class="ppt-cost-cards__per">单笔 4 元/笔</span><span class="ppt-cost-cards__share">占 13%</span></div><div class="ppt-cost-cards__cost"><b>其他</b><span class="ppt-cost-cards__amt">4 万元/年</span><span class="ppt-cost-cards__per">单笔 2 元/笔</span><span class="ppt-cost-cards__share">占 7%</span></div></div><div class="ppt-cost-cards__foot"><b>口径</b><span>人力按投入工时折算，系统按年费与运维计，差错按返工与补偿计。</span></div></div>
+
+    '
+css: '.ppt-cost-cards { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-cost-cards__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-cost-cards__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-cost-cards__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-cost-cards__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-cost-cards__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-cost-cards__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-cost-cards__row { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 10px; }
+
+  .ppt-cost-cards__cost { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; justify-content: center; }
+
+  .ppt-cost-cards__cost > b { font-size: 11pt; }
+
+  .ppt-cost-cards__amt { color: #C00000; font-size: 14pt; font-weight: 700; }
+
+  .ppt-cost-cards__per { color: #1D1D1A; font-size: 10pt; }
+
+  .ppt-cost-cards__share { color: #666666; font-size: 9.5pt; }
+
+  '

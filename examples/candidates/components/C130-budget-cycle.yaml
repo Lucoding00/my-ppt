@@ -1,0 +1,61 @@
+# C130 预算周期 · 治理候选契约（示例内容为占位数据）
+id: C130
+key: budget-cycle
+name: 预算周期
+family: 治理
+relationship: 预算从编制到调整分几个阶段、每个阶段谁负责
+content_shape: 4–5 个阶段，每个阶段写时间与责任方，末尾回到下一年度
+root: ppt-budget-cycle
+use: 预算管理、财务流程、年中调整
+not_for: 没有周期（用行动项）、或阶段超过 6 个
+variants: 4–5 个阶段；--now 标当前阶段
+slots:
+  head: 读法说明
+  phase: 阶段、时间与责任方
+  back: 回到下一年度
+  foot: 调整规则
+demo:
+  topic: 预算管理
+  title: 5 个阶段，从编制到调整闭环
+  takeaway: 预算不是年初定完就不动，年中还有一次调整窗口。
+  note: 口径：示例数据；阶段与时间按预算制度填写。
+  html: '<div class="ppt-budget-cycle"><div class="ppt-budget-cycle__head"><b>预算周期</b><span>每年一轮，五个阶段首尾相接</span></div><div class="ppt-budget-cycle__row"><div class="ppt-budget-cycle__phase"><b>编制</b><span class="ppt-budget-cycle__when">9 月</span><span class="ppt-budget-cycle__who">各部门</span></div><div class="ppt-budget-cycle__phase"><b>评审</b><span class="ppt-budget-cycle__when">10 月</span><span class="ppt-budget-cycle__who">财务部</span></div><div class="ppt-budget-cycle__phase"><b>批复</b><span class="ppt-budget-cycle__when">11 月</span><span class="ppt-budget-cycle__who">管理层</span></div><div class="ppt-budget-cycle__phase"><b>执行</b><span class="ppt-budget-cycle__when">全年</span><span class="ppt-budget-cycle__who">各部门</span></div><div class="ppt-budget-cycle__phase"><b>调整</b><span class="ppt-budget-cycle__when">年中</span><span class="ppt-budget-cycle__who">财务部</span></div></div><div class="ppt-budget-cycle__back"><span>下一年度</span></div><div class="ppt-budget-cycle__foot"><b>调整规则</b><span>年中调整只针对重大变化，需重新评审。</span></div></div>
+
+    '
+css: '.ppt-budget-cycle { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-budget-cycle__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-budget-cycle__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-budget-cycle__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-budget-cycle__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-budget-cycle__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-budget-cycle__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-budget-cycle__row { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 4px; }
+
+  .ppt-budget-cycle__phase { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 12px 10px 20px; background: #FBFBFB; border: 1px solid #C2C2C2; border-right: none; }
+
+  .ppt-budget-cycle__phase::before { content: ""; position: absolute; left: -1px; top: 50%; margin-top: -9px; border-left: 12px solid #FFFFFF; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+
+  .ppt-budget-cycle__phase:first-child::before { display: none; }
+
+  .ppt-budget-cycle__phase > b { font-size: 11pt; }
+
+  .ppt-budget-cycle__when { color: #C00000; font-size: 9.5pt; }
+
+  .ppt-budget-cycle__who { color: #666666; font-size: 9.5pt; }
+
+  .ppt-budget-cycle__back { position: relative; display: flex; justify-content: center; padding-top: 8px; }
+
+  .ppt-budget-cycle__back::before { content: ""; position: absolute; left: 10%; right: 10%; top: 0; border-top: 1.5px solid #C00000; }
+
+  .ppt-budget-cycle__back::after { content: ""; position: absolute; left: calc(10% - 7px); top: -4px; border-right: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-budget-cycle__back span { position: relative; padding: 0 8px; background: #FFFFFF; color: #C00000; font-size: 9.5pt; }
+
+  '

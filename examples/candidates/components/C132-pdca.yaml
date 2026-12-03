@@ -1,0 +1,64 @@
+# C132 PDCA 循环 · 改进候选契约（示例内容为占位数据）
+id: C132
+key: pdca
+name: PDCA 循环
+family: 改进
+relationship: 改进按计划、执行、检查、处理四步循环，每步产出什么
+content_shape: 2×2 四象限，顺时针推进，每象限写动作与产出
+root: ppt-pdca
+use: 持续改进、质量管理、专项改善
+not_for: 只有一次性动作（用行动项）、或步骤不是四步
+variants: 固定四象限；--now 标当前象限
+slots:
+  head: 读法说明
+  q: 阶段、动作与产出
+  foot: 原则
+demo:
+  topic: 持续改进
+  title: PDCA 四步，每步都要有产出
+  takeaway: 处理阶段把做法标准化，下一轮才不会重复同样的问题。
+  note: 口径：示例数据；动作与产出按改进项目填写。
+  html: '<div class="ppt-pdca"><div class="ppt-pdca__head"><b>PDCA 循环</b><span>计划 → 执行 → 检查 → 处理，顺时针转一圈</span></div><div class="ppt-pdca__grid"><div class="ppt-pdca__q ppt-pdca__q--tl"><b>P · 计划</b><span class="ppt-pdca__act">分析现状，定目标与方案</span><span class="ppt-pdca__out">产出：改进方案</span></div><div class="ppt-pdca__q ppt-pdca__q--tr"><b>D · 执行</b><span class="ppt-pdca__act">按方案实施并记录数据</span><span class="ppt-pdca__out">产出：实施记录</span></div><div class="ppt-pdca__q ppt-pdca__q--bl"><b>A · 处理</b><span class="ppt-pdca__act">标准化成功做法，转入下一轮</span><span class="ppt-pdca__out">产出：标准文件</span></div><div class="ppt-pdca__q ppt-pdca__q--br"><b>C · 检查</b><span class="ppt-pdca__act">对照目标核对结果</span><span class="ppt-pdca__out">产出：检查报告</span></div></div><div class="ppt-pdca__foot"><b>原则</b><span>处理阶段必须把有效做法标准化，否则下一轮会重复同样的问题。</span></div></div>
+
+    '
+css: '.ppt-pdca { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-pdca__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-pdca__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-pdca__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-pdca__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-pdca__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-pdca__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-pdca__grid { display: flex; flex: 1 1 auto; min-height: 0; flex-wrap: wrap; gap: 16px; }
+
+  .ppt-pdca__q { position: relative; flex: 0 0 calc(50% - 8px); min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-pdca__q > b { font-size: 11.5pt; color: #C00000; }
+
+  .ppt-pdca__act { color: #1D1D1A; font-size: 10pt; }
+
+  .ppt-pdca__out { color: #666666; font-size: 9.5pt; }
+
+  .ppt-pdca__q--tl::after { content: ""; position: absolute; border: 1.5px solid #C00000; border-width: 1.5px 0 0 1.5px; top: 50%; right: -11px; width: 8px; }
+
+  .ppt-pdca__q--tl::before { content: ""; position: absolute; top: calc(50% - 4px); right: -13px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-pdca__q--tr::after { content: ""; position: absolute; left: 50%; bottom: -11px; height: 8px; border-left: 1.5px solid #C00000; }
+
+  .ppt-pdca__q--tr::before { content: ""; position: absolute; left: calc(50% - 4px); bottom: -13px; border-top: 7px solid #C00000; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+
+  .ppt-pdca__q--br::after { content: ""; position: absolute; top: 50%; left: -11px; width: 8px; border-top: 1.5px solid #C00000; }
+
+  .ppt-pdca__q--br::before { content: ""; position: absolute; top: calc(50% - 4px); left: -13px; border-right: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-pdca__q--bl::after { content: ""; position: absolute; left: 50%; top: -11px; height: 8px; border-left: 1.5px solid #C00000; }
+
+  .ppt-pdca__q--bl::before { content: ""; position: absolute; left: calc(50% - 4px); top: -13px; border-bottom: 7px solid #C00000; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+
+  '

@@ -1,0 +1,61 @@
+# C86 投入产出链 · 流程候选契约（示例内容为占位数据）
+id: C86
+key: io-chain
+name: 投入产出链
+family: 流程
+relationship: 每一步的产出是什么、靠什么交接物串到下一步
+content_shape: 3–4 步，步间放交接物，末尾写最终产出
+root: ppt-io-chain
+use: 交接物不全、上下游对不上口径时
+not_for: 没有明确交付物（用责任链）、或交接物超过 3 种
+variants: 3–4 步；--key 标最容易缺失的交接物
+slots:
+  head: 读法说明
+  step: 步骤名与动作
+  out: 交接物名称
+  foot: 最终产出与去向
+demo:
+  topic: 流程优化
+  title: 3 个环节靠 2 份交接物串起来
+  takeaway: 每一步的产出就是下一步的输入，交接物齐全才不会卡住。
+  note: 口径：示例数据；交接物名称按系统实际单据填写。
+  html: '<div class="ppt-io-chain"><div class="ppt-io-chain__head"><b>投入产出</b><span>每一步的产出就是下一步的输入</span></div><div class="ppt-io-chain__row"><div class="ppt-io-chain__step"><b>受理</b><span class="ppt-io-chain__act">核对资料</span></div><div class="ppt-io-chain__out"><b>申请单</b><span>交接物</span></div><div class="ppt-io-chain__step"><b>审批</b><span class="ppt-io-chain__act">合规判断</span></div><div class="ppt-io-chain__out"><b>审批意见</b><span>交接物</span></div><div class="ppt-io-chain__step"><b>放款</b><span class="ppt-io-chain__act">执行放款</span></div></div><div class="ppt-io-chain__foot"><b>最终产出</b><span>借据与回单，归档后进入回访。</span></div></div>
+
+    '
+css: '.ppt-io-chain { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-io-chain__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-io-chain__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-io-chain__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-io-chain__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-io-chain__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-io-chain__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-io-chain__row { display: flex; flex: 0 0 auto; min-height: 0; min-width: 0; gap: 16px; }
+
+  .ppt-io-chain__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-io-chain__step:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -14px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-io-chain__step:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -14px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-io-chain__step > b { font-size: 11.5pt; }
+
+  .ppt-io-chain__act { color: #666666; font-size: 10pt; }
+
+  .ppt-io-chain__out { position: relative; align-self: center; display: flex; flex: 0 0 76px; min-width: 0; flex-direction: column; align-items: center; gap: 2px; padding: 6px; border: 1px dashed #C2C2C2; background: #FFFFFF; text-align: center; }
+
+  .ppt-io-chain__out:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -14px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-io-chain__out:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -14px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-io-chain__out b { font-size: 9.5pt; color: #C00000; }
+
+  .ppt-io-chain__out span { font-size: 9pt; color: #666666; }
+
+  '

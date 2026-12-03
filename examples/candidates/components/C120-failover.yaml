@@ -1,0 +1,63 @@
+# C120 应急切换 · 风险候选契约（示例内容为占位数据）
+id: C120
+key: failover
+name: 应急切换
+family: 风险
+relationship: 主用不可用时切到哪里、什么条件触发、切换要多久
+content_shape: 主用通道 + 切换条件与耗时 + 备用通道
+root: ppt-failover
+use: 系统故障预案、业务连续性、演练准备
+not_for: 没有备用方案（用回滚路径）、或切换是自动的
+variants: --backup 标备用通道
+slots:
+  head: 读法说明
+  lane: 主用与备用通道
+  switch: 触发条件与耗时
+  foot: 恢复规则
+demo:
+  topic: 业务连续性
+  title: 主用不可用，15 分钟切到备用通道
+  takeaway: 备用通道平时不用，但必须每季度演练一次。
+  note: 口径：示例数据；切换条件与耗时按应急预案填写。
+  html: '<div class="ppt-failover"><div class="ppt-failover__head"><b>应急切换</b><span>主用不可用时，按条件切到备用通道</span></div><div class="ppt-failover__body"><div class="ppt-failover__lane"><b>主用通道</b><span>核心系统</span><span>正常时使用</span></div><div class="ppt-failover__switch"><b>切换</b><span>触发：主用不可用</span><span>耗时：15 分钟</span></div><div class="ppt-failover__lane ppt-failover__lane--backup"><b>备用通道</b><span>手工流程</span><span>仅应急使用</span></div></div><div class="ppt-failover__foot"><b>恢复规则</b><span>主用恢复后，需人工确认数据一致再切回，不能自动切回。</span></div></div>
+
+    '
+css: '.ppt-failover { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-failover__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-failover__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-failover__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-failover__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-failover__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-failover__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-failover__body { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-failover__lane { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; justify-content: center; }
+
+  .ppt-failover__lane:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-failover__lane:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-failover__lane b { font-size: 11.5pt; }
+
+  .ppt-failover__lane span { color: #666666; font-size: 10pt; }
+
+  .ppt-failover__lane--backup { border-style: dashed; }
+
+  .ppt-failover__switch { position: relative; display: flex; flex: 0 0 160px; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid #C00000; background: #FFF5F3; justify-content: center; text-align: center; }
+
+  .ppt-failover__switch:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -18px; width: 12px; border-top: 1.5px solid #C00000; }
+
+  .ppt-failover__switch:not(:last-child)::before { content: ""; position: absolute; top: calc(50% - 4px); right: -18px; border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-failover__switch b { color: #C00000; font-size: 11.5pt; }
+
+  .ppt-failover__switch span { font-size: 9.5pt; }
+
+  '

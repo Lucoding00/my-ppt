@@ -1,7 +1,7 @@
 # 组件与版式扩展路线图
 
 日期：2026-12-03  
-目标：组件 **36 → 40**，版式 **17 → 30**；候选池保持 **6–10 个组件、12+ 版式**，先扩容，再设计，最后选择。
+目标：组件 **36 → 40**，版式 **17 → 30**；候选池现有 **100 个组件、0 个版式**，先评审，再选择，最后入库。
 
 ## 0. 一句话
 
@@ -13,8 +13,8 @@
 |---|---|---|---|
 | 正式组件 | 36 个 | `assets/components-v2.css`、`tools/validate.py` | 粒度混：既有 `P`、`N`、`I` 这种关系组件，也有 `BQ`、`BT` 这种整页结构；本轮新增 PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL |
 | 正式版式 | 17 个 | `myppt/layouts.py` | 通用版式偏少；部分版式硬绑定某个组件（`MAIN_COMPONENTS`） |
-| 组件候选 | 10 个 | `examples/candidates/components/`、`examples/component-candidates.*` | C70 象限定位图、C77 双循环已入库为 `QD`、`DL`；同批其余 10 个在候选管线里评审 |
-| 版式候选 | 30 个 | `tools/layout_candidates.py`、`examples/candidates/layouts/` | 旧 18 个保留；新管线 L19–L30 共 12 个已过 1280×720 渲染检查 |
+| 组件候选 | 100 个 | `examples/candidates/components/`、`examples/component-candidates.*` | C82–C181 共 100 个，偏流程与决策；全部通过结构校验与 1280×720 渲染检查 |
+| 版式候选 | 0 个 | — | 旧 18 个与新管线 L19–L30 均已删除；版式扩容另行开批 |
 | 图元 | facts / numwall / rankbar / numlist / deflist / callout / note / quote | `assets/components-v2.css` | 可复用，但没有被当成“内容块”来统计 |
 
 ## 2. 两条正交的扩展轴
@@ -150,7 +150,7 @@ demo: out/layout-candidates/answer-first.html
 
 ```
 组件候选池  examples/component-candidates.*
-版式候选池  out/layout-candidates/ 或 examples/layout-candidates.*
+版式候选池  当前为空（旧 18 个与 L19–L30 已删除）
         ↓ 评审、勾选
 正式组件库  assets/components-v2.css + tools/validate.py
 正式版式库  myppt/layouts.py
@@ -225,9 +225,11 @@ demo: out/layout-candidates/answer-first.html
 
 **进度（2026-12-03）**：新候选管线（契约 → 渲染 → 结构校验 → 1280×720 渲染检查 → 评审册）已跑通，首批 12 个组件候选 + 12 个版式候选全部通过自检；C70 象限定位图、C77 双循环已入库为 `QD`、`DL`（正式 CSS、校验器 R35、Prompt 白名单与骨架、Playbook、选型册、README 同步），正式组件 36 个。其余 10 个组件候选在 `examples/candidates/` 继续评审。
 
+**进度（2026-12-03，第二批）**：旧候选全部删除（含旧 18 个版式候选与 L19–L30），换为 100 个偏流程与决策的组件候选 C82–C181，全部通过结构校验与 1280×720 渲染检查；候选总览已重新发布。
+
 **进度（2026-11-30）**：C47 甘特排期已入库为 `GT`，C65 价值链已入库为 `VC`（校验器 R35 正负向用例、Prompt 白名单与骨架、Playbook、选型册、README 同步），正式组件 34 个。同批 C62–C64、C66–C69 全部删除，候选池现为空；C45、C46、C48–C53 与 C54–C61 也已删除。18 个版式候选保留不动。选型册与总览页（34 正式 + 0 候选）都通过 1280 宽渲染检查，无横向溢出。
 
-1. 给 18 个版式候选补契约表（叙事、槽位、not_for），再开下一批组件候选。
-2. 评审：按第 8 节的覆盖矩阵和五项评分勾选，先收 4–6 个组件、4–6 个版式。
+1. 评审 100 个流程与决策组件候选（C82–C181）：按第 8 节的覆盖矩阵和五项评分勾选，先收 4–6 个组件。
+2. 版式候选池已清空（旧 18 个与 L19–L30 已删除），版式扩容另行开批。
 3. 评审后只把选中的条目写入正式 CSS、Prompt、Playbook、校验器和 `LAYOUTS`，再重建两本选型册。
 4. 开 Wave 3：组合、量化、内容块，以及签名版式；同时把已选条目入库，避免候选池只进不出。

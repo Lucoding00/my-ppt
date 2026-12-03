@@ -1,0 +1,65 @@
+# C168 范围边界卡 · 流程候选契约（示例内容为占位数据）
+id: C168
+key: process-scope
+name: 范围边界卡
+family: 流程
+relationship: 这次改造管什么、不管什么、边界怎么算
+content_shape: 范围内 3 项 + 范围外 3 项 + 1 条边界规则
+root: ppt-process-scope
+use: 项目范围说明、改造启动、避免范围蔓延
+not_for: 范围还没定（用议题清单）、或边界规则不明确
+variants: 各 3 项；--in 范围内 / --out 范围外
+slots:
+  head: 读法说明
+  col: 范围内 / 范围外
+  bound: 边界规则
+  foot: 变更
+demo:
+  topic: 项目范围
+  title: 范围内 3 项，范围外 3 项
+  takeaway: 贷后管理不在这次范围内，跨档业务按高档处理。
+  note: 口径：示例数据；范围按项目立项书填写。
+  html: '<div class="ppt-process-scope"><div class="ppt-process-scope__head"><b>范围边界</b><span>先写清楚不管什么，再写管什么</span></div><div class="ppt-process-scope__row"><div class="ppt-process-scope__col ppt-process-scope__col--in"><b>范围内</b><ul class="ppt-process-scope__list"><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--yes"></i><span>50 万以上大额业务</span></li><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--yes"></i><span>境内对公客户</span></li><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--yes"></i><span>受理到放款全流程</span></li></ul></div><div class="ppt-process-scope__col ppt-process-scope__col--out"><b>范围外</b><ul class="ppt-process-scope__list"><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--no"></i><span>50 万以下小额业务</span></li><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--no"></i><span>境外业务</span></li><li class="ppt-process-scope__li"><i class="ppt-process-scope__mk ppt-process-scope__mk--no"></i><span>贷后管理与催收</span></li></ul></div></div><div class="ppt-process-scope__bound"><b>边界</b><span>金额以审批申请金额为准；一笔业务跨档时按高档处理。</span></div><div class="ppt-process-scope__foot"><b>变更</b><span>范围变更需重新评估影响，并同步更新进度与资源。</span></div></div>
+
+    '
+css: '.ppt-process-scope { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; justify-content: space-between; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-process-scope__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-scope__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-scope__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-scope__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-scope__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-scope__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-scope__row { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; gap: 10px; }
+
+  .ppt-process-scope__col { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; justify-content: center; }
+
+  .ppt-process-scope__col--in { border-color: #C00000; }
+
+  .ppt-process-scope__col--out { border-style: dashed; }
+
+  .ppt-process-scope__col > b { font-size: 11pt; }
+
+  .ppt-process-scope__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+  .ppt-process-scope__li { display: flex; align-items: center; gap: 8px; font-size: 10pt; }
+
+  .ppt-process-scope__mk { flex: 0 0 8px; width: 8px; height: 8px; background: #C00000; }
+
+  .ppt-process-scope__mk--no { background: transparent; border: 1px solid #C2C2C2; }
+
+  .ppt-process-scope__mk--yes { background: #C00000; }
+
+  .ppt-process-scope__bound { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #F2F2F2; }
+
+  .ppt-process-scope__bound b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-scope__bound span { color: #1D1D1A; font-size: 10pt; }
+
+  '

@@ -1,0 +1,66 @@
+# C108 优先级矩阵 · 决策候选契约（示例内容为占位数据）
+id: C108
+key: priority-matrix
+name: 优先级矩阵
+family: 决策
+relationship: 每项举措的覆盖、影响、投入各是什么水平，最终定几档优先级
+content_shape: 3–5 项举措 × 3 个维度 + 1 列优先级
+root: ppt-priority-matrix
+use: 举措排序、资源有限时的取舍
+not_for: 举措只有一两项（用方案卡）、或维度无法判断
+variants: 3–5 行；--high / --mid / --low；--p0 / --p1 / --p2
+slots:
+  head: 读法说明
+  grid: 举措 × 维度的等级与优先级
+  foot: 判定规则
+demo:
+  topic: 举措排序
+  title: 4 项举措，2 项定为 P0
+  takeaway: 统一受理入口和自动留痕都是高影响、低投入，定为 P0。
+  note: 口径：示例数据；等级按优先级规则评定。
+  html: '<div class="ppt-priority-matrix"><div class="ppt-priority-matrix__head"><b>优先级矩阵</b><span>按覆盖、影响、投入三项定优先级</span></div><div class="ppt-priority-matrix__grid"><div class="ppt-priority-matrix__row ppt-priority-matrix__row--head"><span class="ppt-priority-matrix__corner">举措 / 维度</span><span class="ppt-priority-matrix__col">覆盖</span><span class="ppt-priority-matrix__col">影响</span><span class="ppt-priority-matrix__col">投入</span><span class="ppt-priority-matrix__col">优先级</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">统一受理入口</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p0">P0</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">自动留痕</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p0">P0</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">回访模板</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--low">低</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p1">P1</span></div><div class="ppt-priority-matrix__row"><b class="ppt-priority-matrix__name">网点改造</b><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--mid">中</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--high">高</span><span class="ppt-priority-matrix__cell ppt-priority-matrix__cell--p2">P2</span></div></div><div class="ppt-priority-matrix__foot"><b>规则</b><span>两项为高且投入不高记 P0；投入为高至少降一档。</span></div></div>
+
+    '
+css: '.ppt-priority-matrix { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-priority-matrix__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-priority-matrix__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-priority-matrix__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-priority-matrix__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-priority-matrix__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-priority-matrix__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-priority-matrix__grid { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; }
+
+  .ppt-priority-matrix__row { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 4px; }
+
+  .ppt-priority-matrix__row--head { flex: 0 0 auto; }
+
+  .ppt-priority-matrix__corner { flex: 0 0 130px; color: #666666; font-size: 9pt; padding: 2px 0; }
+
+  .ppt-priority-matrix__col { flex: 1 1 0; min-width: 0; text-align: center; color: #666666; font-size: 9.5pt; padding: 2px; }
+
+  .ppt-priority-matrix__name { flex: 0 0 130px; display: flex; align-items: center; font-size: 10.5pt; }
+
+  .ppt-priority-matrix__cell { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid #EDEDED; background: #FFFFFF; font-size: 10pt; text-align: center; }
+
+  .ppt-priority-matrix__cell--high { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-priority-matrix__cell--mid { background: #F2F2F2; }
+
+  .ppt-priority-matrix__cell--low { color: #666666; }
+
+  .ppt-priority-matrix__cell--none { color: #C2C2C2; }
+
+  .ppt-priority-matrix__cell--p0 { border-color: #C00000; background: #C00000; color: #FFFFFF; font-weight: 700; }
+
+  .ppt-priority-matrix__cell--p1 { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  .ppt-priority-matrix__cell--p2 { background: #F2F2F2; color: #666666; }
+
+  '

@@ -1,0 +1,54 @@
+# C153 流程指标卡 · 治理候选契约（示例内容为占位数据）
+id: C153
+key: process-kpi
+name: 流程指标卡
+family: 治理
+relationship: 流程的关键指标是什么、目标多少、现在多少、达标没有
+content_shape: 3–5 个指标，每个写目标、当前值、趋势与状态
+root: ppt-process-kpi
+use: 流程例会、月度复盘、改进效果跟踪
+not_for: 指标没有目标值（用指标趋势环）、或数据不可靠
+variants: 3–5 个；--wait 标未达标
+slots:
+  head: 读法说明
+  item: 指标、目标、当前值、趋势与状态
+  foot: 更新频率
+demo:
+  topic: 流程绩效
+  title: 4 个指标，2 个未达标
+  takeaway: 审批时效和回访及时率未达标，且趋势没有改善，要进整改台账。
+  note: 口径：示例数据；指标按月度流程报表填写。
+  html: '<div class="ppt-process-kpi"><div class="ppt-process-kpi__head"><b>流程指标</b><span>目标、当前值和趋势放在一起看</span></div><div class="ppt-process-kpi__list"><div class="ppt-process-kpi__item"><b>审批时效</b><span class="ppt-process-kpi__target">目标 ≤ 4 小时</span><span class="ppt-process-kpi__cur">5.2 小时</span><span class="ppt-process-kpi__trend">↑</span><span class="ppt-process-kpi__state ppt-process-kpi__state--wait">未达标</span></div><div class="ppt-process-kpi__item"><b>一次通过率</b><span class="ppt-process-kpi__target">目标 ≥ 90%</span><span class="ppt-process-kpi__cur">92%</span><span class="ppt-process-kpi__trend">↑</span><span class="ppt-process-kpi__state">达标</span></div><div class="ppt-process-kpi__item"><b>回访及时率</b><span class="ppt-process-kpi__target">目标 ≥ 95%</span><span class="ppt-process-kpi__cur">88%</span><span class="ppt-process-kpi__trend">↓</span><span class="ppt-process-kpi__state ppt-process-kpi__state--wait">未达标</span></div><div class="ppt-process-kpi__item"><b>差错率</b><span class="ppt-process-kpi__target">目标 ≤ 1%</span><span class="ppt-process-kpi__cur">0.6%</span><span class="ppt-process-kpi__trend">↓</span><span class="ppt-process-kpi__state">达标</span></div></div><div class="ppt-process-kpi__foot"><b>更新频率</b><span>每月更新一次；连续两个月未达标的指标要进整改台账。</span></div></div>
+
+    '
+css: '.ppt-process-kpi { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-process-kpi__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-kpi__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-kpi__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-kpi__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-kpi__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-kpi__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-kpi__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-process-kpi__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-kpi__item > b { flex: 1.2 1 0; min-width: 0; font-size: 11pt; }
+
+  .ppt-process-kpi__target { flex: 1 1 0; font-size: 10pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-kpi__cur { flex: 0 0 110px; font-size: 11pt; color: #1D1D1A; font-weight: 700; }
+
+  .ppt-process-kpi__trend { flex: 0 0 40px; font-size: 11pt; color: #C00000; font-weight: 700; }
+
+  .ppt-process-kpi__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-process-kpi__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '

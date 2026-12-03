@@ -1,0 +1,78 @@
+# C134 反馈闭环 · 改进候选契约（示例内容为占位数据）
+id: C134
+key: feedback-loop
+name: 反馈闭环
+family: 改进
+relationship: 客户反馈怎么进来、我们怎么分析改进、改进后怎么回到客户
+content_shape: 客户侧 2 步 + 我们侧 2 步，四步连成一个闭环
+root: ppt-feedback-loop
+use: 客户体验管理、产品迭代、投诉处理
+not_for: 只有单向推送（用触点旅程）、或反馈没有归口
+variants: 固定四步；--now 标当前环节
+slots:
+  head: 读法说明
+  lane: 客户侧与我们侧的步骤
+  foot: 原则
+demo:
+  topic: 客户体验
+  title: 客户反馈 4 步闭环，每条都有去向
+  takeaway: 反馈进来、分析归类、产品改进、再回到客户，闭环才算完成。
+  note: 口径：示例数据；渠道与环节按反馈管理流程填写。
+  html: '<div class="ppt-feedback-loop"><div class="ppt-feedback-loop__head"><b>反馈闭环</b><span>上排是客户，下排是我们，四步连成闭环</span></div><div class="ppt-feedback-loop__loop"><div class="ppt-feedback-loop__lane"><span class="ppt-feedback-loop__tag">客户</span><div class="ppt-feedback-loop__step"><b>体验新流程</b><span class="ppt-feedback-loop__desc">收到改进后的版本</span></div><div class="ppt-feedback-loop__step"><b>提出反馈</b><span class="ppt-feedback-loop__desc">APP、网点、电话</span></div></div><div class="ppt-feedback-loop__lane"><span class="ppt-feedback-loop__tag ppt-feedback-loop__tag--ours">我们</span><div class="ppt-feedback-loop__step"><b>产品改进</b><span class="ppt-feedback-loop__desc">排期并交付</span></div><div class="ppt-feedback-loop__step"><b>分析归类</b><span class="ppt-feedback-loop__desc">按问题类型归并</span></div></div></div><div class="ppt-feedback-loop__foot"><b>原则</b><span>每条反馈都要有去向，没有进入改进的反馈要说明原因。</span></div></div>
+
+    '
+css: '.ppt-feedback-loop { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-feedback-loop__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-feedback-loop__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-feedback-loop__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-feedback-loop__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-feedback-loop__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-feedback-loop__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-feedback-loop__loop { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 24px; }
+
+  .ppt-feedback-loop__lane { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; gap: 24px; }
+
+  .ppt-feedback-loop__tag { flex: 0 0 52px; display: flex; align-items: center; justify-content: center; background: #F2F2F2; color: #1D1D1A; font-size: 10pt; font-weight: 700; }
+
+  .ppt-feedback-loop__tag--ours { background: #C00000; color: #FFFFFF; }
+
+  .ppt-feedback-loop__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-feedback-loop__step > b { font-size: 11pt; }
+
+  .ppt-feedback-loop__desc { color: #666666; font-size: 9.5pt; }
+
+  .ppt-feedback-loop__step { flex: 1 1 0; justify-content: center; }
+
+  .ppt-feedback-loop__step { position: relative; display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-feedback-loop__step > b { font-size: 11pt; }
+
+  .ppt-feedback-loop__desc { color: #666666; font-size: 9.5pt; }
+
+  .ppt-feedback-loop__step { flex: 1 1 0; justify-content: center; }
+
+  .ppt-feedback-loop__lane:first-child .ppt-feedback-loop__step:first-of-type::after { content: ""; position: absolute; border: none; right: -6px; top: 50%; width: 12px; height: 0; border-top: 1.5px solid #C00000; }
+
+  .ppt-feedback-loop__lane:first-child .ppt-feedback-loop__step:first-of-type::before { content: ""; position: absolute; border: none; right: -16px; top: calc(50% - 4px); border-left: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-feedback-loop__lane:first-child .ppt-feedback-loop__step:last-of-type::after { content: ""; position: absolute; border: none; left: 50%; top: calc(100% + 6px); width: 0; height: 12px; border-left: 1.5px solid #C00000; }
+
+  .ppt-feedback-loop__lane:first-child .ppt-feedback-loop__step:last-of-type::before { content: ""; position: absolute; border: none; left: calc(50% - 4px); top: calc(100% + 14px); border-top: 7px solid #C00000; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+
+  .ppt-feedback-loop__lane:last-child .ppt-feedback-loop__step:last-of-type::after { content: ""; position: absolute; border: none; left: -6px; top: 50%; width: 12px; height: 0; border-top: 1.5px solid #C00000; }
+
+  .ppt-feedback-loop__lane:last-child .ppt-feedback-loop__step:last-of-type::before { content: ""; position: absolute; border: none; left: -16px; top: calc(50% - 4px); border-right: 7px solid #C00000; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+
+  .ppt-feedback-loop__lane:last-child .ppt-feedback-loop__step:first-of-type::after { content: ""; position: absolute; border: none; left: 50%; top: -18px; width: 0; height: 12px; border-left: 1.5px solid #C00000; }
+
+  .ppt-feedback-loop__lane:last-child .ppt-feedback-loop__step:first-of-type::before { content: ""; position: absolute; border: none; left: calc(50% - 4px); top: -16px; border-bottom: 7px solid #C00000; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+
+  '

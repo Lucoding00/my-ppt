@@ -1,0 +1,56 @@
+# C155 流程版本记录 · 治理候选契约（示例内容为占位数据）
+id: C155
+key: process-version
+name: 流程版本记录
+family: 治理
+relationship: 流程改过几版、每版改了什么、谁批的、现在用哪版
+content_shape: 3–4 个版本，每个写生效日期、主要变化、审批人与状态
+root: ppt-process-version
+use: 流程变更说明、审计追溯、版本对齐
+not_for: 流程没改过（用流程图）、或变化没有记录
+variants: 3–4 个版本；--cur 标现行版本
+slots:
+  head: 读法说明
+  item: 版本、日期、变化、审批人与状态
+  foot: 切换规则
+demo:
+  topic: 流程变更
+  title: 3 个版本，现行版本 v2.1
+  takeaway: v2.1 增加了预审环节，在途业务仍按 v2.0 走完。
+  note: 口径：示例数据；版本与日期按流程变更记录填写。
+  html: '<div class="ppt-process-version"><div class="ppt-process-version__head"><b>版本记录</b><span>从旧到新排列，最上面是现行版本</span></div><div class="ppt-process-version__list"><div class="ppt-process-version__item ppt-process-version__item--cur"><span class="ppt-process-version__ver">v2.1</span><span class="ppt-process-version__date">2026-01-01</span><span class="ppt-process-version__chg">变化：增加预审环节</span><span class="ppt-process-version__who">审批：分管领导</span><span class="ppt-process-version__state ppt-process-version__state--wait">现行</span></div><div class="ppt-process-version__item"><span class="ppt-process-version__ver">v2.0</span><span class="ppt-process-version__date">2025-07-01</span><span class="ppt-process-version__chg">变化：审批权限分档</span><span class="ppt-process-version__who">审批：分管领导</span><span class="ppt-process-version__state">已替代</span></div><div class="ppt-process-version__item"><span class="ppt-process-version__ver">v1.5</span><span class="ppt-process-version__date">2024-12-01</span><span class="ppt-process-version__chg">变化：统一受理入口</span><span class="ppt-process-version__who">审批：部门负责人</span><span class="ppt-process-version__state">已替代</span></div></div><div class="ppt-process-version__foot"><b>切换规则</b><span>新版本生效后旧版本停用；在途业务按原版本走完。</span></div></div>
+
+    '
+css: '.ppt-process-version { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+
+  .ppt-process-version__head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-version__head b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-version__head span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-version__foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-version__foot b { color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+
+  .ppt-process-version__foot span { color: #666666; font-size: 10pt; }
+
+  .ppt-process-version__list { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; flex-direction: column; gap: 6px; }
+
+  .ppt-process-version__item { display: flex; flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+
+  .ppt-process-version__item--cur { border-color: #C00000; }
+
+  .ppt-process-version__ver { flex: 0 0 60px; font-size: 11pt; font-weight: 700; }
+
+  .ppt-process-version__date { flex: 0 0 100px; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-version__chg { flex: 1.4 1 0; font-size: 10pt; color: #1D1D1A; font-weight: 400; }
+
+  .ppt-process-version__who { flex: 1 1 0; font-size: 9.5pt; color: #666666; font-weight: 400; }
+
+  .ppt-process-version__state { flex: 0 0 auto; padding: 2px 8px; border: 1px solid #C2C2C2; background: #F2F2F2; color: #666666; font-size: 9.5pt; white-space: nowrap; }
+
+  .ppt-process-version__state--wait { border-color: #C00000; background: #FFF5F3; color: #C00000; }
+
+  '
