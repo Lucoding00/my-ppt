@@ -1,0 +1,50 @@
+# C291 系统责任人卡 · 结构候选契约（示例内容为占位数据）
+id: C291
+key: system-owner
+name: 系统责任人卡
+family: 结构
+relationship: 每个系统谁负责、怎么对接
+content_shape: 3–5 行，每行系统名、负责人与职责
+root: ppt-system-owner
+use: 明确系统责任时
+not_for: 责任已经写在清单里
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 系统名、负责人、说明
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统责任人卡：每个系统谁负责、怎么对接
+  takeaway: 结论：系统责任人变更要交接，交接记录留痕。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-owner"><div class="ppt-system-owner__head"><b>系统责任人卡</b><span>读法：每个系统谁负责、怎么对接</span></div><div class="ppt-system-owner__main"><div class="ppt-system-owner__item"><b>数据中台</b><span class="ppt-system-owner__m">刘洋</span><span class="ppt-system-owner__d">职责：梳理现状</span></div><div class="ppt-system-owner__item"><b>档案系统</b><span class="ppt-system-owner__m">郑华</span><span class="ppt-system-owner__d">对接：核心系统</span></div><div class="ppt-system-owner__item"><b>风控系统</b><span class="ppt-system-owner__m">吴刚</span><span class="ppt-system-owner__d">依据：需求文档</span></div><div class="ppt-system-owner__item"><b>财务系统</b><span class="ppt-system-owner__m">孙丽</span><span class="ppt-system-owner__d">当前：正常</span></div></div><div class="ppt-system-owner__foot"><b>规则</b><span>系统责任人变更要交接，交接记录留痕。</span></div></div>
+
+    '
+css: '.ppt-system-owner { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-owner__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-owner__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-owner__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-owner__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-owner__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-owner__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-owner b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-owner__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-system-owner__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-system-owner__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-system-owner__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-owner__item > b { flex:0 0 auto; }
+
+  '

@@ -1,0 +1,59 @@
+# C336 版本演进图 · 结构候选契约（示例内容为占位数据）
+id: C336
+key: version-evolution
+name: 版本演进图
+family: 结构
+relationship: 版本怎么演进
+content_shape: 3–5 个版本节点
+root: ppt-version-evolution
+use: 讲版本演进时
+not_for: 没有版本规划
+variants: 4 项
+slots:
+  head: 读法说明
+  tick: 等级
+  item: 技术、说明
+  foot: 规则或结论
+demo:
+  topic: 技术栈
+  title: 版本演进图：版本怎么演进
+  takeaway: 结论：版本演进要留兼容期，下游改造完成再下线。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-version-evolution"><div class="ppt-version-evolution__head"><b>版本演进图</b><span>读法：版本怎么演进</span></div><div class="ppt-version-evolution__main"><div class="ppt-version-evolution__axis"><span class="ppt-version-evolution__tick">1 月</span><span class="ppt-version-evolution__tick">2 月</span><span class="ppt-version-evolution__tick">3 月</span><span class="ppt-version-evolution__tick">4 月</span></div><div class="ppt-version-evolution__cards"><div class="ppt-version-evolution__item"><span class="ppt-version-evolution__c">L1</span><b>容器平台</b><span class="ppt-version-evolution__d">支撑手机银行</span></div><div class="ppt-version-evolution__item"><span class="ppt-version-evolution__c">初始</span><b>数据湖</b><span class="ppt-version-evolution__d">依赖API 网关</span></div><div class="ppt-version-evolution__item"><span class="ppt-version-evolution__c">L2</span><b>区块链</b><span class="ppt-version-evolution__d">替代旧核心系统</span></div><div class="ppt-version-evolution__item"><span class="ppt-version-evolution__c">成长</span><b>API 网关</b><span class="ppt-version-evolution__d">版本成长</span></div></div></div><div class="ppt-version-evolution__foot"><b>规则</b><span>版本演进要留兼容期，下游改造完成再下线。</span></div></div>
+
+    '
+css: '.ppt-version-evolution { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-version-evolution__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-version-evolution__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-version-evolution__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-version-evolution__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-version-evolution__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-version-evolution__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-version-evolution b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-version-evolution__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-version-evolution__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-version-evolution__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; }
+
+  .ppt-version-evolution__axis { display:flex; flex:0 0 auto; position:relative; padding-bottom:16px; }
+
+  .ppt-version-evolution__axis::before { content:""; position:absolute; left:0; right:0; top:7px; border-top:1.5px solid #C2C2C2; }
+
+  .ppt-version-evolution__tick { flex:1 1 0; min-width:0; position:relative; padding-top:20px; text-align:center; color:#666666; font-size:9pt; }
+
+  .ppt-version-evolution__tick::before { content:""; position:absolute; left:50%; top:3px; width:9px; height:9px; margin-left:-5px; border-radius:50%; background:#C00000; }
+
+  .ppt-version-evolution__cards { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-version-evolution__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  '

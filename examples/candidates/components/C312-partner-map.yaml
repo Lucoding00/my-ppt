@@ -1,0 +1,55 @@
+# C312 生态伙伴地图 · 结构候选契约（示例内容为占位数据）
+id: C312
+key: partner-map
+name: 生态伙伴地图
+family: 结构
+relationship: 围绕中心有哪些伙伴
+content_shape: 1 个平台 + 5 个伙伴
+root: ppt-partner-map
+use: 讲生态时
+not_for: 没有中心平台
+variants: 5 项
+slots:
+  head: 读法说明
+  core: 伙伴
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 生态伙伴地图：围绕中心有哪些伙伴
+  takeaway: 结论：伙伴先看能力互补，再谈合作模式。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-partner-map"><div class="ppt-partner-map__head"><b>生态伙伴地图</b><span>读法：围绕中心有哪些伙伴</span></div><div class="ppt-partner-map__main"><div class="ppt-partner-map__ring"><div class="ppt-partner-map__core"><b>服务平台</b><span class="ppt-partner-map__d">管理合同文本</span></div><div class="ppt-partner-map__item"><b>行业协会</b><span class="ppt-partner-map__d">服务集团客户</span></div><div class="ppt-partner-map__item"><b>律师事务所</b><span class="ppt-partner-map__d">覆盖手机银行</span></div></div><div class="ppt-partner-map__ring"><div class="ppt-partner-map__item"><b>地方政府</b><span class="ppt-partner-map__d">合作：补齐缺口</span></div><div class="ppt-partner-map__item"><b>平台方</b><span class="ppt-partner-map__d">贡献1.2 亿</span></div><div class="ppt-partner-map__item"><b>支付机构</b><span class="ppt-partner-map__d">提供微服务能力</span></div></div></div><div class="ppt-partner-map__foot"><b>规则</b><span>伙伴先看能力互补，再谈合作模式。</span></div></div>
+
+    '
+css: '.ppt-partner-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-partner-map__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-partner-map__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-partner-map__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-partner-map__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-partner-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-partner-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-partner-map b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-partner-map__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-partner-map__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-partner-map__ring { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:10px; }
+
+  .ppt-partner-map__core { flex:0 0 180px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; padding:10px; border:1.5px solid #C00000; background:#FFF5F3; text-align:center; }
+
+  .ppt-partner-map__core b { font-size:11.5pt; color:#C00000; }
+
+  .ppt-partner-map__core .ppt-partner-map__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-partner-map__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  '

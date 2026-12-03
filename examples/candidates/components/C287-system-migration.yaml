@@ -1,0 +1,54 @@
+# C287 系统迁移图 · 结构候选契约（示例内容为占位数据）
+id: C287
+key: system-migration
+name: 系统迁移图
+family: 结构
+relationship: 从旧系统迁到新系统要几步
+content_shape: 3–5 步，每步写动作、产出与责任部门
+root: ppt-system-migration
+use: 系统迁移时
+not_for: 没有迁移计划
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标签、标题、说明、部门
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统迁移图：从旧系统迁到新系统要几步
+  takeaway: 结论：迁移期间双跑核对，差异清零再切流。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-migration"><div class="ppt-system-migration__head"><b>系统迁移图</b><span>读法：从旧系统迁到新系统要几步</span></div><div class="ppt-system-migration__main"><div class="ppt-system-migration__item"><span class="ppt-system-migration__c">第 1 步</span><b>梳理现状</b><span class="ppt-system-migration__d">产出：迁移方案</span><span class="ppt-system-migration__m">零售金融部</span></div><div class="ppt-system-migration__item"><span class="ppt-system-migration__c">第 2 步</span><b>双跑核对</b><span class="ppt-system-migration__d">产出：核对报告</span><span class="ppt-system-migration__m">对公金融部</span></div><div class="ppt-system-migration__item"><span class="ppt-system-migration__c">第 3 步</span><b>切换流量</b><span class="ppt-system-migration__d">产出：切换记录</span><span class="ppt-system-migration__m">风险管理部</span></div><div class="ppt-system-migration__item"><span class="ppt-system-migration__c">第 4 步</span><b>旧系统只读</b><span class="ppt-system-migration__d">产出：归档清单</span><span class="ppt-system-migration__m">运营管理部</span></div></div><div class="ppt-system-migration__foot"><b>规则</b><span>迁移期间双跑核对，差异清零再切流。</span></div></div>
+
+    '
+css: '.ppt-system-migration { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-migration__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-migration__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-migration__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-migration__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-migration__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-migration__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-migration b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-migration__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-system-migration__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-system-migration__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-system-migration__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-system-migration__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:12px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-migration__item:not(:last-child)::after { content:""; position:absolute; top:50%; left:100%; width:24px; border-top:1.5px solid #C00000; }
+
+  .ppt-system-migration__item:not(:last-child)::before { content:""; position:absolute; top:calc(50% - 4px); left:calc(100% + 17px); border-left:7px solid #C00000; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+
+  '

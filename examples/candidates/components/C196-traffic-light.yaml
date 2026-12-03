@@ -1,0 +1,58 @@
+# C196 达标红绿灯 · 量化候选契约（示例内容为占位数据）
+id: C196
+key: traffic-light
+name: 达标红绿灯
+family: 量化
+relationship: 哪些指标达标、哪些预警
+content_shape: 3–5 行，每行指标名、状态灯、状态与阈值说明
+root: ppt-traffic-light
+use: 看多个指标是否达标时
+not_for: 只有定性描述、没有阈值
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 标题、状态灯、说明
+  foot: 规则或结论
+demo:
+  topic: 目标与达成
+  title: 达标红绿灯：哪些指标达标、哪些预警
+  takeaway: 结论：红绿灯只表示状态，原因写在阈值说明里。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-traffic-light"><div class="ppt-traffic-light__head"><b>达标红绿灯</b><span>读法：哪些指标达标、哪些预警</span></div><div class="ppt-traffic-light__main"><div class="ppt-traffic-light__item"><b>资本充足率</b><span class="ppt-traffic-light__light ppt-traffic-light__light--ok"></span><span class="ppt-traffic-light__s">达标</span><span class="ppt-traffic-light__d">阈值 ≥ 10%</span></div><div class="ppt-traffic-light__item"><b>净息差</b><span class="ppt-traffic-light__light ppt-traffic-light__light--warn"></span><span class="ppt-traffic-light__s">预警</span><span class="ppt-traffic-light__d">阈值 ≥ 2.0%</span></div><div class="ppt-traffic-light__item"><b>不良率</b><span class="ppt-traffic-light__light ppt-traffic-light__light--ok"></span><span class="ppt-traffic-light__s">达标</span><span class="ppt-traffic-light__d">阈值 ≤ 3.0%</span></div><div class="ppt-traffic-light__item"><b>成本收入比</b><span class="ppt-traffic-light__light ppt-traffic-light__light--bad"></span><span class="ppt-traffic-light__s">未达标</span><span class="ppt-traffic-light__d">阈值 ≤ 40%</span></div><div class="ppt-traffic-light__item"><b>拨备覆盖率</b><span class="ppt-traffic-light__light ppt-traffic-light__light--warn"></span><span class="ppt-traffic-light__s">预警</span><span class="ppt-traffic-light__d">阈值 ≥ 150%</span></div></div><div class="ppt-traffic-light__foot"><b>规则</b><span>红绿灯只表示状态，原因写在阈值说明里。</span></div></div>
+
+    '
+css: '.ppt-traffic-light { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-traffic-light__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-traffic-light__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-traffic-light__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-traffic-light__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-traffic-light__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-traffic-light__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-traffic-light b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-traffic-light__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-traffic-light__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-traffic-light__light { flex:0 0 auto; width:10px; height:10px; border-radius:50%; background:#666666; }
+
+  .ppt-traffic-light__light--ok { background:#1D1D1A; }
+
+  .ppt-traffic-light__light--warn { background:#C00000; }
+
+  .ppt-traffic-light__light--bad { background:#FFFFFF; border:2px solid #C00000; }
+
+  .ppt-traffic-light__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-traffic-light__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-traffic-light__item > b { flex:0 0 auto; }
+
+  '

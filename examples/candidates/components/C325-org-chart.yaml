@@ -1,0 +1,56 @@
+# C325 组织架构图 · 结构候选契约（示例内容为占位数据）
+id: C325
+key: org-chart
+name: 组织架构图
+family: 结构
+relationship: 谁归谁管
+content_shape: 1 个上级 + 3–5 个下级部门
+root: ppt-org-chart
+use: 讲组织结构时
+not_for: 只有两层且无说明
+variants: 4 项
+slots:
+  head: 读法说明
+  root: 部门
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 组织架构图：谁归谁管
+  takeaway: 结论：组织调整先明确职责，再调整汇报关系。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-org-chart"><div class="ppt-org-chart__head"><b>组织架构图</b><span>读法：谁归谁管</span></div><div class="ppt-org-chart__main"><div class="ppt-org-chart__root"><b>总行</b><span class="ppt-org-chart__d">负责人：产品岗</span></div><div class="ppt-org-chart__branches"><div class="ppt-org-chart__item"><b>科技金融部</b><span class="ppt-org-chart__d">依据：上线方案</span></div><div class="ppt-org-chart__item"><b>对公金融部</b><span class="ppt-org-chart__d">职责：固化标准</span></div><div class="ppt-org-chart__item"><b>财务会计部</b><span class="ppt-org-chart__d">风险：监控不足</span></div><div class="ppt-org-chart__item"><b>战略规划部</b><span class="ppt-org-chart__d">协同：数据管理部</span></div></div></div><div class="ppt-org-chart__foot"><b>规则</b><span>组织调整先明确职责，再调整汇报关系。</span></div></div>
+
+    '
+css: '.ppt-org-chart { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-org-chart__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-org-chart__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-org-chart__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-org-chart__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-org-chart__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-org-chart__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-org-chart b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-org-chart__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-org-chart__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:12px; }
+
+  .ppt-org-chart__root { position:relative; flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-org-chart__root::after { content:""; position:absolute; left:0; right:0; top:100%; border-top:1px solid #C2C2C2; }
+
+  .ppt-org-chart__branches { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:10px; }
+
+  .ppt-org-chart__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+
+  .ppt-org-chart__branches .ppt-org-chart__item::before { content:""; position:absolute; left:50%; bottom:100%; height:12px; border-left:1px solid #C2C2C2; }
+
+  '

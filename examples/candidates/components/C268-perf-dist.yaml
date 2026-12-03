@@ -1,0 +1,87 @@
+# C268 绩效分布条 · 量化候选契约（示例内容为占位数据）
+id: C268
+key: perf-dist
+name: 绩效分布条
+family: 量化
+relationship: 各绩效档占比多少
+content_shape: 4 段，每段写档位、占比与数量，底部写强制分布线
+root: ppt-perf-dist
+use: 看绩效分布时
+not_for: 没有分档标准
+variants: 4 项
+slots:
+  head: 读法说明
+  seg: 指标
+  item: 指标
+  foot: 规则或结论
+demo:
+  topic: 评分与评级
+  title: 绩效分布条：各绩效档占比多少
+  takeaway: 结论：绩效分布要注明考核周期与样本范围。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-perf-dist"><div class="ppt-perf-dist__head"><b>绩效分布条</b><span>读法：各绩效档占比多少</span></div><div class="ppt-perf-dist__main"><div class="ppt-perf-dist__bar"><span class="ppt-perf-dist__seg ppt-perf-dist__seg--1" style="--w:20">20%</span><span class="ppt-perf-dist__seg ppt-perf-dist__seg--2" style="--w:30">30%</span><span class="ppt-perf-dist__seg ppt-perf-dist__seg--3" style="--w:40">40%</span><span class="ppt-perf-dist__seg ppt-perf-dist__seg--4" style="--w:10">10%</span></div><div class="ppt-perf-dist__legend"><div class="ppt-perf-dist__item"><span class="ppt-perf-dist__sw ppt-perf-dist__sw--1"></span><b>A 档</b><span class="ppt-perf-dist__v">24 人</span></div><div class="ppt-perf-dist__item"><span class="ppt-perf-dist__sw ppt-perf-dist__sw--2"></span><b>B 档</b><span class="ppt-perf-dist__v">36 人</span></div><div class="ppt-perf-dist__item"><span class="ppt-perf-dist__sw ppt-perf-dist__sw--3"></span><b>C 档</b><span class="ppt-perf-dist__v">48 人</span></div><div class="ppt-perf-dist__item"><span class="ppt-perf-dist__sw ppt-perf-dist__sw--4"></span><b>D 档</b><span class="ppt-perf-dist__v">12 人</span></div></div></div><div class="ppt-perf-dist__sum"><b>强制分布线</b><span class="ppt-perf-dist__v">A 档 ≤ 20%</span><span class="ppt-perf-dist__m">超出部分需说明</span></div><div class="ppt-perf-dist__foot"><b>规则</b><span>绩效分布要注明考核周期与样本范围。</span></div></div>
+
+    '
+css: '.ppt-perf-dist { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-perf-dist__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-perf-dist__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-perf-dist__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-perf-dist__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-perf-dist__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-perf-dist__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-perf-dist b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-perf-dist__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-perf-dist__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-perf-dist__bar { display:flex; flex:0 0 30px; gap:2px; }
+
+  .ppt-perf-dist__seg { flex:var(--w) 1 0; min-width:0; display:flex; align-items:center; justify-content:center; font-size:9pt; }
+
+  .ppt-perf-dist__legend { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-perf-dist__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:8px; padding:4px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-perf-dist__item > b { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  .ppt-perf-dist__sw { flex:0 0 12px; height:12px; }
+
+  .ppt-perf-dist__v { flex:0 0 72px; text-align:right; font-size:10pt; font-weight:700; }
+
+  .ppt-perf-dist__seg--1 { background:#C00000; color:#FFFFFF; }
+
+  .ppt-perf-dist__sw--1 { background:#C00000; }
+
+  .ppt-perf-dist__seg--2 { background:#1D1D1A; color:#FFFFFF; }
+
+  .ppt-perf-dist__sw--2 { background:#1D1D1A; }
+
+  .ppt-perf-dist__seg--3 { background:#666666; color:#FFFFFF; }
+
+  .ppt-perf-dist__sw--3 { background:#666666; }
+
+  .ppt-perf-dist__seg--4 { background:#C2C2C2; color:#1D1D1A; }
+
+  .ppt-perf-dist__sw--4 { background:#C2C2C2; }
+
+  .ppt-perf-dist__seg--5 { background:#EDEDED; color:#1D1D1A; }
+
+  .ppt-perf-dist__sw--5 { background:#EDEDED; }
+
+  .ppt-perf-dist__sum { display:flex; flex:0 0 auto; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-perf-dist__sum b { color:#C00000; font-size:10.5pt; }
+
+  .ppt-perf-dist__sum .ppt-perf-dist__v { font-size:12pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-perf-dist__sum .ppt-perf-dist__m { color:#666666; font-size:9.5pt; }
+
+  '

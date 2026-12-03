@@ -1,0 +1,60 @@
+# C282 集成关系图 · 结构候选契约（示例内容为占位数据）
+id: C282
+key: integration-map
+name: 集成关系图
+family: 结构
+relationship: 系统之间怎么连、谁调谁
+content_shape: 中心系统 + 3–5 个外围系统 + 接口说明
+root: ppt-integration-map
+use: 梳理系统调用关系时
+not_for: 只有两个系统（用双向交换图）
+variants: 4 项
+slots:
+  head: 读法说明
+  core: 系统名
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 集成关系图：系统之间怎么连、谁调谁
+  takeaway: 结论：接口先定契约，再做开发；没有契约的调用不算集成。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-integration-map"><div class="ppt-integration-map__head"><b>集成关系图</b><span>读法：系统之间怎么连、谁调谁</span></div><div class="ppt-integration-map__main"><div class="ppt-integration-map__side ppt-integration-map__side--l"><div class="ppt-integration-map__item"><b>核心系统</b><span class="ppt-integration-map__d">承载开户处理</span></div><div class="ppt-integration-map__item"><b>风控系统</b><span class="ppt-integration-map__d">支撑小程序接入</span></div></div><div class="ppt-integration-map__core"><b>网银系统</b><span class="ppt-integration-map__d">对外提供接口</span></div><div class="ppt-integration-map__side ppt-integration-map__side--r"><div class="ppt-integration-map__item"><b>认证系统</b><span class="ppt-integration-map__d">对外提供接口</span></div><div class="ppt-integration-map__item"><b>财务系统</b><span class="ppt-integration-map__d">与财务系统对接</span></div></div></div><div class="ppt-integration-map__foot"><b>规则</b><span>接口先定契约，再做开发；没有契约的调用不算集成。</span></div></div>
+
+    '
+css: '.ppt-integration-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-integration-map__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-integration-map__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-integration-map__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-integration-map__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-integration-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-integration-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-integration-map b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-integration-map__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-integration-map__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:18px; }
+
+  .ppt-integration-map__side { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-integration-map__core { flex:1.1 1 0; min-height:0; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; padding:12px 14px; border:1.5px solid #C00000; background:#FFF5F3; text-align:center; }
+
+  .ppt-integration-map__core b { font-size:12pt; color:#C00000; }
+
+  .ppt-integration-map__core .ppt-integration-map__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-integration-map__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+
+  .ppt-integration-map__side--l .ppt-integration-map__item::after { content:""; position:absolute; left:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  .ppt-integration-map__side--r .ppt-integration-map__item::before { content:""; position:absolute; right:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  '

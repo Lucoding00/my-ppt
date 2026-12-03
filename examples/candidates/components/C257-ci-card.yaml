@@ -1,0 +1,59 @@
+# C257 置信区间卡 · 量化候选契约（示例内容为占位数据）
+id: C257
+key: ci-card
+name: 置信区间卡
+family: 量化
+relationship: 点估计与上下限是多少
+content_shape: 1 张卡：指标名、置信水平、点估计；行：下限、上限、置信水平、口径
+root: ppt-ci-card
+use: 看不确定性时
+not_for: 没有区间估计
+variants: 1 项
+slots:
+  head: 读法说明
+  card: 名称、标签、数值
+  row: 字段名、内容
+  foot: 规则或结论
+demo:
+  topic: 情景与预测
+  title: 置信区间卡：点估计与上下限是多少
+  takeaway: 结论：置信区间要写明置信水平与样本量。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-ci-card"><div class="ppt-ci-card__head"><b>置信区间卡</b><span>读法：点估计与上下限是多少</span></div><div class="ppt-ci-card__main"><div class="ppt-ci-card__top"><b>户均余额</b><span class="ppt-ci-card__c">95%</span><span class="ppt-ci-card__v">745</span></div><div class="ppt-ci-card__rows"><div class="ppt-ci-card__row"><span class="ppt-ci-card__k">下限</span><span class="ppt-ci-card__d">620</span></div><div class="ppt-ci-card__row"><span class="ppt-ci-card__k">上限</span><span class="ppt-ci-card__d">870</span></div><div class="ppt-ci-card__row"><span class="ppt-ci-card__k">置信水平</span><span class="ppt-ci-card__d">95%</span></div><div class="ppt-ci-card__row"><span class="ppt-ci-card__k">口径</span><span class="ppt-ci-card__d">样本 320 户</span></div></div></div><div class="ppt-ci-card__foot"><b>规则</b><span>置信区间要写明置信水平与样本量。</span></div></div>
+
+    '
+css: '.ppt-ci-card { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-ci-card__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-ci-card__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-ci-card__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-ci-card__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-ci-card__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-ci-card__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-ci-card b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-ci-card__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-ci-card__top { display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:1px solid #EDEDED; }
+
+  .ppt-ci-card__top b { font-size:12pt; }
+
+  .ppt-ci-card__top .ppt-ci-card__v { margin-left:auto; font-size:16pt; font-weight:700; color:#C00000; }
+
+  .ppt-ci-card__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-ci-card__rows { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-around; gap:6px; }
+
+  .ppt-ci-card__row { display:flex; align-items:baseline; gap:10px; }
+
+  .ppt-ci-card__k { flex:0 0 76px; color:#666666; font-size:9.5pt; }
+
+  .ppt-ci-card__d { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  '

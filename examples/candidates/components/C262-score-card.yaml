@@ -1,0 +1,59 @@
+# C262 评分卡 · 量化候选契约（示例内容为占位数据）
+id: C262
+key: score-card
+name: 评分卡
+family: 量化
+relationship: 对象总分与分项得分是多少
+content_shape: 1 张卡：对象、评级、总分；行：4 个维度的得分
+root: ppt-score-card
+use: 单对象评分时
+not_for: 需要多对象对比
+variants: 1 项
+slots:
+  head: 读法说明
+  card: 名称、标签、数值
+  row: 字段名、内容
+  foot: 规则或结论
+demo:
+  topic: 评分与评级
+  title: 评分卡：对象总分与分项得分是多少
+  takeaway: 结论：评分维度与权重先定后评，中途不改。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-score-card"><div class="ppt-score-card__head"><b>评分卡</b><span>读法：对象总分与分项得分是多少</span></div><div class="ppt-score-card__main"><div class="ppt-score-card__top"><b>运营管理部</b><span class="ppt-score-card__c">AA</span><span class="ppt-score-card__v">86</span></div><div class="ppt-score-card__rows"><div class="ppt-score-card__row"><span class="ppt-score-card__k">合规</span><span class="ppt-score-card__d">95 分</span></div><div class="ppt-score-card__row"><span class="ppt-score-card__k">价值</span><span class="ppt-score-card__d">88 分</span></div><div class="ppt-score-card__row"><span class="ppt-score-card__k">效率</span><span class="ppt-score-card__d">83 分</span></div><div class="ppt-score-card__row"><span class="ppt-score-card__k">规模</span><span class="ppt-score-card__d">78 分</span></div></div></div><div class="ppt-score-card__foot"><b>规则</b><span>评分维度与权重先定后评，中途不改。</span></div></div>
+
+    '
+css: '.ppt-score-card { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-score-card__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-score-card__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-score-card__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-score-card__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-score-card__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-score-card__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-score-card b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-score-card__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-score-card__top { display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:1px solid #EDEDED; }
+
+  .ppt-score-card__top b { font-size:12pt; }
+
+  .ppt-score-card__top .ppt-score-card__v { margin-left:auto; font-size:16pt; font-weight:700; color:#C00000; }
+
+  .ppt-score-card__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-score-card__rows { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-around; gap:6px; }
+
+  .ppt-score-card__row { display:flex; align-items:baseline; gap:10px; }
+
+  .ppt-score-card__k { flex:0 0 76px; color:#666666; font-size:9.5pt; }
+
+  .ppt-score-card__d { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  '

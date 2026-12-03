@@ -1,0 +1,53 @@
+# C314 伙伴分层图 · 结构候选契约（示例内容为占位数据）
+id: C314
+key: partner-tiers
+name: 伙伴分层图
+family: 结构
+relationship: 伙伴分几层
+content_shape: 3 层，每层 3 个伙伴
+root: ppt-partner-tiers
+use: 伙伴分层时
+not_for: 只有一层
+variants: 3 项
+slots:
+  head: 读法说明
+  tier: 伙伴
+  chip: 伙伴
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 伙伴分层图：伙伴分几层
+  takeaway: 结论：生态位每年复评，贡献低的伙伴降层。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-partner-tiers"><div class="ppt-partner-tiers__head"><b>伙伴分层图</b><span>读法：伙伴分几层</span></div><div class="ppt-partner-tiers__main"><div class="ppt-partner-tiers__tier"><b class="ppt-partner-tiers__label">战略伙伴</b><div class="ppt-partner-tiers__chips"><span class="ppt-partner-tiers__chip ppt-partner-tiers__chip--hot">数据服务商</span><span class="ppt-partner-tiers__chip">地方政府</span><span class="ppt-partner-tiers__chip">律师事务所</span></div></div><div class="ppt-partner-tiers__tier"><b class="ppt-partner-tiers__label">核心伙伴</b><div class="ppt-partner-tiers__chips"><span class="ppt-partner-tiers__chip ppt-partner-tiers__chip--hot">咨询机构</span><span class="ppt-partner-tiers__chip">征信机构</span><span class="ppt-partner-tiers__chip">高校</span></div></div><div class="ppt-partner-tiers__tier"><b class="ppt-partner-tiers__label">成长伙伴</b><div class="ppt-partner-tiers__chips"><span class="ppt-partner-tiers__chip ppt-partner-tiers__chip--hot">科技公司</span><span class="ppt-partner-tiers__chip">行业协会</span><span class="ppt-partner-tiers__chip">监管机构</span></div></div></div><div class="ppt-partner-tiers__foot"><b>规则</b><span>生态位每年复评，贡献低的伙伴降层。</span></div></div>
+
+    '
+css: '.ppt-partner-tiers { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-partner-tiers__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-partner-tiers__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-partner-tiers__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-partner-tiers__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-partner-tiers__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-partner-tiers__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-partner-tiers b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-partner-tiers__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-partner-tiers__tier { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-partner-tiers__label { flex:0 0 96px; font-size:10.5pt; color:#C00000; }
+
+  .ppt-partner-tiers__chips { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; gap:6px; }
+
+  .ppt-partner-tiers__chip { padding:3px 9px; border:1px solid #C2C2C2; background:#FFFFFF; font-size:9.5pt; }
+
+  .ppt-partner-tiers__chip--hot { border-color:#C00000; background:#FFF5F3; color:#C00000; }
+
+  '

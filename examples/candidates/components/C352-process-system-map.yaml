@@ -1,0 +1,85 @@
+# C352 流程系统映射 · 结构候选契约（示例内容为占位数据）
+id: C352
+key: process-system-map
+name: 流程系统映射
+family: 结构
+relationship: 每个环节由哪些系统支撑
+content_shape: 4 行 × 3 列，有支撑的格标红
+root: ppt-process-system-map
+use: 看流程与系统对应时
+not_for: 流程只有两步
+variants: 4 项
+slots:
+  head: 读法说明
+  row: 环节
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 流程与系统
+  title: 流程系统映射：每个环节由哪些系统支撑
+  takeaway: 结论：流程与系统要一一对应，没有系统支撑的环节要标注。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-process-system-map"><div class="ppt-process-system-map__head"><b>流程系统映射</b><span>读法：每个环节由哪些系统支撑</span></div><div class="ppt-process-system-map__main"><div class="ppt-process-system-map__row ppt-process-system-map__row--head"><span class="ppt-process-system-map__corner"></span><span class="ppt-process-system-map__col">核心系统</span><span class="ppt-process-system-map__col">信贷系统</span><span class="ppt-process-system-map__col">支付系统</span></div><div class="ppt-process-system-map__row"><b class="ppt-process-system-map__name">开户</b><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span></div><div class="ppt-process-system-map__row"><b class="ppt-process-system-map__name">贷后管理</b><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--blank"></span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span></div><div class="ppt-process-system-map__row"><b class="ppt-process-system-map__name">审批</b><span class="ppt-process-system-map__cell ppt-process-system-map__cell--blank"></span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span></div><div class="ppt-process-system-map__row"><b class="ppt-process-system-map__name">核销</b><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--on">✓</span><span class="ppt-process-system-map__cell ppt-process-system-map__cell--blank"></span></div></div><div class="ppt-process-system-map__foot"><b>规则</b><span>流程与系统要一一对应，没有系统支撑的环节要标注。</span></div></div>
+
+    '
+css: '.ppt-process-system-map { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-process-system-map__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-process-system-map__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-process-system-map__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-process-system-map__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-process-system-map__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-process-system-map__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-process-system-map b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-process-system-map__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-process-system-map__bar { width:100%; height:6px; background:#F2F2F2; }
+
+  .ppt-process-system-map__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-process-system-map__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-process-system-map__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-process-system-map__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-process-system-map__row--head { flex:0 0 auto; }
+
+  .ppt-process-system-map__corner { flex:0 0 104px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-process-system-map__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-process-system-map__name { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-process-system-map__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #EDEDED; background:#FFFFFF; font-size:10pt; text-align:center; padding:2px 4px; }
+
+  .ppt-process-system-map__cell--blank { border-style:dashed; background:#FBFBFB; }
+
+  .ppt-process-system-map__cell--on { border-color:#C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-process-system-map__cell--h1 { background:#F2F2F2; }
+
+  .ppt-process-system-map__cell--h2 { background:#EDEDED; }
+
+  .ppt-process-system-map__cell--h3 { background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-process-system-map__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-process-system-map__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-process-system-map__num { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-process-system-map__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-process-system-map__dot--off { background:#EDEDED; }
+
+  .ppt-process-system-map__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  '

@@ -1,0 +1,54 @@
+# C241 生命周期卡 · 量化候选契约（示例内容为占位数据）
+id: C241
+key: lifecycle-card
+name: 生命周期卡
+family: 量化
+relationship: 各阶段有什么数值特征
+content_shape: 3–5 个阶段，每阶段写特征、数值与说明
+root: ppt-lifecycle-card
+use: 讲生命周期阶段时
+not_for: 没有阶段划分
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标签、标题、数值、说明
+  foot: 规则或结论
+demo:
+  topic: 趋势与变化
+  title: 生命周期卡：各阶段有什么数值特征
+  takeaway: 结论：生命周期阶段要有进入与退出标准。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-lifecycle-card"><div class="ppt-lifecycle-card__head"><b>生命周期卡</b><span>读法：各阶段有什么数值特征</span></div><div class="ppt-lifecycle-card__main"><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">导入期</span><b>客户增速</b><span class="ppt-lifecycle-card__v">12.5%</span><span class="ppt-lifecycle-card__d">基数小、增速高</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">成长期</span><b>活跃率</b><span class="ppt-lifecycle-card__v">8.4%</span><span class="ppt-lifecycle-card__d">增速放缓、活跃提升</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">成熟期</span><b>渗透率</b><span class="ppt-lifecycle-card__v">6.2%</span><span class="ppt-lifecycle-card__d">增速趋稳、留存下降</span></div><div class="ppt-lifecycle-card__item"><span class="ppt-lifecycle-card__c">衰退期</span><b>流失率</b><span class="ppt-lifecycle-card__v">9.8%</span><span class="ppt-lifecycle-card__d">流失上升、需唤醒</span></div></div><div class="ppt-lifecycle-card__foot"><b>规则</b><span>生命周期阶段要有进入与退出标准。</span></div></div>
+
+    '
+css: '.ppt-lifecycle-card { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-lifecycle-card__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-lifecycle-card__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-lifecycle-card__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-lifecycle-card__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-lifecycle-card__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-lifecycle-card__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-lifecycle-card b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-lifecycle-card__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-lifecycle-card__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-lifecycle-card__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-lifecycle-card__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-lifecycle-card__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:12px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-lifecycle-card__item:not(:last-child)::after { content:""; position:absolute; top:50%; left:100%; width:24px; border-top:1.5px solid #C00000; }
+
+  .ppt-lifecycle-card__item:not(:last-child)::before { content:""; position:absolute; top:calc(50% - 4px); left:calc(100% + 17px); border-left:7px solid #C00000; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+
+  '

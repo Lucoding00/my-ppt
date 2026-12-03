@@ -1,0 +1,50 @@
+# C298 数据共享清单 · 结构候选契约（示例内容为占位数据）
+id: C298
+key: data-sharing
+name: 数据共享清单
+family: 结构
+relationship: 哪些数据可以共享、共享给谁
+content_shape: 3–5 行，每行数据项、说明与共享对象
+root: ppt-data-sharing
+use: 梳理数据共享时
+not_for: 没有共享需求
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 数据项、口径、部门
+  foot: 规则或结论
+demo:
+  topic: 数据架构
+  title: 数据共享清单：哪些数据可以共享、共享给谁
+  takeaway: 结论：共享清单要写明用途、期限与退出方式。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-data-sharing"><div class="ppt-data-sharing__head"><b>数据共享清单</b><span>读法：哪些数据可以共享、共享给谁</span></div><div class="ppt-data-sharing__main"><div class="ppt-data-sharing__item"><b>运营日志</b><span class="ppt-data-sharing__d">来源于档案系统</span><span class="ppt-data-sharing__s">风险管理部</span></div><div class="ppt-data-sharing__item"><b>绩效数据</b><span class="ppt-data-sharing__d">每日更新</span><span class="ppt-data-sharing__s">数据管理部</span></div><div class="ppt-data-sharing__item"><b>合同文本</b><span class="ppt-data-sharing__d">经微服务加工</span><span class="ppt-data-sharing__s">合规内控部</span></div><div class="ppt-data-sharing__item"><b>财务报表</b><span class="ppt-data-sharing__d">按10 月批量同步</span><span class="ppt-data-sharing__s">财务会计部</span></div><div class="ppt-data-sharing__item"><b>授信信息</b><span class="ppt-data-sharing__d">含开户环节数据</span><span class="ppt-data-sharing__s">人力资源部</span></div></div><div class="ppt-data-sharing__foot"><b>规则</b><span>共享清单要写明用途、期限与退出方式。</span></div></div>
+
+    '
+css: '.ppt-data-sharing { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-data-sharing__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-sharing__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-sharing__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-sharing__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-sharing__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-sharing__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-sharing b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-data-sharing__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-data-sharing__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-data-sharing__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-data-sharing__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-sharing__item > b { flex:0 0 auto; }
+
+  '

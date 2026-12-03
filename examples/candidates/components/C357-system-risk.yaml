@@ -1,0 +1,50 @@
+# C357 系统风险点图 · 结构候选契约（示例内容为占位数据）
+id: C357
+key: system-risk
+name: 系统风险点图
+family: 结构
+relationship: 每个系统有什么风险
+content_shape: 4 张卡，每张写系统、风险等级与说明
+root: ppt-system-risk
+use: 盘点系统风险时
+not_for: 系统没有风险
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 优先级、系统名、说明
+  foot: 规则或结论
+demo:
+  topic: 流程与系统
+  title: 系统风险点图：每个系统有什么风险
+  takeaway: 结论：风险点要标出影响范围与缓解措施。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-risk"><div class="ppt-system-risk__head"><b>系统风险点图</b><span>读法：每个系统有什么风险</span></div><div class="ppt-system-risk__main"><div class="ppt-system-risk__r"><div class="ppt-system-risk__item"><span class="ppt-system-risk__c">高</span><b>财务系统</b><span class="ppt-system-risk__d">阈值见需求文档</span></div><div class="ppt-system-risk__item"><span class="ppt-system-risk__c">重要</span><b>认证系统</b><span class="ppt-system-risk__d">需复盘改进</span></div></div><div class="ppt-system-risk__r"><div class="ppt-system-risk__item"><span class="ppt-system-risk__c">常规</span><b>办公系统</b><span class="ppt-system-risk__d">当前已延期</span></div><div class="ppt-system-risk__item"><span class="ppt-system-risk__c">暂缓</span><b>信贷系统</b><span class="ppt-system-risk__d">概率低</span></div></div></div><div class="ppt-system-risk__foot"><b>规则</b><span>风险点要标出影响范围与缓解措施。</span></div></div>
+
+    '
+css: '.ppt-system-risk { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-risk__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-risk__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-risk__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-risk__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-risk__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-risk__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-risk b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-risk__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-system-risk__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-system-risk__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+
+  .ppt-system-risk__r { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-system-risk__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  '

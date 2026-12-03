@@ -1,0 +1,50 @@
+# C342 资产清单卡 · 结构候选契约（示例内容为占位数据）
+id: C342
+key: asset-inventory
+name: 资产清单卡
+family: 结构
+relationship: 有哪些资产、状态如何
+content_shape: 3–5 行，每行资产、说明与状态
+root: ppt-asset-inventory
+use: 盘点资产时
+not_for: 资产超过 10 类
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 资产、说明、状态
+  foot: 规则或结论
+demo:
+  topic: 资产资源
+  title: 资产清单卡：有哪些资产、状态如何
+  takeaway: 结论：资产先确权，再谈调配；没有归属的资产不盘点。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-asset-inventory"><div class="ppt-asset-inventory__head"><b>资产清单卡</b><span>读法：有哪些资产、状态如何</span></div><div class="ppt-asset-inventory__main"><div class="ppt-asset-inventory__item"><b>知识产权</b><span class="ppt-asset-inventory__d">复用：核心</span><span class="ppt-asset-inventory__s">已延期</span></div><div class="ppt-asset-inventory__item"><b>客户资产</b><span class="ppt-asset-inventory__d">价值12.5%</span><span class="ppt-asset-inventory__s">已完成</span></div><div class="ppt-asset-inventory__item"><b>牌照</b><span class="ppt-asset-inventory__d">折旧1.2 亿</span><span class="ppt-asset-inventory__s">已关闭</span></div><div class="ppt-asset-inventory__item"><b>软件许可</b><span class="ppt-asset-inventory__d">风险：合规风险</span><span class="ppt-asset-inventory__s">正常</span></div><div class="ppt-asset-inventory__item"><b>办公场地</b><span class="ppt-asset-inventory__d">更新7 月</span><span class="ppt-asset-inventory__s">待启动</span></div></div><div class="ppt-asset-inventory__foot"><b>规则</b><span>资产先确权，再谈调配；没有归属的资产不盘点。</span></div></div>
+
+    '
+css: '.ppt-asset-inventory { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-asset-inventory__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-inventory__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-inventory__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-inventory__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-inventory__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-inventory__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-inventory b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-asset-inventory__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-asset-inventory__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-asset-inventory__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-asset-inventory__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-inventory__item > b { flex:0 0 auto; }
+
+  '

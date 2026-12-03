@@ -1,0 +1,59 @@
+# C362 架构演进路线 · 结构候选契约（示例内容为占位数据）
+id: C362
+key: gov-roadmap
+name: 架构演进路线
+family: 结构
+relationship: 架构怎么演进
+content_shape: 3–5 个时点，每点写目标与说明
+root: ppt-gov-roadmap
+use: 讲架构演进时
+not_for: 没有演进计划
+variants: 4 项
+slots:
+  head: 读法说明
+  tick: 期限
+  item: 动作、说明
+  foot: 规则或结论
+demo:
+  topic: 架构治理
+  title: 架构演进路线：架构怎么演进
+  takeaway: 结论：演进路线要分阶段，每阶段有验收标准。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-gov-roadmap"><div class="ppt-gov-roadmap__head"><b>架构演进路线</b><span>读法：架构怎么演进</span></div><div class="ppt-gov-roadmap__main"><div class="ppt-gov-roadmap__axis"><span class="ppt-gov-roadmap__tick">1 月</span><span class="ppt-gov-roadmap__tick">2 月</span><span class="ppt-gov-roadmap__tick">3 月</span><span class="ppt-gov-roadmap__tick">4 月</span></div><div class="ppt-gov-roadmap__cards"><div class="ppt-gov-roadmap__item"><span class="ppt-gov-roadmap__c">短期</span><b>建立机制</b><span class="ppt-gov-roadmap__d">完成后已延期</span></div><div class="ppt-gov-roadmap__item"><span class="ppt-gov-roadmap__c">明年</span><b>试点验证</b><span class="ppt-gov-roadmap__d">由产品岗牵头</span></div><div class="ppt-gov-roadmap__item"><span class="ppt-gov-roadmap__c">中期</span><b>制定方案</b><span class="ppt-gov-roadmap__d">验证：资本充足率</span></div><div class="ppt-gov-roadmap__item"><span class="ppt-gov-roadmap__c">近期</span><b>打通系统</b><span class="ppt-gov-roadmap__d">目标是控制成本</span></div></div></div><div class="ppt-gov-roadmap__foot"><b>规则</b><span>演进路线要分阶段，每阶段有验收标准。</span></div></div>
+
+    '
+css: '.ppt-gov-roadmap { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-gov-roadmap__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-roadmap__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-roadmap__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-roadmap__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-roadmap__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-roadmap__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-roadmap b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gov-roadmap__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-gov-roadmap__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-gov-roadmap__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; }
+
+  .ppt-gov-roadmap__axis { display:flex; flex:0 0 auto; position:relative; padding-bottom:16px; }
+
+  .ppt-gov-roadmap__axis::before { content:""; position:absolute; left:0; right:0; top:7px; border-top:1.5px solid #C2C2C2; }
+
+  .ppt-gov-roadmap__tick { flex:1 1 0; min-width:0; position:relative; padding-top:20px; text-align:center; color:#666666; font-size:9pt; }
+
+  .ppt-gov-roadmap__tick::before { content:""; position:absolute; left:50%; top:3px; width:9px; height:9px; margin-left:-5px; border-radius:50%; background:#C00000; }
+
+  .ppt-gov-roadmap__cards { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-gov-roadmap__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  '

@@ -1,0 +1,53 @@
+# C361 环节系统支持度 · 结构候选契约（示例内容为占位数据）
+id: C361
+key: stage-support
+name: 环节系统支持度
+family: 结构
+relationship: 各环节由哪些系统支持
+content_shape: 3 层环节，每层 3 个系统
+root: ppt-stage-support
+use: 看环节支撑时
+not_for: 环节没有系统支撑
+variants: 3 项
+slots:
+  head: 读法说明
+  tier: 系统名
+  chip: 系统名
+  foot: 规则或结论
+demo:
+  topic: 流程与系统
+  title: 环节系统支持度：各环节由哪些系统支持
+  takeaway: 结论：覆盖矩阵每半年更新一次，空白格就是改造需求。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-stage-support"><div class="ppt-stage-support__head"><b>环节系统支持度</b><span>读法：各环节由哪些系统支持</span></div><div class="ppt-stage-support__main"><div class="ppt-stage-support__tier"><b class="ppt-stage-support__label">受理</b><div class="ppt-stage-support__chips"><span class="ppt-stage-support__chip ppt-stage-support__chip--hot">客户系统</span><span class="ppt-stage-support__chip">办公系统</span><span class="ppt-stage-support__chip">网银系统</span></div></div><div class="ppt-stage-support__tier"><b class="ppt-stage-support__label">审批</b><div class="ppt-stage-support__chips"><span class="ppt-stage-support__chip ppt-stage-support__chip--hot">财务系统</span><span class="ppt-stage-support__chip">数据中台</span><span class="ppt-stage-support__chip">手机银行</span></div></div><div class="ppt-stage-support__tier"><b class="ppt-stage-support__label">放款</b><div class="ppt-stage-support__chips"><span class="ppt-stage-support__chip ppt-stage-support__chip--hot">消息平台</span><span class="ppt-stage-support__chip">认证系统</span><span class="ppt-stage-support__chip">报表系统</span></div></div></div><div class="ppt-stage-support__foot"><b>规则</b><span>覆盖矩阵每半年更新一次，空白格就是改造需求。</span></div></div>
+
+    '
+css: '.ppt-stage-support { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-stage-support__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-stage-support__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-stage-support__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-stage-support__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-stage-support__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-stage-support__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-stage-support b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-stage-support__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-stage-support__tier { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-stage-support__label { flex:0 0 96px; font-size:10.5pt; color:#C00000; }
+
+  .ppt-stage-support__chips { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; gap:6px; }
+
+  .ppt-stage-support__chip { padding:3px 9px; border:1px solid #C2C2C2; background:#FFFFFF; font-size:9.5pt; }
+
+  .ppt-stage-support__chip--hot { border-color:#C00000; background:#FFF5F3; color:#C00000; }
+
+  '

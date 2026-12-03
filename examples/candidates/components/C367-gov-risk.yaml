@@ -1,0 +1,50 @@
+# C367 架构风险卡 · 结构候选契约（示例内容为占位数据）
+id: C367
+key: gov-risk
+name: 架构风险卡
+family: 结构
+relationship: 架构上有哪些风险
+content_shape: 3–5 行，每行风险、说明与优先级
+root: ppt-gov-risk
+use: 盘点架构风险时
+not_for: 没有风险清单
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 风险、说明、优先级
+  foot: 规则或结论
+demo:
+  topic: 架构治理
+  title: 架构风险卡：架构上有哪些风险
+  takeaway: 结论：架构风险要定期复评，缓解措施要落到人。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-gov-risk"><div class="ppt-gov-risk__head"><b>架构风险卡</b><span>读法：架构上有哪些风险</span></div><div class="ppt-gov-risk__main"><div class="ppt-gov-risk__item"><b>科技风险</b><span class="ppt-gov-risk__d">影响质量下降</span><span class="ppt-gov-risk__s">中</span></div><div class="ppt-gov-risk__item"><b>集中度风险</b><span class="ppt-gov-risk__d">传导至审批</span><span class="ppt-gov-risk__s">紧急</span></div><div class="ppt-gov-risk__item"><b>市场风险</b><span class="ppt-gov-risk__d">由产品岗监控</span><span class="ppt-gov-risk__s">低</span></div><div class="ppt-gov-risk__item"><b>数据风险</b><span class="ppt-gov-risk__d">损失估计12.5%</span><span class="ppt-gov-risk__s">常规</span></div></div><div class="ppt-gov-risk__foot"><b>规则</b><span>架构风险要定期复评，缓解措施要落到人。</span></div></div>
+
+    '
+css: '.ppt-gov-risk { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-gov-risk__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-risk__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-risk__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-risk__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-risk__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-risk__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-risk b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gov-risk__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-gov-risk__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-gov-risk__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-gov-risk__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-risk__item > b { flex:0 0 auto; }
+
+  '

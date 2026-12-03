@@ -1,0 +1,50 @@
+# C330 岗位能力卡 · 结构候选契约（示例内容为占位数据）
+id: C330
+key: job-competency
+name: 岗位能力卡
+family: 结构
+relationship: 每个岗位要什么能力
+content_shape: 3–5 行，每行岗位、能力要求与等级
+root: ppt-job-competency
+use: 定岗位要求时
+not_for: 岗位没有能力模型
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 角色、能力、等级
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 岗位能力卡：每个岗位要什么能力
+  takeaway: 结论：岗位能力分必备与加分项，权重先定。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-job-competency"><div class="ppt-job-competency__head"><b>岗位能力卡</b><span>读法：每个岗位要什么能力</span></div><div class="ppt-job-competency__main"><div class="ppt-job-competency__item"><b>合规岗</b><span class="ppt-job-competency__d">生态合作</span><span class="ppt-job-competency__m">领先</span></div><div class="ppt-job-competency__item"><b>产品岗</b><span class="ppt-job-competency__d">渠道协同</span><span class="ppt-job-competency__m">L5</span></div><div class="ppt-job-competency__item"><b>数据岗</b><span class="ppt-job-competency__d">合规管理</span><span class="ppt-job-competency__m">L4</span></div><div class="ppt-job-competency__item"><b>人力岗</b><span class="ppt-job-competency__d">流程自动化</span><span class="ppt-job-competency__m">L3</span></div><div class="ppt-job-competency__item"><b>运营岗</b><span class="ppt-job-competency__d">科技赋能</span><span class="ppt-job-competency__m">成长</span></div></div><div class="ppt-job-competency__foot"><b>规则</b><span>岗位能力分必备与加分项，权重先定。</span></div></div>
+
+    '
+css: '.ppt-job-competency { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-job-competency__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-job-competency__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-job-competency__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-job-competency__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-job-competency__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-job-competency__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-job-competency b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-job-competency__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-job-competency__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-job-competency__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-job-competency__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-job-competency__item > b { flex:0 0 auto; }
+
+  '

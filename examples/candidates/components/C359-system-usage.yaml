@@ -1,0 +1,60 @@
+# C359 系统使用率 · 结构候选契约（示例内容为占位数据）
+id: C359
+key: system-usage
+name: 系统使用率
+family: 结构
+relationship: 各系统用到多少
+content_shape: 3–5 条，每条系统、占比条与数值
+root: ppt-system-usage
+use: 看系统使用率时
+not_for: 没有使用数据
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 系统名、占比条、数值
+  foot: 规则或结论
+demo:
+  topic: 流程与系统
+  title: 系统使用率：各系统用到多少
+  takeaway: 结论：使用率低的系统先评估再决定保留。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-usage"><div class="ppt-system-usage__head"><b>系统使用率</b><span>读法：各系统用到多少</span></div><div class="ppt-system-usage__main"><div class="ppt-system-usage__item"><b>办公系统</b><div class="ppt-system-usage__bar"><i style="--w:%"></i></div><span class="ppt-system-usage__v">%</span></div><div class="ppt-system-usage__item"><b>客户系统</b><div class="ppt-system-usage__bar"><i style="--w:%"></i></div><span class="ppt-system-usage__v">%</span></div><div class="ppt-system-usage__item"><b>报表系统</b><div class="ppt-system-usage__bar"><i style="--w:%"></i></div><span class="ppt-system-usage__v">%</span></div><div class="ppt-system-usage__item"><b>支付系统</b><div class="ppt-system-usage__bar"><i style="--w:%"></i></div><span class="ppt-system-usage__v">%</span></div><div class="ppt-system-usage__item"><b>财务系统</b><div class="ppt-system-usage__bar"><i style="--w:%"></i></div><span class="ppt-system-usage__v">%</span></div></div><div class="ppt-system-usage__foot"><b>规则</b><span>使用率低的系统先评估再决定保留。</span></div></div>
+
+    '
+css: '.ppt-system-usage { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-usage__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-usage__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-usage__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-usage__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-usage__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-usage__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-usage b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-usage__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-system-usage__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-system-usage__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-system-usage__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-system-usage__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:6px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-system-usage__item > b { flex:0 0 104px; font-size:10.5pt; }
+
+  .ppt-system-usage__bar { flex:1 1 0; min-width:0; height:10px; background:#F2F2F2; }
+
+  .ppt-system-usage__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-system-usage__v { flex:0 0 64px; text-align:right; font-size:10.5pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-usage__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  '

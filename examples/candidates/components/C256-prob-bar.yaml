@@ -1,0 +1,69 @@
+# C256 概率分布条 · 量化候选契约（示例内容为占位数据）
+id: C256
+key: prob-bar
+name: 概率分布条
+family: 量化
+relationship: 各情景概率多大、期望值多少
+content_shape: 3–5 条，每条情景、概率条与概率，底部写概率合计
+root: ppt-prob-bar
+use: 做概率加权时
+not_for: 只有单一情景
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标题、占比条、数值
+  foot: 规则或结论
+demo:
+  topic: 情景与预测
+  title: 概率分布条：各情景概率多大、期望值多少
+  takeaway: 结论：各情景概率合计应为 100%，期望值按概率加权。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-prob-bar"><div class="ppt-prob-bar__head"><b>概率分布条</b><span>读法：各情景概率多大、期望值多少</span></div><div class="ppt-prob-bar__main"><div class="ppt-prob-bar__item"><b>基准情景</b><div class="ppt-prob-bar__bar"><i style="--w:55%"></i></div><span class="ppt-prob-bar__v">55%</span></div><div class="ppt-prob-bar__item"><b>乐观情景</b><div class="ppt-prob-bar__bar"><i style="--w:25%"></i></div><span class="ppt-prob-bar__v">25%</span></div><div class="ppt-prob-bar__item"><b>悲观情景</b><div class="ppt-prob-bar__bar"><i style="--w:12%"></i></div><span class="ppt-prob-bar__v">12%</span></div><div class="ppt-prob-bar__item"><b>压力情景</b><div class="ppt-prob-bar__bar"><i style="--w:8%"></i></div><span class="ppt-prob-bar__v">8%</span></div></div><div class="ppt-prob-bar__sum"><b>概率合计</b><span class="ppt-prob-bar__v">100%</span><span class="ppt-prob-bar__m">期望值需按各情景结果加权</span></div><div class="ppt-prob-bar__foot"><b>规则</b><span>各情景概率合计应为 100%，期望值按概率加权。</span></div></div>
+
+    '
+css: '.ppt-prob-bar { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-prob-bar__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-prob-bar__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-prob-bar__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-prob-bar__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-prob-bar__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-prob-bar__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-prob-bar b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-prob-bar__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-prob-bar__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-prob-bar__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-prob-bar__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-prob-bar__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:6px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-prob-bar__item > b { flex:0 0 104px; font-size:10.5pt; }
+
+  .ppt-prob-bar__bar { flex:1 1 0; min-width:0; height:10px; background:#F2F2F2; }
+
+  .ppt-prob-bar__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-prob-bar__v { flex:0 0 64px; text-align:right; font-size:10.5pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-prob-bar__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+
+  .ppt-prob-bar__sum { display:flex; flex:0 0 auto; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-prob-bar__sum b { color:#C00000; font-size:10.5pt; }
+
+  .ppt-prob-bar__sum .ppt-prob-bar__v { font-size:12pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-prob-bar__sum .ppt-prob-bar__m { color:#666666; font-size:9.5pt; }
+
+  '

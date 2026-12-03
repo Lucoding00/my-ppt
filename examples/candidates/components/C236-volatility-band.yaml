@@ -1,0 +1,60 @@
+# C236 波动区间带 · 量化候选契约（示例内容为占位数据）
+id: C236
+key: volatility-band
+name: 波动区间带
+family: 量化
+relationship: 指标在什么范围内波动
+content_shape: 3–5 条，每条下限、均值、上限与均值数值
+root: ppt-volatility-band
+use: 看波动范围时
+not_for: 输入已给出图表数据（保留图表占位）
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标题、上下限、数值、备注
+  foot: 规则或结论
+demo:
+  topic: 趋势与变化
+  title: 波动区间带：指标在什么范围内波动
+  takeaway: 结论：波动区间用同一口径的历史数据计算。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-volatility-band"><div class="ppt-volatility-band__head"><b>波动区间带</b><span>读法：指标在什么范围内波动</span></div><div class="ppt-volatility-band__main"><div class="ppt-volatility-band__item"><b>及时率</b><div class="ppt-volatility-band__track"><i class="ppt-volatility-band__box" style="--l:35.0;--w:30.0"></i><em class="ppt-volatility-band__med" style="--x:50.0"></em></div><span class="ppt-volatility-band__v">50%</span><span class="ppt-volatility-band__m">近 6 期</span></div><div class="ppt-volatility-band__item"><b>准确率</b><div class="ppt-volatility-band__track"><i class="ppt-volatility-band__box" style="--l:70.0;--w:24.0"></i><em class="ppt-volatility-band__med" style="--x:82.0"></em></div><span class="ppt-volatility-band__v">82%</span><span class="ppt-volatility-band__m">近 12 期</span></div><div class="ppt-volatility-band__item"><b>自动化率</b><div class="ppt-volatility-band__track"><i class="ppt-volatility-band__box" style="--l:48.0;--w:24.0"></i><em class="ppt-volatility-band__med" style="--x:60.0"></em></div><span class="ppt-volatility-band__v">60%</span><span class="ppt-volatility-band__m">近 6 期</span></div><div class="ppt-volatility-band__item"><b>线上交易占比</b><div class="ppt-volatility-band__track"><i class="ppt-volatility-band__box" style="--l:62.0;--w:26.0"></i><em class="ppt-volatility-band__med" style="--x:75.0"></em></div><span class="ppt-volatility-band__v">75%</span><span class="ppt-volatility-band__m">近 6 期</span></div></div><div class="ppt-volatility-band__foot"><b>规则</b><span>波动区间用同一口径的历史数据计算。</span></div></div>
+
+    '
+css: '.ppt-volatility-band { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-volatility-band__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-volatility-band__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-volatility-band__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-volatility-band__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-volatility-band__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-volatility-band__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-volatility-band b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-volatility-band__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-volatility-band__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:6px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-volatility-band__item > b { flex:0 0 104px; font-size:10.5pt; }
+
+  .ppt-volatility-band__v { flex:0 0 64px; text-align:right; font-size:10.5pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-volatility-band__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-volatility-band__track { position:relative; flex:1 1 0; min-width:0; height:16px; }
+
+  .ppt-volatility-band__track::before { content:""; position:absolute; left:0; right:0; top:50%; border-top:1px solid #C2C2C2; }
+
+  .ppt-volatility-band__box { position:absolute; left:calc(var(--l) * 1%); width:calc(var(--w) * 1%); top:3px; bottom:3px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-volatility-band__med { position:absolute; left:calc(var(--x) * 1%); top:0; bottom:0; width:2px; margin-left:-1px; background:#C00000; }
+
+  .ppt-volatility-band__pt { position:absolute; left:calc(var(--x) * 1%); top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px; border-radius:50%; background:#1D1D1A; }
+
+  '

@@ -1,0 +1,50 @@
+# C285 系统清单卡 · 结构候选契约（示例内容为占位数据）
+id: C285
+key: system-inventory
+name: 系统清单卡
+family: 结构
+relationship: 有哪些系统、谁负责、状态如何
+content_shape: 3–5 行，每行系统名、说明与状态
+root: ppt-system-inventory
+use: 盘点系统时
+not_for: 只讲关系不讲清单
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 系统名、说明、状态
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统清单卡：有哪些系统、谁负责、状态如何
+  takeaway: 结论：系统清单每季度复核一次，下线系统及时清理。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-inventory"><div class="ppt-system-inventory__head"><b>系统清单卡</b><span>读法：有哪些系统、谁负责、状态如何</span></div><div class="ppt-system-inventory__main"><div class="ppt-system-inventory__item"><b>认证系统</b><span class="ppt-system-inventory__d">对外提供接口</span><span class="ppt-system-inventory__s">暂停</span></div><div class="ppt-system-inventory__item"><b>风控系统</b><span class="ppt-system-inventory__d">为对公金融部提供数据</span><span class="ppt-system-inventory__s">已关闭</span></div><div class="ppt-system-inventory__item"><b>信贷系统</b><span class="ppt-system-inventory__d">承载归档处理</span><span class="ppt-system-inventory__s">待启动</span></div><div class="ppt-system-inventory__item"><b>核心系统</b><span class="ppt-system-inventory__d">与渠道系统对接</span><span class="ppt-system-inventory__s">达标</span></div><div class="ppt-system-inventory__item"><b>影像系统</b><span class="ppt-system-inventory__d">支撑网点接入</span><span class="ppt-system-inventory__s">已完成</span></div></div><div class="ppt-system-inventory__foot"><b>规则</b><span>系统清单每季度复核一次，下线系统及时清理。</span></div></div>
+
+    '
+css: '.ppt-system-inventory { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-inventory__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-inventory__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-inventory__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-inventory__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-inventory__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-inventory__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-inventory b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-inventory__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-system-inventory__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-system-inventory__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-system-inventory__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-inventory__item > b { flex:0 0 auto; }
+
+  '

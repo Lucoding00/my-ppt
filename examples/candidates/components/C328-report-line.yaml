@@ -1,0 +1,56 @@
+# C328 汇报关系图 · 结构候选契约（示例内容为占位数据）
+id: C328
+key: report-line
+name: 汇报关系图
+family: 结构
+relationship: 谁向谁汇报
+content_shape: 1 个上级 + 3–5 个下级
+root: ppt-report-line
+use: 讲汇报关系时
+not_for: 只有两级
+variants: 4 项
+slots:
+  head: 读法说明
+  root: 角色
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 汇报关系图：谁向谁汇报
+  takeaway: 结论：汇报关系要唯一，虚线汇报要注明。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-report-line"><div class="ppt-report-line__head"><b>汇报关系图</b><span>读法：谁向谁汇报</span></div><div class="ppt-report-line__main"><div class="ppt-report-line__root"><b>分管负责人</b><span class="ppt-report-line__d">权限：一般</span></div><div class="ppt-report-line__branches"><div class="ppt-report-line__item"><b>科技岗</b><span class="ppt-report-line__d">依据：口径说明</span></div><div class="ppt-report-line__item"><b>客户经理</b><span class="ppt-report-line__d">所属：风险管理部</span></div><div class="ppt-report-line__item"><b>风险岗</b><span class="ppt-report-line__d">能力：人才发展</span></div><div class="ppt-report-line__item"><b>审计岗</b><span class="ppt-report-line__d">周期：3 月</span></div></div></div><div class="ppt-report-line__foot"><b>规则</b><span>汇报关系要唯一，虚线汇报要注明。</span></div></div>
+
+    '
+css: '.ppt-report-line { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-report-line__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-report-line__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-report-line__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-report-line__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-report-line__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-report-line__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-report-line b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-report-line__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-report-line__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-report-line__root { flex:0 0 150px; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-report-line__branches { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+
+  .ppt-report-line__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-report-line__item > b { flex:0 0 auto; }
+
+
+  .ppt-report-line__branches .ppt-report-line__item::before { content:""; position:absolute; right:100%; top:50%; width:24px; border-top:1px solid #C2C2C2; }
+
+  '

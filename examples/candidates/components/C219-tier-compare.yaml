@@ -1,0 +1,53 @@
+# C219 梯度对比条 · 量化候选契约（示例内容为占位数据）
+id: C219
+key: tier-compare
+name: 梯度对比条
+family: 量化
+relationship: 高、中、低档各是什么水平
+content_shape: 3 档，每档 3 个数值
+root: ppt-tier-compare
+use: 分档比较时
+not_for: 没有分档标准
+variants: 3 项
+slots:
+  head: 读法说明
+  tier: 指标
+  chip: 指标
+  foot: 规则或结论
+demo:
+  topic: 比较与排名
+  title: 梯度对比条：高、中、低档各是什么水平
+  takeaway: 结论：分档边界先定好，不随数据变化调整。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-tier-compare"><div class="ppt-tier-compare__head"><b>梯度对比条</b><span>读法：高、中、低档各是什么水平</span></div><div class="ppt-tier-compare__main"><div class="ppt-tier-compare__tier"><b class="ppt-tier-compare__label">高价值</b><div class="ppt-tier-compare__chips"><span class="ppt-tier-compare__chip ppt-tier-compare__chip--hot">15.2%</span><span class="ppt-tier-compare__chip">13.8%</span><span class="ppt-tier-compare__chip">12.5%</span></div></div><div class="ppt-tier-compare__tier"><b class="ppt-tier-compare__label">中价值</b><div class="ppt-tier-compare__chips"><span class="ppt-tier-compare__chip ppt-tier-compare__chip--hot">9.8%</span><span class="ppt-tier-compare__chip">8.4%</span><span class="ppt-tier-compare__chip">7.6%</span></div></div><div class="ppt-tier-compare__tier"><b class="ppt-tier-compare__label">低价值</b><div class="ppt-tier-compare__chips"><span class="ppt-tier-compare__chip ppt-tier-compare__chip--hot">4.1%</span><span class="ppt-tier-compare__chip">3.2%</span><span class="ppt-tier-compare__chip">2.6%</span></div></div></div><div class="ppt-tier-compare__foot"><b>规则</b><span>分档边界先定好，不随数据变化调整。</span></div></div>
+
+    '
+css: '.ppt-tier-compare { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-tier-compare__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tier-compare__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-tier-compare__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-tier-compare__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tier-compare__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-tier-compare__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-tier-compare b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-tier-compare__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-tier-compare__tier { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tier-compare__label { flex:0 0 96px; font-size:10.5pt; color:#C00000; }
+
+  .ppt-tier-compare__chips { flex:1 1 0; min-width:0; display:flex; flex-wrap:wrap; gap:6px; }
+
+  .ppt-tier-compare__chip { padding:3px 9px; border:1px solid #C2C2C2; background:#FFFFFF; font-size:9.5pt; }
+
+  .ppt-tier-compare__chip--hot { border-color:#C00000; background:#FFF5F3; color:#C00000; }
+
+  '

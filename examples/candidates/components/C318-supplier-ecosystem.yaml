@@ -1,0 +1,54 @@
+# C318 供应商生态图 · 结构候选契约（示例内容为占位数据）
+id: C318
+key: supplier-ecosystem
+name: 供应商生态图
+family: 结构
+relationship: 供应商怎么分层
+content_shape: 4 层，从核心到长尾
+root: ppt-supplier-ecosystem
+use: 看供应商结构时
+not_for: 供应商只有两三家
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 供应商、说明
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 供应商生态图：供应商怎么分层
+  takeaway: 结论：供应商集中度要分散，单一来源要有备选。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-supplier-ecosystem"><div class="ppt-supplier-ecosystem__head"><b>供应商生态图</b><span>读法：供应商怎么分层</span></div><div class="ppt-supplier-ecosystem__main"><div class="ppt-supplier-ecosystem__item"><b>外包团队</b><span class="ppt-supplier-ecosystem__d">复评8 月</span></div><div class="ppt-supplier-ecosystem__item"><b>淘汰供应商</b><span class="ppt-supplier-ecosystem__d">由合规内控部管理</span></div><div class="ppt-supplier-ecosystem__item"><b>核心供应商</b><span class="ppt-supplier-ecosystem__d">依赖度5 档</span></div><div class="ppt-supplier-ecosystem__item"><b>系统厂商</b><span class="ppt-supplier-ecosystem__d">提供分布式数据库</span></div></div><div class="ppt-supplier-ecosystem__foot"><b>规则</b><span>供应商集中度要分散，单一来源要有备选。</span></div></div>
+
+    '
+css: '.ppt-supplier-ecosystem { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-supplier-ecosystem__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-supplier-ecosystem__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-supplier-ecosystem__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-supplier-ecosystem__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-supplier-ecosystem__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-supplier-ecosystem__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-supplier-ecosystem b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-supplier-ecosystem__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-supplier-ecosystem__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; align-items:center; gap:6px; }
+
+  .ppt-supplier-ecosystem__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; justify-content:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-supplier-ecosystem__item:nth-child(1) { width:44%; }
+
+  .ppt-supplier-ecosystem__item:nth-child(2) { width:62%; }
+
+  .ppt-supplier-ecosystem__item:nth-child(3) { width:80%; }
+
+  .ppt-supplier-ecosystem__item:nth-child(4) { width:100%; }
+
+  '

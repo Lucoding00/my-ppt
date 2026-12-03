@@ -1,0 +1,62 @@
+# C224 帕累托条 · 量化候选契约（示例内容为占位数据）
+id: C224
+key: pareto-bar
+name: 帕累托条
+family: 量化
+relationship: 哪几项是关键少数
+content_shape: 3–5 条，按频数降序，每条写数量与累计占比
+root: ppt-pareto-bar
+use: 找关键少数时
+not_for: 输入已给出图表数据（保留图表占位）
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 问题、占比条、数量、部门
+  foot: 规则或结论
+demo:
+  topic: 构成与分布
+  title: 帕累托条：哪几项是关键少数
+  takeaway: 结论：帕累托按降序累加累计占比，关键少数在前 20%。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-pareto-bar"><div class="ppt-pareto-bar__head"><b>帕累托条</b><span>读法：哪几项是关键少数</span></div><div class="ppt-pareto-bar__main"><div class="ppt-pareto-bar__item"><b>响应慢</b><div class="ppt-pareto-bar__bar"><i style="--w:100%"></i></div><span class="ppt-pareto-bar__v">310</span><span class="ppt-pareto-bar__m">累计 38%</span></div><div class="ppt-pareto-bar__item"><b>培训不足</b><div class="ppt-pareto-bar__bar"><i style="--w:90%"></i></div><span class="ppt-pareto-bar__v">280</span><span class="ppt-pareto-bar__m">累计 72%</span></div><div class="ppt-pareto-bar__item"><b>口径不一致</b><div class="ppt-pareto-bar__bar"><i style="--w:39%"></i></div><span class="ppt-pareto-bar__v">120</span><span class="ppt-pareto-bar__m">累计 86%</span></div><div class="ppt-pareto-bar__item"><b>系统老旧</b><div class="ppt-pareto-bar__bar"><i style="--w:23%"></i></div><span class="ppt-pareto-bar__v">70</span><span class="ppt-pareto-bar__m">累计 95%</span></div><div class="ppt-pareto-bar__item"><b>数据缺失</b><div class="ppt-pareto-bar__bar"><i style="--w:15%"></i></div><span class="ppt-pareto-bar__v">45</span><span class="ppt-pareto-bar__m">累计 100%</span></div></div><div class="ppt-pareto-bar__foot"><b>规则</b><span>帕累托按降序累加累计占比，关键少数在前 20%。</span></div></div>
+
+    '
+css: '.ppt-pareto-bar { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-pareto-bar__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-pareto-bar__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-pareto-bar__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-pareto-bar__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-pareto-bar__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-pareto-bar__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-pareto-bar b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-pareto-bar__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-pareto-bar__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-pareto-bar__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-pareto-bar__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-pareto-bar__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-pareto-bar__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:6px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-pareto-bar__item > b { flex:0 0 104px; font-size:10.5pt; }
+
+  .ppt-pareto-bar__bar { flex:1 1 0; min-width:0; height:10px; background:#F2F2F2; }
+
+  .ppt-pareto-bar__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-pareto-bar__v { flex:0 0 64px; text-align:right; font-size:10.5pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-pareto-bar__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  '

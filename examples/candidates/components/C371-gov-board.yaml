@@ -1,0 +1,62 @@
+# C371 架构治理委员会 · 结构候选契约（示例内容为占位数据）
+id: C371
+key: gov-board
+name: 架构治理委员会
+family: 结构
+relationship: 谁参与架构治理
+content_shape: 3 张人物卡，写角色、职责与部门
+root: ppt-gov-board
+use: 明确治理组织时
+not_for: 没有治理组织
+variants: 3 项
+slots:
+  head: 读法说明
+  item: 头像、标题、标签、说明、备注
+  foot: 规则或结论
+demo:
+  topic: 架构治理
+  title: 架构治理委员会：谁参与架构治理
+  takeaway: 结论：治理委员会要有决策权限与例会机制。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-gov-board"><div class="ppt-gov-board__head"><b>架构治理委员会</b><span>读法：谁参与架构治理</span></div><div class="ppt-gov-board__main"><div class="ppt-gov-board__item"><div class="ppt-gov-board__who"><span class="ppt-gov-board__a">吴</span><b>吴刚</b><span class="ppt-gov-board__c">委员会主任</span></div><span class="ppt-gov-board__d">职责：架构决策与例外审批</span><span class="ppt-gov-board__m">科技金融部</span></div><div class="ppt-gov-board__item"><div class="ppt-gov-board__who"><span class="ppt-gov-board__a">张</span><b>张伟</b><span class="ppt-gov-board__c">合规负责人</span></div><span class="ppt-gov-board__d">职责：合规把关与风险提示</span><span class="ppt-gov-board__m">合规内控部</span></div><div class="ppt-gov-board__item"><div class="ppt-gov-board__who"><span class="ppt-gov-board__a">王</span><b>王强</b><span class="ppt-gov-board__c">技术负责人</span></div><span class="ppt-gov-board__d">职责：技术方案与资源评估</span><span class="ppt-gov-board__m">数据管理部</span></div></div><div class="ppt-gov-board__foot"><b>规则</b><span>治理委员会要有决策权限与例会机制。</span></div></div>
+
+    '
+css: '.ppt-gov-board { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-gov-board__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-board__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-board__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-board__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-board__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-board__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-board b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gov-board__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-gov-board__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-gov-board__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-gov-board__a { flex:0 0 auto; width:28px; height:28px; border-radius:50%; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:10pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+  .ppt-gov-board__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:10px; }
+
+  .ppt-gov-board__item { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-board__who { display:flex; align-items:center; gap:8px; }
+
+  .ppt-gov-board__a { flex:0 0 auto; width:28px; height:28px; border-radius:50%; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:10pt; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+  .ppt-gov-board__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-gov-board__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-gov-board__m { color:#666666; font-size:9pt; }
+
+  '

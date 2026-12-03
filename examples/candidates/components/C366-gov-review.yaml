@@ -1,0 +1,52 @@
+# C366 架构评审卡 · 结构候选契约（示例内容为占位数据）
+id: C366
+key: gov-review
+name: 架构评审卡
+family: 结构
+relationship: 评审怎么走
+content_shape: 3–5 步，每步写动作与产出
+root: ppt-gov-review
+use: 讲架构评审时
+not_for: 没有评审机制
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标签、标题、说明
+  foot: 规则或结论
+demo:
+  topic: 架构治理
+  title: 架构评审卡：评审怎么走
+  takeaway: 结论：评审不通过要有明确条件，条件满足再复审。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-gov-review"><div class="ppt-gov-review__head"><b>架构评审卡</b><span>读法：评审怎么走</span></div><div class="ppt-gov-review__main"><div class="ppt-gov-review__item"><span class="ppt-gov-review__c">第 1 步</span><b>提交评审</b><span class="ppt-gov-review__d">产出：评审材料</span></div><div class="ppt-gov-review__item"><span class="ppt-gov-review__c">第 2 步</span><b>专家评审</b><span class="ppt-gov-review__d">产出：评审意见</span></div><div class="ppt-gov-review__item"><span class="ppt-gov-review__c">第 3 步</span><b>整改反馈</b><span class="ppt-gov-review__d">产出：整改报告</span></div><div class="ppt-gov-review__item"><span class="ppt-gov-review__c">第 4 步</span><b>复审通过</b><span class="ppt-gov-review__d">产出：复审结论</span></div></div><div class="ppt-gov-review__foot"><b>规则</b><span>评审不通过要有明确条件，条件满足再复审。</span></div></div>
+
+    '
+css: '.ppt-gov-review { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-gov-review__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-review__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-review__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-review__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-review__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gov-review__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gov-review b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gov-review__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-gov-review__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-gov-review__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:18px; }
+
+  .ppt-gov-review__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gov-review__item:not(:last-child)::after { content:""; position:absolute; left:50%; top:100%; height:18px; border-left:1.5px solid #C00000; }
+
+  .ppt-gov-review__item:not(:last-child)::before { content:""; position:absolute; left:calc(50% - 4px); top:calc(100% + 11px); border-top:7px solid #C00000; border-left:4px solid transparent; border-right:4px solid transparent; }
+
+  '

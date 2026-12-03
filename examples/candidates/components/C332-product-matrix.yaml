@@ -1,0 +1,85 @@
+# C332 产品矩阵图 · 结构候选契约（示例内容为占位数据）
+id: C332
+key: product-matrix
+name: 产品矩阵图
+family: 结构
+relationship: 各产品在各维度的表现
+content_shape: 4 行 × 3 列
+root: ppt-product-matrix
+use: 看产品组合时
+not_for: 产品少于 3 个
+variants: 4 项
+slots:
+  head: 读法说明
+  row: 产品
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 技术栈
+  title: 产品矩阵图：各产品在各维度的表现
+  takeaway: 结论：产品矩阵按客户与场景划分，不按部门。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-product-matrix"><div class="ppt-product-matrix__head"><b>产品矩阵图</b><span>读法：各产品在各维度的表现</span></div><div class="ppt-product-matrix__main"><div class="ppt-product-matrix__row ppt-product-matrix__row--head"><span class="ppt-product-matrix__corner"></span><span class="ppt-product-matrix__col">规模</span><span class="ppt-product-matrix__col">增速</span><span class="ppt-product-matrix__col">风险</span></div><div class="ppt-product-matrix__row"><b class="ppt-product-matrix__name">支付结算</b><span class="ppt-product-matrix__cell">96%</span><span class="ppt-product-matrix__cell">2.3 天</span><span class="ppt-product-matrix__cell">紧急</span></div><div class="ppt-product-matrix__row"><b class="ppt-product-matrix__name">零售贷款</b><span class="ppt-product-matrix__cell">96%</span><span class="ppt-product-matrix__cell">2.3 天</span><span class="ppt-product-matrix__cell">常规</span></div><div class="ppt-product-matrix__row"><b class="ppt-product-matrix__name">理财</b><span class="ppt-product-matrix__cell">4,200</span><span class="ppt-product-matrix__cell">35%</span><span class="ppt-product-matrix__cell">高</span></div><div class="ppt-product-matrix__row"><b class="ppt-product-matrix__name">跨境金融</b><span class="ppt-product-matrix__cell">12.5%</span><span class="ppt-product-matrix__cell">35%</span><span class="ppt-product-matrix__cell">一般</span></div></div><div class="ppt-product-matrix__foot"><b>规则</b><span>产品矩阵按客户与场景划分，不按部门。</span></div></div>
+
+    '
+css: '.ppt-product-matrix { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-product-matrix__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-product-matrix__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-product-matrix__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-product-matrix__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-product-matrix__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-product-matrix__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-product-matrix b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-product-matrix__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-product-matrix__bar { width:100%; height:6px; background:#F2F2F2; }
+
+  .ppt-product-matrix__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-product-matrix__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-product-matrix__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-product-matrix__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-product-matrix__row--head { flex:0 0 auto; }
+
+  .ppt-product-matrix__corner { flex:0 0 104px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-product-matrix__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-product-matrix__name { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-product-matrix__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #EDEDED; background:#FFFFFF; font-size:10pt; text-align:center; padding:2px 4px; }
+
+  .ppt-product-matrix__cell--blank { border-style:dashed; background:#FBFBFB; }
+
+  .ppt-product-matrix__cell--on { border-color:#C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-product-matrix__cell--h1 { background:#F2F2F2; }
+
+  .ppt-product-matrix__cell--h2 { background:#EDEDED; }
+
+  .ppt-product-matrix__cell--h3 { background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-product-matrix__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-product-matrix__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-product-matrix__num { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-product-matrix__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-product-matrix__dot--off { background:#EDEDED; }
+
+  .ppt-product-matrix__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  '

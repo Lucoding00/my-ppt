@@ -1,0 +1,52 @@
+# C266 评级迁移卡 · 量化候选契约（示例内容为占位数据）
+id: C266
+key: grade-move
+name: 评级迁移卡
+family: 量化
+relationship: 评级升了、降了还是维持
+content_shape: 3–5 行，每行对象、本期评级、下期评级与变化
+root: ppt-grade-move
+use: 看评级变化时
+not_for: 没有两期评级
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 部门、评级、标签、升降
+  foot: 规则或结论
+demo:
+  topic: 评分与评级
+  title: 评级迁移卡：评级升了、降了还是维持
+  takeaway: 结论：评级迁移要注明评级口径是否变化。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-grade-move"><div class="ppt-grade-move__head"><b>评级迁移卡</b><span>读法：评级升了、降了还是维持</span></div><div class="ppt-grade-move__main"><div class="ppt-grade-move__item"><b>运营管理部</b><span class="ppt-grade-move__c">A</span><span class="ppt-grade-move__g">AA</span><span class="ppt-grade-move__d">↑1</span></div><div class="ppt-grade-move__item"><b>数据管理部</b><span class="ppt-grade-move__c">BBB</span><span class="ppt-grade-move__g">CCC</span><span class="ppt-grade-move__d">↓3</span></div><div class="ppt-grade-move__item"><b>财务会计部</b><span class="ppt-grade-move__c">B</span><span class="ppt-grade-move__g">B</span><span class="ppt-grade-move__d">持平</span></div><div class="ppt-grade-move__item"><b>对公金融部</b><span class="ppt-grade-move__c">AA</span><span class="ppt-grade-move__g">A</span><span class="ppt-grade-move__d">↓1</span></div><div class="ppt-grade-move__item"><b>科技金融部</b><span class="ppt-grade-move__c">AAA</span><span class="ppt-grade-move__g">AAA</span><span class="ppt-grade-move__d">持平</span></div></div><div class="ppt-grade-move__foot"><b>规则</b><span>评级迁移要注明评级口径是否变化。</span></div></div>
+
+    '
+css: '.ppt-grade-move { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-grade-move__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-grade-move__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-grade-move__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-grade-move__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-grade-move__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-grade-move__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-grade-move b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-grade-move__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-grade-move__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-grade-move__g { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-grade-move__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-grade-move__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-grade-move__item > b { flex:0 0 auto; }
+
+  '

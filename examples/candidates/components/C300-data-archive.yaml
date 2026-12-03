@@ -1,0 +1,54 @@
+# C300 数据归档流 · 结构候选契约（示例内容为占位数据）
+id: C300
+key: data-archive
+name: 数据归档流
+family: 结构
+relationship: 数据怎么归档
+content_shape: 3–5 步，每步写动作、说明与时限
+root: ppt-data-archive
+use: 讲数据归档时
+not_for: 数据量很小
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标题、说明、备注
+  foot: 规则或结论
+demo:
+  topic: 数据架构
+  title: 数据归档流：数据怎么归档
+  takeaway: 结论：归档数据要可检索，保留期按制度执行。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-data-archive"><div class="ppt-data-archive__head"><b>数据归档流</b><span>读法：数据怎么归档</span></div><div class="ppt-data-archive__main"><div class="ppt-data-archive__item"><b>确认归档范围</b><span class="ppt-data-archive__d">说明：按保留期筛选</span><span class="ppt-data-archive__m">1 月</span></div><div class="ppt-data-archive__item"><b>导出并校验</b><span class="ppt-data-archive__d">说明：核对记录数与摘要</span><span class="ppt-data-archive__m">2 月</span></div><div class="ppt-data-archive__item"><b>转入冷存储</b><span class="ppt-data-archive__d">说明：冷存储可检索</span><span class="ppt-data-archive__m">3 月</span></div><div class="ppt-data-archive__item"><b>登记归档清单</b><span class="ppt-data-archive__d">说明：更新资产目录</span><span class="ppt-data-archive__m">4 月</span></div></div><div class="ppt-data-archive__foot"><b>规则</b><span>归档数据要可检索，保留期按制度执行。</span></div></div>
+
+    '
+css: '.ppt-data-archive { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-data-archive__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-archive__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-archive__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-archive__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-archive__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-archive__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-archive b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-data-archive__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-data-archive__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-data-archive__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:18px; }
+
+  .ppt-data-archive__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-archive__item > b { flex:0 0 auto; }
+
+  .ppt-data-archive__item:not(:last-child)::after { content:""; position:absolute; left:50%; top:100%; height:18px; border-left:1.5px solid #C00000; }
+
+  .ppt-data-archive__item:not(:last-child)::before { content:""; position:absolute; left:calc(50% - 4px); top:calc(100% + 11px); border-top:7px solid #C00000; border-left:4px solid transparent; border-right:4px solid transparent; }
+
+  '

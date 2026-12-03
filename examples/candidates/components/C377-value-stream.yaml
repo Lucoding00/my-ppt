@@ -1,0 +1,52 @@
+# C377 价值流图 · 结构候选契约（示例内容为占位数据）
+id: C377
+key: value-stream
+name: 价值流图
+family: 结构
+relationship: 价值怎么一步步产生
+content_shape: 3–5 步，每步写动作与产出
+root: ppt-value-stream
+use: 讲价值流时
+not_for: 没有端到端流程
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标签、标题、说明
+  foot: 规则或结论
+demo:
+  topic: 业务场景
+  title: 价值流图：价值怎么一步步产生
+  takeaway: 结论：价值流按客户视角画，不按内部流程画。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-value-stream"><div class="ppt-value-stream__head"><b>价值流图</b><span>读法：价值怎么一步步产生</span></div><div class="ppt-value-stream__main"><div class="ppt-value-stream__item"><span class="ppt-value-stream__c">第 1 步</span><b>需求受理</b><span class="ppt-value-stream__d">产出：需求清单</span></div><div class="ppt-value-stream__item"><span class="ppt-value-stream__c">第 2 步</span><b>方案设计</b><span class="ppt-value-stream__d">产出：设计方案</span></div><div class="ppt-value-stream__item"><span class="ppt-value-stream__c">第 3 步</span><b>交付上线</b><span class="ppt-value-stream__d">产出：上线版本</span></div><div class="ppt-value-stream__item"><span class="ppt-value-stream__c">第 4 步</span><b>运营复盘</b><span class="ppt-value-stream__d">产出：复盘报告</span></div></div><div class="ppt-value-stream__foot"><b>规则</b><span>价值流按客户视角画，不按内部流程画。</span></div></div>
+
+    '
+css: '.ppt-value-stream { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-value-stream__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-value-stream__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-value-stream__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-value-stream__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-value-stream__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-value-stream__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-value-stream b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-value-stream__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-value-stream__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-value-stream__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-value-stream__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:12px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-value-stream__item:not(:last-child)::after { content:""; position:absolute; top:50%; left:100%; width:24px; border-top:1.5px solid #C00000; }
+
+  .ppt-value-stream__item:not(:last-child)::before { content:""; position:absolute; top:calc(50% - 4px); left:calc(100% + 17px); border-left:7px solid #C00000; border-top:4px solid transparent; border-bottom:4px solid transparent; }
+
+  '

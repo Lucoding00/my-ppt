@@ -1,0 +1,56 @@
+# C375 案例架构图 · 结构候选契约（示例内容为占位数据）
+id: C375
+key: scene-case
+name: 案例架构图
+family: 结构
+relationship: 案例用了哪些系统
+content_shape: 1 个案例 + 3–5 个系统
+root: ppt-scene-case
+use: 讲案例实现时
+not_for: 案例没有系统细节
+variants: 4 项
+slots:
+  head: 读法说明
+  root: 系统名
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 业务场景
+  title: 案例架构图：案例用了哪些系统
+  takeaway: 结论：案例要写清适用条件，避免照搬。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-scene-case"><div class="ppt-scene-case__head"><b>案例架构图</b><span>读法：案例用了哪些系统</span></div><div class="ppt-scene-case__main"><div class="ppt-scene-case__root"><b>案例</b><span class="ppt-scene-case__d">收益：投诉降 50%</span></div><div class="ppt-scene-case__branches"><div class="ppt-scene-case__item"><b>核心系统</b><span class="ppt-scene-case__d">对外提供接口</span></div><div class="ppt-scene-case__item"><b>风控系统</b><span class="ppt-scene-case__d">与支付系统对接</span></div><div class="ppt-scene-case__item"><b>财务系统</b><span class="ppt-scene-case__d">提供授信审批服务</span></div><div class="ppt-scene-case__item"><b>影像系统</b><span class="ppt-scene-case__d">为审计部提供数据</span></div></div></div><div class="ppt-scene-case__foot"><b>规则</b><span>案例要写清适用条件，避免照搬。</span></div></div>
+
+    '
+css: '.ppt-scene-case { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-scene-case__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-scene-case__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-scene-case__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-scene-case__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-scene-case__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-scene-case__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-scene-case b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-scene-case__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-scene-case__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-scene-case__root { flex:0 0 150px; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-scene-case__branches { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+
+  .ppt-scene-case__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-scene-case__item > b { flex:0 0 auto; }
+
+
+  .ppt-scene-case__branches .ppt-scene-case__item::before { content:""; position:absolute; right:100%; top:50%; width:24px; border-top:1px solid #C2C2C2; }
+
+  '

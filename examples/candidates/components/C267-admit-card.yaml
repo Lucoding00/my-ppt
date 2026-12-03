@@ -1,0 +1,52 @@
+# C267 准入评分卡 · 量化候选契约（示例内容为占位数据）
+id: C267
+key: admit-card
+name: 准入评分卡
+family: 量化
+relationship: 够不够门槛、差多少
+content_shape: 3–5 行，每行对象、门槛、得分与是否通过
+root: ppt-admit-card
+use: 做准入判断时
+not_for: 没有门槛标准
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 客群、门槛、得分、勾选
+  foot: 规则或结论
+demo:
+  topic: 评分与评级
+  title: 准入评分卡：够不够门槛、差多少
+  takeaway: 结论：准入门槛先定后评，差多少要写清楚。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-admit-card"><div class="ppt-admit-card__head"><b>准入评分卡</b><span>读法：够不够门槛、差多少</span></div><div class="ppt-admit-card__main"><div class="ppt-admit-card__item"><b>普惠客户</b><span class="ppt-admit-card__k">≥ 60 分</span><span class="ppt-admit-card__v">71</span><span class="ppt-admit-card__x">✓</span></div><div class="ppt-admit-card__item"><b>存量客户</b><span class="ppt-admit-card__k">≥ 85 分</span><span class="ppt-admit-card__v">88</span><span class="ppt-admit-card__x">✓</span></div><div class="ppt-admit-card__item"><b>机构客户</b><span class="ppt-admit-card__k">≥ 80 分</span><span class="ppt-admit-card__v">78</span><span class="ppt-admit-card__x">✗</span></div><div class="ppt-admit-card__item"><b>老年客户</b><span class="ppt-admit-card__k">≥ 75 分</span><span class="ppt-admit-card__v">92</span><span class="ppt-admit-card__x">✓</span></div><div class="ppt-admit-card__item"><b>成长型客户</b><span class="ppt-admit-card__k">≥ 70 分</span><span class="ppt-admit-card__v">59</span><span class="ppt-admit-card__x">✗</span></div></div><div class="ppt-admit-card__foot"><b>规则</b><span>准入门槛先定后评，差多少要写清楚。</span></div></div>
+
+    '
+css: '.ppt-admit-card { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-admit-card__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-admit-card__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-admit-card__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-admit-card__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-admit-card__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-admit-card__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-admit-card b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-admit-card__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-admit-card__k { flex:0 0 auto; color:#666666; font-size:9.5pt; }
+
+  .ppt-admit-card__x { flex:0 0 auto; width:16px; height:16px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; display:flex; align-items:center; justify-content:center; }
+
+  .ppt-admit-card__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-admit-card__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-admit-card__item > b { flex:0 0 auto; }
+
+  '

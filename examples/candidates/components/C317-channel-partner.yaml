@@ -1,0 +1,59 @@
+# C317 渠道伙伴图 · 结构候选契约（示例内容为占位数据）
+id: C317
+key: channel-partner
+name: 渠道伙伴图
+family: 结构
+relationship: 各渠道伙伴覆盖哪些环节
+content_shape: 3 条泳道 × 4 个环节
+root: ppt-channel-partner
+use: 看渠道覆盖时
+not_for: 只有一个渠道
+variants: 3 项
+slots:
+  head: 读法说明
+  lane: 渠道
+  stage: 说明
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 渠道伙伴图：各渠道伙伴覆盖哪些环节
+  takeaway: 结论：渠道覆盖按区域统计，空白区域要标注。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-channel-partner"><div class="ppt-channel-partner__head"><b>渠道伙伴图</b><span>读法：各渠道伙伴覆盖哪些环节</span></div><div class="ppt-channel-partner__main"><div class="ppt-channel-partner__row ppt-channel-partner__row--head"><span class="ppt-channel-partner__corner"></span><span class="ppt-channel-partner__col">获客</span><span class="ppt-channel-partner__col">签约</span><span class="ppt-channel-partner__col">服务</span><span class="ppt-channel-partner__col">留存</span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">手机银行</b><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">授信审批</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">转账</span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">微信银行</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">理财购买</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">贷后管理</span><span class="ppt-channel-partner__stage"></span></div><div class="ppt-channel-partner__row"><b class="ppt-channel-partner__lane">网点</b><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage"></span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">账户查询</span><span class="ppt-channel-partner__stage ppt-channel-partner__stage--on">跨境汇款</span></div></div><div class="ppt-channel-partner__foot"><b>规则</b><span>渠道覆盖按区域统计，空白区域要标注。</span></div></div>
+
+    '
+css: '.ppt-channel-partner { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-channel-partner__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-channel-partner__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-channel-partner__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-channel-partner__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-channel-partner__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-channel-partner__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-channel-partner b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-channel-partner__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-channel-partner__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-channel-partner__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-channel-partner__row--head { flex:0 0 auto; }
+
+  .ppt-channel-partner__corner { flex:0 0 96px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-channel-partner__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-channel-partner__lane { flex:0 0 96px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-channel-partner__stage { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; border:1px dashed #EDEDED; background:#FFFFFF; font-size:9.5pt; text-align:center; padding:2px 4px; }
+
+  .ppt-channel-partner__stage--on { border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  '

@@ -1,0 +1,56 @@
+# C286 系统依赖图 · 结构候选契约（示例内容为占位数据）
+id: C286
+key: system-dependency
+name: 系统依赖图
+family: 结构
+relationship: 谁依赖谁
+content_shape: 1 个根系统 + 3–5 个依赖方
+root: ppt-system-dependency
+use: 梳理依赖时
+not_for: 依赖是双向的
+variants: 4 项
+slots:
+  head: 读法说明
+  root: 系统名
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统依赖图：谁依赖谁
+  takeaway: 结论：依赖要标出强弱，强的依赖要有替代方案。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-dependency"><div class="ppt-system-dependency__head"><b>系统依赖图</b><span>读法：谁依赖谁</span></div><div class="ppt-system-dependency__main"><div class="ppt-system-dependency__root"><b>核心系统</b><span class="ppt-system-dependency__d">与消息平台对接</span></div><div class="ppt-system-dependency__branches"><div class="ppt-system-dependency__item"><b>影像系统</b><span class="ppt-system-dependency__d">支撑微信银行接入</span></div><div class="ppt-system-dependency__item"><b>档案系统</b><span class="ppt-system-dependency__d">沉淀合同文本</span></div><div class="ppt-system-dependency__item"><b>信贷系统</b><span class="ppt-system-dependency__d">负责培训赋能</span></div><div class="ppt-system-dependency__item"><b>支付系统</b><span class="ppt-system-dependency__d">为数据管理部提供数据</span></div></div></div><div class="ppt-system-dependency__foot"><b>规则</b><span>依赖要标出强弱，强的依赖要有替代方案。</span></div></div>
+
+    '
+css: '.ppt-system-dependency { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-dependency__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-dependency__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-dependency__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-dependency__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-dependency__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-dependency__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-dependency b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-dependency__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-system-dependency__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-system-dependency__root { flex:0 0 150px; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-system-dependency__branches { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+
+  .ppt-system-dependency__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-dependency__item > b { flex:0 0 auto; }
+
+
+  .ppt-system-dependency__branches .ppt-system-dependency__item::before { content:""; position:absolute; right:100%; top:50%; width:24px; border-top:1px solid #C2C2C2; }
+
+  '

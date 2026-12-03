@@ -1,0 +1,50 @@
+# C323 能力成熟度卡 · 结构候选契约（示例内容为占位数据）
+id: C323
+key: capability-maturity
+name: 能力成熟度卡
+family: 结构
+relationship: 每项能力到几级
+content_shape: 3–5 行，每行能力、等级与说明
+root: ppt-capability-maturity
+use: 评估成熟度时
+not_for: 没有分级标准
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 能力、等级、说明
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 能力成熟度卡：每项能力到几级
+  takeaway: 结论：能力建设按成熟度分级，达标再升级。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-capability-maturity"><div class="ppt-capability-maturity__head"><b>能力成熟度卡</b><span>读法：每项能力到几级</span></div><div class="ppt-capability-maturity__main"><div class="ppt-capability-maturity__item"><b>数据治理</b><span class="ppt-capability-maturity__v">L5</span><span class="ppt-capability-maturity__d">由支付系统承载</span></div><div class="ppt-capability-maturity__item"><b>风险识别</b><span class="ppt-capability-maturity__v">L2</span><span class="ppt-capability-maturity__d">依赖交易流水</span></div><div class="ppt-capability-maturity__item"><b>科技赋能</b><span class="ppt-capability-maturity__v">成长</span><span class="ppt-capability-maturity__d">缺口在口径不一致</span></div><div class="ppt-capability-maturity__item"><b>运营精益</b><span class="ppt-capability-maturity__v">L4</span><span class="ppt-capability-maturity__d">当前水平领先</span></div></div><div class="ppt-capability-maturity__foot"><b>规则</b><span>能力建设按成熟度分级，达标再升级。</span></div></div>
+
+    '
+css: '.ppt-capability-maturity { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-capability-maturity__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-capability-maturity__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-capability-maturity__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-capability-maturity__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-capability-maturity__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-capability-maturity__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-capability-maturity b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-capability-maturity__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-capability-maturity__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-capability-maturity__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-capability-maturity__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-capability-maturity__item > b { flex:0 0 auto; }
+
+  '

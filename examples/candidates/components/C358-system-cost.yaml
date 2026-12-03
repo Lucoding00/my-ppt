@@ -1,0 +1,79 @@
+# C358 系统成本分布 · 结构候选契约（示例内容为占位数据）
+id: C358
+key: system-cost
+name: 系统成本分布
+family: 结构
+relationship: 系统成本花在哪
+content_shape: 3–5 段，每段写成本项与金额
+root: ppt-system-cost
+use: 看系统成本时
+not_for: 没有成本数据
+variants: 4 项
+slots:
+  head: 读法说明
+  seg: 环节
+  item: 环节
+  foot: 规则或结论
+demo:
+  topic: 流程与系统
+  title: 系统成本分布：系统成本花在哪
+  takeaway: 结论：成本分布要落到系统，采购与运维分开统计。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-cost"><div class="ppt-system-cost__head"><b>系统成本分布</b><span>读法：系统成本花在哪</span></div><div class="ppt-system-cost__main"><div class="ppt-system-cost__bar"><span class="ppt-system-cost__seg ppt-system-cost__seg--1" style="--w:45">45%</span><span class="ppt-system-cost__seg ppt-system-cost__seg--2" style="--w:25">25%</span><span class="ppt-system-cost__seg ppt-system-cost__seg--3" style="--w:20">20%</span><span class="ppt-system-cost__seg ppt-system-cost__seg--4" style="--w:10">10%</span></div><div class="ppt-system-cost__legend"><div class="ppt-system-cost__item"><span class="ppt-system-cost__sw ppt-system-cost__sw--1"></span><b>人力成本</b><span class="ppt-system-cost__v">1,350 万</span></div><div class="ppt-system-cost__item"><span class="ppt-system-cost__sw ppt-system-cost__sw--2"></span><b>软件许可</b><span class="ppt-system-cost__v">750 万</span></div><div class="ppt-system-cost__item"><span class="ppt-system-cost__sw ppt-system-cost__sw--3"></span><b>硬件折旧</b><span class="ppt-system-cost__v">600 万</span></div><div class="ppt-system-cost__item"><span class="ppt-system-cost__sw ppt-system-cost__sw--4"></span><b>外包服务</b><span class="ppt-system-cost__v">300 万</span></div></div></div><div class="ppt-system-cost__foot"><b>规则</b><span>成本分布要落到系统，采购与运维分开统计。</span></div></div>
+
+    '
+css: '.ppt-system-cost { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-cost__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-cost__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-cost__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-cost__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-cost__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-cost__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-cost b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-cost__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-system-cost__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-system-cost__bar { display:flex; flex:0 0 30px; gap:2px; }
+
+  .ppt-system-cost__seg { flex:var(--w) 1 0; min-width:0; display:flex; align-items:center; justify-content:center; font-size:9pt; }
+
+  .ppt-system-cost__legend { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-system-cost__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:8px; padding:4px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-system-cost__item > b { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  .ppt-system-cost__sw { flex:0 0 12px; height:12px; }
+
+  .ppt-system-cost__v { flex:0 0 72px; text-align:right; font-size:10pt; font-weight:700; }
+
+  .ppt-system-cost__seg--1 { background:#C00000; color:#FFFFFF; }
+
+  .ppt-system-cost__sw--1 { background:#C00000; }
+
+  .ppt-system-cost__seg--2 { background:#1D1D1A; color:#FFFFFF; }
+
+  .ppt-system-cost__sw--2 { background:#1D1D1A; }
+
+  .ppt-system-cost__seg--3 { background:#666666; color:#FFFFFF; }
+
+  .ppt-system-cost__sw--3 { background:#666666; }
+
+  .ppt-system-cost__seg--4 { background:#C2C2C2; color:#1D1D1A; }
+
+  .ppt-system-cost__sw--4 { background:#C2C2C2; }
+
+  .ppt-system-cost__seg--5 { background:#EDEDED; color:#1D1D1A; }
+
+  .ppt-system-cost__sw--5 { background:#EDEDED; }
+
+  '

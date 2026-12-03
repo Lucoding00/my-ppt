@@ -1,0 +1,59 @@
+# C207 指标定义卡 · 量化候选契约（示例内容为占位数据）
+id: C207
+key: metric-def
+name: 指标定义卡
+family: 量化
+relationship: 指标口径、来源与更新频率
+content_shape: 1 张卡：指标名、标签；行：口径、来源、更新频率、负责人
+root: ppt-metric-def
+use: 解释指标时
+not_for: 口径写在正文里
+variants: 1 项
+slots:
+  head: 读法说明
+  card: 名称、标签、数值
+  row: 字段名、内容
+  foot: 规则或结论
+demo:
+  topic: 指标卡
+  title: 指标定义卡：指标口径、来源与更新频率
+  takeaway: 结论：定义卡是指标的说明书，口径、来源、频率缺一不可。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-metric-def"><div class="ppt-metric-def__head"><b>指标定义卡</b><span>读法：指标口径、来源与更新频率</span></div><div class="ppt-metric-def__main"><div class="ppt-metric-def__top"><b>准确率</b><span class="ppt-metric-def__c">核心指标</span></div><div class="ppt-metric-def__rows"><div class="ppt-metric-def__row"><span class="ppt-metric-def__k">口径</span><span class="ppt-metric-def__d">见《口径说明》</span></div><div class="ppt-metric-def__row"><span class="ppt-metric-def__k">来源</span><span class="ppt-metric-def__d">客户系统</span></div><div class="ppt-metric-def__row"><span class="ppt-metric-def__k">更新频率</span><span class="ppt-metric-def__d">年度</span></div><div class="ppt-metric-def__row"><span class="ppt-metric-def__k">负责人</span><span class="ppt-metric-def__d">科技岗</span></div></div></div><div class="ppt-metric-def__foot"><b>规则</b><span>定义卡是指标的说明书，口径、来源、频率缺一不可。</span></div></div>
+
+    '
+css: '.ppt-metric-def { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-metric-def__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-def__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-metric-def__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-metric-def__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-def__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-metric-def__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-metric-def b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-metric-def__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-def__top { display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:1px solid #EDEDED; }
+
+  .ppt-metric-def__top b { font-size:12pt; }
+
+  .ppt-metric-def__top .ppt-metric-def__v { margin-left:auto; font-size:16pt; font-weight:700; color:#C00000; }
+
+  .ppt-metric-def__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-metric-def__rows { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-around; gap:6px; }
+
+  .ppt-metric-def__row { display:flex; align-items:baseline; gap:10px; }
+
+  .ppt-metric-def__k { flex:0 0 76px; color:#666666; font-size:9.5pt; }
+
+  .ppt-metric-def__d { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  '

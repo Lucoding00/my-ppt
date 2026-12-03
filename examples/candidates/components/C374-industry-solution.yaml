@@ -1,0 +1,55 @@
+# C374 行业解决方案图 · 结构候选契约（示例内容为占位数据）
+id: C374
+key: industry-solution
+name: 行业解决方案图
+family: 结构
+relationship: 方案分几层
+content_shape: 3 层，每层 3 项
+root: ppt-industry-solution
+use: 讲解决方案时
+not_for: 没有分层
+variants: 3 项
+slots:
+  head: 读法说明
+  layer: 场景
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 业务场景
+  title: 行业解决方案图：方案分几层
+  takeaway: 结论：方案要按行业差异调整，不照搬通用模板。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-industry-solution"><div class="ppt-industry-solution__head"><b>行业解决方案图</b><span>读法：方案分几层</span></div><div class="ppt-industry-solution__main"><div class="ppt-industry-solution__layer"><b class="ppt-industry-solution__label">渠道层</b><div class="ppt-industry-solution__cells"><span class="ppt-industry-solution__cell">梳理现状</span><span class="ppt-industry-solution__cell">建立机制</span><span class="ppt-industry-solution__cell">持续优化</span></div></div><div class="ppt-industry-solution__layer"><b class="ppt-industry-solution__label">产品层</b><div class="ppt-industry-solution__cells"><span class="ppt-industry-solution__cell">打通系统</span><span class="ppt-industry-solution__cell">补齐缺口</span><span class="ppt-industry-solution__cell">试点验证</span></div></div><div class="ppt-industry-solution__layer"><b class="ppt-industry-solution__label">风控层</b><div class="ppt-industry-solution__cells"><span class="ppt-industry-solution__cell">培训赋能</span><span class="ppt-industry-solution__cell">复盘改进</span><span class="ppt-industry-solution__cell">优化流程</span></div></div></div><div class="ppt-industry-solution__foot"><b>规则</b><span>方案要按行业差异调整，不照搬通用模板。</span></div></div>
+
+    '
+css: '.ppt-industry-solution { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-industry-solution__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-industry-solution__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-industry-solution__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-industry-solution__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-industry-solution__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-industry-solution__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-industry-solution b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-industry-solution__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-industry-solution__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-industry-solution__layer { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:stretch; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-industry-solution__label { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; color:#C00000; }
+
+  .ppt-industry-solution__cells { flex:1 1 0; min-width:0; display:flex; gap:8px; }
+
+  .ppt-industry-solution__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; font-size:10pt; border-left:1px solid #EDEDED; padding-left:8px; }
+
+  .ppt-industry-solution__cell:first-child { border-left:0; padding-left:0; }
+
+  '

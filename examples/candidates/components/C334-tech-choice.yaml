@@ -1,0 +1,55 @@
+# C334 技术选型对比卡 · 结构候选契约（示例内容为占位数据）
+id: C334
+key: tech-choice
+name: 技术选型对比卡
+family: 结构
+relationship: 两个方案怎么选
+content_shape: 两栏各 3–5 行，每行维度与说明
+root: ppt-tech-choice
+use: 做技术选型时
+not_for: 只有一个方案
+variants: 4 项
+slots:
+  head: 读法说明
+  panel: 技术
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 技术栈
+  title: 技术选型对比卡：两个方案怎么选
+  takeaway: 结论：技术选型先看场景匹配，再看团队能力。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-tech-choice"><div class="ppt-tech-choice__head"><b>技术选型对比卡</b><span>读法：两个方案怎么选</span></div><div class="ppt-tech-choice__main"><div class="ppt-tech-choice__panel ppt-tech-choice__panel--a"><div class="ppt-tech-choice__pt">方案 A</div><div class="ppt-tech-choice__item"><b>成本</b><span class="ppt-tech-choice__d">许可费高</span></div><div class="ppt-tech-choice__item"><b>性能</b><span class="ppt-tech-choice__d">满足峰值</span></div><div class="ppt-tech-choice__item"><b>运维</b><span class="ppt-tech-choice__d">厂商支持</span></div><div class="ppt-tech-choice__item"><b>扩展性</b><span class="ppt-tech-choice__d">按需扩容</span></div></div><div class="ppt-tech-choice__panel ppt-tech-choice__panel--b"><div class="ppt-tech-choice__pt">方案 B</div><div class="ppt-tech-choice__item"><b>成本</b><span class="ppt-tech-choice__d">自研成本高</span></div><div class="ppt-tech-choice__item"><b>性能</b><span class="ppt-tech-choice__d">需压测验证</span></div><div class="ppt-tech-choice__item"><b>运维</b><span class="ppt-tech-choice__d">自建团队</span></div><div class="ppt-tech-choice__item"><b>扩展性</b><span class="ppt-tech-choice__d">改造周期长</span></div></div></div><div class="ppt-tech-choice__foot"><b>规则</b><span>技术选型先看场景匹配，再看团队能力。</span></div></div>
+
+    '
+css: '.ppt-tech-choice { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-tech-choice__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tech-choice__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-tech-choice__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-tech-choice__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tech-choice__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-tech-choice__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-tech-choice b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-tech-choice__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-tech-choice__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:12px; }
+
+  .ppt-tech-choice__panel { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:6px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-tech-choice__panel--a { border-color:#C2C2C2; }
+
+  .ppt-tech-choice__panel--b { border-color:#C00000; }
+
+  .ppt-tech-choice__pt { flex:0 0 auto; font-size:10.5pt; font-weight:700; color:#C00000; }
+
+  .ppt-tech-choice__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:8px; border-top:1px dashed #EDEDED; padding-top:6px; }
+
+  '

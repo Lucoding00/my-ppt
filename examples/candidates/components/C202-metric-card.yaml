@@ -1,0 +1,59 @@
+# C202 指标卡 · 量化候选契约（示例内容为占位数据）
+id: C202
+key: metric-card
+name: 指标卡
+family: 量化
+relationship: 这个指标现在多少、怎么变的
+content_shape: 1 张卡：指标名、状态、数值；行：同比、环比、口径、解读
+root: ppt-metric-card
+use: 单指标详解时
+not_for: 需要同时看多个指标
+variants: 1 项
+slots:
+  head: 读法说明
+  card: 名称、标签、数值
+  row: 字段名、内容
+  foot: 规则或结论
+demo:
+  topic: 指标卡
+  title: 指标卡：这个指标现在多少、怎么变的
+  takeaway: 结论：同比环比要写清基期，基期口径变了要标注。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-metric-card"><div class="ppt-metric-card__head"><b>指标卡</b><span>读法：这个指标现在多少、怎么变的</span></div><div class="ppt-metric-card__main"><div class="ppt-metric-card__top"><b>净息差</b><span class="ppt-metric-card__c">关注</span><span class="ppt-metric-card__v">5.4%</span></div><div class="ppt-metric-card__rows"><div class="ppt-metric-card__row"><span class="ppt-metric-card__k">同比</span><span class="ppt-metric-card__d">+22%</span></div><div class="ppt-metric-card__row"><span class="ppt-metric-card__k">环比</span><span class="ppt-metric-card__d">+2%</span></div><div class="ppt-metric-card__row"><span class="ppt-metric-card__k">口径</span><span class="ppt-metric-card__d">需求文档</span></div><div class="ppt-metric-card__row"><span class="ppt-metric-card__k">解读</span><span class="ppt-metric-card__d">按4 月统计</span></div></div></div><div class="ppt-metric-card__foot"><b>规则</b><span>同比环比要写清基期，基期口径变了要标注。</span></div></div>
+
+    '
+css: '.ppt-metric-card { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-metric-card__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-card__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-metric-card__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-metric-card__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-card__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-metric-card__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-metric-card b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-metric-card__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; padding:14px 16px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-metric-card__top { display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:1px solid #EDEDED; }
+
+  .ppt-metric-card__top b { font-size:12pt; }
+
+  .ppt-metric-card__top .ppt-metric-card__v { margin-left:auto; font-size:16pt; font-weight:700; color:#C00000; }
+
+  .ppt-metric-card__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-metric-card__rows { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-around; gap:6px; }
+
+  .ppt-metric-card__row { display:flex; align-items:baseline; gap:10px; }
+
+  .ppt-metric-card__k { flex:0 0 76px; color:#666666; font-size:9.5pt; }
+
+  .ppt-metric-card__d { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  '

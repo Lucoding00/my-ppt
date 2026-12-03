@@ -1,0 +1,55 @@
+# C301 实时批量对照 · 结构候选契约（示例内容为占位数据）
+id: C301
+key: realtime-batch
+name: 实时批量对照
+family: 结构
+relationship: 实时和批量各适合什么
+content_shape: 两栏各 3–5 行，每行场景与说明
+root: ppt-realtime-batch
+use: 选实时或批量时
+not_for: 只有一种方式
+variants: 4 项
+slots:
+  head: 读法说明
+  panel: 数据项
+  item: 口径
+  foot: 规则或结论
+demo:
+  topic: 数据架构
+  title: 实时批量对照：实时和批量各适合什么
+  takeaway: 结论：实时与批量并行时，以对账结果为准。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-realtime-batch"><div class="ppt-realtime-batch__head"><b>实时批量对照</b><span>读法：实时和批量各适合什么</span></div><div class="ppt-realtime-batch__main"><div class="ppt-realtime-batch__panel ppt-realtime-batch__panel--a"><div class="ppt-realtime-batch__pt">实时</div><div class="ppt-realtime-batch__item"><b>转账</b><span class="ppt-realtime-batch__d">实时到账</span></div><div class="ppt-realtime-batch__item"><b>账户查询</b><span class="ppt-realtime-batch__d">实时返回</span></div><div class="ppt-realtime-batch__item"><b>贷款申请</b><span class="ppt-realtime-batch__d">实时受理</span></div><div class="ppt-realtime-batch__item"><b>对账</b><span class="ppt-realtime-batch__d">不适用</span></div></div><div class="ppt-realtime-batch__panel ppt-realtime-batch__panel--b"><div class="ppt-realtime-batch__pt">批量</div><div class="ppt-realtime-batch__item"><b>转账</b><span class="ppt-realtime-batch__d">T+1 批量入账</span></div><div class="ppt-realtime-batch__item"><b>账户查询</b><span class="ppt-realtime-batch__d">夜间批量更新</span></div><div class="ppt-realtime-batch__item"><b>贷款申请</b><span class="ppt-realtime-batch__d">批量审批</span></div><div class="ppt-realtime-batch__item"><b>对账</b><span class="ppt-realtime-batch__d">日终批量对账</span></div></div></div><div class="ppt-realtime-batch__foot"><b>规则</b><span>实时与批量并行时，以对账结果为准。</span></div></div>
+
+    '
+css: '.ppt-realtime-batch { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-realtime-batch__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-realtime-batch__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-realtime-batch__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-realtime-batch__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-realtime-batch__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-realtime-batch__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-realtime-batch b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-realtime-batch__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-realtime-batch__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:12px; }
+
+  .ppt-realtime-batch__panel { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:6px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-realtime-batch__panel--a { border-color:#C2C2C2; }
+
+  .ppt-realtime-batch__panel--b { border-color:#C00000; }
+
+  .ppt-realtime-batch__pt { flex:0 0 auto; font-size:10.5pt; font-weight:700; color:#C00000; }
+
+  .ppt-realtime-batch__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:8px; border-top:1px dashed #EDEDED; padding-top:6px; }
+
+  '

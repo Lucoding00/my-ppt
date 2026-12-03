@@ -1,0 +1,62 @@
+# C320 开放接口图 · 结构候选契约（示例内容为占位数据）
+id: C320
+key: open-api
+name: 开放接口图
+family: 结构
+relationship: 开放能力给谁用
+content_shape: 1 个开放平台 + 3–5 个使用方
+root: ppt-open-api
+use: 讲开放能力时
+not_for: 只有内部使用
+variants: 4 项
+slots:
+  head: 读法说明
+  src: 伙伴
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 开放接口图：开放能力给谁用
+  takeaway: 结论：开放能力先做沙箱，验证通过再正式开放。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-open-api"><div class="ppt-open-api__head"><b>开放接口图</b><span>读法：开放能力给谁用</span></div><div class="ppt-open-api__main"><div class="ppt-open-api__src"><b>开放平台</b><span class="ppt-open-api__d">与风控系统对接</span></div><div class="ppt-open-api__br"><div class="ppt-open-api__item"><b>律师事务所</b><span class="ppt-open-api__d">引入运营日志</span></div><div class="ppt-open-api__item"><b>地方政府</b><span class="ppt-open-api__d">提供微服务能力</span></div><div class="ppt-open-api__item"><b>咨询机构</b><span class="ppt-open-api__d">协议见复盘报告</span></div><div class="ppt-open-api__item"><b>支付机构</b><span class="ppt-open-api__d">服务青年客户</span></div></div></div><div class="ppt-open-api__foot"><b>规则</b><span>开放能力先做沙箱，验证通过再正式开放。</span></div></div>
+
+    '
+css: '.ppt-open-api { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-open-api__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-open-api__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-open-api__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-open-api__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-open-api__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-open-api__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-open-api b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-open-api__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-open-api__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-open-api__src { flex:0 0 150px; position:relative; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-open-api__br { position:relative; flex:1 1 0; min-height:0; min-width:0; display:flex; flex-direction:column; gap:8px; }
+
+  .ppt-open-api__br::before { content:""; position:absolute; top:12%; bottom:12%; border-left:1px solid #C2C2C2; }
+
+  .ppt-open-api__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-open-api__item > b { flex:0 0 auto; }
+
+
+  .ppt-open-api__src::after { content:""; position:absolute; left:100%; top:50%; width:12px; border-top:1.5px solid #C2C2C2; }
+
+  .ppt-open-api__br::before { left:-12px; }
+
+  .ppt-open-api__br .ppt-open-api__item::before { content:""; position:absolute; right:100%; top:50%; width:12px; border-top:1px solid #C2C2C2; }
+
+  '

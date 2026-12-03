@@ -1,0 +1,55 @@
+# C290 系统环境图 · 结构候选契约（示例内容为占位数据）
+id: C290
+key: system-env
+name: 系统环境图
+family: 结构
+relationship: 开发、测试、生产各跑什么
+content_shape: 3 层环境，每层 3 个系统或组件
+root: ppt-system-env
+use: 讲环境时
+not_for: 只有一套环境
+variants: 3 项
+slots:
+  head: 读法说明
+  layer: 系统名
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统环境图：开发、测试、生产各跑什么
+  takeaway: 结论：环境差异要列清，配置不一致不许上线。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-env"><div class="ppt-system-env__head"><b>系统环境图</b><span>读法：开发、测试、生产各跑什么</span></div><div class="ppt-system-env__main"><div class="ppt-system-env__layer"><b class="ppt-system-env__label">开发环境</b><div class="ppt-system-env__cells"><span class="ppt-system-env__cell">影像系统</span><span class="ppt-system-env__cell">认证系统</span><span class="ppt-system-env__cell">渠道系统</span></div></div><div class="ppt-system-env__layer"><b class="ppt-system-env__label">测试环境</b><div class="ppt-system-env__cells"><span class="ppt-system-env__cell">支付系统</span><span class="ppt-system-env__cell">办公系统</span><span class="ppt-system-env__cell">信贷系统</span></div></div><div class="ppt-system-env__layer"><b class="ppt-system-env__label">生产环境</b><div class="ppt-system-env__cells"><span class="ppt-system-env__cell">核心系统</span><span class="ppt-system-env__cell">客户系统</span><span class="ppt-system-env__cell">财务系统</span></div></div></div><div class="ppt-system-env__foot"><b>规则</b><span>环境差异要列清，配置不一致不许上线。</span></div></div>
+
+    '
+css: '.ppt-system-env { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-env__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-env__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-env__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-env__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-env__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-env__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-env b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-env__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-system-env__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-system-env__layer { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:stretch; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-env__label { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; color:#C00000; }
+
+  .ppt-system-env__cells { flex:1 1 0; min-width:0; display:flex; gap:8px; }
+
+  .ppt-system-env__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; font-size:10pt; border-left:1px solid #EDEDED; padding-left:8px; }
+
+  .ppt-system-env__cell:first-child { border-left:0; padding-left:0; }
+
+  '

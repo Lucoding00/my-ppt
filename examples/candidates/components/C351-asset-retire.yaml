@@ -1,0 +1,52 @@
+# C351 资产退役计划 · 结构候选契约（示例内容为占位数据）
+id: C351
+key: asset-retire
+name: 资产退役计划
+family: 结构
+relationship: 资产怎么退役
+content_shape: 3–5 步，每步写动作与产出
+root: ppt-asset-retire
+use: 资产退役时
+not_for: 资产仍在使用
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 标签、标题、说明
+  foot: 规则或结论
+demo:
+  topic: 资产资源
+  title: 资产退役计划：资产怎么退役
+  takeaway: 结论：退役前确认无依赖，数据与权限同步回收。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-asset-retire"><div class="ppt-asset-retire__head"><b>资产退役计划</b><span>读法：资产怎么退役</span></div><div class="ppt-asset-retire__main"><div class="ppt-asset-retire__item"><span class="ppt-asset-retire__c">第 1 步</span><b>确认无依赖</b><span class="ppt-asset-retire__d">产出：依赖清单</span></div><div class="ppt-asset-retire__item"><span class="ppt-asset-retire__c">第 2 步</span><b>回收权限</b><span class="ppt-asset-retire__d">产出：权限回收记录</span></div><div class="ppt-asset-retire__item"><span class="ppt-asset-retire__c">第 3 步</span><b>归档数据</b><span class="ppt-asset-retire__d">产出：归档清单</span></div><div class="ppt-asset-retire__item"><span class="ppt-asset-retire__c">第 4 步</span><b>处置资产</b><span class="ppt-asset-retire__d">产出：处置单</span></div></div><div class="ppt-asset-retire__foot"><b>规则</b><span>退役前确认无依赖，数据与权限同步回收。</span></div></div>
+
+    '
+css: '.ppt-asset-retire { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-asset-retire__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-retire__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-retire__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-retire__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-retire__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-retire__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-retire b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-asset-retire__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-asset-retire__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-asset-retire__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:18px; }
+
+  .ppt-asset-retire__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-retire__item:not(:last-child)::after { content:""; position:absolute; left:50%; top:100%; height:18px; border-left:1.5px solid #C00000; }
+
+  .ppt-asset-retire__item:not(:last-child)::before { content:""; position:absolute; left:calc(50% - 4px); top:calc(100% + 11px); border-top:7px solid #C00000; border-left:4px solid transparent; border-right:4px solid transparent; }
+
+  '

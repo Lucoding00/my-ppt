@@ -1,0 +1,60 @@
+# C329 团队拓扑图 · 结构候选契约（示例内容为占位数据）
+id: C329
+key: team-topology
+name: 团队拓扑图
+family: 结构
+relationship: 团队之间怎么协作
+content_shape: 1 个核心团队 + 4 个协作团队
+root: ppt-team-topology
+use: 讲团队协作时
+not_for: 团队之间没有协作
+variants: 4 项
+slots:
+  head: 读法说明
+  core: 部门
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 团队拓扑图：团队之间怎么协作
+  takeaway: 结论：团队拓扑按协作频率划分，不按层级划分。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-team-topology"><div class="ppt-team-topology__head"><b>团队拓扑图</b><span>读法：团队之间怎么协作</span></div><div class="ppt-team-topology__main"><div class="ppt-team-topology__side ppt-team-topology__side--l"><div class="ppt-team-topology__item"><b>科技金融部</b><span class="ppt-team-topology__d">编制：320 万</span></div><div class="ppt-team-topology__item"><b>金融市场部</b><span class="ppt-team-topology__d">负责人：科技岗</span></div></div><div class="ppt-team-topology__core"><b>核心团队</b><span class="ppt-team-topology__d">风险：资源不足</span></div><div class="ppt-team-topology__side ppt-team-topology__side--r"><div class="ppt-team-topology__item"><b>风险管理部</b><span class="ppt-team-topology__d">职责：梳理现状</span></div><div class="ppt-team-topology__item"><b>合规内控部</b><span class="ppt-team-topology__d">风险：重复录入</span></div></div></div><div class="ppt-team-topology__foot"><b>规则</b><span>团队拓扑按协作频率划分，不按层级划分。</span></div></div>
+
+    '
+css: '.ppt-team-topology { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-team-topology__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-team-topology__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-team-topology__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-team-topology__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-team-topology__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-team-topology__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-team-topology b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-team-topology__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-team-topology__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:18px; }
+
+  .ppt-team-topology__side { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-team-topology__core { flex:1.1 1 0; min-height:0; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; padding:12px 14px; border:1.5px solid #C00000; background:#FFF5F3; text-align:center; }
+
+  .ppt-team-topology__core b { font-size:12pt; color:#C00000; }
+
+  .ppt-team-topology__core .ppt-team-topology__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-team-topology__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+
+  .ppt-team-topology__side--l .ppt-team-topology__item::after { content:""; position:absolute; left:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  .ppt-team-topology__side--r .ppt-team-topology__item::before { content:""; position:absolute; right:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  '

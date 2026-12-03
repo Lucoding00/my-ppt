@@ -1,0 +1,50 @@
+# C343 资产分布图 · 结构候选契约（示例内容为占位数据）
+id: C343
+key: asset-distribution
+name: 资产分布图
+family: 结构
+relationship: 资产分布在哪
+content_shape: 6 类资产，每类写数量与说明
+root: ppt-asset-distribution
+use: 看资产分布时
+not_for: 资产只有两类
+variants: 6 项
+slots:
+  head: 读法说明
+  item: 资产、数值、说明
+  foot: 规则或结论
+demo:
+  topic: 资产资源
+  title: 资产分布图：资产分布在哪
+  takeaway: 结论：资产分布按使用方统计，闲置部分单独列。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-asset-distribution"><div class="ppt-asset-distribution__head"><b>资产分布图</b><span>读法：资产分布在哪</span></div><div class="ppt-asset-distribution__main"><div class="ppt-asset-distribution__r"><div class="ppt-asset-distribution__item"><b>机房</b><span class="ppt-asset-distribution__v">12.5%</span><span class="ppt-asset-distribution__d">使用率96%</span></div><div class="ppt-asset-distribution__item"><b>办公场地</b><span class="ppt-asset-distribution__v">7.8 亿</span><span class="ppt-asset-distribution__d">折旧860</span></div><div class="ppt-asset-distribution__item"><b>无形资产</b><span class="ppt-asset-distribution__v">1,560</span><span class="ppt-asset-distribution__d">归属对公金融部</span></div></div><div class="ppt-asset-distribution__r"><div class="ppt-asset-distribution__item"><b>软件许可</b><span class="ppt-asset-distribution__v">860</span><span class="ppt-asset-distribution__d">风险：集中度风险</span></div><div class="ppt-asset-distribution__item"><b>固定资产</b><span class="ppt-asset-distribution__v">96%</span><span class="ppt-asset-distribution__d">价值7.8 亿</span></div><div class="ppt-asset-distribution__item"><b>数据资产</b><span class="ppt-asset-distribution__v">3 项</span><span class="ppt-asset-distribution__d">由项目经理管理</span></div></div></div><div class="ppt-asset-distribution__foot"><b>规则</b><span>资产分布按使用方统计，闲置部分单独列。</span></div></div>
+
+    '
+css: '.ppt-asset-distribution { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-asset-distribution__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-distribution__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-distribution__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-distribution__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-asset-distribution__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-asset-distribution__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-asset-distribution b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-asset-distribution__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-asset-distribution__v { flex:0 0 auto; font-size:12pt; font-weight:700; color:#C00000; }
+
+  .ppt-asset-distribution__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; }
+
+  .ppt-asset-distribution__r { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-asset-distribution__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  '

@@ -1,0 +1,58 @@
+# C214 差距条 · 量化候选契约（示例内容为占位数据）
+id: C214
+key: gap-bar
+name: 差距条
+family: 量化
+relationship: 比基准高还是低、差多少
+content_shape: 3–5 条，每条对象、正负差距条、数值与基准说明
+root: ppt-gap-bar
+use: 与基准比较差距时
+not_for: 没有基准值
+variants: 5 项
+slots:
+  head: 读法说明
+  item: 标题、变化、说明
+  foot: 规则或结论
+demo:
+  topic: 比较与排名
+  title: 差距条：比基准高还是低、差多少
+  takeaway: 结论：差距要标明基准对象与基准时点。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-gap-bar"><div class="ppt-gap-bar__head"><b>差距条</b><span>读法：比基准高还是低、差多少</span></div><div class="ppt-gap-bar__main"><div class="ppt-gap-bar__item"><b>净息差</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:30"></i></div><span class="ppt-gap-bar__v">−15%</span><span class="ppt-gap-bar__m">基准 2.0%</span></div><div class="ppt-gap-bar__item"><b>成本收入比</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__pos" style="--w:44"></i></div><span class="ppt-gap-bar__v">+22%</span><span class="ppt-gap-bar__m">基准 35%</span></div><div class="ppt-gap-bar__item"><b>不良率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__pos" style="--w:4"></i></div><span class="ppt-gap-bar__v">+2%</span><span class="ppt-gap-bar__m">基准 1.5%</span></div><div class="ppt-gap-bar__item"><b>资本充足率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:6"></i></div><span class="ppt-gap-bar__v">−3%</span><span class="ppt-gap-bar__m">基准 10%</span></div><div class="ppt-gap-bar__item"><b>拨备覆盖率</b><div class="ppt-gap-bar__bar"><i class="ppt-gap-bar__neg" style="--w:16"></i></div><span class="ppt-gap-bar__v">−8%</span><span class="ppt-gap-bar__m">基准 150%</span></div></div><div class="ppt-gap-bar__foot"><b>规则</b><span>差距要标明基准对象与基准时点。</span></div></div>
+
+    '
+css: '.ppt-gap-bar { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-gap-bar__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gap-bar__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gap-bar__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gap-bar__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-gap-bar__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-gap-bar__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-gap-bar b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gap-bar__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-gap-bar__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:6px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-gap-bar__item > b { flex:0 0 104px; font-size:10.5pt; }
+
+  .ppt-gap-bar__v { flex:0 0 64px; text-align:right; font-size:10.5pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-gap-bar__m { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-gap-bar__bar { position:relative; flex:1 1 0; min-width:0; height:10px; background:#F2F2F2; }
+
+  .ppt-gap-bar__bar::before { content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:1px; background:#1D1D1A; }
+
+  .ppt-gap-bar__pos { position:absolute; left:50%; top:0; bottom:0; width:calc(var(--w) * 1%); background:#C00000; }
+
+  .ppt-gap-bar__neg { position:absolute; right:50%; top:0; bottom:0; width:calc(var(--w) * 1%); background:#666666; }
+
+  '

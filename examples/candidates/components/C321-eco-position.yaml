@@ -1,0 +1,56 @@
+# C321 生态位图 · 结构候选契约（示例内容为占位数据）
+id: C321
+key: eco-position
+name: 生态位图
+family: 结构
+relationship: 伙伴按两个维度怎么分
+content_shape: 4 个象限，每象限写伙伴与说明
+root: ppt-eco-position
+use: 给伙伴定位时
+not_for: 只有一个维度
+variants: 4 项
+slots:
+  head: 读法说明
+  cell: 伙伴、说明
+  foot: 规则或结论
+demo:
+  topic: 生态合作
+  title: 生态位图：伙伴按两个维度怎么分
+  takeaway: 结论：生态位按能力与客户重叠度定位，不按规模。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-eco-position"><div class="ppt-eco-position__head"><b>生态位图</b><span>读法：伙伴按两个维度怎么分</span></div><div class="ppt-eco-position__main"><div class="ppt-eco-position__y">合作深度</div><div class="ppt-eco-position__qs"><div class="ppt-eco-position__r"><div class="ppt-eco-position__cell"><b>科技公司</b><span class="ppt-eco-position__d">风险：科技风险</span></div><div class="ppt-eco-position__cell ppt-eco-position__cell--hot"><b>平台方</b><span class="ppt-eco-position__d">引入绩效数据</span></div></div><div class="ppt-eco-position__r"><div class="ppt-eco-position__cell"><b>会计师事务所</b><span class="ppt-eco-position__d">当前达标</span></div><div class="ppt-eco-position__cell"><b>高校</b><span class="ppt-eco-position__d">合作：制定方案</span></div></div></div></div><div class="ppt-eco-position__x">贡献度</div><div class="ppt-eco-position__foot"><b>规则</b><span>生态位按能力与客户重叠度定位，不按规模。</span></div></div>
+
+    '
+css: '.ppt-eco-position { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-eco-position__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-eco-position__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-eco-position__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-eco-position__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-eco-position__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-eco-position__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-eco-position b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-eco-position__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-eco-position__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-eco-position__y { flex:0 0 20px; display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; color:#666666; font-size:9pt; }
+
+  .ppt-eco-position__qs { flex:1 1 0; min-width:0; min-height:0; display:flex; flex-direction:column; gap:8px; }
+
+  .ppt-eco-position__r { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:8px; }
+
+  .ppt-eco-position__cell { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-eco-position__cell--hot { border-color:#C00000; background:#FFF5F3; }
+
+  .ppt-eco-position__x { flex:0 0 auto; text-align:center; color:#666666; font-size:9pt; }
+
+  '

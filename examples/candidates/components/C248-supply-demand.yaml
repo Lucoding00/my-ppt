@@ -1,0 +1,85 @@
+# C248 供需平衡条 · 量化候选契约（示例内容为占位数据）
+id: C248
+key: supply-demand
+name: 供需平衡条
+family: 量化
+relationship: 供给够不够、缺口多大
+content_shape: 4 行 × 3 列，每行品类，列写供给、需求与缺口
+root: ppt-supply-demand
+use: 看供需平衡时
+not_for: 没有供需数据
+variants: 4 项
+slots:
+  head: 读法说明
+  row: 产品
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 分解与驱动
+  title: 供需平衡条：供给够不够、缺口多大
+  takeaway: 结论：供需两侧用同一时点、同一口径的数据。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-supply-demand"><div class="ppt-supply-demand__head"><b>供需平衡条</b><span>读法：供给够不够、缺口多大</span></div><div class="ppt-supply-demand__main"><div class="ppt-supply-demand__row ppt-supply-demand__row--head"><span class="ppt-supply-demand__corner"></span><span class="ppt-supply-demand__col">供给</span><span class="ppt-supply-demand__col">需求</span><span class="ppt-supply-demand__col">缺口</span></div><div class="ppt-supply-demand__row"><b class="ppt-supply-demand__name">供应链金融</b><span class="ppt-supply-demand__cell">1,200</span><span class="ppt-supply-demand__cell">1,350</span><span class="ppt-supply-demand__cell">−150</span></div><div class="ppt-supply-demand__row"><b class="ppt-supply-demand__name">跨境金融</b><span class="ppt-supply-demand__cell">860</span><span class="ppt-supply-demand__cell">820</span><span class="ppt-supply-demand__cell">+40</span></div><div class="ppt-supply-demand__row"><b class="ppt-supply-demand__name">保险</b><span class="ppt-supply-demand__cell">2,300</span><span class="ppt-supply-demand__cell">2,600</span><span class="ppt-supply-demand__cell">−300</span></div><div class="ppt-supply-demand__row"><b class="ppt-supply-demand__name">理财</b><span class="ppt-supply-demand__cell">540</span><span class="ppt-supply-demand__cell">480</span><span class="ppt-supply-demand__cell">+60</span></div></div><div class="ppt-supply-demand__foot"><b>规则</b><span>供需两侧用同一时点、同一口径的数据。</span></div></div>
+
+    '
+css: '.ppt-supply-demand { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-supply-demand__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-supply-demand__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-supply-demand__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-supply-demand__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-supply-demand__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-supply-demand__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-supply-demand b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-supply-demand__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-supply-demand__bar { width:100%; height:6px; background:#F2F2F2; }
+
+  .ppt-supply-demand__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-supply-demand__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-supply-demand__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-supply-demand__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-supply-demand__row--head { flex:0 0 auto; }
+
+  .ppt-supply-demand__corner { flex:0 0 104px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-supply-demand__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-supply-demand__name { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-supply-demand__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #EDEDED; background:#FFFFFF; font-size:10pt; text-align:center; padding:2px 4px; }
+
+  .ppt-supply-demand__cell--blank { border-style:dashed; background:#FBFBFB; }
+
+  .ppt-supply-demand__cell--on { border-color:#C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-supply-demand__cell--h1 { background:#F2F2F2; }
+
+  .ppt-supply-demand__cell--h2 { background:#EDEDED; }
+
+  .ppt-supply-demand__cell--h3 { background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-supply-demand__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-supply-demand__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-supply-demand__num { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-supply-demand__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-supply-demand__dot--off { background:#EDEDED; }
+
+  .ppt-supply-demand__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  '

@@ -1,0 +1,85 @@
+# C289 系统版本矩阵 · 结构候选契约（示例内容为占位数据）
+id: C289
+key: system-version
+name: 系统版本矩阵
+family: 结构
+relationship: 各系统版本与状态
+content_shape: 4 行 × 3 列，每格写版本或状态
+root: ppt-system-version
+use: 核对版本时
+not_for: 只有两列
+variants: 4 项
+slots:
+  head: 读法说明
+  row: 系统名
+  cell: 说明
+  foot: 规则或结论
+demo:
+  topic: 系统集成
+  title: 系统版本矩阵：各系统版本与状态
+  takeaway: 结论：版本矩阵只记生产版本，灰度版本单独标注。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-system-version"><div class="ppt-system-version__head"><b>系统版本矩阵</b><span>读法：各系统版本与状态</span></div><div class="ppt-system-version__main"><div class="ppt-system-version__row ppt-system-version__row--head"><span class="ppt-system-version__corner"></span><span class="ppt-system-version__col">版本</span><span class="ppt-system-version__col">补丁</span><span class="ppt-system-version__col">状态</span></div><div class="ppt-system-version__row"><b class="ppt-system-version__name">报表系统</b><span class="ppt-system-version__cell">成熟</span><span class="ppt-system-version__cell">领先</span><span class="ppt-system-version__cell">待启动</span></div><div class="ppt-system-version__row"><b class="ppt-system-version__name">影像系统</b><span class="ppt-system-version__cell">起步</span><span class="ppt-system-version__cell">L5</span><span class="ppt-system-version__cell">已完成</span></div><div class="ppt-system-version__row"><b class="ppt-system-version__name">档案系统</b><span class="ppt-system-version__cell">L3</span><span class="ppt-system-version__cell">初始</span><span class="ppt-system-version__cell">待启动</span></div><div class="ppt-system-version__row"><b class="ppt-system-version__name">风控系统</b><span class="ppt-system-version__cell">L3</span><span class="ppt-system-version__cell">L3</span><span class="ppt-system-version__cell">正常</span></div></div><div class="ppt-system-version__foot"><b>规则</b><span>版本矩阵只记生产版本，灰度版本单独标注。</span></div></div>
+
+    '
+css: '.ppt-system-version { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-system-version__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-version__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-version__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-version__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-system-version__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-system-version__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-system-version b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-system-version__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  .ppt-system-version__bar { width:100%; height:6px; background:#F2F2F2; }
+
+  .ppt-system-version__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-system-version__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-system-version__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-system-version__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-system-version__row--head { flex:0 0 auto; }
+
+  .ppt-system-version__corner { flex:0 0 104px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-system-version__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-system-version__name { flex:0 0 104px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-system-version__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid #EDEDED; background:#FFFFFF; font-size:10pt; text-align:center; padding:2px 4px; }
+
+  .ppt-system-version__cell--blank { border-style:dashed; background:#FBFBFB; }
+
+  .ppt-system-version__cell--on { border-color:#C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-system-version__cell--h1 { background:#F2F2F2; }
+
+  .ppt-system-version__cell--h2 { background:#EDEDED; }
+
+  .ppt-system-version__cell--h3 { background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  .ppt-system-version__bar { flex:1 1 0; min-width:0; height:6px; background:#F2F2F2; }
+
+  .ppt-system-version__bar i { display:block; width:var(--w); height:100%; background:#C00000; }
+
+  .ppt-system-version__num { flex:0 0 auto; color:#666666; font-size:9pt; }
+
+  .ppt-system-version__dot { flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#C00000; }
+
+  .ppt-system-version__dot--off { background:#EDEDED; }
+
+  .ppt-system-version__c { flex:0 0 auto; padding:1px 7px; border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-size:9pt; white-space:nowrap; }
+
+  '

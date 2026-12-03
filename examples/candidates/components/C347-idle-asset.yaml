@@ -1,0 +1,50 @@
+# C347 闲置资产卡 · 结构候选契约（示例内容为占位数据）
+id: C347
+key: idle-asset
+name: 闲置资产卡
+family: 结构
+relationship: 哪些资产闲置
+content_shape: 3–5 行，每行资产、说明与优先级
+root: ppt-idle-asset
+use: 清理闲置资产时
+not_for: 没有闲置资产
+variants: 4 项
+slots:
+  head: 读法说明
+  item: 资产、说明、优先级
+  foot: 规则或结论
+demo:
+  topic: 资产资源
+  title: 闲置资产卡：哪些资产闲置
+  takeaway: 结论：闲置资产按季度清理，优先内部调剂。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-idle-asset"><div class="ppt-idle-asset__head"><b>闲置资产卡</b><span>读法：哪些资产闲置</span></div><div class="ppt-idle-asset__main"><div class="ppt-idle-asset__item"><b>设备</b><span class="ppt-idle-asset__d">由科技岗管理</span><span class="ppt-idle-asset__s">优先</span></div><div class="ppt-idle-asset__item"><b>数据资产</b><span class="ppt-idle-asset__d">价值1,560</span><span class="ppt-idle-asset__s">中</span></div><div class="ppt-idle-asset__item"><b>牌照</b><span class="ppt-idle-asset__d">状态正常</span><span class="ppt-idle-asset__s">高</span></div><div class="ppt-idle-asset__item"><b>软件许可</b><span class="ppt-idle-asset__d">使用率1.2 亿</span><span class="ppt-idle-asset__s">重要</span></div></div><div class="ppt-idle-asset__foot"><b>规则</b><span>闲置资产按季度清理，优先内部调剂。</span></div></div>
+
+    '
+css: '.ppt-idle-asset { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-idle-asset__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-idle-asset__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-idle-asset__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-idle-asset__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-idle-asset__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-idle-asset__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-idle-asset b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-idle-asset__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-idle-asset__s { flex:0 0 auto; padding:1px 7px; border:1px solid #C2C2C2; background:#F2F2F2; color:#666666; font-size:9pt; white-space:nowrap; }
+
+  .ppt-idle-asset__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+
+  .ppt-idle-asset__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-idle-asset__item > b { flex:0 0 auto; }
+
+  '

@@ -1,0 +1,59 @@
+# C327 职责分工图 · 结构候选契约（示例内容为占位数据）
+id: C327
+key: duty-lanes
+name: 职责分工图
+family: 结构
+relationship: 各部门负责哪些环节
+content_shape: 3 条泳道 × 4 个环节
+root: ppt-duty-lanes
+use: 讲跨部门分工时
+not_for: 只有一个部门
+variants: 3 项
+slots:
+  head: 读法说明
+  lane: 标题
+  stage: 说明
+  foot: 规则或结论
+demo:
+  topic: 组织能力
+  title: 职责分工图：各部门负责哪些环节
+  takeaway: 结论：跨部门职责要落到岗位，不停在部门。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-duty-lanes"><div class="ppt-duty-lanes__head"><b>职责分工图</b><span>读法：各部门负责哪些环节</span></div><div class="ppt-duty-lanes__main"><div class="ppt-duty-lanes__row ppt-duty-lanes__row--head"><span class="ppt-duty-lanes__corner"></span><span class="ppt-duty-lanes__col">受理</span><span class="ppt-duty-lanes__col">审批</span><span class="ppt-duty-lanes__col">放款</span><span class="ppt-duty-lanes__col">回访</span></div><div class="ppt-duty-lanes__row"><b class="ppt-duty-lanes__lane">运营管理部</b><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">试点验证</span><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">固化标准</span><span class="ppt-duty-lanes__stage"></span><span class="ppt-duty-lanes__stage"></span></div><div class="ppt-duty-lanes__row"><b class="ppt-duty-lanes__lane">风险管理部</b><span class="ppt-duty-lanes__stage"></span><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">监控预警</span><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">持续优化</span><span class="ppt-duty-lanes__stage"></span></div><div class="ppt-duty-lanes__row"><b class="ppt-duty-lanes__lane">科技金融部</b><span class="ppt-duty-lanes__stage"></span><span class="ppt-duty-lanes__stage"></span><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">制定方案</span><span class="ppt-duty-lanes__stage ppt-duty-lanes__stage--on">统一数据</span></div></div><div class="ppt-duty-lanes__foot"><b>规则</b><span>跨部门职责要落到岗位，不停在部门。</span></div></div>
+
+    '
+css: '.ppt-duty-lanes { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-duty-lanes__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-duty-lanes__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-duty-lanes__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-duty-lanes__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-duty-lanes__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-duty-lanes__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-duty-lanes b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-duty-lanes__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-duty-lanes__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-duty-lanes__row { display:flex; flex:1 1 0; min-height:0; min-width:0; gap:4px; }
+
+  .ppt-duty-lanes__row--head { flex:0 0 auto; }
+
+  .ppt-duty-lanes__corner { flex:0 0 96px; color:#666666; font-size:9pt; padding:2px 0; }
+
+  .ppt-duty-lanes__col { flex:1 1 0; min-width:0; text-align:center; color:#666666; font-size:9.5pt; padding:2px; }
+
+  .ppt-duty-lanes__lane { flex:0 0 96px; display:flex; align-items:center; font-size:10.5pt; }
+
+  .ppt-duty-lanes__stage { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; border:1px dashed #EDEDED; background:#FFFFFF; font-size:9.5pt; text-align:center; padding:2px 4px; }
+
+  .ppt-duty-lanes__stage--on { border:1px solid #C00000; background:#FFF5F3; color:#C00000; font-weight:700; }
+
+  '

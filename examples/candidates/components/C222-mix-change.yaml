@@ -1,0 +1,87 @@
+# C222 构成变化条 · 量化候选契约（示例内容为占位数据）
+id: C222
+key: mix-change
+name: 构成变化条
+family: 量化
+relationship: 构成怎么变了
+content_shape: 两期构成条并排 + 图例，每项写本期值、上期值与变化
+root: ppt-mix-change
+use: 看结构变化时
+not_for: 只有一期数据
+variants: 4 项
+slots:
+  head: 读法说明
+  seg: 构成项、占比
+  item: 本期值、上期值、变化
+  foot: 规则或结论
+demo:
+  topic: 构成与分布
+  title: 构成变化条：构成怎么变了
+  takeaway: 结论：构成变化要同时给出两期占比与变化幅度。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-mix-change"><div class="ppt-mix-change__head"><b>构成变化条</b><span>读法：构成怎么变了</span></div><div class="ppt-mix-change__main"><div class="ppt-mix-change__bars"><div class="ppt-mix-change__brow"><span class="ppt-mix-change__lab">本期</span><div class="ppt-mix-change__bar"><span class="ppt-mix-change__seg ppt-mix-change__seg--1" style="--w:38">38%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--2" style="--w:27">27%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--3" style="--w:21">21%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--4" style="--w:14">14%</span></div></div><div class="ppt-mix-change__brow"><span class="ppt-mix-change__lab">上期</span><div class="ppt-mix-change__bar"><span class="ppt-mix-change__seg ppt-mix-change__seg--1" style="--w:35">35%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--2" style="--w:33">33%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--3" style="--w:19">19%</span><span class="ppt-mix-change__seg ppt-mix-change__seg--4" style="--w:13">13%</span></div></div></div><div class="ppt-mix-change__legend"><div class="ppt-mix-change__item"><span class="ppt-mix-change__sw ppt-mix-change__sw--1"></span><b>存款产品</b><span class="ppt-mix-change__v">1,120</span><span class="ppt-mix-change__m">960</span><span class="ppt-mix-change__c">+3pp</span></div><div class="ppt-mix-change__item"><span class="ppt-mix-change__sw ppt-mix-change__sw--2"></span><b>零售贷款</b><span class="ppt-mix-change__v">820</span><span class="ppt-mix-change__m">905</span><span class="ppt-mix-change__c">−6pp</span></div><div class="ppt-mix-change__item"><span class="ppt-mix-change__sw ppt-mix-change__sw--3"></span><b>对公贷款</b><span class="ppt-mix-change__v">640</span><span class="ppt-mix-change__m">510</span><span class="ppt-mix-change__c">+2pp</span></div><div class="ppt-mix-change__item"><span class="ppt-mix-change__sw ppt-mix-change__sw--4"></span><b>信用卡</b><span class="ppt-mix-change__v">430</span><span class="ppt-mix-change__m">350</span><span class="ppt-mix-change__c">+1pp</span></div></div></div><div class="ppt-mix-change__foot"><b>规则</b><span>构成变化要同时给出两期占比与变化幅度。</span></div></div>
+
+    '
+css: '.ppt-mix-change { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-mix-change__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-mix-change__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-mix-change__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-mix-change__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-mix-change__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-mix-change__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-mix-change b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-mix-change__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-mix-change__bars { display:flex; flex:0 0 auto; flex-direction:column; gap:4px; }
+
+  .ppt-mix-change__brow { display:flex; align-items:center; gap:8px; }
+
+  .ppt-mix-change__lab { flex:0 0 44px; color:#666666; font-size:9.5pt; }
+
+  .ppt-mix-change__bar { display:flex; flex:1 1 0; min-width:0; gap:2px; height:26px; }
+
+  .ppt-mix-change__seg { flex:var(--w) 1 0; min-width:0; display:flex; align-items:center; justify-content:center; font-size:9pt; }
+
+  .ppt-mix-change__legend { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+
+  .ppt-mix-change__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:8px; padding:4px 10px; border-bottom:1px dashed #EDEDED; }
+
+  .ppt-mix-change__item > b { flex:1 1 0; min-width:0; font-size:10.5pt; }
+
+  .ppt-mix-change__sw { flex:0 0 12px; height:12px; }
+
+  .ppt-mix-change__v { flex:0 0 72px; text-align:right; font-size:10pt; font-weight:700; }
+
+  .ppt-mix-change__m { flex:0 0 72px; text-align:right; color:#666666; font-size:9.5pt; }
+
+  .ppt-mix-change__c { flex:0 0 56px; text-align:right; color:#C00000; font-size:9.5pt; font-weight:700; }
+
+  .ppt-mix-change__seg--1 { background:#C00000; color:#FFFFFF; }
+
+  .ppt-mix-change__sw--1 { background:#C00000; }
+
+  .ppt-mix-change__seg--2 { background:#1D1D1A; color:#FFFFFF; }
+
+  .ppt-mix-change__sw--2 { background:#1D1D1A; }
+
+  .ppt-mix-change__seg--3 { background:#666666; color:#FFFFFF; }
+
+  .ppt-mix-change__sw--3 { background:#666666; }
+
+  .ppt-mix-change__seg--4 { background:#C2C2C2; color:#1D1D1A; }
+
+  .ppt-mix-change__sw--4 { background:#C2C2C2; }
+
+  .ppt-mix-change__seg--5 { background:#EDEDED; color:#1D1D1A; }
+
+  .ppt-mix-change__sw--5 { background:#EDEDED; }
+
+  '

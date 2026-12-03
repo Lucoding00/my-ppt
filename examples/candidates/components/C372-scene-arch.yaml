@@ -1,0 +1,60 @@
+# C372 场景架构图 · 结构候选契约（示例内容为占位数据）
+id: C372
+key: scene-arch
+name: 场景架构图
+family: 结构
+relationship: 一个场景涉及哪些系统
+content_shape: 1 个场景 + 4 个系统
+root: ppt-scene-arch
+use: 讲场景架构时
+not_for: 场景不涉及系统
+variants: 4 项
+slots:
+  head: 读法说明
+  core: 系统名
+  item: 说明
+  foot: 规则或结论
+demo:
+  topic: 业务场景
+  title: 场景架构图：一个场景涉及哪些系统
+  takeaway: 结论：场景先讲痛点，再讲方案，最后讲收益。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-scene-arch"><div class="ppt-scene-arch__head"><b>场景架构图</b><span>读法：一个场景涉及哪些系统</span></div><div class="ppt-scene-arch__main"><div class="ppt-scene-arch__side ppt-scene-arch__side--l"><div class="ppt-scene-arch__item"><b>认证系统</b><span class="ppt-scene-arch__d">管理绩效数据</span></div><div class="ppt-scene-arch__item"><b>信贷系统</b><span class="ppt-scene-arch__d">与网银系统对接</span></div></div><div class="ppt-scene-arch__core"><b>跨境汇款</b><span class="ppt-scene-arch__d">客户：存量客户</span></div><div class="ppt-scene-arch__side ppt-scene-arch__side--r"><div class="ppt-scene-arch__item"><b>报表系统</b><span class="ppt-scene-arch__d">运行在机器学习平台上</span></div><div class="ppt-scene-arch__item"><b>风控系统</b><span class="ppt-scene-arch__d">沉淀授信信息</span></div></div></div><div class="ppt-scene-arch__foot"><b>规则</b><span>场景先讲痛点，再讲方案，最后讲收益。</span></div></div>
+
+    '
+css: '.ppt-scene-arch { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-scene-arch__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-scene-arch__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-scene-arch__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-scene-arch__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-scene-arch__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-scene-arch__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-scene-arch b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-scene-arch__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-scene-arch__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:18px; }
+
+  .ppt-scene-arch__side { display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; gap:10px; }
+
+  .ppt-scene-arch__core { flex:1.1 1 0; min-height:0; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; padding:12px 14px; border:1.5px solid #C00000; background:#FFF5F3; text-align:center; }
+
+  .ppt-scene-arch__core b { font-size:12pt; color:#C00000; }
+
+  .ppt-scene-arch__core .ppt-scene-arch__d { color:#666666; font-size:9.5pt; }
+
+  .ppt-scene-arch__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; padding:10px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+
+  .ppt-scene-arch__side--l .ppt-scene-arch__item::after { content:""; position:absolute; left:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  .ppt-scene-arch__side--r .ppt-scene-arch__item::before { content:""; position:absolute; right:100%; top:50%; width:18px; border-top:1px solid #C2C2C2; }
+
+  '

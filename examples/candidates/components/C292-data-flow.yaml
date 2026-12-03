@@ -1,0 +1,62 @@
+# C292 数据流图 · 结构候选契约（示例内容为占位数据）
+id: C292
+key: data-flow
+name: 数据流图
+family: 结构
+relationship: 一份数据流向哪里
+content_shape: 1 个数据源 + 3–5 条去向
+root: ppt-data-flow
+use: 讲数据分发时
+not_for: 只有一个去向
+variants: 4 项
+slots:
+  head: 读法说明
+  src: 数据项
+  item: 口径
+  foot: 规则或结论
+demo:
+  topic: 数据架构
+  title: 数据流图：一份数据流向哪里
+  takeaway: 结论：数据先定口径，再谈共享；口径不一致的数据不交换。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-data-flow"><div class="ppt-data-flow__head"><b>数据流图</b><span>读法：一份数据流向哪里</span></div><div class="ppt-data-flow__main"><div class="ppt-data-flow__src"><b>营销数据</b><span class="ppt-data-flow__d">承载变更处理</span></div><div class="ppt-data-flow__br"><div class="ppt-data-flow__item"><b>财务报表</b><span class="ppt-data-flow__d">实时写入</span></div><div class="ppt-data-flow__item"><b>影像资料</b><span class="ppt-data-flow__d">脱敏后共享</span></div><div class="ppt-data-flow__item"><b>征信数据</b><span class="ppt-data-flow__d">每日更新</span></div><div class="ppt-data-flow__item"><b>运营日志</b><span class="ppt-data-flow__d">供投诉处理调用</span></div></div></div><div class="ppt-data-flow__foot"><b>规则</b><span>数据先定口径，再谈共享；口径不一致的数据不交换。</span></div></div>
+
+    '
+css: '.ppt-data-flow { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+
+  .ppt-data-flow__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-flow__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-flow__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-flow__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-flow__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+
+  .ppt-data-flow__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; }
+
+  .ppt-data-flow b { font-size:11pt; font-weight:700; color:#1D1D1A; }
+
+  .ppt-data-flow__d { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+
+  .ppt-data-flow__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:24px; }
+
+  .ppt-data-flow__src { flex:0 0 150px; position:relative; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:12px 14px; border:1px solid #C00000; background:#FFF5F3; }
+
+  .ppt-data-flow__br { position:relative; flex:1 1 0; min-height:0; min-width:0; display:flex; flex-direction:column; gap:8px; }
+
+  .ppt-data-flow__br::before { content:""; position:absolute; top:12%; bottom:12%; border-left:1px solid #C2C2C2; }
+
+  .ppt-data-flow__item { position:relative; display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; padding:8px 12px; border:1px solid #C2C2C2; background:#FBFBFB; }
+
+  .ppt-data-flow__item > b { flex:0 0 auto; }
+
+
+  .ppt-data-flow__src::after { content:""; position:absolute; left:100%; top:50%; width:12px; border-top:1.5px solid #C2C2C2; }
+
+  .ppt-data-flow__br::before { left:-12px; }
+
+  .ppt-data-flow__br .ppt-data-flow__item::before { content:""; position:absolute; right:100%; top:50%; width:12px; border-top:1px solid #C2C2C2; }
+
+  '
