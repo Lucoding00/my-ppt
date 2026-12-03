@@ -1,0 +1,380 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有结构的组件 · 7 个缺口</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px clamp(14px,4vw,52px) 116px;background:#efedeb;color:#242329;
+font:15px/1.65 "PingFang SC","Microsoft YaHei",-apple-system,sans-serif}
+.wrap{max-width:1220px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.01em}
+h2{margin:34px 0 12px;font-size:20px}
+h2 span{font-size:14px;font-weight:400;color:#7a736d;margin-left:8px}
+.lead{margin:0;color:#625c57;font-size:15px}
+.lead b{color:#a71922}
+.box{margin:16px 0 0;padding:12px 16px;background:#fff;border-left:3px solid #a71922;color:#4d484b;font-size:14px;line-height:1.7}
+.box b{color:#a71922}
+.tbl{width:100%;border-collapse:collapse;background:#fff;margin-top:10px;font-size:13px}
+.tbl th{text-align:left;padding:8px 10px;border-bottom:2px solid #e2dbd5;font-size:12px;color:#7a736d;white-space:nowrap}
+.tbl td{padding:7px 10px;border-bottom:1px solid #f0ebe6;vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.ok{color:#1F7A46;font-weight:700;white-space:nowrap}
+.no{color:#a71922;font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(548px,1fr));gap:16px;margin-top:6px}
+.card{background:#fff;padding:15px 17px 17px;border-left:4px solid #a71922}
+.card-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.code{background:#a71922;color:#fff;padding:1px 8px;font-weight:700;font-size:12.5px;font-family:Consolas,ui-monospace,monospace}
+.card-h h3{margin:0;font-size:18px}
+.layer{padding:0 7px;border:1px solid;font-size:11.5px;line-height:1.7}
+.pri{color:#fff;padding:0 7px;font-size:11.5px;font-weight:700;line-height:1.7}
+.pick{width:17px;height:17px;accent-color:#a71922;cursor:pointer;margin-left:auto}
+.picklab{font-size:12.5px;color:#7a736d;cursor:pointer;margin-left:-4px}
+.effect{margin:8px 0 0;font-size:13.5px;color:#242329;font-weight:600}
+.problem{margin:3px 0 0;font-size:12.5px;color:#8F8983}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.sample{border:1px solid #EDE9E5;padding:9px 11px 11px;background:#FCFBFA}
+.sample--after{background:#fff;border-color:#E3D5D2}
+.st{font-size:10.5px;letter-spacing:1.2px;font-weight:700;margin-bottom:7px}
+.st.now{color:#A8A29C}
+.st.new{color:#a71922}
+.sb{min-height:150px}
+.bar{position:sticky;bottom:0;margin-top:20px;padding:12px 16px;background:#242329;color:#fff;
+display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{padding:8px 16px;background:#a71922;border:none;color:#fff;font-weight:700;font-size:14px;
+cursor:pointer;font-family:inherit}
+.btn:hover{background:#c4302b}
+.btn--ghost{background:transparent;border:1px solid #6c6560;color:#ddd}
+.btn--ghost:hover{background:#3a3833}
+.picked{font-size:13px;color:#c9c3bd;font-family:Consolas,ui-monospace,monospace;flex:1;min-width:220px}
+.foot{margin-top:26px;font-size:13px;color:#7a736d;line-height:1.8}
+.foot a{color:#7d2028}
+.card.dim{opacity:.42}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+@media(max-width:620px){.duo{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>有结构的组件：7 个缺口</h1>
+<p class="lead">讲的是<b>框图本身</b>——框、连线、圈层、回流这些能在 PPT 里画出来的结构。左边是现有组件画不出来的样子，右边是补上之后的结构。</p>
+
+<div class="box"><b>先数了一遍：</b>68 个组件里有 <b>40 个是「节点 + 连线」结构图</b>，其余是条带与叶级图元。
+19 种基本结构里已经覆盖了 18 种，<b>缺的不是「形状种类」，而是「连接的方式」</b>：所有线都是单线，没有带宽、没有极性、没有多对多。</div>
+
+<h2>已经有的结构<span>68 个组件覆盖了这 18 种，不用重复做</span></h2>
+<table class="tbl">
+<thead><tr><th>结构</th><th>现有组件</th><th>结构</th><th>现有组件</th></tr></thead>
+<tbody>
+<tr><td class="ok">树 / 层级</td><td>N 树状图 · J 架构分层 · PY 金字塔 · AP 阶梯</td>
+    <td class="ok">嵌套包含</td><td>AY 嵌套范围 · AV 分层拆解</td></tr>
+<tr><td class="ok">中心辐射</td><td>BB 能力辐射</td><td class="ok">线性链</td><td>I 流程图 · VC 价值链</td></tr>
+<tr><td class="ok">分支 / 合流</td><td>AS 并行依赖 · CO 条件路由 · DC 决策树</td>
+    <td class="ok">扇出 / 汇聚</td><td>DF 数据流 · DV 数据汇聚</td></tr>
+<tr><td class="ok">矩阵网格</td><td>RM · RH · SM · PM · CH · DH</td><td class="ok">四象限</td><td>QD 象限定位</td></tr>
+<tr><td class="ok">循环回环</td><td>V 闭环 · PDCA · OODA · DL 双循环</td><td class="ok">泳道</td><td>BE 泳道图</td></tr>
+<tr><td class="ok">重叠 / 韦恩</td><td>BD 重叠关系</td><td class="ok">鱼骨 / 冰山</td><td>BI 鱼骨 · BR 冰山</td></tr>
+<tr><td class="ok">屋 / 画布</td><td>BQ 战略屋 · BT 商业模式画布</td><td class="ok">甘特 / 时间轴</td><td>GT 甘特 · B 时间轴</td></tr>
+<tr><td class="ok">漏斗</td><td>FN 漏斗</td><td class="ok">同心圆</td><td>GC 黄金圈</td></tr>
+</tbody></table>
+
+<h2>缺的 7 种<span>勾你要的，底部能复制清单</span></h2>
+<div class="grid"><article class="card" id="c-C427">
+  <div class="card-h">
+    <span class="code">C427</span>
+    <h3>网状关系图</h3>
+    <span class="layer" style="color:#5B4B8A;border-color:#5B4B8A44;background:#5B4B8A0d">多对多</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C427" value="C427 网状关系图" aria-label="选 C427">
+    <label for="k-C427" class="picklab">选</label>
+  </div>
+  <p class="effect">节点之间任意连线，线可加粗表示强依赖、虚线表示异步</p>
+  <p class="problem">现在的问题：AB 能力辐射是「一对多」，多对多只能写成文字清单</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="font-size:10.5px;line-height:1.9;color:#1D1D1A">
+  <div>· 系统 A 调用 系统 B、系统 C</div>
+  <div>· 系统 B 调用 系统 C、系统 D</div>
+  <div>· 系统 C 调用 系统 D</div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">写成清单，谁调谁要靠脑子还原</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C427</div><div class="sb"><div style="position:relative;height:150px">
+  <svg width="100%" height="150" viewBox="0 0 268 150" preserveAspectRatio="xMidYMid meet"
+       style="position:absolute;left:0;top:0">
+    <line x1="58" y1="26" x2="120" y2="16" stroke="#B9B3AC" stroke-width="1.2"/>
+    <line x1="58" y1="30" x2="120" y2="86" stroke="#B9B3AC" stroke-width="1.2"/>
+    <line x1="150" y1="22" x2="150" y2="80" stroke="#C00000" stroke-width="2.2"/>
+    <line x1="158" y1="22" x2="214" y2="52" stroke="#B9B3AC" stroke-width="1.2"/>
+    <line x1="158" y1="92" x2="212" y2="62" stroke="#B9B3AC" stroke-width="1.2"/>
+    <line x1="62" y1="40" x2="122" y2="80" stroke="#B9B3AC" stroke-width="1.2" stroke-dasharray="3 3"/>
+  </svg>
+  <div style="position:absolute;left:0;top:14px;border:1px solid #1D1D1A;background:#fff;padding:3px 6px;font-size:10px;font-weight:700">核心系统</div>
+  <div style="position:absolute;left:112px;top:2px;border:1px solid #C00000;background:#FFF8F6;padding:3px 6px;font-size:10px;font-weight:700;color:#C00000">信贷系统</div>
+  <div style="position:absolute;left:104px;top:80px;border:1px solid #1D1D1A;background:#fff;padding:3px 6px;font-size:10px;font-weight:700">风控系统</div>
+  <div style="position:absolute;left:196px;top:40px;border:1px solid #1D1D1A;background:#fff;padding:3px 6px;font-size:10px;font-weight:700">数据平台</div>
+  <div style="position:absolute;left:0;bottom:0;font-size:9px;color:#A8A29C">粗红线＝强依赖，虚线＝异步调用</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C428">
+  <div class="card-h">
+    <span class="code">C428</span>
+    <h3>带宽流量图</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">流量守恒</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C428" value="C428 带宽流量图" aria-label="选 C428">
+    <label for="k-C428" class="picklab">选</label>
+  </div>
+  <p class="effect">条的宽度＝流量，分流后宽度相加仍等于总流量</p>
+  <p class="problem">现在的问题：DF 数据流图只有一条线，看不出「分了多少流」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="display:flex;gap:14px;font-size:10.5px;align-items:center">
+  <div>对公 62%</div><div style="color:#A8A29C">→</div><div>零售 74%</div>
+  <div style="color:#A8A29C">→</div><div>线上 58%</div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">三个百分比各说各的，接不上</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C428</div><div class="sb"><div style="position:relative;height:150px">
+  <svg width="100%" height="150" viewBox="0 0 268 150" preserveAspectRatio="xMidYMid meet"
+       style="position:absolute;left:0;top:0">
+    <!-- 对公 100 → 线上 60 / 柜面 40 -->
+    <path d="M42,18 C110,18 150,24 236,24 L236,52 C150,52 110,42 42,40 Z" fill="#1D1D1A" opacity=".78"/>
+    <path d="M42,42 C110,44 150,58 236,58 L236,70 C150,70 110,52 42,46 Z" fill="#C00000" opacity=".62"/>
+    <!-- 零售 100 → 线上 88 / 柜面 12 -->
+    <path d="M42,80 C110,80 150,74 236,72 L236,96 C150,98 110,88 42,100 Z" fill="#1F7A46" opacity=".55"/>
+    <path d="M42,102 C110,102 150,100 236,98 L236,104 C150,106 110,106 42,106 Z" fill="#8F8983" opacity=".55"/>
+  </svg>
+  <div style="position:absolute;left:0;top:8px;font-size:9px;color:#666;font-weight:700">对公 100</div>
+  <div style="position:absolute;left:0;top:84px;font-size:9px;color:#666;font-weight:700">零售 100</div>
+  <div style="position:absolute;right:0;top:22px;font-size:9px;color:#666;font-weight:700;text-align:right">线上 148</div>
+  <div style="position:absolute;right:0;top:96px;font-size:9px;color:#666;font-weight:700;text-align:right">柜面 52</div>
+  <div style="position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:9px;color:#A8A29C">带宽＝流量，左右总量守恒（200）</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C430">
+  <div class="card-h">
+    <span class="code">C430</span>
+    <h3>状态机（带回退）</h3>
+    <span class="layer" style="color:#A71922;border-color:#A7192244;background:#A719220d">带回路</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C430" value="C430 状态机（带回退）" aria-label="选 C430">
+    <label for="k-C430" class="picklab">选</label>
+  </div>
+  <p class="effect">状态方框 + 单向箭头 + 红色回退箭头，回退可带条件</p>
+  <p class="problem">现在的问题：I 流程图 / CO 条件路由都是单向推进，被退回和回滚画不出来</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="font-size:10.5px">
+  <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+    <span style="border:1px solid #1D1D1A;padding:4px 7px">待审</span><span>→</span>
+    <span style="border:1px solid #1D1D1A;padding:4px 7px">通过</span><span>→</span>
+    <span style="border:1px solid #1D1D1A;padding:4px 7px">放款</span>
+  </div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">被退回的路径画不出来</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C430</div><div class="sb"><div style="position:relative;height:152px">
+  <svg width="100%" height="152" viewBox="0 0 268 152" preserveAspectRatio="xMidYMid meet"
+       style="position:absolute;left:0;top:0">
+    <defs>
+      <marker id="s3g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#8F8983"/></marker>
+      <marker id="s3r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#C00000"/></marker>
+    </defs>
+    <line x1="52" y1="20" x2="94" y2="20" stroke="#8F8983" stroke-width="1.4" marker-end="url(#s3g)"/>
+    <line x1="159" y1="20" x2="201" y2="20" stroke="#8F8983" stroke-width="1.4" marker-end="url(#s3g)"/>
+    <path d="M132,36 C132,64 52,66 34,36" fill="none" stroke="#C00000" stroke-width="1.6"
+          stroke-dasharray="4 3" marker-end="url(#s3r)"/>
+    <path d="M224,36 C230,86 120,100 40,84" fill="none" stroke="#C00000" stroke-width="1.6"
+          stroke-dasharray="4 3" marker-end="url(#s3r)"/>
+  </svg>
+  <div style="position:absolute;left:0;top:7px;border:1px solid #1D1D1A;background:#fff;padding:4px 0;width:52px;text-align:center;font-size:10px;font-weight:700">待审</div>
+  <div style="position:absolute;left:108px;top:7px;border:1px solid #1D1D1A;background:#fff;padding:4px 0;width:52px;text-align:center;font-size:10px;font-weight:700">通过</div>
+  <div style="position:absolute;left:216px;top:7px;border:1px solid #1D1D1A;background:#fff;padding:4px 0;width:52px;text-align:center;font-size:10px;font-weight:700">放款</div>
+  <div style="position:absolute;left:52px;top:60px;font-size:9px;color:#C00000">退回补充材料</div>
+  <div style="position:absolute;left:72px;top:96px;font-size:9px;color:#C00000">放款失败回滚</div>
+  <div style="position:absolute;left:0;bottom:0;font-size:9px;color:#A8A29C">红线＝回退，可带条件</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C431">
+  <div class="card-h">
+    <span class="code">C431</span>
+    <h3>影响圈层</h3>
+    <span class="layer" style="color:#B5651D;border-color:#B5651D44;background:#B5651D0d">同心扩散</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C431" value="C431 影响圈层" aria-label="选 C431">
+    <label for="k-C431" class="picklab">选</label>
+  </div>
+  <p class="effect">变化源在中心，外圈按时间或远近分层，标注波及对象</p>
+  <p class="problem">现在的问题：GC 黄金圈也是同心圆，但讲的是 Why/How/What，不表达「波及谁」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="font-size:10.5px;line-height:1.85">
+  <div>· 降息直接影响按揭客户</div>
+  <div>· 净息差 3 个月内承压</div>
+  <div>· 零售定价 6 个月后调整</div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">三条并列，波及顺序看不出来</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C431</div><div class="sb"><div style="position:relative;height:152px">
+  <svg width="100%" height="152" viewBox="0 0 268 152" preserveAspectRatio="xMidYMid meet"
+       style="position:absolute;left:0;top:0">
+    <circle cx="72" cy="72" r="66" fill="#F7F5F2" stroke="#E3DED8"/>
+    <circle cx="72" cy="72" r="45" fill="#FBEFEC" stroke="#E6C4C0"/>
+    <circle cx="72" cy="72" r="24" fill="#C00000"/>
+    <line x1="96" y1="72" x2="150" y2="24" stroke="#C00000" stroke-width="1"/>
+    <line x1="117" y1="72" x2="150" y2="62" stroke="#B5651D" stroke-width="1"/>
+    <line x1="138" y1="72" x2="150" y2="100" stroke="#8F8983" stroke-width="1"/>
+  </svg>
+  <div style="position:absolute;left:48px;top:66px;width:48px;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1.2">降息<br>25bp</div>
+  <div style="position:absolute;left:154px;top:14px;font-size:9px;color:#C00000;font-weight:700;white-space:nowrap">1 个月 · 按揭客户</div>
+  <div style="position:absolute;left:154px;top:53px;font-size:9px;color:#B5651D;font-weight:700;white-space:nowrap">3 个月 · 净息差</div>
+  <div style="position:absolute;left:154px;top:92px;font-size:9px;color:#77726C;font-weight:700;white-space:nowrap">6 个月 · 零售定价</div>
+  <div style="position:absolute;left:0;bottom:0;font-size:9px;color:#A8A29C">圈＝波及距离，右侧＝时间与对象</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C429">
+  <div class="card-h">
+    <span class="code">C429</span>
+    <h3>双轴散点</h3>
+    <span class="layer" style="color:#2F6B45;border-color:#2F6B4544;background:#2F6B450d">连续双变量</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C429" value="C429 双轴散点" aria-label="选 C429">
+    <label for="k-C429" class="picklab">选</label>
+  </div>
+  <p class="effect">横轴与纵轴各一个连续量纲，点位是对象，右上角为双高</p>
+  <p class="problem">现在的问题：QD 象限只有四格，看不出「谁在右上边缘、谁在左下角落」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="font-size:10.5px">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span style="width:44px;color:#666">A 分行</span>
+    <div style="flex:1;height:9px;background:#EFEBE7"><div style="width:82%;height:100%;background:#1D1D1A"></div></div></div>
+  <div style="display:flex;gap:8px;align-items:center"><span style="width:44px;color:#666">B 分行</span>
+    <div style="flex:1;height:9px;background:#EFEBE7"><div style="width:64%;height:100%;background:#1D1D1A"></div></div></div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">只有规模，看不出效率</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C429</div><div class="sb"><div style="position:relative;height:140px;border-left:1px solid #C9C3BC;border-bottom:1px solid #C9C3BC;margin:6px 8px 0 26px">
+  <span style="position:absolute;left:-24px;top:2px;font-size:8.5px;color:#A8A29C">效率↑</span>
+  <span style="position:absolute;right:-4px;bottom:-16px;font-size:8.5px;color:#A8A29C">规模→</span>
+  <div style="position:absolute;left:70%;top:30%;width:9px;height:9px;background:#C00000;border-radius:50%"></div>
+  <div style="position:absolute;left:70%;top:calc(30% - 15px);font-size:8.5px;color:#C00000;font-weight:700">A</div>
+  <div style="position:absolute;left:32%;top:66%;width:8px;height:8px;background:#8F8983;border-radius:50%"></div>
+  <div style="position:absolute;left:32%;top:calc(66% + 6px);font-size:8.5px;color:#77726C">B</div>
+  <div style="position:absolute;left:52%;top:44%;width:8px;height:8px;background:#8F8983;border-radius:50%"></div>
+  <div style="position:absolute;left:52%;top:calc(44% + 6px);font-size:8.5px;color:#77726C">C</div>
+  <div style="position:absolute;left:86%;top:14%;width:8px;height:8px;background:#8F8983;border-radius:50%"></div>
+  <div style="position:absolute;left:86%;top:calc(14% - 14px);font-size:8.5px;color:#77726C">D</div>
+</div>
+<div style="margin-top:14px;font-size:9px;color:#A8A29C">右上角＝规模大且效率高，优先看</div></div></div>
+  </div>
+</article><article class="card" id="c-C432">
+  <div class="card-h">
+    <span class="code">C432</span>
+    <h3>因果回路</h3>
+    <span class="layer" style="color:#8A5A00;border-color:#8A5A0044;background:#8A5A000d">带极性</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C432" value="C432 因果回路" aria-label="选 C432">
+    <label for="k-C432" class="picklab">选</label>
+  </div>
+  <p class="effect">闭环图上每条边标 ＋/−，标出增强回路 R 或调节回路 B</p>
+  <p class="problem">现在的问题：V 闭环 / DL 双循环都只画箭头，不标「同向还是反向」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="font-size:10.5px">
+  <div>服务好 → 客户多 → 收入高 → 投入多</div>
+  <div style="color:#666;margin-top:3px">投入多 → 服务更好（回到起点）</div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">一条文字链，看不出是增强还是调节</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C432</div><div class="sb"><div style="position:relative;height:152px">
+  <svg width="100%" height="152" viewBox="0 0 268 152" preserveAspectRatio="xMidYMid meet"
+       style="position:absolute;left:0;top:0">
+    <defs><marker id="s9a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#1D1D1A"/></marker></defs>
+    <path d="M96,42 C118,22 168,22 190,40" fill="none" stroke="#1D1D1A" stroke-width="1.5" marker-end="url(#s9a)"/>
+    <path d="M196,58 C198,88 176,110 152,112" fill="none" stroke="#1D1D1A" stroke-width="1.5" marker-end="url(#s9a)"/>
+    <path d="M120,112 C92,110 72,88 68,62" fill="none" stroke="#1D1D1A" stroke-width="1.5" marker-end="url(#s9a)"/>
+    <path d="M70,44 C76,26 78,28 84,34" fill="none" stroke="#1D1D1A" stroke-width="1.5" marker-end="url(#s9a)"/>
+  </svg>
+  <div style="position:absolute;left:76px;top:24px;font-size:10px;font-weight:700">服务好</div>
+  <div style="position:absolute;left:186px;top:40px;font-size:10px;font-weight:700">客户多</div>
+  <div style="position:absolute;left:126px;top:104px;font-size:10px;font-weight:700">收入高</div>
+  <div style="position:absolute;left:30px;top:52px;font-size:10px;font-weight:700">投入多</div>
+  <div style="position:absolute;left:140px;top:10px;font-size:10px;color:#1F7A46;font-weight:700">＋</div>
+  <div style="position:absolute;left:200px;top:78px;font-size:10px;color:#1F7A46;font-weight:700">＋</div>
+  <div style="position:absolute;left:86px;top:96px;font-size:10px;color:#1F7A46;font-weight:700">＋</div>
+  <div style="position:absolute;left:44px;top:26px;font-size:10px;color:#C00000;font-weight:700">－</div>
+  <div style="position:absolute;left:112px;top:64px;font-size:9.5px;font-weight:700;color:#1F7A46;background:#fff;padding:1px 5px;border:1px solid #CFE3D6">增强回路 R</div>
+  <div style="position:absolute;left:0;bottom:0;font-size:9px;color:#A8A29C">＋同向 · －反向</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C433">
+  <div class="card-h">
+    <span class="code">C433</span>
+    <h3>张力双轴</h3>
+    <span class="layer" style="color:#7D5B2F;border-color:#7D5B2F44;background:#7D5B2F0d">两股相向</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C433" value="C433 张力双轴" aria-label="选 C433">
+    <label for="k-C433" class="picklab">选</label>
+  </div>
+  <p class="effect">两个相反目标分列左右，中间给平衡解与取舍条件</p>
+  <p class="problem">现在的问题：P 双侧对比是并列陈述，不表达「这两股力量在拉扯」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现有组件画不出</div><div class="sb"><div style="display:flex;justify-content:space-between;font-size:10.5px;padding-top:14px">
+  <div style="text-align:left"><b>求快</b><div style="color:#666">上线速度</div></div>
+  <div style="text-align:right"><b>求稳</b><div style="color:#666">架构一致性</div></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">两边各写各的，张力在哪看不到</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C433</div><div class="sb"><div style="padding-top:4px">
+  <div style="display:flex;align-items:center;gap:0">
+    <div style="flex:1;text-align:right;padding-right:6px">
+      <div style="font-size:10px;font-weight:700;color:#C00000">求快</div>
+      <div style="font-size:8.5px;color:#A8A29C">上线 6 周</div></div>
+    <div style="flex:0 0 76px;height:3px;background:linear-gradient(90deg,#C00000,#1D1D1A);position:relative">
+      <span style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:#fff;padding:0 3px;font-size:9px;font-weight:700"></span>
+    </div>
+    <div style="flex:1;padding-left:6px">
+      <div style="font-size:10px;font-weight:700;color:#1D1D1A">求稳</div>
+      <div style="font-size:8.5px;color:#A8A29C">架构评审 3 轮</div></div>
+  </div>
+  <div style="margin-top:10px;border-left:2px solid #1D1D1A;padding-left:7px">
+    <div style="font-size:9.5px;color:#77726C;margin-bottom:3px">落在中间的解法</div>
+    <div style="font-size:10px;line-height:1.6">先上最小闭环，架构评审只卡接口，不卡实现</div>
+  </div>
+</div></div></div>
+  </div>
+</article></div>
+
+<h2>建议先做 4 个</h2>
+<div class="box">
+<b>C427 网状关系图 + C428 带宽流量图 + C430 状态机（带回退）+ C431 影响圈层</b><br>
+前两个补的是<b>连接方式</b>：一个是多对多，一个是带宽守恒——这两种结构一旦缺，系统间依赖和资金/客流分配就画不出来。
+后两个补的是<b>方向性</b>：状态必须能往回退，影响必须能看出「第几圈」。
+</div>
+
+<div class="box">如果只做一个：<b>C430 状态机</b>。因为「被退回」是流程里最常见也最要命的情况，
+现在的流程图和条件路由都是单向的，画不出退回与回滚，等于每次都把真实流程说简单了。</div>
+
+<div class="bar">
+  <span class="picked" id="picked">还没勾选</span>
+  <button class="btn" id="copy">复制清单</button>
+  <button class="btn btn--ghost" id="clear">清空</button>
+</div>
+
+<p class="foot">
+现有 68 个：<a href="lib/component-wall.html">组件总览墙</a> ·
+<a href="lib/component-collection.html">按族选拔台</a><br>
+上一页（大数字 / 多列对照 / 拼贴宫格等偏表达的方向）：<a href="more-components.html">12 个方向</a> ·
+<a href="directions.html">更早一批（S1 与 DN 已入库）</a>
+</p>
+
+<script>
+const boxes = [...document.querySelectorAll('.pick')];
+const pickedEl = document.getElementById('picked');
+function sync() {
+  const on = boxes.filter(b => b.checked);
+  boxes.forEach(b => b.closest('.card').classList.toggle('dim', !b.checked));
+  pickedEl.textContent = on.length ? on.length + ' 个：' + on.map(b => b.value).join(' | ') : '还没勾选';
+}
+boxes.forEach(b => b.addEventListener('change', sync));
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); sync(); };
+document.getElementById('copy').onclick = async () => {
+  const on = boxes.filter(b => b.checked).map(b => b.value);
+  if (!on.length) return;
+  const text = on.join('\n');
+  try { await navigator.clipboard.writeText(text); pickedEl.textContent = '已复制 ' + on.length + ' 个'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); pickedEl.textContent = '已复制 ' + on.length + ' 个';
+  }
+};
+sync();
+</script>
+</div></body></html>
