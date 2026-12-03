@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 68 个正式组件按样式去重</title>
+<title>组件库选拔台 · 69 个正式组件按样式去重</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -3310,6 +3310,34 @@ body {
 .ppt-delta-note__foot { display: flex; align-items: baseline; gap: 9px; }
 .ppt-delta-note__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
 .ppt-delta-note__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+
+/* -------------------------------------------------------------------------
+   SF 状态机（带回退） —— 一个对象在几个状态之间走，正向推进之外还画得出退回与回滚
+   结构：`__head` + `__stage`（`__node` 与 `__arrow` 交替，`--c` 定列）+ `__foot`
+         `__back` 横跨若干列，画一条红虚线回退带，线中间写触发条件
+   变体：4 状态 / 5 状态；`--back` 1–2 条；`__node--done` 绿顶表示已完成，
+         `__node--end` 灰底表示终态
+   ------------------------------------------------------------------------- */
+.ppt-state-machine { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; flex-direction: column; gap: 8px; color: #1D1D1A; font-size: 10.5pt; line-height: 1.35; }
+.ppt-state-machine__head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+.ppt-state-machine__head b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-state-machine__head span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+.ppt-state-machine__foot { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid #C2C2C2; background: #FBFBFB; }
+.ppt-state-machine__foot b { flex: 0 0 auto; color: #C00000; font-size: 10.5pt; white-space: nowrap; }
+.ppt-state-machine__foot span { flex: 1 1 0; min-width: 0; color: #666666; font-size: 9.5pt; }
+.ppt-state-machine__stage { display: grid; grid-template-columns: 1fr .38fr 1fr .38fr 1fr .38fr 1fr .38fr 1fr; grid-template-rows: auto 56px; align-content: center; flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%; }
+.ppt-state-machine__node { grid-row: 1; grid-column: var(--c, auto); display: flex; flex-direction: column; gap: 1px; padding: 9px 6px 8px; border: 1px solid #C2C2C2; border-top: 3px solid #1D1D1A; background: #FBFBFB; text-align: center; }
+.ppt-state-machine__node b { font-size: 12pt; }
+.ppt-state-machine__node span { color: #666666; font-size: 10pt; }
+.ppt-state-machine__node em { font-style: normal; color: #8C8C8C; font-size: 9.5pt; }
+.ppt-state-machine__node--done { border-top-color: #1F7A46; background: #F4F8F5; }
+.ppt-state-machine__node--end { border-top-color: #1D1D1A; background: #EDEBE7; }
+.ppt-state-machine__arrow { grid-row: 1; grid-column: var(--c, auto); align-self: center; position: relative; height: 0; border-top: 1.5px solid #1D1D1A; }
+.ppt-state-machine__arrow::after { content: ""; position: absolute; right: -1px; top: -4.5px; border-left: 7px solid #1D1D1A; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+.ppt-state-machine__arrow em { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-style: normal; color: #77726C; font-size: 9.5pt; white-space: nowrap; }
+.ppt-state-machine__back { grid-row: 2; grid-column: var(--c, auto); position: relative; margin: 10px 13% 0; border-left: 1.5px dashed #C00000; border-right: 1.5px dashed #C00000; border-bottom: 1.5px dashed #C00000; }
+.ppt-state-machine__back::before { content: ""; position: absolute; left: -5.5px; top: -3px; border-bottom: 8px solid #C00000; border-left: 4.5px solid transparent; border-right: 4.5px solid transparent; }
+.ppt-state-machine__back span { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); padding: 0 6px; background: #FFFFFF; color: #C00000; font-size: 9.5pt; white-space: nowrap; }
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -3403,8 +3431,8 @@ body.only .fam.on { display:block; }
 </head>
 <body>
 <div class="bar">
-  <h1>组件库选拔台 · 68 个正式组件</h1>
-  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">68</span> 总数</span>
+  <h1>组件库选拔台 · 69 个正式组件</h1>
+  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">69</span> 总数</span>
   <input class="picked" id="picked" readonly aria-label="保留的组件代号" placeholder="勾选后这里汇总代号">
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
@@ -3413,15 +3441,15 @@ body.only .fam.on { display:block; }
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
-  <p><b>怎么用</b>：这里把正式库里的 68 个组件按「同一套骨架 / 肉眼难分」分成
-  21 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
+  <p><b>怎么用</b>：这里把正式库里的 69 个组件按「同一套骨架 / 肉眼难分」分成
+  22 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
   我按清单删除组件，并把留下的族写成「适用 / 不适用」，避免以后再撞。</p>
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
     <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4。</li>
   </ul>
-  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
+  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
 </div>
 <main>
 
@@ -4951,6 +4979,37 @@ body.only .fam.on { display:block; }
       </article>
     </div>
   </section>
+  <section class="fam" id="S1" data-fam="S1" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">S1</span>第六批 · 状态机：状态框 + 正向箭头 + 回退带</h2>
+        <p class="note">只有一个成员，但结构上是新的一类：现有的 I 流程图、CO 条件路由、PA 并行会签全是单向推进，都画不出「退回去」。它把回退当成一条正式的线画在正向流程下面，线中写触发条件；状态框还能标停留时长、责任方与占比。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>1</b> 个</span>
+        <button type="button" data-fam-all="S1">本族全选</button>
+        <button type="button" data-fam-none="S1">本族清空</button>
+        <button type="button" data-fam-open="S1" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：SF</p>
+    <div class="grid">
+      <article class="card keep" id="c-SF" data-code="SF"
+        data-fam="S1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 SF 状态机（带回退）"
+            checked><span class="code">SF</span>
+            <span class="name">状态机（带回退）</span></label>
+          <span class="kind">正式·本批 100</span>
+        </header>
+        <p class="rel">状态机：一个对象在几个状态之间走，正向推进之外还画得出退回与回滚</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">状态机（带回退）</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>讲订单、工单、审批件、账号这类「会往回退」的生命周期时。不适用：单向推进、没有退回的动作链（用 I 流程图）</dd><dt>不适用</dt><dd>单向推进、没有退回的动作链（用 I 流程图）；一个判断点分岔到多条路（用 CO 条件路由）</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-state-machine&quot;&gt;&lt;div class=&quot;ppt-state-machine__head&quot;&gt;&lt;b&gt;状态机&lt;/b&gt;&lt;span&gt;读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__stage&quot;&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:1&quot;&gt;&lt;b&gt;待提交&lt;/b&gt;&lt;span&gt;0.4 天&lt;/span&gt;&lt;em&gt;客户 · 5%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:2&quot;&gt;&lt;em&gt;提交&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:3&quot;&gt;&lt;b&gt;待审&lt;/b&gt;&lt;span&gt;1.2 天&lt;/span&gt;&lt;em&gt;客户经理 · 24%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:4&quot;&gt;&lt;em&gt;受理&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node&quot; style=&quot;--c:5&quot;&gt;&lt;b&gt;审批中&lt;/b&gt;&lt;span&gt;2.1 天&lt;/span&gt;&lt;em&gt;风险岗 · 41%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:6&quot;&gt;&lt;em&gt;通过&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node ppt-state-machine__node--done&quot; style=&quot;--c:7&quot;&gt;&lt;b&gt;已通过&lt;/b&gt;&lt;span&gt;0.3 天&lt;/span&gt;&lt;em&gt;系统 · 18%&lt;/em&gt;&lt;/div&gt;&lt;i class=&quot;ppt-state-machine__arrow&quot; style=&quot;--c:8&quot;&gt;&lt;em&gt;放款&lt;/em&gt;&lt;/i&gt;&lt;div class=&quot;ppt-state-machine__node ppt-state-machine__node--end&quot; style=&quot;--c:9&quot;&gt;&lt;b&gt;已放款&lt;/b&gt;&lt;span&gt;终态&lt;/span&gt;&lt;em&gt;核心 · 12%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__back&quot; style=&quot;--c:3/6&quot;&gt;&lt;span&gt;资料不全 · 退回补件&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__back&quot; style=&quot;--c:7/10&quot;&gt;&lt;span&gt;放款失败 · 回滚重试&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-state-machine__foot&quot;&gt;&lt;b&gt;规则&lt;/b&gt;&lt;span&gt;8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
   <section class="fam" id="D4" data-fam="D4" data-kind="new">
     <div class="fam-h">
       <div>
@@ -5107,7 +5166,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 68 个' : '只看 2026-12 新增 31 个';
+  e.currentTarget.textContent = onlyNew ? '显示全部 69 个' : `只看 2026-12 新增 ${32} 个`;
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

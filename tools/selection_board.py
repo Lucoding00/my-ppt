@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""组件库选拔台：把正式库的 68 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
+"""组件库选拔台：把正式库的 69 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
 
     .venv/bin/python -m tools.selection_board
 
-读取 `assets/component-playbook.md`（68 个骨架与说明）与 `assets/components-v2.css`
+读取 `assets/component-playbook.md`（69 个骨架与说明）与 `assets/components-v2.css`
 （正式样式），产出 `examples/component-collection.html`：每张卡是 1280×720 的真实
 渲染（缩到 50%），勾选 = 保留、取消 = 同意删除，可复制代号或导出 .txt。
 
 分族原则：DOM 顺序一致、主区重复单元的字段数一致，或两者可以互相替换的，归为一族；
-族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5。
+族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5，第六批 1 个（SF）在 S1。
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
        "FN GC GT VC QD DL CN").split()
-NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH DN").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH DN SF").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -108,6 +108,12 @@ FAMILIES = [
               "与 D1 的条 + 目标线不同，D1 看单个指标与目标的关系，它看两组读数之间的落差与方向。",
          keep=["DN"],
          members="DN"),
+    dict(key="S1", kind="new", title="第六批 · 状态机：状态框 + 正向箭头 + 回退带",
+         note="只有一个成员，但结构上是新的一类：现有的 I 流程图、CO 条件路由、PA 并行会签全是单向推进，"
+              "都画不出「退回去」。它把回退当成一条正式的线画在正向流程下面，线中写触发条件；"
+              "状态框还能标停留时长、责任方与占比。",
+         keep=["SF"],
+         members="SF"),
     dict(key="D4", kind="new", keep_all=True, title="第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖",
          note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
               "CH 是渠道 × 环节的覆盖矩阵。",
@@ -188,6 +194,11 @@ def card(code: str, sec: dict, fam: dict) -> str:
       </article>"""
 
 
+def board_new() -> list:
+    """2026-12 新增的组件（N / D / S 各批），用于「只看新增」按钮的计数。"""
+    return [c for c in NEW if c not in OLD]
+
+
 def build() -> str:
     sections = parse_playbook()
     base_css = BASE.read_text(encoding="utf-8-sig")
@@ -228,6 +239,7 @@ def build() -> str:
             .replace("/*STAGE_CSS*/", STAGE_CSS)
             .replace("__FAMILY_COUNT__", str(len(FAMILIES)))
             .replace("__TOTAL__", str(total))
+            .replace("__NEW_COUNT__", str(len(board_new())))
             .replace("__INDEX__", index)
             .replace("<!--SECTIONS-->", "".join(cards)))
     return page
@@ -238,7 +250,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 68 个正式组件按样式去重</title>
+<title>组件库选拔台 · 69 个正式组件按样式去重</title>
 <style>/*BASE_CSS*/</style>
 <style>/*COMPONENT_CSS*/</style>
 <style>/*STAGE_CSS*/</style>
@@ -428,7 +440,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 __TOTAL__ 个' : '只看 2026-12 新增 31 个';
+  e.currentTarget.textContent = onlyNew ? '显示全部 __TOTAL__ 个' : `只看 2026-12 新增 ${__NEW_COUNT__} 个`;
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

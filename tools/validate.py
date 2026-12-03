@@ -108,6 +108,8 @@ COMPONENT_MAP = {
     "CH": ["ppt-channel-partner"],
     # —— 页面表达与视觉（2026-12-03 入库：C411 → DN）
     "DN": ["ppt-delta-note"],
+    # —— 结构组件（2026-12-03 入库：C430 → SF）
+    "SF": ["ppt-state-machine"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -152,6 +154,11 @@ FLOW_SKELETON = {
     # —— 页面表达与视觉（2026-12-03）
     "ppt-delta-note": {"main": ['rows'], "unit": ('row', 2, 3), "each": (('row', 'item', 2, 2),),
                       "counts": {'foot': (1, 1)}},
+    # —— 结构组件（2026-12-03：C430 → SF 状态机）
+    # 主区是 __stage，里面状态与箭头成对出现（n 个状态就有 n-1 个箭头），
+    # 回退带 1–2 条。两两配对由 R41 单独判，R36 只管数量与头尾。
+    "ppt-state-machine": {"main": ['stage'], "unit": ('node', 3, 5),
+                          "counts": {'arrow': (2, 4), 'back': (1, 2)}, "once": ['stage']},
 }
 FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
              for root in roots if root in FLOW_SKELETON}
@@ -523,6 +530,47 @@ def check(html: str) -> Report:
         r.ok("R40", "视觉权重分档：" + " / ".join(parts))
     elif not wts:
         r.ok("R40", "未使用权重三档，跳过")
+
+    # ------------------------------------------------ R41 状态机配对（SF）
+    for machine in scope.select(".ppt-state-machine"):
+        nodes = machine.select(".ppt-state-machine__node")
+        arrows = machine.select(".ppt-state-machine__arrow")
+        backs = machine.select(".ppt-state-machine__back")
+        bad = []
+        if not nodes:
+            bad.append("没有 __node 状态框")
+        if len(arrows) != max(len(nodes) - 1, 0):
+            bad.append(f"{len(nodes)} 个状态需要 {max(len(nodes) - 1, 0)} 个 __arrow（当前 {len(arrows)} 个）")
+        cols = []
+        for node in nodes:
+            m = re.search(r"--c\s*:\s*(\d+)", node.get("style", "") or "")
+            if not m:
+                bad.append(f"状态「{node.get_text(strip=True)[:8]}」缺 --c 列号")
+            else:
+                cols.append(int(m.group(1)))
+        if cols and cols != sorted(cols):
+            bad.append(f"状态没按 --c 从左到右排：{cols}")
+        if len(set(cols)) != len(cols):
+            bad.append(f"状态 --c 列号重复：{cols}")
+        if any(c % 2 == 0 for c in cols):
+            bad.append(f"状态应落在奇数列（1/3/5/7/9），当前 {cols}")
+        for back in backs:
+            m = re.search(r"--c\s*:\s*(\d+)\s*/\s*(\d+)", back.get("style", "") or "")
+            if not m:
+                bad.append("__back 需要 --c:起点/终点")
+                continue
+            start, end = int(m.group(1)), int(m.group(2))
+            if start >= end:
+                bad.append(f"__back 的 --c 起点应小于终点（当前 {start}/{end}）")
+            span = [c for c in cols if start <= c <= end]
+            if len(span) < 2:
+                bad.append(f"__back 跨的列 {start}–{end} 里不足两个状态，回退无处可指")
+            if not back.find("span"):
+                bad.append("__back 需要 span 写回退条件")
+        if bad:
+            r.err("R41", f"状态机结构不合规（{len(bad)} 处）", "；".join(bad[:4]))
+        else:
+            r.ok("R41", f"状态机：{len(nodes)} 个状态 / {len(arrows)} 条正向箭头 / {len(backs)} 条回退")
 
     # ------------------------------------------------ R31 等大卡片堆
     cards = scope.select(".card")

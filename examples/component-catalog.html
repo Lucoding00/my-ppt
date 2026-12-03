@@ -982,6 +982,15 @@
       <div class="sample sample--flow"><div class="ppt-delta-note"><div class="ppt-delta-note__head"><b>对比差异标注</b><span>读法：中间是差值，箭头指方向，两端是现状与目标</span></div><div class="ppt-delta-note__rows"><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>现状</em><b>62%</b><span>2026 年 6 月末</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--up"><b>+6pt</b><u></u><span>需提升</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>目标</em><b>68%</b><span>2026 年末</span></div></div><div class="ppt-delta-note__row"><div class="ppt-delta-note__item"><em>本期</em><b>1.31%</b><span>不良率</span></div><div class="ppt-delta-note__gap ppt-delta-note__gap--down"><b>−0.12pt</b><u></u><span>已改善</span></div><div class="ppt-delta-note__item ppt-delta-note__item--to"><em>上年同期</em><b>1.43%</b><span>不良率</span></div></div></div><div class="ppt-delta-note__foot"><b>结论</b><span>渗透率差 6pt 是最大缺口；成本收入比还需再压 4.2pt。</span></div></div></div>
     </section>
 
+    <section id="SF" class="entry" data-category="流程与决策">
+      <div class="heading">
+        <h2><b>SF</b> 状态机（带回退）</h2>
+        <label class="pick"><input type="checkbox" aria-label="选中 SF 状态机（带回退）">选中</label>
+      </div>
+      <p class="description">状态机：一个对象在几个状态之间走，正向推进之外还画得出退回与回滚。结构：`__head` + `__stage`（`__node` 与 `__arrow` 交替，`--c` 指定列号，1/3/5/7/9 是状态、2/4/6/8 是箭头）+ `__foot`；`__back` 用 `--c:起/止` 横跨若干列，画红虚线回退带，线中间写触发条件。`__node--done` 绿顶表示已完成，`__node--end` 灰底表示终态。适用：讲订单、工单、审批件、账号这类「会往回退」的生命周期时。不适用：单向推进、没有退回的动作链（用 I 流程图）；一个判断点分岔到多条路（用 CO 条件路由）。</p>
+      <div class="sample sample--flow"><div class="ppt-state-machine"><div class="ppt-state-machine__head"><b>状态机</b><span>读法：上面一行是正向流转，下面两条红虚线是回退——退到哪个状态、为什么退，都写在线下</span></div><div class="ppt-state-machine__stage"><div class="ppt-state-machine__node" style="--c:1"><b>待提交</b><span>0.4 天</span><em>客户 · 5%</em></div><i class="ppt-state-machine__arrow" style="--c:2"><em>提交</em></i><div class="ppt-state-machine__node" style="--c:3"><b>待审</b><span>1.2 天</span><em>客户经理 · 24%</em></div><i class="ppt-state-machine__arrow" style="--c:4"><em>受理</em></i><div class="ppt-state-machine__node" style="--c:5"><b>审批中</b><span>2.1 天</span><em>风险岗 · 41%</em></div><i class="ppt-state-machine__arrow" style="--c:6"><em>通过</em></i><div class="ppt-state-machine__node ppt-state-machine__node--done" style="--c:7"><b>已通过</b><span>0.3 天</span><em>系统 · 18%</em></div><i class="ppt-state-machine__arrow" style="--c:8"><em>放款</em></i><div class="ppt-state-machine__node ppt-state-machine__node--end" style="--c:9"><b>已放款</b><span>终态</span><em>核心 · 12%</em></div><div class="ppt-state-machine__back" style="--c:3/6"><span>资料不全 · 退回补件</span></div><div class="ppt-state-machine__back" style="--c:7/10"><span>放款失败 · 回滚重试</span></div></div><div class="ppt-state-machine__foot"><b>规则</b><span>8.4% 的订单至少回退一次，每次回退平均多耗 2.6 天；回退超过 2 次转人工，不再自动重试。</span></div></div></div>
+    </section>
+
 
   </div>
 </main>

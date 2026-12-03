@@ -56,8 +56,10 @@ def add_clone(soup: BeautifulSoup, parent, selector: str) -> None:
 CASES: list[tuple[str, str, object, bool]] = []
 
 
-def case(name: str, code: str, mutate, expect_r36: bool = True) -> None:
-    CASES.append((name, code, mutate, expect_r36))
+def case(name: str, code: str, mutate, expect_r36: bool = True,
+         also: tuple[str, ...] = ()) -> None:
+    """expect_r36=False 表示这个用法应当照样通过；also 是允许同时出现的别的规则。"""
+    CASES.append((name, code, mutate, (expect_r36, also)))
 
 
 # ------------------------------------------------ 正向：31 个流程骨架
@@ -109,15 +111,31 @@ def main() -> int:
          lambda s: drop(s.select(".ppt-delta-heat__row")[-1]))
     case("GS 缺 __root 总目标", "GS", lambda s: drop(s.select_one(".ppt-goal-split__root")))
     case("DF 缺 __src 数据源", "DF", lambda s: drop(s.select_one(".ppt-data-flow__src")))
+    case("SF 只有 2 个状态", "SF",
+         lambda s: [drop(n) for n in s.select(".ppt-state-machine__node")[2:]], also=("R41",))
+    case("SF 去掉全部回退带", "SF",
+         lambda s: [drop(n) for n in s.select(".ppt-state-machine__back")])
+    case("SF 少一条正向箭头", "SF",
+         lambda s: drop(s.select(".ppt-state-machine__arrow")[-1]), also=("R41",))
+    case("SF 回退带没写条件", "SF",
+         lambda s: drop(s.select_one(".ppt-state-machine__back span")), also=("R41",))
+    case("SF 状态没有 --c 列号", "SF",
+         lambda s: s.select(".ppt-state-machine__node")[1].__setitem__("style", ""),
+         also=("R41",))
+    case("SF 只有 1 条回退仍通过", "SF",
+         lambda s: drop(s.select(".ppt-state-machine__back")[-1]), expect_r36=False)
 
-    for name, code, mutate, expect in CASES:
+    for name, code, mutate, spec in CASES:
         html = by_code[code]
         soup = soup_of(html)
         mutate(soup)
         errs = errors(str(soup))
+        expect, also = spec if isinstance(spec, tuple) else (spec, ())
+        want = {"R36", *also}
         r36 = [e for e in errs if e[0] == "R36"]
-        others = [e for e in errs if e[0] != "R36"]
-        good = (len(r36) >= 1 and not others) if expect else (not errs)
+        others = [e for e in errs if e[0] not in want]
+        hit = [e for e in errs if e[0] in want]
+        good = (len(hit) >= 1 and not others) if expect else (not errs)
         ok &= good
         print(("✓" if good else "✗"), name, "→",
               "；".join(m for _, m in r36) if r36 else ("无错误" if not errs else errs[:2]),

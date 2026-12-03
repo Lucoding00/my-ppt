@@ -30,7 +30,7 @@ COMPONENTS = ROOT / "assets" / "components-v2.css"
 # 族分类（与总览墙顶部按钮一致）
 CATEGORY = {
     "对照与结构": "BQ BR BT BE BI BD BB BC AV AX AY AS AP AL J N P PY QD DC BU ST WT V FW DL GC MT",
-    "流程与决策": "I VC FN GT AD GO GS VR GP RD DH LC DF DV PL CH OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO CN PK",
+    "流程与决策": "I VC FN GT AD GO GS VR GP RD DH LC DF DV PL CH OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO CN PK SF",
     "数据与证据": "A SL QA DN",
     "治理与风险": "RM RH SM PM",
     "协作与执行": "BE AX OC PA IO",
@@ -95,7 +95,7 @@ def build() -> str:
         name, desc, html = book[code]
         cat = cat_of.get(code, "辅助说明")
         flow = ' sample--flow' if code in ("OC", "TT", "SY", "IO", "AH", "IL", "TF", "CN",
-                                            "CO", "PA", "PD", "OO", "AK", "DS", "PK") else ""
+                                            "CO", "PA", "PD", "OO", "AK", "DS", "PK", "SF") else ""
         cards.append(f'''<article class="c" id="{code}" data-cat="{cat}">
       <header><span class="code">{code}</span><b>{name}</b><span class="cat">{cat}</span></header>
       <p class="d">{desc}</p><div class="shot"><div class="sample{flow}">{html}</div></div>
@@ -111,7 +111,7 @@ def build() -> str:
 <style>{comp_css}</style>
 <style>{STAGE_CSS}</style></head><body>
 <h1>正式组件 {count} 个 · 总览墙</h1>
-<p class="lead">36 个原有 + 19 个流程与决策 + 12 个数据与结构 + 1 个对比差异；同族只留一个代表，变体写在说明里（ST 份额条 / RD 波动区间带）。点上方关系族按钮可按族筛选。</p>
+<p class="lead">36 个原有 + 19 个流程与决策 + 12 个数据与结构 + 1 个对比差异 + 1 个状态机；同族只留一个代表，变体写在说明里（ST 份额条 / RD 波动区间带）。点上方关系族按钮可按族筛选。</p>
 <div class="chips" id="chips"></div>
 <div class="grid">
 {chr(10).join(cards)}
