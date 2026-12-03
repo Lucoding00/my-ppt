@@ -201,6 +201,8 @@
 
 合计 72 个，契约在 `examples/candidates/components/`，与结构与生态的 100 个（C282–C381）一起通过结构校验与 1280×720 渲染检查。
 
+评审册 `out/candidates/index.html` 与总览 `examples/candidates/components-overview.html` 都支持按编号多选（下拉列表、输入编号或区间、每个候选旁的勾选框），可只看已选、复制编号、导出 `candidates-selection.txt`。
+
 没有生成的部分：
 
 - A 组 10 个图表占位（C182–C191）：等 §5 图表规范与第 4 节两个待定问题。

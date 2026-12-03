@@ -18,7 +18,9 @@ nav{display:flex;align-items:center;justify-content:space-between;margin:18px 0;
 .filters{display:flex;flex-wrap:wrap;gap:4px}.filters button{font-size:14px;padding:7px 12px}
 .filters button[aria-pressed=true]{color:var(--red);background:#f3e1dc;font-weight:700}
 #count{color:#68645e;font-size:13px}
-.selection{display:flex;gap:9px;align-items:center;margin:0 0 18px}
+.pickbar{position:sticky;top:0;z-index:3;margin:0 0 10px;padding:10px 0;background:#f6f5f2}
+.selection{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 8px}
+.selection span{color:#68645e;font-size:13px}
 .selection input{flex:1;min-width:0;padding:6px 9px;font:14px Consolas,monospace;border:1px solid var(--line);border-radius:4px}
 .selection button{padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:white;color:inherit}
 .selection button:disabled{opacity:.5;cursor:default}
@@ -62,7 +64,10 @@ footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;c
 <header><div><h1>候选评审册</h1><p id="summary"></p></div>
 <div class="switch" aria-label="候选类型"><button data-kind="components" aria-pressed="true">组件候选</button><button data-kind="layouts" aria-pressed="false">版式候选</button></div></header>
 <nav aria-label="筛选候选"><div class="filters" id="filters"></div><span id="count" aria-live="polite"></span></nav>
-<div class="selection"><input id="picked" readonly aria-label="已选候选代号" placeholder="勾选想保留的候选"><button id="copy" type="button" disabled>复制代号</button></div>
+<div class="pickbar">
+<div class="selection"><input id="picked" readonly aria-label="已选候选代号" placeholder="勾选想保留的候选"><button id="copy" type="button" disabled>复制代号</button><button id="export" type="button" disabled>导出</button><button id="clear" type="button" disabled>清空</button></div>
+<form class="selection" id="byCodeForm"><input id="byCode" aria-label="按编号选择" placeholder="按编号选择，如 C192-C201 C287（回车）"><button type="submit">选择</button><button type="button" id="selectVisible">全选当前筛选</button><span id="pickMsg" role="status" aria-live="polite"></span></form>
+</div>
 <div id="gallery" class="gallery"></div>
 </main>
 <dialog id="viewer" aria-labelledby="viewTitle">
@@ -74,6 +79,7 @@ footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;c
 const DATA=/*DATA*/[];
 const gallery=document.querySelector("#gallery"),viewer=document.querySelector("#viewer"),stage=document.querySelector("#stage"),side=document.querySelector("#side");
 const picked=document.querySelector("#picked"),copy=document.querySelector("#copy"),tabs=document.querySelector("#viewTabs");
+const exportBtn=document.querySelector("#export"),clearBtn=document.querySelector("#clear"),byCode=document.querySelector("#byCode"),pickMsg=document.querySelector("#pickMsg");
 const store="my-ppt:candidates:selection";
 let selected=new Set();
 try{selected=new Set(JSON.parse(localStorage.getItem(store)||"[]"))}catch{}
@@ -90,12 +96,40 @@ function frame(view){
 function badge(text,cls){const b=document.createElement("span");b.className="badge"+(cls?" "+cls:"");b.textContent=text;return b}
 function updateSelection(){
   const codes=DATA.filter(item=>selected.has(item.id)).map(item=>item.id);
-  picked.value=codes.join("、");copy.disabled=!codes.length;copy.textContent="复制代号";
+  picked.value=codes.join("、");copy.textContent="复制代号";
+  for(const b of [copy,exportBtn,clearBtn])b.disabled=!codes.length;
   try{localStorage.setItem(store,JSON.stringify(codes))}catch{}
 }
 copy.onclick=async()=>{
   try{await navigator.clipboard.writeText(picked.value);copy.textContent="已复制"}
   catch{picked.select();copy.textContent="请按 Ctrl+C 复制"}
+};
+function parseCodes(text){
+  const known=new Set(DATA.map(item=>item.id)),found=new Set(),missing=[];
+  for(const token of text.toUpperCase().match(/[CL]?\d+(?:\s*[-–—~至]\s*[CL]?\d+)?/g)||[]){
+    const m=token.match(/^([CL]?)(\d+)(?:\s*[-–—~至]\s*([CL]?)(\d+))?$/);
+    const prefix=m[1]||m[3]||"C",lo=+m[2],hi=m[4]?+m[4]:lo;
+    let hit=0;
+    for(let i=Math.min(lo,hi);i<=Math.max(lo,hi);i++){const code=prefix+i;if(known.has(code)){found.add(code);hit++}}
+    if(!hit)missing.push(token);
+  }
+  return{found:[...found],missing};
+}
+function afterBatch(){updateSelection();render()}
+document.querySelector("#byCodeForm").onsubmit=event=>{
+  event.preventDefault();
+  const{found,missing}=parseCodes(byCode.value);
+  for(const code of found)selected.add(code);
+  pickMsg.textContent=found.length?"已选中 "+found.length+" 个"+(missing.length?"；未识别："+missing.join("、"):""):(missing.length?"未识别："+missing.join("、"):"请输入编号，例如 C192-C201 C287");
+  byCode.value="";afterBatch();
+};
+document.querySelector("#selectVisible").onclick=()=>{for(const item of visible)selected.add(item.id);afterBatch()};
+clearBtn.onclick=()=>{selected.clear();afterBatch()};
+exportBtn.onclick=()=>{
+  const rows=DATA.filter(item=>selected.has(item.id)).map(item=>item.id+" "+item.name);
+  const url=URL.createObjectURL(new Blob([rows.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="candidates-selection.txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),0);
 };
 function items(){return DATA.filter(item=>item.kind===kind)}
 function render(){

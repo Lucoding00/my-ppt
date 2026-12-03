@@ -13,7 +13,7 @@
 |---|---|---|---|
 | 正式组件 | 136 个 | `assets/components-v2.css`、`tools/validate.py` | 原有 36 个（PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL 为前几轮新增）+ 本轮新增 100 个流程与决策组件（C82–C181，代号 OC–KB）；校验器新增 R36 骨架规则 |
 | 正式版式 | 17 个 | `myppt/layouts.py` | 通用版式偏少；部分版式硬绑定某个组件（`MAIN_COMPONENTS`） |
-| 组件候选 | 0 个 | `examples/component-candidates.*` | C82–C181 共 100 个已全部入库，契约已删除（需要时从提交 `662c069` 取回 `examples/candidates/components/*.yaml`）；入库前的整页渲染存档在 `examples/candidates/components-overview.html` |
+| 组件候选 | 172 个（未入库） | `examples/candidates/components/*.yaml` | 量化与数据 B–J 的 72 个 + 结构与生态的 100 个，提案见 `docs/quant-candidates-proposal.md`、`docs/structure-candidates-proposal.md`；评审册 `out/candidates/index.html` 与总览 `examples/candidates/components-overview.html` 都支持按编号多选；C82–C181 共 100 个已全部入库，契约已删除（需要时从提交 `662c069` 取回） |
 | 版式候选 | 0 个 | — | 旧 18 个与新管线 L19–L30 均已删除；版式扩容另行开批 |
 | 图元 | facts / numwall / rankbar / numlist / deflist / callout / note / quote | `assets/components-v2.css` | 可复用，但没有被当成“内容块”来统计 |
 

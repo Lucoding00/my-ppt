@@ -186,5 +186,6 @@
 
 - 契约：`examples/candidates/components/C282-*.yaml` 至 `C381-*.yaml`，共 100 个。
 - 评审册：`out/candidates/index.html`；`--publish` 后同步到 `examples/candidates/components-overview.html`。
+- 挑选：两页都支持按编号多选（下拉列表、输入编号或区间、每个候选旁的勾选框），可只看已选、复制编号、导出 `candidates-selection.txt`；选择记在浏览器本地。
 - 自检：候选池共 172 个（含量化 B–J 的 72 个），结构校验与 1280×720 渲染检查全部通过。
 - 候选阶段只改 `examples/` 与 `out/`，正式库仍是 136 个组件。
