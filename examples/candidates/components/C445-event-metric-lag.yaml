@@ -1,0 +1,89 @@
+# C445 事件—指标滞后对照带 · 信息展示组件候选契约（示例内容为占位数据）
+id: C445
+key: event-metric-lag
+name: 事件—指标滞后对照带
+family: 时序与量化
+relationship: 把业务动作放在时间轴上，并将后续同口径指标读数对齐，显示响应方向与滞后窗口。
+content_shape: 4–6 个等宽时间窗；上轨标事件，下轨列同尺度指标值，中间箭头连接动作与所选响应时点。
+root: ppt-event-metric-lag
+use: 复盘上线、政策或运营动作之后，指标在何时出现变化，以及变化幅度是多少时。
+not_for: 只展示里程碑先后（用 B）；证明多项事实如何推出建议（用 C441 候选）；把工单处置过程闭环展示（用 C442 候选）。
+variants: 周、月或季度均可；调整 --periods、箭头起止列 --from/--to 和所跨时间窗数 --span；下轨同指标用相同刻度，箭头只表观测滞后，不直接宣称因果。
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: 指标口径与读法
+  axis: 共同时间轴
+  events: 事件 / 动作轨
+  lag: 响应滞后箭头
+  metric: 指标读数轨
+  foot: 归因边界与复核条件
+demo:
+  topic: 产品运营复盘
+  title: 表单简化后两周，转化率较基线升 1.8pp
+  takeaway: 转化率从基线 8.4% 升至 10.2%，提升 1.8 个百分点；还需核对同期客群与投放变化，不能仅凭先后关系断言因果。
+  note: 说明：时点与指标为示例值；每周一读取近 7 日转化率，须保持客群、分母及统计周期一致。
+  html: |-
+    <div class="ppt-event-metric-lag" style="--periods:4">
+      <div class="ppt-event-metric-lag__head"><b>动作与指标响应</b><span>每周一读取近 7 日指标；条长按 0–12% 同尺度，先后不等于因果</span></div>
+      <div class="ppt-event-metric-lag__timeline">
+        <div class="ppt-event-metric-lag__axis">
+          <div class="ppt-event-metric-lag__stub">时间窗</div>
+          <div class="ppt-event-metric-lag__period">第 1 周</div><div class="ppt-event-metric-lag__period">第 2 周</div><div class="ppt-event-metric-lag__period">第 3 周</div><div class="ppt-event-metric-lag__period">第 4 周</div>
+        </div>
+        <div class="ppt-event-metric-lag__event-row">
+          <div class="ppt-event-metric-lag__stub">事件 / 动作</div>
+          <div class="ppt-event-metric-lag__event ppt-event-metric-lag__event--base"><b>建立基线</b><span>维持原流程</span></div>
+          <div class="ppt-event-metric-lag__event ppt-event-metric-lag__event--action"><b>简化申请表</b><span>周一上线</span></div>
+          <div class="ppt-event-metric-lag__event ppt-event-metric-lag__event--window"><b>持续观察</b><span>样本口径不变</span></div>
+          <div class="ppt-event-metric-lag__event ppt-event-metric-lag__event--review"><b>复核结果</b><span>周一截数</span></div>
+        </div>
+        <div class="ppt-event-metric-lag__lag-row">
+          <div class="ppt-event-metric-lag__stub">滞后窗口</div>
+          <div class="ppt-event-metric-lag__connector ppt-event-metric-lag__connector--action-to-result" style="--from:3; --to:6; --span:3"><span>2 周后较基线 +1.8pp</span><i></i></div>
+        </div>
+        <div class="ppt-event-metric-lag__metric-row">
+          <div class="ppt-event-metric-lag__stub"><b>申请转化率</b><span>同一统计口径</span></div>
+          <div class="ppt-event-metric-lag__metric"><b>8.4%</b><span>基线值</span><div class="ppt-event-metric-lag__meter"><i style="--w:70%"></i></div></div>
+          <div class="ppt-event-metric-lag__metric"><b>8.6%</b><span>上线当日</span><div class="ppt-event-metric-lag__meter"><i style="--w:71.67%"></i></div></div>
+          <div class="ppt-event-metric-lag__metric"><b>9.1%</b><span>滞后 1 周</span><div class="ppt-event-metric-lag__meter"><i style="--w:75.83%"></i></div></div>
+          <div class="ppt-event-metric-lag__metric ppt-event-metric-lag__metric--result"><b>10.2%</b><span>滞后 2 周 · +1.8pp</span><div class="ppt-event-metric-lag__meter"><i style="--w:85%"></i></div></div>
+        </div>
+      </div>
+      <div class="ppt-event-metric-lag__foot"><b>解释边界</b><span>观测到转化率提高 1.8 个百分点；仍需核对同期客群与投放变化，不能仅凭时间先后断定因果。</span></div>
+    </div>
+css: |-
+  .ppt-event-metric-lag { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:9px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-event-metric-lag *, .ppt-event-metric-lag *::before, .ppt-event-metric-lag *::after { box-sizing:border-box; }
+  .ppt-event-metric-lag__head, .ppt-event-metric-lag__foot { display:flex; align-items:center; gap:9px; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-event-metric-lag__head b, .ppt-event-metric-lag__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-event-metric-lag__head span, .ppt-event-metric-lag__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-event-metric-lag__timeline { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:center; gap:8px; }
+  .ppt-event-metric-lag__axis, .ppt-event-metric-lag__event-row, .ppt-event-metric-lag__lag-row, .ppt-event-metric-lag__metric-row { display:grid; grid-template-columns:minmax(92px,.9fr) repeat(var(--periods,4),minmax(0,1fr)); gap:6px; }
+  .ppt-event-metric-lag__stub { display:flex; min-width:0; flex-direction:column; justify-content:center; gap:3px; padding:5px 7px; color:#666666; font-size:12px; }
+  .ppt-event-metric-lag__axis .ppt-event-metric-lag__stub { font-weight:700; }
+  .ppt-event-metric-lag__period { padding:6px 4px; border-bottom:2px solid #1D1D1A; color:#1D1D1A; font-size:12px; font-weight:700; text-align:center; }
+  .ppt-event-metric-lag__event { display:flex; min-width:0; min-height:58px; flex-direction:column; justify-content:center; gap:4px; padding:7px; border:1px solid #C2C2C2; background:#F7F5F2; }
+  .ppt-event-metric-lag__event b { font-size:12px; }
+  .ppt-event-metric-lag__event span { color:#666666; font-size:12px; }
+  .ppt-event-metric-lag__event--base { background:#F2F2F2; }
+  .ppt-event-metric-lag__event--action { border-color:#C00000; background:#FFF5F3; }
+  .ppt-event-metric-lag__event--window { border-style:dashed; }
+  .ppt-event-metric-lag__event--review { border-color:#1D1D1A; }
+  .ppt-event-metric-lag__lag-row { min-height:38px; align-items:center; }
+  .ppt-event-metric-lag__connector { position:relative; display:flex; min-width:0; align-items:center; justify-content:center; }
+  .ppt-event-metric-lag__connector--action-to-result { grid-column:var(--from,3) / var(--to,6); margin-inline:calc((100% - (var(--span,3) - 1) * 6px) / (2 * var(--span,3))); }
+  .ppt-event-metric-lag__connector span { position:relative; z-index:1; padding:2px 7px; background:#FFFFFF; color:#C00000; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ppt-event-metric-lag__connector i { position:absolute; left:0; right:2px; top:50%; border-top:2px solid #C00000; }
+  .ppt-event-metric-lag__connector i::after { content:""; position:absolute; top:-5px; right:-1px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #C00000; }
+  .ppt-event-metric-lag__metric { display:flex; min-width:0; flex-direction:column; justify-content:center; gap:4px; padding:7px; border:1px solid #E4E0DA; background:#FFFFFF; }
+  .ppt-event-metric-lag__metric b { font-size:17px; }
+  .ppt-event-metric-lag__metric span { color:#666666; font-size:12px; }
+  .ppt-event-metric-lag__metric--result { border-color:#C00000; background:#FFF5F3; }
+  .ppt-event-metric-lag__metric--result b { color:#C00000; }
+  .ppt-event-metric-lag__meter { width:100%; height:8px; background:#EDEDED; }
+  .ppt-event-metric-lag__meter i { display:block; width:var(--w); height:100%; background:#1D1D1A; }
+  .ppt-event-metric-lag__metric--result .ppt-event-metric-lag__meter i { background:#C00000; }

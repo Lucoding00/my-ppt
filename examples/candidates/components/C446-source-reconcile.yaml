@@ -1,0 +1,83 @@
+# C446 多源指标核对桥 · 信息展示组件候选契约（示例内容为占位数据）
+id: C446
+key: source-reconcile
+name: 多源指标核对桥
+family: 数据治理
+relationship: 并列呈现多个来源的指标值与口径差异，经时点对齐和规则调整后得到可交叉核验的统一值。
+content_shape: 3–5 个来源读数 → 2–4 条口径调整规则 → 1 个统一指标值与核验结果。
+root: ppt-source-reconcile
+use: 不同系统对同一指标报数不一致，需要解释差异并确认最终使用口径时。
+not_for: 只展示数据从来源流向下游（用 DF / DV / PL）；事实支持判断并推出行动建议（用 C441 候选）。
+variants: 来源 3–5 个、调整规则 2–4 条；每个读数必须标明统计时点与对象范围，调整规则要能复算。
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: 指标与对齐原则
+  sources: 来源数值与原始口径
+  rules: 时点 / 范围调整规则
+  result: 统一值与交叉核验
+  foot: 使用边界
+demo:
+  topic: 经营数据治理
+  title: 三个系统的客户数可核对到同一口径
+  takeaway: 管理报表去除 0.7 万重复记录、数据湖剔除 0.3 万期后新增后，都得到 12.1 万；与客户主档一致。
+  note: 说明：数值为示例，假设无其他期后变动；正式材料需核验统计时点、范围与调整项。
+  html: |-
+    <div class="ppt-source-reconcile">
+      <div class="ppt-source-reconcile__head"><b>同一指标的多源核对</b><span>先统一统计时点与对象定义，再解释来源差异；右侧数值是核对后的口径</span></div>
+      <div class="ppt-source-reconcile__body">
+        <section class="ppt-source-reconcile__sources">
+          <div class="ppt-source-reconcile__section-head"><b>来源读数</b><span>活跃客户数</span></div>
+          <div class="ppt-source-reconcile__source"><div class="ppt-source-reconcile__source-line"><b>管理报表</b><strong>12.8 万</strong></div><span>6 月 30 日 · 含重复记录</span></div>
+          <div class="ppt-source-reconcile__source"><div class="ppt-source-reconcile__source-line"><b>客户主档</b><strong>12.1 万</strong></div><span>6 月 30 日 · 去重后活跃客户</span></div>
+          <div class="ppt-source-reconcile__source"><div class="ppt-source-reconcile__source-line"><b>数据湖快照</b><strong>12.4 万</strong></div><span>7 月 1 日 · 含期后新增 0.3 万</span></div>
+        </section>
+        <i class="ppt-source-reconcile__connector" aria-hidden="true"></i>
+        <section class="ppt-source-reconcile__rules">
+          <div class="ppt-source-reconcile__section-head"><b>核对调整</b><span>按同一口径</span></div>
+          <div class="ppt-source-reconcile__rule"><span class="ppt-source-reconcile__rule-no">1</span><div><b>统一统计时点</b><span>回到 6 月 30 日；无其他变动</span></div></div>
+          <div class="ppt-source-reconcile__rule"><span class="ppt-source-reconcile__rule-no">2</span><div><b>剔除重复记录</b><span>管理报表扣除 0.7 万</span></div></div>
+          <div class="ppt-source-reconcile__rule"><span class="ppt-source-reconcile__rule-no">3</span><div><b>排除期后新增</b><span>数据湖快照扣除 0.3 万</span></div></div>
+        </section>
+        <i class="ppt-source-reconcile__connector" aria-hidden="true"></i>
+        <section class="ppt-source-reconcile__result">
+          <div class="ppt-source-reconcile__section-head"><b>统一口径</b><span>活跃且唯一</span></div>
+          <div class="ppt-source-reconcile__canonical"><span>截至 6 月 30 日</span><b>12.1 万</b><strong>活跃客户</strong></div>
+          <div class="ppt-source-reconcile__check"><b>交叉核验</b><span>与客户主档一致</span></div>
+        </section>
+      </div>
+      <div class="ppt-source-reconcile__foot"><b>使用边界</b><span>只有统计对象、范围和时点对齐后，来源差异才可比较；无法还原的差额应保留为待核项。</span></div>
+    </div>
+css: |-
+  .ppt-source-reconcile { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:9px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-source-reconcile *, .ppt-source-reconcile *::before, .ppt-source-reconcile *::after { box-sizing:border-box; }
+  .ppt-source-reconcile__head, .ppt-source-reconcile__foot { display:flex; align-items:center; gap:9px; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-source-reconcile__head b, .ppt-source-reconcile__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-source-reconcile__head span, .ppt-source-reconcile__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-source-reconcile__body { display:grid; flex:1 1 auto; min-height:0; min-width:0; grid-template-columns:minmax(0,1.18fr) 24px minmax(0,1fr) 24px minmax(0,1fr); gap:7px; align-items:stretch; }
+  .ppt-source-reconcile__sources, .ppt-source-reconcile__rules, .ppt-source-reconcile__result { display:flex; min-width:0; flex-direction:column; gap:7px; }
+  .ppt-source-reconcile__section-head { display:flex; min-height:34px; flex-wrap:wrap; align-items:baseline; gap:5px 8px; padding-bottom:5px; border-bottom:1px solid #E4E0DA; }
+  .ppt-source-reconcile__section-head b { font-size:13px; }
+  .ppt-source-reconcile__section-head span { color:#666666; font-size:12px; }
+  .ppt-source-reconcile__source { display:flex; min-height:0; flex:1 1 0; flex-direction:column; justify-content:center; gap:4px; padding:7px 8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+  .ppt-source-reconcile__source-line { display:flex; min-width:0; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px; }
+  .ppt-source-reconcile__source-line b { font-size:12px; }
+  .ppt-source-reconcile__source-line strong { color:#1D1D1A; font-size:15px; }
+  .ppt-source-reconcile__source > span { color:#666666; font-size:12px; }
+  .ppt-source-reconcile__connector { position:relative; display:block; min-width:0; align-self:center; height:0; border-top:2px solid #C00000; }
+  .ppt-source-reconcile__connector::after { content:""; position:absolute; top:-5px; right:-1px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #C00000; }
+  .ppt-source-reconcile__rule { display:flex; min-height:0; flex:1 1 0; align-items:flex-start; gap:7px; padding:7px; border:1px solid #E4E0DA; background:#F7F5F2; }
+  .ppt-source-reconcile__rule-no { display:flex; flex:0 0 22px; width:22px; height:22px; align-items:center; justify-content:center; border-radius:50%; background:#1D1D1A; color:#FFFFFF; font-size:12px; font-weight:700; }
+  .ppt-source-reconcile__rule > div { display:flex; min-width:0; flex-direction:column; gap:3px; }
+  .ppt-source-reconcile__rule b { font-size:12px; }
+  .ppt-source-reconcile__rule > div span { color:#666666; font-size:12px; }
+  .ppt-source-reconcile__canonical { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 7px; border:1px solid #C00000; border-left:4px solid #C00000; background:#FFF5F3; text-align:center; }
+  .ppt-source-reconcile__canonical span { color:#666666; font-size:12px; }
+  .ppt-source-reconcile__canonical b { color:#C00000; font-size:25px; line-height:1.1; }
+  .ppt-source-reconcile__canonical strong { font-size:13px; }
+  .ppt-source-reconcile__check { display:flex; flex-direction:column; gap:3px; padding:7px 8px; border:1px solid #D8D4CE; background:#FFFFFF; }
+  .ppt-source-reconcile__check b { color:#1D1D1A; font-size:12px; }
+  .ppt-source-reconcile__check span { color:#666666; font-size:12px; }

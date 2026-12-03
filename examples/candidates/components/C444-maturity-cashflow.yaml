@@ -1,0 +1,117 @@
+# C444 到期资金阶梯图 · 信息展示组件候选契约（示例内容为占位数据）
+id: C444
+key: maturity-cashflow
+name: 到期资金阶梯图
+family: 经营量化
+relationship: 同轴列出各到期期间的流入、流出与净额；余额阶梯与安全线一起揭示缺口出现的时段。
+content_shape: 3–6 个时间桶；每桶含流入、流出、本期净额、期末余额及低于安全线的缺口，余额按同一尺度画阶梯。
+root: ppt-maturity-cashflow
+use: 呈现回款、债务到期、合同收付或资金续作在各期间的收支、滚动余额与资金缺口时。
+not_for: 展示任务起止日期和并行排期（用 GT）；分解一个总量的增减来源（用 WT）。
+variants: 按月、季或期限区间分桶；调整 --periods 使上下列对齐；余额＝上期余额＋流入－流出，缺口＝max(安全线－余额, 0)。
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: 金额单位与期初余额
+  periods: 各期间流入、流出与净额
+  ladder: 期末余额阶梯与安全线
+  balances: 各期间余额与缺口
+  foot: 资金安排结论
+demo:
+  topic: 资金期限管理
+  title: Q2 净流出使余额跌破安全线
+  takeaway: Q2 净流出 140 百万港元后，累计余额降至 400；若安全线为 420，需提前补足至少 20。
+  note: 说明：金额和最低安全线为示例值；本期净额＝流入－流出，余额由期初金额逐季滚动。
+  html: |-
+    <div class="ppt-maturity-cashflow" style="--periods:4">
+      <div class="ppt-maturity-cashflow__head"><b>未来四季到期现金流</b><span>百万港元；期初余额 500，收支净额逐季滚入期末余额</span></div>
+      <div class="ppt-maturity-cashflow__legend">
+        <span class="ppt-maturity-cashflow__legend-item"><i class="ppt-maturity-cashflow__legend-in"></i>流入</span>
+        <span class="ppt-maturity-cashflow__legend-item"><i class="ppt-maturity-cashflow__legend-out"></i>流出</span>
+        <span class="ppt-maturity-cashflow__legend-note">收支条按单期最大额 410 为满刻度</span>
+      </div>
+      <div class="ppt-maturity-cashflow__body">
+        <div class="ppt-maturity-cashflow__periods">
+          <div class="ppt-maturity-cashflow__period">
+            <div class="ppt-maturity-cashflow__period-head"><b>2027 Q1</b><span>净额 +40</span></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流入</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--in" style="--w:78.05%"></i></div><b>320</b></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流出</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--out" style="--w:68.29%"></i></div><b>280</b></div>
+          </div>
+          <div class="ppt-maturity-cashflow__period ppt-maturity-cashflow__period--gap">
+            <div class="ppt-maturity-cashflow__period-head"><b>2027 Q2</b><span>净额 −140</span></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流入</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--in" style="--w:60.98%"></i></div><b>250</b></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流出</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--out" style="--w:95.12%"></i></div><b>390</b></div>
+          </div>
+          <div class="ppt-maturity-cashflow__period">
+            <div class="ppt-maturity-cashflow__period-head"><b>2027 Q3</b><span>净额 +170</span></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流入</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--in" style="--w:100%"></i></div><b>410</b></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流出</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--out" style="--w:58.54%"></i></div><b>240</b></div>
+          </div>
+          <div class="ppt-maturity-cashflow__period">
+            <div class="ppt-maturity-cashflow__period-head"><b>2027 Q4</b><span>净额 +40</span></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流入</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--in" style="--w:73.17%"></i></div><b>300</b></div>
+            <div class="ppt-maturity-cashflow__flow"><span>流出</span><div class="ppt-maturity-cashflow__track"><i class="ppt-maturity-cashflow__fill ppt-maturity-cashflow__fill--out" style="--w:63.41%"></i></div><b>260</b></div>
+          </div>
+        </div>
+        <div class="ppt-maturity-cashflow__balance-head"><b>期末余额阶梯</b><span>纵轴 0–650；红虚线为最低安全线 420</span></div>
+        <div class="ppt-maturity-cashflow__ladder" aria-label="期末余额依次为540、400、570、610，最低安全线为420">
+          <div class="ppt-maturity-cashflow__steps">
+            <div class="ppt-maturity-cashflow__step"><div class="ppt-maturity-cashflow__level" style="--h:83.0769%"></div></div>
+            <div class="ppt-maturity-cashflow__step"><div class="ppt-maturity-cashflow__level ppt-maturity-cashflow__level--gap" style="--h:61.5385%"></div></div>
+            <div class="ppt-maturity-cashflow__step"><div class="ppt-maturity-cashflow__level" style="--h:87.6923%"></div></div>
+            <div class="ppt-maturity-cashflow__step"><div class="ppt-maturity-cashflow__level" style="--h:93.8462%"></div></div>
+          </div>
+          <div class="ppt-maturity-cashflow__threshold" style="--at:64.6154%"></div>
+        </div>
+        <div class="ppt-maturity-cashflow__balances">
+          <div class="ppt-maturity-cashflow__balance"><b>540</b><span>无缺口</span></div>
+          <div class="ppt-maturity-cashflow__balance ppt-maturity-cashflow__balance--gap"><b>400</b><span>缺口 20</span></div>
+          <div class="ppt-maturity-cashflow__balance"><b>570</b><span>无缺口</span></div>
+          <div class="ppt-maturity-cashflow__balance"><b>610</b><span>无缺口</span></div>
+        </div>
+      </div>
+      <div class="ppt-maturity-cashflow__foot"><b>资金安排</b><span>Q2 余额降至 400；若最低安全线为 420，需在 Q2 前补足至少 20。</span></div>
+    </div>
+css: |-
+  .ppt-maturity-cashflow { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:7px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-maturity-cashflow *, .ppt-maturity-cashflow *::before, .ppt-maturity-cashflow *::after { box-sizing:border-box; }
+  .ppt-maturity-cashflow__head, .ppt-maturity-cashflow__foot { display:flex; align-items:center; gap:9px; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-maturity-cashflow__head b, .ppt-maturity-cashflow__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-maturity-cashflow__head span, .ppt-maturity-cashflow__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-maturity-cashflow__legend { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; color:#666666; }
+  .ppt-maturity-cashflow__legend-item { display:inline-flex; align-items:center; gap:5px; font-size:12px; }
+  .ppt-maturity-cashflow__legend-item i { display:block; width:12px; height:12px; }
+  .ppt-maturity-cashflow__legend-in { background:#1D1D1A; }
+  .ppt-maturity-cashflow__legend-out { background:#C00000; }
+  .ppt-maturity-cashflow__legend-note { margin-left:auto; font-size:12px; }
+  .ppt-maturity-cashflow__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:6px; }
+  .ppt-maturity-cashflow__periods, .ppt-maturity-cashflow__steps, .ppt-maturity-cashflow__balances { display:grid; min-width:0; grid-template-columns:repeat(var(--periods,4),minmax(0,1fr)); gap:6px; }
+  .ppt-maturity-cashflow__period { display:flex; min-width:0; flex-direction:column; gap:5px; padding:6px 7px; border:1px solid #C2C2C2; background:#FFFFFF; }
+  .ppt-maturity-cashflow__period--gap { border-color:#C00000; background:#FFF5F3; }
+  .ppt-maturity-cashflow__period-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 5px; padding-bottom:4px; border-bottom:1px solid #E4E0DA; }
+  .ppt-maturity-cashflow__period-head b { font-size:13px; white-space:nowrap; }
+  .ppt-maturity-cashflow__period-head span { color:#666666; font-size:12px; white-space:nowrap; }
+  .ppt-maturity-cashflow__period--gap .ppt-maturity-cashflow__period-head span { color:#C00000; font-weight:700; }
+  .ppt-maturity-cashflow__flow { display:grid; grid-template-columns:28px minmax(0,1fr) 29px; align-items:center; gap:4px; font-size:12px; }
+  .ppt-maturity-cashflow__flow span { color:#666666; }
+  .ppt-maturity-cashflow__flow b { font-size:12px; text-align:right; }
+  .ppt-maturity-cashflow__track { min-width:0; height:8px; background:#EDEDED; }
+  .ppt-maturity-cashflow__fill { display:block; width:var(--w); height:100%; }
+  .ppt-maturity-cashflow__fill--in { background:#1D1D1A; }
+  .ppt-maturity-cashflow__fill--out { background:#C00000; }
+  .ppt-maturity-cashflow__balance-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 10px; }
+  .ppt-maturity-cashflow__balance-head b { font-size:13px; }
+  .ppt-maturity-cashflow__balance-head span { color:#666666; font-size:12px; }
+  .ppt-maturity-cashflow__ladder { position:relative; flex:1 1 auto; min-height:64px; min-width:0; border-bottom:1px solid #1D1D1A; }
+  .ppt-maturity-cashflow__steps { position:absolute; inset:0; }
+  .ppt-maturity-cashflow__step { position:relative; min-width:0; background:#FAFAFA; }
+  .ppt-maturity-cashflow__level { position:absolute; bottom:0; left:0; right:0; height:var(--h); border:1px solid #C2C2C2; border-top:3px solid #1D1D1A; background:#E8E7E5; }
+  .ppt-maturity-cashflow__level--gap { border-color:#D9B3AE; border-top-color:#C00000; background:#FBE7E3; }
+  .ppt-maturity-cashflow__threshold { position:absolute; z-index:1; left:0; right:0; bottom:var(--at); border-top:2px dashed #C00000; }
+  .ppt-maturity-cashflow__balance { display:flex; min-width:0; align-items:baseline; justify-content:space-between; gap:4px; padding:0 4px; }
+  .ppt-maturity-cashflow__balance b { font-size:14px; }
+  .ppt-maturity-cashflow__balance span { color:#666666; font-size:12px; white-space:nowrap; }
+  .ppt-maturity-cashflow__balance--gap b, .ppt-maturity-cashflow__balance--gap span { color:#C00000; font-weight:700; }
