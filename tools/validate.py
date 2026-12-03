@@ -26,7 +26,15 @@ except ImportError:
 # ================================================================ 组件定义
 
 STRUCT_LETTERS = set("BIJNPV") | {"BI","BD","BE","BQ","BR","BT","BB","AV","AX","AY","AS","AP","AD","FW",
-                                  "PY","BU","DC","ST","FN","GC","GT","VC","QD","DL"}
+                                  "PY","BU","DC","ST","FN","GC","GT","VC","QD","DL",
+                                  "OC","TT","SY","SC","IO","TG","QC","EV","AU","TJ","AH","EL","DG",
+                                  "AI","IL","CR","RL","BL","TF","RR","RM","DM","CM","DR","RH","SM",
+                                  "PM","SK","CI","VS","GA","CO","EX","PA","TR","DP","CN","RB","FO",
+                                  "FK","MC","RC","CW","OR","RW","PP","TS","AT","BG","PC","PD","OO",
+                                  "FB","IR","KZ","SP","RQ","OT","AK","DS","RV","CB","DI","DU","HT",
+                                  "DQ","SO","BN","WR","TB","CP","PK","RT","PV","TL","SV","MP","CL",
+                                  "SB","WA","PW","PT","RG","CC","TD","TH","PS","FL","IF","AC","CS",
+                                  "DO","CF","ED","SN","LL","CE","RN","SE","KB",}
 DATA_LETTERS = {"A","BC","SL","WT"}
 AUX_LETTERS = {"AL","QA"}
 MAX_TOTAL = 3
@@ -67,9 +75,220 @@ COMPONENT_MAP = {
     "VC": ["ppt-valuechain"],
     "QD": ["ppt-quadrant"],
     "DL": ["ppt-dual-loop"],
+    # —— 流程与决策组件（C82–C181，2026-12-03 入库）
+    "OC": ["ppt-owner-chain"],
+    "TT": ["ppt-takt-time"],
+    "SY": ["ppt-system-touchpoints"],
+    "SC": ["ppt-status-chain"],
+    "IO": ["ppt-io-chain"],
+    "TG": ["ppt-trigger-chain"],
+    "QC": ["ppt-qc-chain"],
+    "EV": ["ppt-evidence-chain"],
+    "AU": ["ppt-automation-coverage"],
+    "TJ": ["ppt-touchpoint-journey"],
+    "AH": ["ppt-approval-chain"],
+    "EL": ["ppt-escalation-ladder"],
+    "DG": ["ppt-decision-log"],
+    "AI": ["ppt-action-items"],
+    "IL": ["ppt-issue-list"],
+    "CR": ["ppt-change-request"],
+    "RL": ["ppt-remediation-ledger"],
+    "BL": ["ppt-backlog"],
+    "TF": ["ppt-ticket-flow"],
+    "RR": ["ppt-risk-register"],
+    "RM": ["ppt-raci-matrix"],
+    "DM": ["ppt-delegation-matrix"],
+    "CM": ["ppt-comms-matrix"],
+    "DR": ["ppt-decision-rights"],
+    "RH": ["ppt-risk-heat"],
+    "SM": ["ppt-score-matrix"],
+    "PM": ["ppt-priority-matrix"],
+    "SK": ["ppt-skill-matrix"],
+    "CI": ["ppt-change-impact"],
+    "VS": ["ppt-vendor-scorecard"],
+    "GA": ["ppt-decision-gate"],
+    "CO": ["ppt-conditional-route"],
+    "EX": ["ppt-exception-handling"],
+    "PA": ["ppt-parallel-approval"],
+    "TR": ["ppt-triage"],
+    "DP": ["ppt-dispatch-rules"],
+    "CN": ["ppt-canary-release"],
+    "RB": ["ppt-rollback-path"],
+    "FO": ["ppt-failover"],
+    "FK": ["ppt-decision-fork"],
+    "MC": ["ppt-meeting-cadence"],
+    "RC": ["ppt-release-calendar"],
+    "CW": ["ppt-change-window"],
+    "OR": ["ppt-oncall-rotation"],
+    "RW": ["ppt-rollout-waves"],
+    "PP": ["ppt-pilot-plan"],
+    "TS": ["ppt-training-schedule"],
+    "AT": ["ppt-audit-plan"],
+    "BG": ["ppt-budget-cycle"],
+    "PC": ["ppt-performance-cycle"],
+    "PD": ["ppt-pdca"],
+    "OO": ["ppt-ooda"],
+    "FB": ["ppt-feedback-loop"],
+    "IR": ["ppt-incident-review"],
+    "KZ": ["ppt-kaizen-steps"],
+    "SP": ["ppt-sprint-cycle"],
+    "RQ": ["ppt-decision-request"],
+    "OT": ["ppt-option-tradeoff"],
+    "AK": ["ppt-assumption-check"],
+    "DS": ["ppt-decision-sla"],
+    "RV": ["ppt-decision-review"],
+    "CB": ["ppt-consensus-bar"],
+    "DI": ["ppt-decision-info"],
+    "DU": ["ppt-dispute-ruling"],
+    "HT": ["ppt-hypothesis-test"],
+    "DQ": ["ppt-decision-queue"],
+    "SO": ["ppt-sop-steps"],
+    "BN": ["ppt-bottleneck"],
+    "WR": ["ppt-wait-reasons"],
+    "TB": ["ppt-time-breakdown"],
+    "CP": ["ppt-control-points"],
+    "PK": ["ppt-process-kpi"],
+    "RT": ["ppt-record-trail"],
+    "PV": ["ppt-process-version"],
+    "TL": ["ppt-process-tailoring"],
+    "SV": ["ppt-sla-card"],
+    "MP": ["ppt-migration-plan"],
+    "CL": ["ppt-capacity-load"],
+    "SB": ["ppt-scenario-playbook"],
+    "WA": ["ppt-working-agreement"],
+    "PW": ["ppt-policy-waiver"],
+    "PT": ["ppt-process-tier"],
+    "RG": ["ppt-regulatory-tracker"],
+    "CC": ["ppt-committee-charter"],
+    "TD": ["ppt-temp-delegation"],
+    "TH": ["ppt-approval-threshold"],
+    "PS": ["ppt-process-scope"],
+    "FL": ["ppt-form-list"],
+    "IF": ["ppt-interface-list"],
+    "AC": ["ppt-process-acceptance"],
+    "CS": ["ppt-cost-cards"],
+    "DO": ["ppt-process-docs"],
+    "CF": ["ppt-conflict-points"],
+    "ED": ["ppt-external-dependency"],
+    "SN": ["ppt-stakeholder-needs"],
+    "LL": ["ppt-lessons-learned"],
+    "CE": ["ppt-common-errors"],
+    "RN": ["ppt-resource-needs"],
+    "SE": ["ppt-sensitivity"],
+    "KB": ["ppt-key-role-backup"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
+
+FLOW_SKELETON = {
+    # 流程与决策组件骨架：main = 根节点下 __head 与 __foot 之间的块（顺序固定）；
+    # unit = 可重复单元 (类名后缀, 最少, 最多)；最多为 None 表示可以继续加。
+    # once / counts / each / same / link / multiple / mods / matrix / atmost 见 R36。
+    "ppt-owner-chain": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-takt-time": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-system-touchpoints": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-status-chain": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-io-chain": {"main": ['row'], "unit": ('step', 3, None), "link": ('out', -1)},
+    "ppt-trigger-chain": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-qc-chain": {"main": ['row'], "unit": ('step', 3, None), "link": ('qc', -1)},
+    "ppt-evidence-chain": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-automation-coverage": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-touchpoint-journey": {"main": ['row'], "unit": ('stage', 3, None)},
+    "ppt-approval-chain": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-escalation-ladder": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-decision-log": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-action-items": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-issue-list": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-change-request": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-remediation-ledger": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-backlog": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-ticket-flow": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-risk-register": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-raci-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-delegation-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-comms-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-decision-rights": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-risk-heat": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-score-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True, "atmost": {'row--total': 1}},
+    "ppt-priority-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-skill-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-change-impact": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
+    "ppt-vendor-scorecard": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True, "atmost": {'row--total': 1}},
+    "ppt-decision-gate": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-conditional-route": {"main": ['body'], "unit": ('route', 2, None), "once": ['check', 'routes']},
+    "ppt-exception-handling": {"main": ['main', 'exc'], "unit": ('step', 3, None), "each": [('main', 'tag', 1, 1), ('exc', 'tag', 1, 1), ('main', 'step', 1, None), ('exc', 'step', 2, None)]},
+    "ppt-parallel-approval": {"main": ['body'], "unit": ('lane', 2, None), "once": ['start', 'lanes', 'end']},
+    "ppt-triage": {"main": ['body'], "unit": ('q', 2, None), "once": ['in', 'rules', 'queues']},
+    "ppt-dispatch-rules": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-canary-release": {"main": ['row'], "unit": ('step', 3, None)},
+    "ppt-rollback-path": {"main": ['body'], "unit": ('lane', 2, 2), "once": ['trig'], "each": [('lane', 'tag', 1, 1), ('lane', 'step', 2, None)]},
+    "ppt-failover": {"main": ['body'], "unit": ('lane', 2, 2), "once": ['switch']},
+    "ppt-decision-fork": {"main": ['body'], "unit": ('opt', 2, None), "once": ['root', 'opts', 'outs'], "same": ['out']},
+    "ppt-meeting-cadence": {"main": ['axis', 'row'], "unit": ('node', 3, None), "same": ['tick']},
+    "ppt-release-calendar": {"main": ['grid'], "unit": ('cell', 3, None), "multiple": ('cell', 3)},
+    "ppt-change-window": {"main": ['row'], "unit": ('seg', 3, None)},
+    "ppt-oncall-rotation": {"main": ['row'], "unit": ('week', 3, None)},
+    "ppt-rollout-waves": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-pilot-plan": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-training-schedule": {"main": ['row'], "unit": ('day', 5, None)},
+    "ppt-audit-plan": {"main": ['row'], "unit": ('q', 4, None), "each": [('q', 'a', 1, None)]},
+    "ppt-budget-cycle": {"main": ['row', 'back'], "unit": ('phase', 4, None)},
+    "ppt-performance-cycle": {"main": ['body'], "unit": ('item', 4, None), "once": ['list', 'loop']},
+    "ppt-pdca": {"main": ['grid'], "unit": ('q', 4, 4), "mods": [('q', ['tl', 'tr', 'bl', 'br'], None)]},
+    "ppt-ooda": {"main": ['row', 'back'], "unit": ('step', 4, 4)},
+    "ppt-feedback-loop": {"main": ['loop'], "unit": ('lane', 2, 2), "each": [('lane', 'tag', 1, 1), ('lane', 'step', 2, 2)]},
+    "ppt-incident-review": {"main": ['row', 'back'], "unit": ('step', 4, 4)},
+    "ppt-kaizen-steps": {"main": ['row'], "unit": ('step', 4, 4), "mods": [('step', ['s1', 's2', 's3', 's4'], None)]},
+    "ppt-sprint-cycle": {"main": ['bar', 'back'], "unit": ('seg', 4, 4)},
+    "ppt-decision-request": {"main": ['body'], "unit": ('col', 3, 3), "counts": {'opt': (2, None), 'kv': (1, None)}},
+    "ppt-option-tradeoff": {"main": ['pick', 'drops'], "unit": ('drop', 2, None), "once": ['main', 'cond']},
+    "ppt-assumption-check": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-decision-sla": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-decision-review": {"main": ['grid'], "unit": ('q', 4, 4)},
+    "ppt-consensus-bar": {"main": ['list'], "unit": ('item', 3, None), "each": [('item', 'bar', 1, 1), ('bar', 'seg', 3, 3)], "mods": [('seg', ['yes', 'mid', 'no'], 'bar')]},
+    "ppt-decision-info": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-dispute-ruling": {"main": ['issue', 'sides', 'ruling'], "unit": ('side', 2, None)},
+    "ppt-hypothesis-test": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-decision-queue": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-sop-steps": {"main": ['list'], "unit": ('item', 4, None)},
+    "ppt-bottleneck": {"main": ['row'], "unit": ('step', 4, None)},
+    "ppt-wait-reasons": {"main": ['list'], "unit": ('item', 4, None)},
+    "ppt-time-breakdown": {"main": ['bar', 'legend'], "unit": ('item', 3, 3), "same": ['seg'], "mods": [('seg', ['yes', 'wait', 'hand'], None), ('sw', ['yes', 'wait', 'hand'], None)]},
+    "ppt-control-points": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-process-kpi": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-record-trail": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-process-version": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-process-tailoring": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-sla-card": {"main": ['row'], "unit": ('svc', 3, None)},
+    "ppt-migration-plan": {"main": ['row'], "unit": ('phase', 3, None)},
+    "ppt-capacity-load": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-scenario-playbook": {"main": ['grid'], "unit": ('scene', 4, 4)},
+    "ppt-working-agreement": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-policy-waiver": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-process-tier": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-regulatory-tracker": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-committee-charter": {"main": ['scope', 'row'], "unit": ('card', 3, 3), "counts": {'chip': (1, None)}},
+    "ppt-temp-delegation": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-approval-threshold": {"main": ['list'], "unit": ('item', 4, None)},
+    "ppt-process-scope": {"main": ['row', 'bound'], "unit": ('col', 2, 2), "each": [('col', 'li', 1, None)], "mods": [('col', ['in', 'out'], None)]},
+    "ppt-form-list": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-interface-list": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-process-acceptance": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-cost-cards": {"main": ['row'], "unit": ('cost', 4, None)},
+    "ppt-process-docs": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-conflict-points": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-external-dependency": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-stakeholder-needs": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-lessons-learned": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-common-errors": {"main": ['row'], "unit": ('err', 3, None)},
+    "ppt-resource-needs": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-sensitivity": {"main": ['list'], "unit": ('item', 3, None)},
+    "ppt-key-role-backup": {"main": ['list'], "unit": ('item', 3, None)},
+}
+
+FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
+             for root in roots if root in FLOW_SKELETON}
+
 
 # 已下线：出现即 ERROR。按类名前缀匹配，最长前缀优先。
 DEPRECATED = {
@@ -1223,6 +1442,106 @@ def check(html: str) -> Report:
         for handoff in handoffs:
             if not (handoff.find("b", recursive=False) and handoff.find("span", recursive=False)):
                 r.err("R35", "DL 每个 __handoff 需要 b 交接名与 span 内容")
+
+    # ------------------------------------------------ R36 流程与决策组件骨架（100 个）
+    for root, spec in FLOW_SKELETON.items():
+        for node in scope.select("." + root):
+            code = FLOW_CODE.get(root, root)
+            kids = [k for k in node.find_all(recursive=False) if getattr(k, "name", None)]
+
+            def primary(k, root=root):
+                for c in (k.get("class") or []):
+                    if c.startswith(root + "__") and "--" not in c[len(root) + 2:]:
+                        return c[len(root):]
+                return "（无类名）"
+
+            want = ["__head"] + ["__" + m for m in spec["main"]] + ["__foot"]
+            got = [primary(k) for k in kids]
+            if got != want:
+                r.err("R36", f"{code} 根节点下应依次为 {'、'.join(want)}（当前 {'、'.join(got)}）")
+                continue
+            if not kids[0].get_text(strip=True):
+                r.err("R36", f"{code} __head 需要写标题与读法说明")
+            if not kids[-1].get_text(strip=True):
+                r.err("R36", f"{code} __foot 需要写结论或规则")
+
+            unit, lo, hi = spec["unit"]
+            units = node.select("." + root + "__" + unit)
+            if len(units) < lo or (hi is not None and len(units) > hi):
+                need = (f"正好 {lo} 个" if hi == lo else
+                        f" {lo} 个以上" if hi is None else f" {lo}–{hi} 个")
+                r.err("R36", f"{code} 需要{need} __{unit}（当前 {len(units)} 个）")
+            if any(not (u.get_text(strip=True) or u.find(True)) for u in units):
+                r.err("R36", f"{code} __{unit} 不能为空")
+
+            for name in spec.get("once", ()):
+                n = len(node.select("." + root + "__" + name))
+                if n != 1:
+                    r.err("R36", f"{code} 需要正好 1 个 __{name}（当前 {n} 个）")
+            for name, (lo2, hi2) in spec.get("counts", {}).items():
+                n = len(node.select("." + root + "__" + name))
+                if n < lo2 or (hi2 is not None and n > hi2):
+                    need = f" {lo2} 个以上" if hi2 is None else f" {lo2}–{hi2} 个"
+                    r.err("R36", f"{code} 需要{need} __{name}（当前 {n} 个）")
+            for parent, child, lo2, hi2 in spec.get("each", ()):
+                boxes = node.select("." + root + "__" + parent)
+                if not boxes:
+                    r.err("R36", f"{code} 缺少 __{parent}")
+                for box in boxes:
+                    n = len(box.select("." + root + "__" + child))
+                    if n < lo2 or (hi2 is not None and n > hi2):
+                        need = (f"正好 {lo2} 个" if hi2 == lo2 else
+                                f" {lo2} 个以上" if hi2 is None else f" {lo2}–{hi2} 个")
+                        r.err("R36", f"{code} 每个 __{parent} 需要{need} __{child}（当前 {n} 个）")
+            for name in spec.get("same", ()):
+                n = len(node.select("." + root + "__" + name))
+                if n != len(units):
+                    r.err("R36", f"{code} __{name} 数量需与 __{unit} 一致"
+                                 f"（{len(units)} 个，当前 {n} 个）")
+            if "link" in spec:
+                name, delta = spec["link"]
+                n = len(node.select("." + root + "__" + name))
+                if n != len(units) + delta:
+                    r.err("R36", f"{code} __{name} 应在每两个 __{unit} 之间放 1 个"
+                                 f"（{len(units) + delta} 个，当前 {n} 个）")
+            if "multiple" in spec:
+                name, k = spec["multiple"]
+                n = len(node.select("." + root + "__" + name))
+                if n % k:
+                    r.err("R36", f"{code} __{name} 需每行 {k} 个（当前 {n} 个）")
+            for base, mods, parent in spec.get("mods", ()):
+                boxes = node.select("." + root + "__" + parent) if parent else [node]
+                for box in boxes:
+                    where = f"每个 __{parent} 的 " if parent else ""
+                    for m in mods:
+                        n = len(box.select("." + root + "__" + base + "--" + m))
+                        if n != 1:
+                            r.err("R36", f"{code} {where}__{base} 需要且只能有 1 个 --{m}"
+                                         f"（当前 {n} 个）")
+            if spec.get("matrix"):
+                head_rows = node.select("." + root + "__row--head")
+                if len(head_rows) != 1:
+                    r.err("R36", f"{code} 需要正好 1 个 __row--head 表头行"
+                                 f"（当前 {len(head_rows)} 个）")
+                else:
+                    cols = len(head_rows[0].select("." + root + "__col"))
+                    if cols < 2:
+                        r.err("R36", f"{code} 表头行需要 2 个以上 __col（当前 {cols} 个）")
+                    for row in node.select("." + root + "__row"):
+                        if any(row is h for h in head_rows):
+                            continue
+                        cells = row.select("." + root + "__cell")
+                        names = row.select("." + root + "__name")
+                        if len(cells) != cols:
+                            r.err("R36", f"{code} 每个数据行需要 {cols} 个 __cell"
+                                         f"（当前 {len(cells)} 个）")
+                        if len(names) != 1:
+                            r.err("R36", f"{code} 每个数据行需要 1 个 __name 行名"
+                                         f"（当前 {len(names)} 个）")
+            for name, hi2 in spec.get("atmost", {}).items():
+                n = len(node.select("." + root + "__" + name))
+                if n > hi2:
+                    r.err("R36", f"{code} __{name} 最多 {hi2} 个（当前 {n} 个）")
 
     # ------------------------------------------------ R19 骨架
     if body:

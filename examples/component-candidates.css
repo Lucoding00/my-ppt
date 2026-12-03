@@ -1,3 +1,4 @@
-/* 组件候选池 · 100 个流程与决策候选
-   正式组件 36 个；本批 C82–C181 共 100 个候选在 examples/candidates/ 评审，不含版式候选。
+/* 组件候选池 · 已清空
+   C82–C181 共 100 个候选已全部收进正式库（正式组件 136 个）；
+   入库前的整页渲染存档在 examples/candidates/components-overview.html。
    候选的样式先写在契约里，选中后才迁移到 assets/components-v2.css。 */

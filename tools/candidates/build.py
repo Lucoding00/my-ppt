@@ -176,8 +176,13 @@ def main(argv: list[str]) -> int:
     }, ensure_ascii=False, indent=1))
     index = write_gallery(ordered, OUT)
     overview = write_overview(OUT / "components-overview.html")
-    published = (write_overview(ROOT / "examples" / "candidates" / "components-overview.html", links=False)
-                 if "--publish" in argv else None)
+    published = None
+    if "--publish" in argv:
+        if all_contracts["components"]:
+            published = write_overview(ROOT / "examples" / "candidates" / "components-overview.html", links=False)
+        else:
+            # 候选池清空后，仓库里那份是入库前的存档，不用空页覆盖
+            print("组件候选池为空：保留 examples/candidates/components-overview.html 存档，不覆盖")
 
     width = max((len(e["name"]) for e in ordered), default=8)
     for entry in ordered:
