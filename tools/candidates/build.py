@@ -4,6 +4,7 @@
     python -m tools.candidates.build              # 全部候选
     python -m tools.candidates.build C70 L19      # 只重建指定候选，评审册仍含全部
     python -m tools.candidates.build --no-render  # 只跑结构校验，不开无头浏览器
+    python -m tools.candidates.build --publish    # 另把组件总览写一份到 examples/candidates/（入库、随仓库推送）
 
 每个候选先过正式校验器（ERROR 必须为 0），再按 1280×720 渲染查溢出、裁切、
 出界、小字号和控制台报错。产物在 out/candidates/，评审册是 index.html。
@@ -165,7 +166,9 @@ def main(argv: list[str]) -> int:
                   for views in views_by_id.values() for v in views},
     }, ensure_ascii=False, indent=1))
     index = write_gallery(ordered, OUT)
-    overview = write_overview(OUT)
+    overview = write_overview(OUT / "components-overview.html")
+    published = (write_overview(ROOT / "examples" / "candidates" / "components-overview.html", links=False)
+                 if "--publish" in argv else None)
 
     width = max((len(e["name"]) for e in ordered), default=8)
     for entry in ordered:
@@ -179,6 +182,8 @@ def main(argv: list[str]) -> int:
     passed = sum(1 for e in ordered if e["ok"])
     print(f"\n{len(ordered)} 个候选，自检通过 {passed} 个 → {index}")
     print(f"组件候选总览（单文件，可直接发给别人）→ {overview}")
+    if published:
+        print(f"已同步入库副本 → {published}")
     return 0 if passed == len(ordered) else 1
 
 

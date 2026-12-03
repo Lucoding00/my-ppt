@@ -24,7 +24,8 @@ def slide_html(body: str) -> str:
     return _ID_RE.sub("", inner.group(1) if inner else body)
 
 
-def write_overview(out_dir: Path) -> Path:
+def write_overview(path: Path, links: bool = True) -> Path:
+    """links=False 时不写「原尺寸打开」（用于提交到仓库的单文件副本，它旁边没有单页文件）。"""
     items = contracts.load("components")
     nav, sections, css = [], [], []
     for c in items:
@@ -34,8 +35,9 @@ def write_overview(out_dir: Path) -> Path:
         views = "".join(
             f'<figure class="ov-view"><div class="ov-stage">{slide_html(p["body"])}</div>'
             f'<figcaption class="ov-cap"><span>{html.escape(p["context"])} 版式 · 1280×720</span>'
-            f'<a href="components/{c["id"]}-{c["key"]}-{p["context"]}.html" target="_blank" '
-            f'rel="noopener">原尺寸打开</a></figcaption></figure>'
+            + (f'<a href="components/{c["id"]}-{c["key"]}-{p["context"]}.html" target="_blank" '
+               f'rel="noopener">原尺寸打开</a>' if links else "")
+            + '</figcaption></figure>'
             for p in pages)
         sections.append(
             f'<section class="ov-cand" id="{c["id"]}">\n'
@@ -57,7 +59,6 @@ def write_overview(out_dir: Path) -> Path:
             .replace("__COUNT__", str(len(items)))
             .replace("<!--NAV-->", "".join(nav))
             .replace("<!--SECTIONS-->", "\n".join(sections)))
-    path = out_dir / "components-overview.html"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(page, encoding="utf-8")
     return path
