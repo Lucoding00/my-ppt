@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""组件库选拔台：把正式库的 136 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
+"""组件库选拔台：把正式库的 67 个组件按「同一套骨架 / 肉眼难分」分族，供勾选保留。
 
     .venv/bin/python -m tools.selection_board
 
-读取 `assets/component-playbook.md`（136 个骨架与说明）与 `assets/components-v2.css`
+读取 `assets/component-playbook.md`（67 个骨架与说明）与 `assets/components-v2.css`
 （正式样式），产出 `examples/component-collection.html`：每张卡是 1280×720 的真实
 渲染（缩到 50%），勾选 = 保留、取消 = 同意删除，可复制代号或导出 .txt。
 
 分族原则：DOM 顺序一致、主区重复单元的字段数一致，或两者可以互相替换的，归为一族；
-族内编号越靠前越通用（推荐保留的先写）。原有 36 个在 O 族，第三批 100 个在 N 族。
+族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族。
 """
 from __future__ import annotations
 
@@ -27,10 +27,7 @@ COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
        "FN GC GT VC QD DL").split()
-NEW = ("OC TT SY SC IO TG QC EV AU TJ AH EL DG AI IL CR RL BL TF RR RM DM CM DR RH SM PM SK CI "
-       "VS GA CO EX PA TR DP CN RB FO FK MC RC CW OR RW PP TS AT BG PC PD OO FB IR KZ SP RQ OT "
-       "AK DS RV CB DI DU HT DQ SO BN WR TB CP PK RT PV TL SV MP CL SB WA PW PT RG CC TD TH PS "
-       "FL IF AC CS DO CF ED SN LL CE RN SE KB").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK GO GS VR GP RD MT DH LC DF DV PL CH").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -49,75 +46,68 @@ FAMILIES = [
          keep=[], members="I VC AS FN B GT AD"),
     dict(key="O4", kind="old", keep_all=True,
          title="量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答",
-         note="这一族是「真图表」——长度、颜色、刻度都在表达数值。第四批的量化候选就是照这些形式扩展的，"
-              "入库前先在这里找到位置，否则会和它们撞形。",
+         note="这一族是「真图表」——长度、颜色、刻度都在表达数值。",
          keep=[], members="A BC BU ST WT SL QA"),
 
     dict(key="N1", kind="new", title="状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章",
-         note="29 个组件共用同一套骨架（head + list + foot，行内 5 个字段）与几乎相同的样式，"
-              "差别只有「每列写什么」和状态章文案。这是全库重复度最高的一族，建议只留 2–3 个。",
+         note="第三批 100 个里重复度最高的一族，已按你的选择只留 3 个：AH 审批链（层级）、"
+              "IL 问题清单（严重度）、PK 过程指标（数值）。其余 26 个字段只是换名字。",
          keep=["AH", "IL", "PK"],
-         members="AH EL AI IL CR RL BL RR GA RW PP DI SO WR CP PK RT PV WA PW PT RG FL IF AC DO ED RN KB"),
+         members="AH IL PK"),
     dict(key="N2", kind="new", title="决策记录：一行一条，四列文字，无状态章",
-         note="9 个同一套骨架（行内 4 个字段、不带状态章），比上一族更「素」：字段换成时间、依据、"
-              "责任人、影响度等。建议留 2 个。",
+         note="比上一族更「素」：时间、依据、责任人、影响度换着写。留 2 个："
+              "AK 假设校验、DS 决策时限。",
          keep=["AK", "DS"],
-         members="DG AK DS HT TL CF SN LL SE"),
+         members="AK DS"),
     dict(key="N3", kind="new", title="执行链：横向一排，每一步一列",
-         note="7 个同一套骨架（head + row + foot，每列 4 个字段），视觉上是一条横链。OC 每列信息最全，"
-              "其余把第 2–3 列换成时间、系统、标准或状态。",
+         note="同一套骨架（head + row + foot，每列 4 个字段）。OC 每列信息最全，"
+              "TT 换成耗时与条长。",
          keep=["OC", "TT"],
-         members="OC TT OR BN SV CS CE"),
+         members="OC TT"),
     dict(key="N4", kind="new", title="矩阵：行 × 列，交叉格里放符号或等级",
-         note="6 个同一套骨架（head + grid + foot，5×5）。区别只在交叉格里放什么：字母（RACI）、"
-              "等级（高中低）、文字（渠道 / 频次）。建议留 2 个，其余做变体。",
+         note="同一套骨架（head + grid + foot）。RM 放字母（RACI），PM 放优先级等级。",
          keep=["RM", "PM"],
-         members="RM DM CM DR PM CI"),
+         members="RM PM"),
     dict(key="N5", kind="new", title="带进度或计时的清单：行内多一条进度条 / 时长",
-         note="6 个同一套骨架（行内 6 个字段，带进度条或时长），比状态清单多一条「量」的表达。"
-              "建议留 TF（队列与超时）一个。",
-         keep=["TF"],
-         members="TF DP CB DQ CL TD"),
+         note="比状态清单多一条「量」的表达。留 TF（队列、剩余时间、会不会超时）。",
+         keep=["TF"], members="TF"),
     dict(key="N6", kind="new", title="三列流程：每步三个字段的轻量横排",
-         note="5 个同一套骨架（每列 3 个字段），比执行链更瘦，适合信息密度低的页面。"
-              "SY（系统落点）与 EV（留痕）只差第 3 列。",
-         keep=["SY"],
-         members="SY SC EV AU CW"),
+         note="比执行链更瘦，适合信息密度低的页面。留 SY（系统落点：动作落在哪个系统）。",
+         keep=["SY"], members="SY"),
     dict(key="N7", kind="new", title="两步链：每步只有「动作 + 一句说明」",
-         note="4 个同一套骨架（每列 2 个字段），是最简的链形。IO 用中间的「交接物」把两步串起来，"
-              "信息量最高。",
-         keep=["IO"],
-         members="IO TG QC KZ"),
+         note="最简的链形。IO 用中间的「交接物」把两步串起来，信息量最高。",
+         keep=["IO"], members="IO"),
     dict(key="N8", kind="new", title="分支路由：一个判断分出几条路",
-         note="同一关系的五种画法：CO 是标准版，PA 是并行会签版，EX 是异常版，FK 是「方案 + 结果」版，"
-              "TR 是需求入口版。骨架略有差别，语义重叠。",
-         keep=["CO", "EX"],
-         members="CO PA TR FK EX"),
+         note="CO 是标准版（条件 → 路径），PA 是并行会签版（同一个事项多人同时批）。",
+         keep=["CO", "PA"], members="CO PA"),
     dict(key="N9", kind="new", title="阶段格：几列并列，每格一段动作与产出",
-         note="同一套骨架（3 列网格）。PD 是 PDCA 的标准版，RC / RV 换成日历与复盘。",
-         keep=["PD"],
-         members="RC PD RV"),
+         note="PD 是 PDCA 的标准版：计划 / 执行 / 检查 / 处理四格。",
+         keep=["PD"], members="PD"),
     dict(key="N10", kind="new", title="评分矩阵：行 × 标准，格内打分数或等级",
-         note="4 个同一套骨架（4 列网格，无状态章）。SM 与 VS 几乎完全一样（只换评分对象），"
-              "RH 是分色热力，SK 把文字换成熟练度圆点。",
-         keep=["SM", "RH"],
-         members="RH SM VS SK"),
+         note="RH 是分色热力（风险热力），SM 是打分合计（评分矩阵）。",
+         keep=["RH", "SM"], members="RH SM"),
     dict(key="N11", kind="new", title="周期回环：步骤 + 一条回到起点的回路",
-         note="BG / OO / IR 是「步骤行 + 回路」，FB 是环形反馈。与原有的 V / FW / DL 三张环形图语义重叠，"
-              "建议只留 OO（应急四步）一个。",
-         keep=["OO"],
-         members="BG OO IR FB"),
+         note="OO 是 OODA 四步应急循环，与原有的 V / FW / DL 三张环形图语义错开。",
+         keep=["OO"], members="OO"),
     dict(key="N12", kind="new", title="阶段带：横排若干段，带批次、节点或周期",
-         note="CN 是放量批次（带百分比与观察项），TJ 是客户触点，MP 是迁移阶段，PC 是绩效周期。"
-              "形状接近，建议留 CN。",
-         keep=["CN"],
-         members="TJ CN MP PC"),
-    dict(key="N13", kind="new", keep_all=True, title="散件：形状在全库唯一",
-         note="这 14 个的骨架与别的不一样（取舍卡、裁决卡、边界卡、委员会卡、请求卡、时间表、"
-              "耗时构成等），没有重复问题，按需保留。",
-         keep=[], members="MC SP TB OT DU PS CC RQ SB RB FO TH TS AT"),
+         note="CN 是放量批次（带百分比与观察项）。",
+         keep=["CN"], members="CN"),
+    dict(key="D1", kind="new", keep_all=True, title="第四批 · 目标与排名：条 + 目标线 / 名次",
+         note="2026-12-03 新入库。GO 带目标线与达成率，GS 是总目标拆到分项，"
+              "VR 是按数值降序的排名条，GP 是相对基准的正负差距条。",
+         keep=[], members="GO GS VR GP"),
+    dict(key="D2", kind="new", keep_all=True, title="第四批 · 分布与构成：五数 / 总量树",
+         note="RD 是五数区间分布（波动区间带是它的变体：去掉最小/最大值点）；"
+              "MT 是总量 → 一级构成的树。",
+         keep=[], members="RD MT"),
+    dict(key="D3", kind="new", keep_all=True, title="第四批 · 变化与阶段：热力格 / 生命周期卡",
+         note="DH 是 4×4 变化率热力格（按幅度分色）；LC 是按阶段列特征与数值的卡。",
+         keep=[], members="DH LC"),
+    dict(key="D4", kind="new", keep_all=True, title="第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖",
+         note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
+              "CH 是渠道 × 环节的覆盖矩阵。",
+         keep=[], members="DF DV PL CH"),
 ]
-
 KICKER = "组件库选拔 · 1280×720 示例页"
 
 STAGE_CSS = """
@@ -243,7 +233,7 @@ TEMPLATE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 136 个正式组件按样式去重</title>
+<title>组件库选拔台 · 67 个正式组件按样式去重</title>
 <style>/*BASE_CSS*/</style>
 <style>/*COMPONENT_CSS*/</style>
 <style>/*STAGE_CSS*/</style>
@@ -334,7 +324,7 @@ body.only .fam.on { display:block; }
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
   <button type="button" id="sugBtn">只看建议保留</button>
-  <button type="button" id="batchBtn">只看本批 100 个</button>
+  <button type="button" id="batchBtn">只看 2026-12 新增 31 个</button>
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
@@ -344,7 +334,7 @@ body.only .fam.on { display:block; }
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4 族，第三批 100 个在 N1–N13 族；族内编号越靠前越通用。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4。</li>
   </ul>
   <nav class="idx" aria-label="跳到各族">__INDEX__</nav>
 </div>
@@ -433,7 +423,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 __TOTAL__ 个' : '只看本批 100 个';
+  e.currentTarget.textContent = onlyNew ? '显示全部 __TOTAL__ 个' : '只看 2026-12 新增 31 个';
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {
@@ -471,7 +461,7 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     total = sum(len(f["members"]) for f in FAMILIES)
-    print(f"136 个正式组件 → {len(FAMILIES)} 族，共 {total} 张卡")
+    print(f"67 个正式组件 → {len(FAMILIES)} 族，共 {total} 张卡")
     print(f"written {OUT} ({len(page) / 1024:.0f} KB)")
     return 0
 

@@ -25,16 +25,14 @@ except ImportError:
 
 # ================================================================ 组件定义
 
-STRUCT_LETTERS = set("BIJNPV") | {"BI","BD","BE","BQ","BR","BT","BB","AV","AX","AY","AS","AP","AD","FW",
-                                  "PY","BU","DC","ST","FN","GC","GT","VC","QD","DL",
-                                  "OC","TT","SY","SC","IO","TG","QC","EV","AU","TJ","AH","EL","DG",
-                                  "AI","IL","CR","RL","BL","TF","RR","RM","DM","CM","DR","RH","SM",
-                                  "PM","SK","CI","VS","GA","CO","EX","PA","TR","DP","CN","RB","FO",
-                                  "FK","MC","RC","CW","OR","RW","PP","TS","AT","BG","PC","PD","OO",
-                                  "FB","IR","KZ","SP","RQ","OT","AK","DS","RV","CB","DI","DU","HT",
-                                  "DQ","SO","BN","WR","TB","CP","PK","RT","PV","TL","SV","MP","CL",
-                                  "SB","WA","PW","PT","RG","CC","TD","TH","PS","FL","IF","AC","CS",
-                                  "DO","CF","ED","SN","LL","CE","RN","SE","KB",}
+STRUCT_LETTERS = set("BIJNPV") | {
+                                  "B","I","J","N","P","V","AD","AH","AK","AP","AS","AV","AX","AY",
+                                  "BB","BD","BE","BQ","BR","BT","BU","CH","CN","CO","DC","DF","DH",
+                                  "DL","DS","DV","FN","FW","GC","GO","GP","GS","GT","IL","IO","LC",
+                                  "MT","OC","OO","PA","PD","PK","PL","PM","PY","QD","RD","RH","RM",
+                                  "SM","ST","SY","TF","TT","VC","VR",
+                                  "A","AL","BC","BI","QA","SL","WT",
+                                  }
 DATA_LETTERS = {"A","BC","SL","WT"}
 AUX_LETTERS = {"AL","QA"}
 MAX_TOTAL = 3
@@ -75,107 +73,39 @@ COMPONENT_MAP = {
     "VC": ["ppt-valuechain"],
     "QD": ["ppt-quadrant"],
     "DL": ["ppt-dual-loop"],
-    # —— 流程与决策组件（C82–C181，2026-12-03 入库）
+    # —— 流程与决策组件（C82–C181；2026-12-03 按选拔结果保留 19 个）
     "OC": ["ppt-owner-chain"],
     "TT": ["ppt-takt-time"],
     "SY": ["ppt-system-touchpoints"],
-    "SC": ["ppt-status-chain"],
     "IO": ["ppt-io-chain"],
-    "TG": ["ppt-trigger-chain"],
-    "QC": ["ppt-qc-chain"],
-    "EV": ["ppt-evidence-chain"],
-    "AU": ["ppt-automation-coverage"],
-    "TJ": ["ppt-touchpoint-journey"],
     "AH": ["ppt-approval-chain"],
-    "EL": ["ppt-escalation-ladder"],
-    "DG": ["ppt-decision-log"],
-    "AI": ["ppt-action-items"],
     "IL": ["ppt-issue-list"],
-    "CR": ["ppt-change-request"],
-    "RL": ["ppt-remediation-ledger"],
-    "BL": ["ppt-backlog"],
     "TF": ["ppt-ticket-flow"],
-    "RR": ["ppt-risk-register"],
     "RM": ["ppt-raci-matrix"],
-    "DM": ["ppt-delegation-matrix"],
-    "CM": ["ppt-comms-matrix"],
-    "DR": ["ppt-decision-rights"],
     "RH": ["ppt-risk-heat"],
     "SM": ["ppt-score-matrix"],
     "PM": ["ppt-priority-matrix"],
-    "SK": ["ppt-skill-matrix"],
-    "CI": ["ppt-change-impact"],
-    "VS": ["ppt-vendor-scorecard"],
-    "GA": ["ppt-decision-gate"],
     "CO": ["ppt-conditional-route"],
-    "EX": ["ppt-exception-handling"],
     "PA": ["ppt-parallel-approval"],
-    "TR": ["ppt-triage"],
-    "DP": ["ppt-dispatch-rules"],
     "CN": ["ppt-canary-release"],
-    "RB": ["ppt-rollback-path"],
-    "FO": ["ppt-failover"],
-    "FK": ["ppt-decision-fork"],
-    "MC": ["ppt-meeting-cadence"],
-    "RC": ["ppt-release-calendar"],
-    "CW": ["ppt-change-window"],
-    "OR": ["ppt-oncall-rotation"],
-    "RW": ["ppt-rollout-waves"],
-    "PP": ["ppt-pilot-plan"],
-    "TS": ["ppt-training-schedule"],
-    "AT": ["ppt-audit-plan"],
-    "BG": ["ppt-budget-cycle"],
-    "PC": ["ppt-performance-cycle"],
     "PD": ["ppt-pdca"],
     "OO": ["ppt-ooda"],
-    "FB": ["ppt-feedback-loop"],
-    "IR": ["ppt-incident-review"],
-    "KZ": ["ppt-kaizen-steps"],
-    "SP": ["ppt-sprint-cycle"],
-    "RQ": ["ppt-decision-request"],
-    "OT": ["ppt-option-tradeoff"],
     "AK": ["ppt-assumption-check"],
     "DS": ["ppt-decision-sla"],
-    "RV": ["ppt-decision-review"],
-    "CB": ["ppt-consensus-bar"],
-    "DI": ["ppt-decision-info"],
-    "DU": ["ppt-dispute-ruling"],
-    "HT": ["ppt-hypothesis-test"],
-    "DQ": ["ppt-decision-queue"],
-    "SO": ["ppt-sop-steps"],
-    "BN": ["ppt-bottleneck"],
-    "WR": ["ppt-wait-reasons"],
-    "TB": ["ppt-time-breakdown"],
-    "CP": ["ppt-control-points"],
     "PK": ["ppt-process-kpi"],
-    "RT": ["ppt-record-trail"],
-    "PV": ["ppt-process-version"],
-    "TL": ["ppt-process-tailoring"],
-    "SV": ["ppt-sla-card"],
-    "MP": ["ppt-migration-plan"],
-    "CL": ["ppt-capacity-load"],
-    "SB": ["ppt-scenario-playbook"],
-    "WA": ["ppt-working-agreement"],
-    "PW": ["ppt-policy-waiver"],
-    "PT": ["ppt-process-tier"],
-    "RG": ["ppt-regulatory-tracker"],
-    "CC": ["ppt-committee-charter"],
-    "TD": ["ppt-temp-delegation"],
-    "TH": ["ppt-approval-threshold"],
-    "PS": ["ppt-process-scope"],
-    "FL": ["ppt-form-list"],
-    "IF": ["ppt-interface-list"],
-    "AC": ["ppt-process-acceptance"],
-    "CS": ["ppt-cost-cards"],
-    "DO": ["ppt-process-docs"],
-    "CF": ["ppt-conflict-points"],
-    "ED": ["ppt-external-dependency"],
-    "SN": ["ppt-stakeholder-needs"],
-    "LL": ["ppt-lessons-learned"],
-    "CE": ["ppt-common-errors"],
-    "RN": ["ppt-resource-needs"],
-    "SE": ["ppt-sensitivity"],
-    "KB": ["ppt-key-role-backup"],
+    # —— 数据与结构组件（C192 等 12 个，2026-12-03 入库）
+    "GO": ["ppt-goal-attain"],
+    "GS": ["ppt-goal-split"],
+    "VR": ["ppt-value-rank"],
+    "GP": ["ppt-gap-bar"],
+    "RD": ["ppt-range-dist"],
+    "MT": ["ppt-mix-tree"],
+    "DH": ["ppt-delta-heat"],
+    "LC": ["ppt-lifecycle-card"],
+    "DF": ["ppt-data-flow"],
+    "DV": ["ppt-data-converge"],
+    "PL": ["ppt-data-pipeline"],
+    "CH": ["ppt-channel-partner"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -187,108 +117,39 @@ FLOW_SKELETON = {
     "ppt-owner-chain": {"main": ['row'], "unit": ('step', 3, None)},
     "ppt-takt-time": {"main": ['row'], "unit": ('step', 3, None)},
     "ppt-system-touchpoints": {"main": ['row'], "unit": ('step', 3, None)},
-    "ppt-status-chain": {"main": ['row'], "unit": ('step', 3, None)},
     "ppt-io-chain": {"main": ['row'], "unit": ('step', 3, None), "link": ('out', -1)},
-    "ppt-trigger-chain": {"main": ['row'], "unit": ('step', 3, None)},
-    "ppt-qc-chain": {"main": ['row'], "unit": ('step', 3, None), "link": ('qc', -1)},
-    "ppt-evidence-chain": {"main": ['row'], "unit": ('step', 3, None)},
-    "ppt-automation-coverage": {"main": ['row'], "unit": ('step', 3, None)},
-    "ppt-touchpoint-journey": {"main": ['row'], "unit": ('stage', 3, None)},
     "ppt-approval-chain": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-escalation-ladder": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-decision-log": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-action-items": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-issue-list": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-change-request": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-remediation-ledger": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-backlog": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-ticket-flow": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-risk-register": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-raci-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-delegation-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-comms-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-decision-rights": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
     "ppt-risk-heat": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
     "ppt-score-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True, "atmost": {'row--total': 1}},
     "ppt-priority-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-skill-matrix": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-change-impact": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True},
-    "ppt-vendor-scorecard": {"main": ['grid'], "unit": ('row', 4, None), "matrix": True, "atmost": {'row--total': 1}},
-    "ppt-decision-gate": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-conditional-route": {"main": ['body'], "unit": ('route', 2, None), "once": ['check', 'routes']},
-    "ppt-exception-handling": {"main": ['main', 'exc'], "unit": ('step', 3, None), "each": [('main', 'tag', 1, 1), ('exc', 'tag', 1, 1), ('main', 'step', 1, None), ('exc', 'step', 2, None)]},
     "ppt-parallel-approval": {"main": ['body'], "unit": ('lane', 2, None), "once": ['start', 'lanes', 'end']},
-    "ppt-triage": {"main": ['body'], "unit": ('q', 2, None), "once": ['in', 'rules', 'queues']},
-    "ppt-dispatch-rules": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-canary-release": {"main": ['row'], "unit": ('step', 3, None)},
-    "ppt-rollback-path": {"main": ['body'], "unit": ('lane', 2, 2), "once": ['trig'], "each": [('lane', 'tag', 1, 1), ('lane', 'step', 2, None)]},
-    "ppt-failover": {"main": ['body'], "unit": ('lane', 2, 2), "once": ['switch']},
-    "ppt-decision-fork": {"main": ['body'], "unit": ('opt', 2, None), "once": ['root', 'opts', 'outs'], "same": ['out']},
-    "ppt-meeting-cadence": {"main": ['axis', 'row'], "unit": ('node', 3, None), "same": ['tick']},
-    "ppt-release-calendar": {"main": ['grid'], "unit": ('cell', 3, None), "multiple": ('cell', 3)},
-    "ppt-change-window": {"main": ['row'], "unit": ('seg', 3, None)},
-    "ppt-oncall-rotation": {"main": ['row'], "unit": ('week', 3, None)},
-    "ppt-rollout-waves": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-pilot-plan": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-training-schedule": {"main": ['row'], "unit": ('day', 5, None)},
-    "ppt-audit-plan": {"main": ['row'], "unit": ('q', 4, None), "each": [('q', 'a', 1, None)]},
-    "ppt-budget-cycle": {"main": ['row', 'back'], "unit": ('phase', 4, None)},
-    "ppt-performance-cycle": {"main": ['body'], "unit": ('item', 4, None), "once": ['list', 'loop']},
     "ppt-pdca": {"main": ['grid'], "unit": ('q', 4, 4), "mods": [('q', ['tl', 'tr', 'bl', 'br'], None)]},
     "ppt-ooda": {"main": ['row', 'back'], "unit": ('step', 4, 4)},
-    "ppt-feedback-loop": {"main": ['loop'], "unit": ('lane', 2, 2), "each": [('lane', 'tag', 1, 1), ('lane', 'step', 2, 2)]},
-    "ppt-incident-review": {"main": ['row', 'back'], "unit": ('step', 4, 4)},
-    "ppt-kaizen-steps": {"main": ['row'], "unit": ('step', 4, 4), "mods": [('step', ['s1', 's2', 's3', 's4'], None)]},
-    "ppt-sprint-cycle": {"main": ['bar', 'back'], "unit": ('seg', 4, 4)},
-    "ppt-decision-request": {"main": ['body'], "unit": ('col', 3, 3), "counts": {'opt': (2, None), 'kv': (1, None)}},
-    "ppt-option-tradeoff": {"main": ['pick', 'drops'], "unit": ('drop', 2, None), "once": ['main', 'cond']},
     "ppt-assumption-check": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-decision-sla": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-decision-review": {"main": ['grid'], "unit": ('q', 4, 4)},
-    "ppt-consensus-bar": {"main": ['list'], "unit": ('item', 3, None), "each": [('item', 'bar', 1, 1), ('bar', 'seg', 3, 3)], "mods": [('seg', ['yes', 'mid', 'no'], 'bar')]},
-    "ppt-decision-info": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-dispute-ruling": {"main": ['issue', 'sides', 'ruling'], "unit": ('side', 2, None)},
-    "ppt-hypothesis-test": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-decision-queue": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-sop-steps": {"main": ['list'], "unit": ('item', 4, None)},
-    "ppt-bottleneck": {"main": ['row'], "unit": ('step', 4, None)},
-    "ppt-wait-reasons": {"main": ['list'], "unit": ('item', 4, None)},
-    "ppt-time-breakdown": {"main": ['bar', 'legend'], "unit": ('item', 3, 3), "same": ['seg'], "mods": [('seg', ['yes', 'wait', 'hand'], None), ('sw', ['yes', 'wait', 'hand'], None)]},
-    "ppt-control-points": {"main": ['list'], "unit": ('item', 3, None)},
     "ppt-process-kpi": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-record-trail": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-process-version": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-process-tailoring": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-sla-card": {"main": ['row'], "unit": ('svc', 3, None)},
-    "ppt-migration-plan": {"main": ['row'], "unit": ('phase', 3, None)},
-    "ppt-capacity-load": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-scenario-playbook": {"main": ['grid'], "unit": ('scene', 4, 4)},
-    "ppt-working-agreement": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-policy-waiver": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-process-tier": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-regulatory-tracker": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-committee-charter": {"main": ['scope', 'row'], "unit": ('card', 3, 3), "counts": {'chip': (1, None)}},
-    "ppt-temp-delegation": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-approval-threshold": {"main": ['list'], "unit": ('item', 4, None)},
-    "ppt-process-scope": {"main": ['row', 'bound'], "unit": ('col', 2, 2), "each": [('col', 'li', 1, None)], "mods": [('col', ['in', 'out'], None)]},
-    "ppt-form-list": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-interface-list": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-process-acceptance": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-cost-cards": {"main": ['row'], "unit": ('cost', 4, None)},
-    "ppt-process-docs": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-conflict-points": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-external-dependency": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-stakeholder-needs": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-lessons-learned": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-common-errors": {"main": ['row'], "unit": ('err', 3, None)},
-    "ppt-resource-needs": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-sensitivity": {"main": ['list'], "unit": ('item', 3, None)},
-    "ppt-key-role-backup": {"main": ['list'], "unit": ('item', 3, None)},
+    # —— 第四批（C192 等 12 个，2026-12-03 入库）
+    "ppt-goal-attain": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-goal-split": {"main": ['main'], "unit": ('item', 3, 5), "once": ['root']},
+    "ppt-value-rank": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-gap-bar": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-range-dist": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-mix-tree": {"main": ['main'], "unit": ('item', 3, 5), "once": ['root']},
+    "ppt-delta-heat": {"main": ['main'], "unit": ('row', 5, 9), "matrix": True},
+    "ppt-lifecycle-card": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-data-flow": {"main": ['main'], "unit": ('item', 3, 5), "once": ['src']},
+    "ppt-data-converge": {"main": ['main'], "unit": ('item', 3, 5), "once": ['src']},
+    "ppt-data-pipeline": {"main": ['main'], "unit": ('item', 3, 5)},
+    "ppt-channel-partner": {"main": ['main'], "unit": ('row', 4, 6), "matrix": True,
+                            "cell": 'stage', "name": 'lane'},
 }
-
 FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
              for root in roots if root in FLOW_SKELETON}
-
 
 # 已下线：出现即 ERROR。按类名前缀匹配，最长前缀优先。
 DEPRECATED = {
@@ -315,6 +176,88 @@ DEPRECATED = {
     "ppt-case": "案例 / 引述块（S）→ 卡内两级结构：section-title + text-sm",
     "ppt-footnote": "页眉脚注件（U）→ 主内容末行 text-xs「数据来源：……」",
     # —— 第三批：M（已下线）
+    # —— 2026-12-03 按组件库选拔结果删除的 81 个流程与决策组件
+    "ppt-status-chain": "SC 未入选，改用同族的正式组件",
+    "ppt-trigger-chain": "TG 未入选，改用同族的正式组件",
+    "ppt-qc-chain": "QC 未入选，改用同族的正式组件",
+    "ppt-evidence-chain": "EV 未入选，改用同族的正式组件",
+    "ppt-automation-coverage": "AU 未入选，改用同族的正式组件",
+    "ppt-touchpoint-journey": "TJ 未入选，改用同族的正式组件",
+    "ppt-escalation-ladder": "EL 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-decision-log": "DG 未入选，改用同族的正式组件",
+    "ppt-action-items": "AI 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-change-request": "CR 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-remediation-ledger": "RL 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-backlog": "BL 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-risk-register": "RR 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-delegation-matrix": "DM 未入选，改用同族的正式组件",
+    "ppt-comms-matrix": "CM 未入选，改用同族的正式组件",
+    "ppt-decision-rights": "DR 未入选，改用同族的正式组件",
+    "ppt-skill-matrix": "SK 未入选，改用同族的正式组件",
+    "ppt-change-impact": "CI 未入选，改用同族的正式组件",
+    "ppt-vendor-scorecard": "VS 未入选，改用同族的正式组件",
+    "ppt-decision-gate": "GA 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-exception-handling": "EX 未入选，改用同族的正式组件",
+    "ppt-triage": "TR 未入选，改用同族的正式组件",
+    "ppt-dispatch-rules": "DP 未入选，改用同族的正式组件",
+    "ppt-rollback-path": "RB 未入选，改用同族的正式组件",
+    "ppt-failover": "FO 未入选，改用同族的正式组件",
+    "ppt-decision-fork": "FK 未入选，改用同族的正式组件",
+    "ppt-meeting-cadence": "MC 未入选，改用同族的正式组件",
+    "ppt-release-calendar": "RC 未入选，改用同族的正式组件",
+    "ppt-change-window": "CW 未入选，改用同族的正式组件",
+    "ppt-oncall-rotation": "OR 未入选，改用同族的正式组件",
+    "ppt-rollout-waves": "RW 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-pilot-plan": "PP 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-training-schedule": "TS 未入选，改用同族的正式组件",
+    "ppt-audit-plan": "AT 未入选，改用同族的正式组件",
+    "ppt-budget-cycle": "BG 未入选，改用同族的正式组件",
+    "ppt-performance-cycle": "PC 未入选，改用同族的正式组件",
+    "ppt-feedback-loop": "FB 未入选，改用同族的正式组件",
+    "ppt-incident-review": "IR 未入选，改用同族的正式组件",
+    "ppt-kaizen-steps": "KZ 未入选，改用同族的正式组件",
+    "ppt-sprint-cycle": "SP 未入选，改用同族的正式组件",
+    "ppt-decision-request": "RQ 未入选，改用同族的正式组件",
+    "ppt-option-tradeoff": "OT 未入选，改用同族的正式组件",
+    "ppt-decision-review": "RV 未入选，改用同族的正式组件",
+    "ppt-consensus-bar": "CB 未入选，改用同族的正式组件",
+    "ppt-decision-info": "DI 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-dispute-ruling": "DU 未入选，改用同族的正式组件",
+    "ppt-hypothesis-test": "HT 未入选，改用同族的正式组件",
+    "ppt-decision-queue": "DQ 未入选，改用同族的正式组件",
+    "ppt-sop-steps": "SO 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-bottleneck": "BN 未入选，改用同族的正式组件",
+    "ppt-wait-reasons": "WR 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-time-breakdown": "TB 未入选，改用同族的正式组件",
+    "ppt-control-points": "CP 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-record-trail": "RT 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-process-version": "PV 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-process-tailoring": "TL 未入选，改用同族的正式组件",
+    "ppt-sla-card": "SV 未入选，改用同族的正式组件",
+    "ppt-migration-plan": "MP 未入选，改用同族的正式组件",
+    "ppt-capacity-load": "CL 未入选，改用同族的正式组件",
+    "ppt-scenario-playbook": "SB 未入选，改用同族的正式组件",
+    "ppt-working-agreement": "WA 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-policy-waiver": "PW 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-process-tier": "PT 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-regulatory-tracker": "RG 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-committee-charter": "CC 未入选，改用同族的正式组件",
+    "ppt-temp-delegation": "TD 未入选，改用同族的正式组件",
+    "ppt-approval-threshold": "TH 未入选，改用同族的正式组件",
+    "ppt-process-scope": "PS 未入选，改用同族的正式组件",
+    "ppt-form-list": "FL 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-interface-list": "IF 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-process-acceptance": "AC 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-cost-cards": "CS 未入选，改用同族的正式组件",
+    "ppt-process-docs": "DO 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-conflict-points": "CF 未入选，改用同族的正式组件",
+    "ppt-external-dependency": "ED 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-stakeholder-needs": "SN 未入选，改用同族的正式组件",
+    "ppt-lessons-learned": "LL 未入选，改用同族的正式组件",
+    "ppt-common-errors": "CE 未入选，改用同族的正式组件",
+    "ppt-resource-needs": "RN 未入选，改用 AH / IL / PK 一类的清单组件",
+    "ppt-sensitivity": "SE 未入选，改用同族的正式组件",
+    "ppt-key-role-backup": "KB 未入选，改用 AH / IL / PK 一类的清单组件",
     # ppt-funnel 已恢复为正式组件 FN（2–5 层），不再列入下线名单
 }
 
@@ -336,7 +279,6 @@ PRIMITIVE_PREFIXES = (
 # 装饰件：不占组件名额，必须靠图形类名出图；遮罩 / 折角只能放在 .card 内
 DECO_PREFIXES = ("ppt-icon", "ppt-mask", "ppt-fold")
 
-
 RING_PREFIX = "ppt-metric-ring"
 RING_CLASSES = {RING_PREFIX, *(RING_PREFIX + "--" + x for x in ("up", "down")),
                 *(RING_PREFIX + "__" + x for x in
@@ -352,7 +294,6 @@ def match_deprecated(tok):
             return dep
     return None
 
-
 def _read_css_classes(path) -> set:
     """从一份 CSS 里解析真实类名；先去掉注释与 url(...) 数据，避免误抓。"""
     try:
@@ -363,9 +304,7 @@ def _read_css_classes(path) -> set:
     text = re.sub(r"url\([^)]*\)", "", text)
     return set(re.findall(r"\.([A-Za-z][\w-]*)", text))
 
-
 _CSS_CLASSES = None
-
 
 def css_classes() -> set:
     """assets/base-shell.css + components-v2.css 里实际定义的类名集合。
@@ -381,7 +320,6 @@ def css_classes() -> set:
         _CSS_CLASSES = names
     return _CSS_CLASSES
 
-
 def is_allowed_class(token: str) -> bool:
     real = css_classes()
     if real:                        # 以 CSS 为准：拼错的子类直接判死
@@ -395,7 +333,6 @@ def is_allowed_class(token: str) -> bool:
         if token == p or token.startswith(p + "__") or token.startswith(p + "--"):
             return True
     return False
-
 
 class Report:
     def __init__(self):
@@ -420,7 +357,6 @@ class Report:
     @property
     def warns(self):
         return [i for i in self.items if i["level"] == "WARN"]
-
 
 def check(html: str) -> Report:
     r = Report()
@@ -1443,7 +1379,7 @@ def check(html: str) -> Report:
             if not (handoff.find("b", recursive=False) and handoff.find("span", recursive=False)):
                 r.err("R35", "DL 每个 __handoff 需要 b 交接名与 span 内容")
 
-    # ------------------------------------------------ R36 流程与决策组件骨架（100 个）
+    # ------------------------------------------------ R36 流程与决策组件骨架（112 个）
     for root, spec in FLOW_SKELETON.items():
         for node in scope.select("." + root):
             code = FLOW_CODE.get(root, root)
@@ -1527,16 +1463,18 @@ def check(html: str) -> Report:
                     cols = len(head_rows[0].select("." + root + "__col"))
                     if cols < 2:
                         r.err("R36", f"{code} 表头行需要 2 个以上 __col（当前 {cols} 个）")
+                    cell = spec.get("cell", "cell")
+                    name = spec.get("name", "name")
                     for row in node.select("." + root + "__row"):
                         if any(row is h for h in head_rows):
                             continue
-                        cells = row.select("." + root + "__cell")
-                        names = row.select("." + root + "__name")
+                        cells = row.select("." + root + "__" + cell)
+                        names = row.select("." + root + "__" + name)
                         if len(cells) != cols:
-                            r.err("R36", f"{code} 每个数据行需要 {cols} 个 __cell"
+                            r.err("R36", f"{code} 每个数据行需要 {cols} 个 __{cell}"
                                          f"（当前 {len(cells)} 个）")
                         if len(names) != 1:
-                            r.err("R36", f"{code} 每个数据行需要 1 个 __name 行名"
+                            r.err("R36", f"{code} 每个数据行需要 1 个 __{name} 行名"
                                          f"（当前 {len(names)} 个）")
             for name, hi2 in spec.get("atmost", {}).items():
                 n = len(node.select("." + root + "__" + name))
@@ -1584,7 +1522,6 @@ def check(html: str) -> Report:
 
     return r
 
-
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     as_json = "--json" in sys.argv
@@ -1622,7 +1559,6 @@ def main():
             print("\n结论：完全通过。")
 
     sys.exit(1 if rep.errors else 0)
-
 
 if __name__ == "__main__":
     main()
