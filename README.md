@@ -12,6 +12,7 @@ assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
 assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
 tools/validate.py        结构校验器 R01~R36
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
+tools/selection_board.py 组件库选拔台：136 个正式组件按样式分族，供勾选去重
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
 inputs/source-10pages.md 输入素材样例（10 页，一整份）
@@ -22,7 +23,7 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。正式组件共 136 个：原有 36 个，按选定顺序为 **BQ、BR、BT、BE、BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、FW、AD、PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL**；2026-12-03 新增 100 个流程与决策组件（C82–C181），代号 **OC、TT、SY、SC、IO、TG、QC、EV、AU、TJ、AH、EL、DG、AI、IL、CR、RL、BL、TF、RR、RM、DM、CM、DR、RH、SM、PM、SK、CI、VS、GA、CO、EX、PA、TR、DP、CN、RB、FO、FK、MC、RC、CW、OR、RW、PP、TS、AT、BG、PC、PD、OO、FB、IR、KZ、SP、RQ、OT、AK、DS、RV、CB、DI、DU、HT、DQ、SO、BN、WR、TB、CP、PK、RT、PV、TL、SV、MP、CL、SB、WA、PW、PT、RG、CC、TD、TH、PS、FL、IF、AC、CS、DO、CF、ED、SN、LL、CE、RN、SE、KB**。运行 `python tools/layout_gallery.py` 生成版式预览。
+[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。正式组件共 136 个：原有 36 个，按选定顺序为 **BQ、BR、BT、BE、BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、FW、AD、PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL**；2026-12-03 新增 100 个流程与决策组件（C82–C181），代号 **OC、TT、SY、SC、IO、TG、QC、EV、AU、TJ、AH、EL、DG、AI、IL、CR、RL、BL、TF、RR、RM、DM、CM、DR、RH、SM、PM、SK、CI、VS、GA、CO、EX、PA、TR、DP、CN、RB、FO、FK、MC、RC、CW、OR、RW、PP、TS、AT、BG、PC、PD、OO、FB、IR、KZ、SP、RQ、OT、AK、DS、RV、CB、DI、DU、HT、DQ、SO、BN、WR、TB、CP、PK、RT、PV、TL、SV、MP、CL、SB、WA、PW、PT、RG、CC、TD、TH、PS、FL、IF、AC、CS、DO、CF、ED、SN、LL、CE、RN、SE、KB**。运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：136 个正式组件按同一套骨架分成 17 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 

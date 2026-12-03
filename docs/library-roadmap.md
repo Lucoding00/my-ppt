@@ -231,6 +231,8 @@ demo: out/layout-candidates/answer-first.html
 
 **进度（2026-12-03，第三批）**：C82–C181 共 100 个流程与决策候选全部入库，正式组件 36 → 136。同步内容：正式 CSS（100 段）、校验器（`COMPONENT_MAP`、`STRUCT_LETTERS`、R36 骨架规则）、Prompt 白名单 100 行与 `.b64`、Playbook 100 个骨架、选型册与总览页（各 136 条）、README。100 个组件在 focus / compare 两个版式下均通过结构校验与 1280×720 渲染检查。契约里声明但 CSS 未实现的修饰类（48 个组件）没有写进 Prompt，避免模型使用后被 R09 拦下，清单：C82 `--key`、C83 `--slow`、C84 `--dup`、C86 `--key`、C88 `--must`、C89 `--gap`、C91 `--break`、C93 `--top`、C94 `--rev`、C112 `--stop`、C113 `--auto`、C115 `--slow`、C116 `--now`、C118 `--stop`、C121 `--pick`、C122 `--key`、C126 `--hold`、C127 `--key`、C128 `--none`、C129 `--key`、C130 `--now`、C131 `--now`、C132 `--now`、C133 `--now`、C134 `--now`、C135 `--late`、C136 `--now`、C137 `--now`、C141 `--auto`、C142 `--key`、C143 `--split`、C145 `--key`、C148 `--key`、C150 `--key`、C154 `--long`、C157 `--risk`、C158 `--now`、C160 `--key`、C161 `--new`、C165 `--key`、C169 `--auto`、C170 `--slow`、C172 `--key`、C174 `--key`、C175 `--risk`、C176 `--gap`、C177 `--new`、C178 `--key`。
 
+**进度（2026-12-03，第五批 · 组件库选拔台）**：新增 `tools/selection_board.py` 与 `examples/component-collection.html`，把 136 个正式组件按「同一套骨架 / 肉眼难分」分成 17 族（原有 36 个在 O1–O4，第三批 100 个在 N1–N13），每张卡是 1280×720 的真实渲染，可勾选保留、只看本批 100 个、只看建议保留、只看本族，并复制或导出代号清单。重复度最高的两族：N1 状态清单 29 个（head + list + foot、行内 5 个字段、CSS 几乎相同，只差每列写什么与状态章文案）、N2 决策记录 9 个（行内 4 个字段）。建议保留 69 个（O1–O4 与 N13 散件整族保留，N 族每族 1–3 个代表），等用户勾选后按清单删减。入口页 `examples/component-candidates.html` 改为两段：先定正式库（选拔台），再挑候选（172 个）。
+
 **进度（2026-12-03，第四批 · 候选）**：在用户“先将其他需要补充的组件补充出来”的指示下，另生成两批候选，均通过结构校验与 1280×720 渲染检查（候选池 172 个，自检 172/172）：
 
 - 量化与数据 B–J：C192–C281 中的 72 个独立候选（跳过 A 组图表占位 10 个与建议并入同族的变体 18 个），提案见 `docs/quant-candidates-proposal.md`。
