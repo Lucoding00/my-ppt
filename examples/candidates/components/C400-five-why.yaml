@@ -1,0 +1,24 @@
+# C400 五问追问链 · 因果候选契约（示例内容为占位数据）
+id: C400
+key: five-why
+name: 五问追问链
+family: 因果
+relationship: 一个现象往下追五层为什么，追到机制层
+content_shape: 1 个现象 + 3–5 层追问，每层一问一答，逐层缩进
+root: ppt-five-why
+use: 找根因时，需要把「表象」和「机制」分开
+not_for: 原因已经给全、只需要归类的场合
+variants: 3 项（3 层 / 5 层；末层换 `--root` 标记根因；问答可换成「现象 → 机制」）
+slots:
+  head: 读法说明
+  q: 追问（为什么……？）
+  a: 回答（因为……）
+  lv: 层级标签
+  foot: 根因或结论
+demo:
+  topic: 交付与根因
+  title: 五问追问链：交付为什么总延期，追到第五层
+  takeaway: 结论：根因在需求计划机制，不在供应商；先建 12 周滚动预测，再谈加急。
+  note: 口径：示例数据，仅用于演示组件结构。
+  html: '<div class="ppt-five-why"><div class="ppt-five-why__head"><b>五问追问</b><span>读法：沿着「为什么」往下追，追到机制层才停</span></div><div class="ppt-five-why__main"><div class="ppt-five-why__item" style="--i:0"><em class="ppt-five-why__lv">第 1 问</em><b class="ppt-five-why__q">为什么交付总是延期？</b><span class="ppt-five-why__a">关键件到货比计划晚 5–8 天</span></div><div class="ppt-five-why__item" style="--i:1"><em class="ppt-five-why__lv">第 2 问</em><b class="ppt-five-why__q">为什么关键件到货晚？</b><span class="ppt-five-why__a">供应商排产被别的订单插单</span></div><div class="ppt-five-why__item" style="--i:2"><em class="ppt-five-why__lv">第 3 问</em><b class="ppt-five-why__q">为什么会被插单？</b><span class="ppt-five-why__a">我们的订单量小、提前期只有 2 周</span></div><div class="ppt-five-why__item" style="--i:3"><em class="ppt-five-why__lv">第 4 问</em><b class="ppt-five-why__q">为什么订单量小？</b><span class="ppt-five-why__a">按月下单，没有滚动预测</span></div><div class="ppt-five-why__item ppt-five-why__item--root" style="--i:4"><em class="ppt-five-why__lv">根因</em><b class="ppt-five-why__q">为什么不做滚动预测？</b><span class="ppt-five-why__a">缺 12 周需求计划机制，下单才排产</span></div></div><div class="ppt-five-why__foot"><b>动作</b><span>建 12 周滚动预测并锁定 60% 长单，插单率才会下来。</span></div></div>'
+css: '.ppt-five-why { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; } .ppt-five-why__head { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; } .ppt-five-why__head b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; } .ppt-five-why__head span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; } .ppt-five-why__foot { display:flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid #C2C2C2; background:#FBFBFB; } .ppt-five-why__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; } .ppt-five-why__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:10pt; } .ppt-five-why b { font-size:11pt; font-weight:700; color:#1D1D1A; } .ppt-five-why__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:center; gap:5px; } .ppt-five-why__item { display:flex; flex:1 1 0; min-height:0; min-width:0; align-items:center; gap:10px; margin-left:calc(var(--i) * 26px); padding:6px 12px 6px 13px; border:1px solid #C2C2C2; border-left:3px solid #C00000; background:#FBFBFB; } .ppt-five-why__item--root { border-color:#C00000; border-left-width:3px; background:#FFF5F3; } .ppt-five-why__lv { flex:0 0 52px; font-style:normal; color:#C00000; font-size:9pt; font-weight:700; white-space:nowrap; } .ppt-five-why__q { flex:0 0 auto; max-width:44%; } .ppt-five-why__a { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }'

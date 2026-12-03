@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>候选与组件库入口 · 12 个待选、67 个正式</title>
+<title>候选与组件库入口 · 4 个待评、67 个正式</title>
 <link rel="stylesheet" href="../assets/components-v2.css">
 <link rel="stylesheet" href="component-candidates.css">
 <style>
@@ -52,15 +52,23 @@
   </ol>
 </div>
 
-<h2>二、候选池：已清空</h2>
-<p class="note">172 个候选已全部处理完：12 个入库、2 个并入同族组件、158 个删除。
-候选评审册与总览仅作存档，不再新增候选。</p>
+<h2>二、候选池：4 个待评（2026-12-03 新增）</h2>
+<p class="note">这一批只补「67 个里没有的那种关系」，不是再加同类写法：因果族缺追问式、影响族整族为空、流程里没有状态机（含回退）、
+版式里没有收尾行动。四个候选都通过结构校验，并在 1280×720 下渲染通过（无溢出、无 console 错、字号 ≥ 12px）。</p>
 <div class="links">
-  <a href="component-wall.html">打开正式组件总览墙（67 个，按关系族筛选）</a>
-  <a href="component-catalog.html">打开正式组件选型册（67 个）</a>
-  <a href="components-overview.html">打开全部组件总览（67 个）</a>
-  <a href="../docs/library-roadmap.md">本轮记录（路线图第四、五、六批）</a>
+  <a href="../out/candidates/index.html">打开候选评审册（4 个，含两个版式落地视图）</a>
+  <a href="../out/candidates/components-overview.html">打开候选总览（4 个）</a>
 </div>
+<div class="pick">
+  <b>这一批补的缺口</b>
+  <ol>
+    <li><b>C400 五问追问链</b>（因果）：现象 → 五层「为什么」→ 根因。现有 BI 鱼骨是并列归类、AD 是固定三段，都不能表达逐层追问。</li>
+    <li><b>C401 状态流转图</b>（流程）：状态 + 触发 + 回退带。现有 I / BE / OC 都是单向推进，没有回退这条边。</li>
+    <li><b>C402 影响涟漪</b>（影响）：一个变化 → 三圈影响（直接 / 传导 / 远期）+ 时滞与幅度。这一族在 67 个里为 0。</li>
+    <li><b>L31 收尾行动</b>（版式）：结论 → 行动清单（谁 / 做什么 / 什么时候）→ 承诺。17 个版式里没有收尾类。</li>
+  </ol>
+</div>
+<p class="note">方向判断与「不再新增哪三类」的理由写在 <code>docs/library-roadmap.md</code> 的 §1.5。</p>
 
 </body>
 </html>
