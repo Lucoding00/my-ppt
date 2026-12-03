@@ -32,7 +32,7 @@ out/                     生成的页面
 
 同一套骨架只留一个代表，其余写成变体：C213 份额条并入 **ST**（段宽写数值、图例写「名称 + 数值」），C236 波动区间带并入 **RD**（去掉最小/最大值点，只留上下限带与均值线）。第三批其余 81 个、第四批其余 158 个候选已删除，根类在 `tools/validate.py` 的 `DEPRECATED` 里登记。
 
-运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：67 个正式组件按同一套骨架分成 20 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+另有一页 [正式组件总览墙](examples/component-wall.html)，67 个组件按关系族筛选（对照与结构 18 / 流程与决策 27 / 数据与证据 14 / 治理与风险 4 / 协作与执行 2 / 辅助说明 2），适合一次看完整个正式库。运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：67 个正式组件按同一套骨架分成 20 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 
