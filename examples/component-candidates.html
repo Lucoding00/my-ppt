@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>组件候选池 · 已清空</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件候选池 · 172 个待选</title>
 <link rel="stylesheet" href="../assets/components-v2.css">
 <link rel="stylesheet" href="component-candidates.css">
 <style>
@@ -14,6 +14,7 @@
   .lead { margin: 0; color: #625c57; font-size: 15px; }
   .lead b { color: #a71922; }
   .rule { margin-top: 12px; padding: 10px 14px; background: #fff; border-left: 3px solid #a71922; color: #4d484b; font-size: 14px; }
+  .rule code { font-family: Consolas, ui-monospace, monospace; }
   .links { max-width: 1120px; margin: 26px auto 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .links a { padding: 10px 16px; background: #fff; border: 1px solid #d2c4c1; color: #7d2028; text-decoration: none; font-weight: 700; }
   .links a:hover { border-color: #a71922; background: #a71922; color: #fff; }
@@ -22,17 +23,19 @@
 <body>
 
 <header>
-  <h1>组件候选池 · 已清空</h1>
-  <p class="lead">C82–C181 共 <b>100 个</b>流程与决策候选已全部收进正式库（正式组件 <b>136 个</b>），候选池现为空；本批不含版式候选。</p>
+  <h1>组件候选池 · 172 个待选</h1>
+  <p class="lead">量化与数据 B–J 的 <b>72 个</b>与结构与生态的 <b>100 个</b>候选，全部通过结构校验与 1280×720 渲染检查；正式组件仍是 <b>136 个</b>，本批不含版式候选。上一批 C82–C181 共 100 个流程与决策候选已全部收进正式库。</p>
 
-
-  <div class="rule">候选阶段只改 <code>examples/</code>，选中后才迁进正式 CSS、Prompt、Playbook、校验器和选型册。</div>
+  <div class="rule">候选阶段只改 <code>examples/</code> 与 <code>tools/candidates/</code>，选中后才迁进正式 CSS、Prompt、Playbook、校验器和选型册。评审册与总览都支持<b>按编号多选</b>：下拉列表、输入编号或区间（如 <code>C192-C201 C287</code>）、每个候选旁的勾选框；可只看已选、复制编号、导出 <code>candidates-selection.txt</code>。</div>
 </header>
 
 <div class="links">
+  <a href="../out/candidates/index.html">打开候选评审册（172 个）</a>
+  <a href="candidates/components-overview.html">打开候选总览（单文件，可直接发给别人）</a>
+  <a href="../docs/quant-candidates-proposal.md">量化与数据提案</a>
+  <a href="../docs/structure-candidates-proposal.md">结构与生态提案</a>
   <a href="component-catalog.html">打开正式组件选型册（136 个）</a>
   <a href="components-overview.html">打开全部组件总览（136 个）</a>
-  <a href="candidates/components-overview.html">打开本批候选入库前的整页渲染存档</a>
 </div>
 
 </body>
