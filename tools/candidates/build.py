@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
 
 from tools.candidates import contracts, render
 from tools.candidates.gallery import write_gallery
+from tools.candidates.overview import write_overview
 
 OUT = ROOT / "out" / "candidates"
 ENTRIES = OUT / "entries.json"
@@ -164,6 +165,7 @@ def main(argv: list[str]) -> int:
                   for views in views_by_id.values() for v in views},
     }, ensure_ascii=False, indent=1))
     index = write_gallery(ordered, OUT)
+    overview = write_overview(OUT)
 
     width = max((len(e["name"]) for e in ordered), default=8)
     for entry in ordered:
@@ -176,6 +178,7 @@ def main(argv: list[str]) -> int:
                     print(f'      ✗ {line["text"]}')
     passed = sum(1 for e in ordered if e["ok"])
     print(f"\n{len(ordered)} 个候选，自检通过 {passed} 个 → {index}")
+    print(f"组件候选总览（单文件，可直接发给别人）→ {overview}")
     return 0 if passed == len(ordered) else 1
 
 
