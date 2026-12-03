@@ -32,19 +32,19 @@ demo:
         <div class="ppt-response-proof__section">
           <div class="ppt-response-proof__label"><b>处置阶段</b><span>先后顺序</span></div>
           <div class="ppt-response-proof__steps">
-            <div class="ppt-response-proof__step"><span>01</span><b>发生故障</b><small>设备异常</small></div><i class="ppt-response-proof__arrow"></i>
-            <div class="ppt-response-proof__step"><span>02</span><b>上报告警</b><small>自动建单</small></div><i class="ppt-response-proof__arrow"></i>
-            <div class="ppt-response-proof__step"><span>03</span><b>云端分析</b><small>定位原因</small></div><i class="ppt-response-proof__arrow"></i>
-            <div class="ppt-response-proof__step"><span>04</span><b>通知工程师</b><small>派单跟进</small></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__step"><span>01</span><b>发生故障</b><small>设备异常</small></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--stage"></i>
+            <div class="ppt-response-proof__step"><span>02</span><b>上报告警</b><small>自动建单</small></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--stage"></i>
+            <div class="ppt-response-proof__step"><span>03</span><b>云端分析</b><small>定位原因</small></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--stage"></i>
+            <div class="ppt-response-proof__step"><span>04</span><b>通知工程师</b><small>派单跟进</small></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--stage"></i>
             <div class="ppt-response-proof__step"><span>05</span><b>处理闭环</b><small>复核恢复</small></div>
           </div>
         </div>
         <div class="ppt-response-proof__section">
           <div class="ppt-response-proof__label"><b>参与交接</b><span>谁做什么</span></div>
           <div class="ppt-response-proof__actors">
-            <div class="ppt-response-proof__actor"><b>设备</b><span>采集状态与异常码</span></div><i class="ppt-response-proof__arrow"></i>
-            <div class="ppt-response-proof__actor"><b>运维客户端</b><span>汇总告警并创建工单</span></div><i class="ppt-response-proof__arrow"></i>
-            <div class="ppt-response-proof__actor"><b>云端平台</b><span>分析、定位、派单</span></div><i class="ppt-response-proof__arrow"></i>
+            <div class="ppt-response-proof__actor"><b>设备</b><span>采集状态与异常码</span></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--handoff"></i>
+            <div class="ppt-response-proof__actor"><b>运维客户端</b><span>汇总告警并创建工单</span></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--handoff"></i>
+            <div class="ppt-response-proof__actor"><b>云端平台</b><span>分析、定位、派单</span></div><i class="ppt-response-proof__arrow ppt-response-proof__arrow--handoff"></i>
             <div class="ppt-response-proof__actor"><b>工程师</b><span>远程处理并确认恢复</span></div>
           </div>
         </div>
@@ -78,8 +78,12 @@ css: |-
   .ppt-response-proof__step b { font-size:9.5pt; }
   .ppt-response-proof__step small { color:#77726C; font-size:9pt; }
   .ppt-response-proof__arrow { position:relative; display:flex; flex:0 0 14px; min-width:0; align-items:center; font-style:normal; }
-  .ppt-response-proof__arrow::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
-  .ppt-response-proof__arrow::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #A8A29A; }
+  .ppt-response-proof__arrow::before { content:""; display:block; width:100%; border-top:2px solid #6F6860; }
+  .ppt-response-proof__arrow::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #6F6860; }
+  .ppt-response-proof__arrow--stage::before { border-top:2.5px solid #C00000; }
+  .ppt-response-proof__arrow--stage::after { border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:9px solid #C00000; }
+  .ppt-response-proof__arrow--handoff::before { border-top:2px solid #6F6860; }
+  .ppt-response-proof__arrow--handoff::after { border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:7px solid #6F6860; }
   .ppt-response-proof__actor { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:4px; padding:8px 9px; border:1px solid #E4E0DA; background:#FBFBFB; }
   .ppt-response-proof__actor b { font-size:9.5pt; }
   .ppt-response-proof__actor span { color:#77726C; font-size:9pt; }
@@ -93,7 +97,7 @@ css: |-
     .ppt-response-proof__label { flex-basis:82px; padding:7px; }
     .ppt-response-proof__steps, .ppt-response-proof__actors { gap:3px; }
     .ppt-response-proof__step, .ppt-response-proof__actor { padding:6px; }
-    .ppt-response-proof__arrow { flex-basis:9px; }
+    .ppt-response-proof__arrow { flex-basis:11px; }
     .ppt-response-proof__proofs { gap:5px; }
     .ppt-response-proof__proof { padding:6px; }
   }

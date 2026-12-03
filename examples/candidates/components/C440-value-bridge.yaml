@@ -71,8 +71,8 @@ css: |-
   .ppt-value-bridge__resource b { font-size:10pt; }
   .ppt-value-bridge__resource span { color:#77726C; font-size:9pt; }
   .ppt-value-bridge__link { position:relative; display:flex; min-width:0; align-items:center; font-style:normal; }
-  .ppt-value-bridge__link::before { content:""; display:block; width:100%; border-top:2px solid #A8A29A; }
-  .ppt-value-bridge__link::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:8px solid #A8A29A; }
+  .ppt-value-bridge__link::before { content:""; display:block; width:100%; border-top:2.75px solid #C00000; }
+  .ppt-value-bridge__link::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); border-top:7px solid transparent; border-bottom:7px solid transparent; border-left:10px solid #C00000; }
   .ppt-value-bridge__platform { border-color:#C00000; background:#FFFDFD; }
   .ppt-value-bridge__platform-card { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; gap:5px; padding:12px 9px; border-left:4px solid #C00000; background:#FBE7E3; }
   .ppt-value-bridge__platform-card b { color:#C00000; font-size:11pt; }
