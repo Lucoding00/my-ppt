@@ -1,0 +1,548 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页内组件新方向 · 12 个</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px clamp(14px,4vw,52px) 116px;background:#efedeb;color:#242329;
+font:15px/1.65 "PingFang SC","Microsoft YaHei",-apple-system,sans-serif}
+.wrap{max-width:1220px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.01em}
+h2{margin:34px 0 12px;font-size:20px}
+h2 span{font-size:14px;font-weight:400;color:#7a736d;margin-left:8px}
+.lead{margin:0;color:#625c57;font-size:15px}
+.lead b{color:#a71922}
+.box{margin:16px 0 0;padding:12px 16px;background:#fff;border-left:3px solid #a71922;color:#4d484b;font-size:14px;line-height:1.7}
+.box b{color:#a71922}
+.diag{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin-top:14px}
+.dcell{background:#fff;padding:11px 13px;border-top:3px solid #C2C2C2}
+.dcell--bad{border-top-color:#a71922}
+.dnum{font-size:25px;font-weight:700;color:#a71922;line-height:1.1}
+.dlab{font-size:12.5px;color:#625c57;margin-top:3px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(548px,1fr));gap:16px;margin-top:6px}
+.card{background:#fff;padding:15px 17px 17px;border-left:4px solid #a71922}
+.card-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.code{background:#a71922;color:#fff;padding:1px 8px;font-weight:700;font-size:12.5px;font-family:Consolas,ui-monospace,monospace}
+.card-h h3{margin:0;font-size:18px}
+.layer{padding:0 7px;border:1px solid;font-size:11.5px;line-height:1.7}
+.pri{color:#fff;padding:0 7px;font-size:11.5px;font-weight:700;line-height:1.7}
+.pick{width:17px;height:17px;accent-color:#a71922;cursor:pointer;margin-left:auto}
+.picklab{font-size:12.5px;color:#7a736d;cursor:pointer;margin-left:-4px}
+.effect{margin:8px 0 0;font-size:13.5px;color:#242329;font-weight:600}
+.problem{margin:3px 0 0;font-size:12.5px;color:#8F8983}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.sample{border:1px solid #EDE9E5;padding:9px 11px 11px;background:#FCFBFA}
+.sample--after{background:#fff;border-color:#E3D5D2}
+.st{font-size:10.5px;letter-spacing:1.2px;font-weight:700;margin-bottom:7px}
+.st.now{color:#A8A29C}
+.st.new{color:#a71922}
+.sb{min-height:126px}
+.bar{position:sticky;bottom:0;margin-top:20px;padding:12px 16px;background:#242329;color:#fff;
+display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{padding:8px 16px;background:#a71922;border:none;color:#fff;font-weight:700;font-size:14px;
+cursor:pointer;font-family:inherit}
+.btn:hover{background:#c4302b}
+.btn--ghost{background:transparent;border:1px solid #6c6560;color:#ddd}
+.btn--ghost:hover{background:#3a3833}
+.picked{font-size:13px;color:#c9c3bd;font-family:Consolas,ui-monospace,monospace;flex:1;min-width:220px}
+.foot{margin-top:26px;font-size:13px;color:#7a736d;line-height:1.8}
+.foot a{color:#7d2028}
+.card.dim{opacity:.42}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+@media(max-width:620px){.duo{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>页内组件：12 个新方向</h1>
+<p class="lead">都是<b>页面内部</b>的组件，不做封面 / 目录 / 章节 / 尾页。每个方向都给出「现在只能这样」和「有了它之后」的真实小样，可直接对比。</p>
+
+<div class="box"><b>怎么挑出来的：</b>先把 68 个组件按「画法」数了一遍，再看它们用没用某些基本功。
+有三项基本功能是<b>整库缺失</b>的：放大到一个数字主讲、列式对照、行内强调。</div>
+
+<div class="diag">
+  <div class="dcell dcell--bad"><div class="dnum">32px</div><div class="dlab">全库最大字号，页面标题才 23px —— 数字没法成为主角</div></div>
+  <div class="dcell dcell--bad"><div class="dnum">2 / 68</div><div class="dlab">用到图标的组件比例，并列结构只能排成文字</div></div>
+  <div class="dcell dcell--bad"><div class="dnum">2 / 68</div><div class="dlab">用过行内强调（em）的组件，正文重点全靠读者找</div></div>
+  <div class="dcell dcell--bad"><div class="dnum">0</div><div class="dlab">原生表格 —— R22 禁用，方案比选没有列式表达</div></div>
+  <div class="dcell"><div class="dnum">0</div><div class="dlab">趋势线 —— 只给当期值，看不出在变好还是变坏</div></div>
+  <div class="dcell"><div class="dnum">0</div><div class="dlab">公式 / 算式 —— 只给结果，读者无法验证怎么算的</div></div>
+</div>
+
+<h2>12 个方向<span>勾你要的，底部能复制清单</span></h2>
+<div class="grid"><article class="card" id="c-C415">
+  <div class="card-h">
+    <span class="code">C415</span>
+    <h3>大数字主视觉</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C415" value="C415 大数字主视觉" aria-label="选 C415">
+    <label for="k-C415" class="picklab">选</label>
+  </div>
+  <p class="effect">一个数字占住整页，字号 56–72px，配单位、小标签和一句增减</p>
+  <p class="problem">现在的问题：现库最大字号 32px（数字墙），标题才 23px —— 没有任何组件能让一个数成为主角</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:flex;gap:14px;align-items:flex-end">
+  <div><div style="font:700 30px/1.1 Arial;color:#C00000">1,560</div><div style="font-size:10.5px;color:#666">万户</div></div>
+  <div><div style="font:700 30px/1.1 Arial;color:#C00000">7.8</div><div style="font-size:10.5px;color:#666">亿户</div></div>
+  <div><div style="font:700 30px/1.1 Arial;color:#C00000">50</div><div style="font-size:10.5px;color:#666">万亿</div></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">三个数字一样大，谁重要看不出</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C415</div><div class="sb"><div>
+  <div style="font-size:9.5px;letter-spacing:.16em;color:#C00000;font-weight:700">对公客户</div>
+  <div style="display:flex;align-items:baseline;gap:7px;margin-top:2px">
+    <span style="font:700 62px/.92 Arial;letter-spacing:-.03em;color:#1D1D1A">1,560</span>
+    <span style="font-size:15px;color:#666;font-weight:600">万户</span>
+  </div>
+  <div style="font-size:11px;color:#4D484B;margin-top:4px">较上年末净增 <b style="color:#C00000">60 万户</b></div>
+</div>
+<div style="margin-top:8px;display:flex;gap:20px;border-top:1px solid #EDE9E5;padding-top:7px">
+  <div><span style="font:700 19px Arial;color:#1D1D1A">7.8</span><span style="font-size:10px;color:#666"> 亿</span>
+    <div style="font-size:9.5px;color:#A8A29C">个人客户</div></div>
+  <div><span style="font:700 19px Arial;color:#1D1D1A">50</span><span style="font-size:10px;color:#666"> 万亿</span>
+    <div style="font-size:9.5px;color:#A8A29C">总资产</div></div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C422">
+  <div class="card-h">
+    <span class="code">C422</span>
+    <h3>多列对照</h3>
+    <span class="layer" style="color:#8A5A00;border-color:#8A5A0044;background:#8A5A000d">对比</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C422" value="C422 多列对照" aria-label="选 C422">
+    <label for="k-C422" class="picklab">选</label>
+  </div>
+  <p class="effect">3–5 列 × 3–6 行文字对照，列头可带权重，最优列加底纹</p>
+  <p class="problem">现在的问题：校验器 R22 一刀禁掉原生表格，方案比选现在只能拆成几段文字</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:10.5px;line-height:1.75;color:#1D1D1A">
+  <div style="margin-bottom:6px"><b>方案 A 集中改造</b><br>投入 2.4 亿元，18 个月，覆盖 9 个分行。</div>
+  <div><b>方案 B 分批推进</b><br>投入 1.6 亿元，分三年，先 3 个分行试点。</div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">两段文字，读者要自己对齐同一维度</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C422</div><div class="sb"><div style="font-size:10px">
+  <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1.5px solid #1D1D1A">
+    <div style="padding:4px 6px;color:#A8A29C;font-size:9px">维度</div>
+    <div style="padding:4px 6px;font-weight:700">A 集中改造</div>
+    <div style="padding:4px 6px;font-weight:700;color:#C00000">B 分批推进</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid #F2EEEA">
+    <div style="padding:4px 6px;color:#77726C">投入</div><div style="padding:4px 6px">2.4 亿元</div>
+    <div style="padding:4px 6px;background:#FFF8F6;font-weight:700">1.6 亿元</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid #F2EEEA">
+    <div style="padding:4px 6px;color:#77726C">周期</div><div style="padding:4px 6px">18 个月</div>
+    <div style="padding:4px 6px;background:#FFF8F6;font-weight:700">36 个月（分期）</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr 1fr">
+    <div style="padding:4px 6px;color:#77726C">覆盖</div><div style="padding:4px 6px">9 个分行</div>
+    <div style="padding:4px 6px;background:#FFF8F6;font-weight:700">先 3 个试点</div>
+  </div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C416">
+  <div class="card-h">
+    <span class="code">C416</span>
+    <h3>拼贴宫格</h3>
+    <span class="layer" style="color:#7D5B2F;border-color:#7D5B2F44;background:#7D5B2F0d">结构</span>
+    <span class="pri" style="background:#a71922">P0</span>
+    <input type="checkbox" class="pick" id="k-C416" value="C416 拼贴宫格" aria-label="选 C416">
+    <label for="k-C416" class="picklab">选</label>
+  </div>
+  <p class="effect">大小错落的格子（1 大 + 2 中 + 2 小），大格承载主论点</p>
+  <p class="problem">现在的问题：现有版式全是等宽分栏，R31 还在警告「4 张等大卡像墓碑阵」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+  <div style="border:1px solid #DDD;padding:9px"><b style="font-size:12px">公司金融</b><div style="font-size:10px;color:#666">制造业 · 基建</div></div>
+  <div style="border:1px solid #DDD;padding:9px"><b style="font-size:12px">个人金融</b><div style="font-size:10px;color:#666">信贷 · 财富</div></div>
+  <div style="border:1px solid #DDD;padding:9px"><b style="font-size:12px">金融市场</b><div style="font-size:10px;color:#666">做市 · 交易</div></div>
+  <div style="border:1px solid #DDD;padding:9px"><b style="font-size:12px">普惠</b><div style="font-size:10px;color:#666">小微 · 涉农</div></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">四张一样大 → 校验器会警告「墓碑阵」</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C416</div><div class="sb"><div style="display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:6px">
+  <div style="grid-row:1/3;background:#1D1D1A;color:#fff;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <div style="font-size:9px;letter-spacing:.14em;color:#E6A8A0;font-weight:700">主业</div>
+      <div style="font-size:15px;font-weight:700;margin-top:2px">公司金融</div>
+    </div>
+    <div style="font-size:10px;color:#BFBAB4;line-height:1.5">制造业与基础设施贷款<br>达数万亿元量级</div>
+  </div>
+  <div style="border-left:3px solid #C00000;padding:3px 0 3px 9px">
+    <b style="font-size:12px">个人金融</b><div style="font-size:9.5px;color:#666">7.8 亿客户</div></div>
+  <div style="border-top:1px solid #EDE9E5;padding-top:6px">
+    <b style="font-size:11px;color:#77726C">金融市场 · 投行</b></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">1 大 + 1 中 + 1 辅，轻重立见</div></div></div>
+  </div>
+</article><article class="card" id="c-C417">
+  <div class="card-h">
+    <span class="code">C417</span>
+    <h3>行内高亮</h3>
+    <span class="layer" style="color:#2F6B45;border-color:#2F6B4544;background:#2F6B450d">标注</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C417" value="C417 行内高亮" aria-label="选 C417">
+    <label for="k-C417" class="picklab">选</label>
+  </div>
+  <p class="effect">段落里标 1–3 处重点：下划 + 底纹，其余保持常规字重</p>
+  <p class="problem">现在的问题：68 个组件里只有 2 个用过行内强调，正文重点全靠读者自己找</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:11.5px;line-height:1.85;color:#1D1D1A">
+  上半年安排数百亿元核销资源对不良贷款实施清淤，力度近几年最大，拨备覆盖率较年初明显提升，
+  四大条线营收全部实现正增长，资产质量稳中向好。
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">全是黑字，读者要自己找重点</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C417</div><div class="sb"><div style="font-size:11.5px;line-height:1.9;color:#1D1D1A">
+  上半年安排
+  <span style="background:linear-gradient(transparent 58%, #F6D9D5 58%);border-bottom:2px solid #C00000;font-weight:700">数百亿元</span>
+  核销资源对不良贷款实施清淤，力度近几年最大，拨备覆盖率较年初
+  <span style="background:linear-gradient(transparent 58%, #F6D9D5 58%);border-bottom:2px solid #C00000;font-weight:700">明显提升</span>，
+  四大条线营收全部实现正增长。
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">两处下划 + 底纹，眼睛自动落上去</div></div></div>
+  </div>
+</article><article class="card" id="c-C424">
+  <div class="card-h">
+    <span class="code">C424</span>
+    <h3>出处证据卡</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C424" value="C424 出处证据卡" aria-label="选 C424">
+    <label for="k-C424" class="picklab">选</label>
+  </div>
+  <p class="effect">结论 + 2 个数字 + 出处与统计口径，四层结构固定</p>
+  <p class="problem">现在的问题：现在出处退化成一行灰色小字，看不出是「有据可查」</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:11px;line-height:1.7">
+  对公客户半年净增 60 万户，客户基础持续扩大。
+  <div style="font-size:9px;color:#A8A29C;margin-top:4px">数据来源：2026 年半年报</div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">结论、数字、出处揉在一段里</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C424</div><div class="sb"><div style="border-left:3px solid #1D1D1A;padding-left:10px">
+  <div style="font-size:11.5px;line-height:1.55;font-weight:700">对公客户半年净增 60 万户，客户基础持续扩大。</div>
+  <div style="display:flex;gap:16px;margin-top:6px">
+    <div><span style="font:700 17px Arial;color:#C00000">60</span><span style="font-size:9.5px;color:#666"> 万户</span>
+      <div style="font-size:9px;color:#A8A29C">净增</div></div>
+    <div><span style="font:700 17px Arial;color:#1D1D1A">1,560</span><span style="font-size:9.5px;color:#666"> 万户</span>
+      <div style="font-size:9px;color:#A8A29C">期末余额</div></div>
+  </div>
+  <div style="margin-top:6px;border-top:1px solid #EDE9E5;padding-top:5px;font-size:9px;color:#77726C">
+    出处：2026 年半年度报告 · 口径：法人客户数，不含同业</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C419">
+  <div class="card-h">
+    <span class="code">C419</span>
+    <h3>迷你趋势</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C419" value="C419 迷你趋势" aria-label="选 C419">
+    <label for="k-C419" class="picklab">选</label>
+  </div>
+  <p class="effect">3–5 个指标，每个带一条 7 点折线 + 增减箭头</p>
+  <p class="problem">现在的问题：现有数值组件只给当期值，看不出在变好还是变坏</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:flex;gap:16px">
+  <div><div style="font:700 18px Arial;color:#C00000">84%</div><div style="font-size:9.5px;color:#666">按时办结率</div></div>
+  <div><div style="font:700 18px Arial;color:#C00000">9%</div><div style="font-size:9.5px;color:#666">退回率</div></div>
+  <div><div style="font:700 18px Arial;color:#C00000">2.4</div><div style="font-size:9.5px;color:#666">天 · 平均时长</div></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">只有当期值，看不出在变好还是变坏</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C419</div><div class="sb"><div style="display:flex;gap:14px">
+  <div style="flex:1">
+    <div style="font:700 17px Arial;color:#1D1D1A">84<span style="font-size:10px">%</span>
+      <span style="font-size:9px;color:#1F7A46;font-weight:600">▲ 12</span></div>
+    <svg width="76" height="20" viewBox="0 0 76 20" style="display:block;margin-top:2px">
+      <polyline points="0,16 12,14 24,15 36,10 48,9 60,6 76,4" fill="none" stroke="#1F7A46" stroke-width="1.6"/>
+    </svg>
+    <div style="font-size:9px;color:#A8A29C">按时办结率</div>
+  </div>
+  <div style="flex:1">
+    <div style="font:700 17px Arial;color:#1D1D1A">9<span style="font-size:10px">%</span>
+      <span style="font-size:9px;color:#1F7A46;font-weight:600">▼ 9</span></div>
+    <svg width="76" height="20" viewBox="0 0 76 20" style="display:block;margin-top:2px">
+      <polyline points="0,4 12,6 24,5 36,9 48,11 60,14 76,16" fill="none" stroke="#1F7A46" stroke-width="1.6"/>
+    </svg>
+    <div style="font-size:9px;color:#A8A29C">退回率</div>
+  </div>
+  <div style="flex:1">
+    <div style="font:700 17px Arial;color:#1D1D1A">2.4<span style="font-size:10px"> 天</span>
+      <span style="font-size:9px;color:#B5651D;font-weight:600">▲ 0.3</span></div>
+    <svg width="76" height="20" viewBox="0 0 76 20" style="display:block;margin-top:2px">
+      <polyline points="0,14 12,13 24,15 36,12 48,10 60,9 76,7" fill="none" stroke="#B5651D" stroke-width="1.6"/>
+    </svg>
+    <div style="font-size:9px;color:#A8A29C">平均时长</div>
+  </div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C423">
+  <div class="card-h">
+    <span class="code">C423</span>
+    <h3>权衡取舍</h3>
+    <span class="layer" style="color:#5B4B8A;border-color:#5B4B8A44;background:#5B4B8A0d">决策</span>
+    <span class="pri" style="background:#b5651d">P1</span>
+    <input type="checkbox" class="pick" id="k-C423" value="C423 权衡取舍" aria-label="选 C423">
+    <label for="k-C423" class="picklab">选</label>
+  </div>
+  <p class="effect">收益侧与成本侧各一条力臂，臂长就是权重，底部给倾向</p>
+  <p class="problem">现在的问题：现在只能用双侧对比并列罗列，读者要自己掂量</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:flex;gap:10px;font-size:10.5px">
+  <div style="flex:1;border-top:3px solid #1F7A46;padding-top:6px">
+    <b>推进的理由</b><div style="color:#666;line-height:1.6">获客 +18%<br>留存 +6pt</div></div>
+  <div style="flex:1;border-top:3px solid #C00000;padding-top:6px">
+    <b>观望的理由</b><div style="color:#666;line-height:1.6">投入 1.6 亿<br>三年周期</div></div>
+</div>
+<div style="margin-top:7px;font-size:10px;color:#A8A29C">左右并列，没有倾向</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C423</div><div class="sb"><div style="position:relative;padding-top:2px">
+  <div style="display:flex;align-items:stretch;gap:0">
+    <div style="flex:1.35;border-right:2px solid #1D1D1A;padding-right:10px">
+      <div style="font-size:9px;letter-spacing:.1em;color:#1F7A46;font-weight:700">收益侧 · 权重高</div>
+      <div style="font-size:10.5px;line-height:1.6;margin-top:3px">获客 +18%<br>留存 +6pt</div>
+      <div style="height:5px;background:#1F7A46;width:86%;margin-top:5px"></div>
+    </div>
+    <div style="flex:1;padding-left:10px">
+      <div style="font-size:9px;letter-spacing:.1em;color:#C00000;font-weight:700">成本侧</div>
+      <div style="font-size:10.5px;line-height:1.6;margin-top:3px">投入 1.6 亿<br>三年周期</div>
+      <div style="height:5px;background:#C00000;width:52%;margin-top:5px"></div>
+    </div>
+  </div>
+  <div style="margin-top:6px;font-size:9.5px;color:#1D1D1A;border-top:1px dashed #D9D3CD;padding-top:5px">
+    <b style="color:#C00000">倾向推进</b>：收益侧臂长 86% vs 成本侧 52%</div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C425">
+  <div class="card-h">
+    <span class="code">C425</span>
+    <h3>进度环组</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#6b6560">P2</span>
+    <input type="checkbox" class="pick" id="k-C425" value="C425 进度环组" aria-label="选 C425">
+    <label for="k-C425" class="picklab">选</label>
+  </div>
+  <p class="effect">3–4 个环形进度并列，环内写百分比，颜色随达标情况变</p>
+  <p class="problem">现在的问题：A 指标趋势环一次只讲一个指标，四个指标要占四页</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:flex;gap:22px;align-items:center">
+  <div style="width:66px;height:66px;border-radius:50%;border:9px solid #F2F2F2;border-top-color:#C00000;display:grid;place-items:center">
+    <b style="font-size:14px;color:#C00000">84%</b></div>
+  <div style="font-size:10.5px;color:#666;line-height:1.6">一次只讲一个指标<br>另外三个指标只能另起一页</div>
+</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C425</div><div class="sb"><div style="display:flex;gap:12px;justify-content:space-between">
+  <div style="text-align:center">
+    <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(#1F7A46 0 78%,#EFEBE7 78% 100%);display:grid;place-items:center">
+      <div style="width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center;font:700 11px Arial;color:#1F7A46">78%</div></div>
+    <div style="font-size:9px;color:#666;margin-top:3px">渗透率</div></div>
+  <div style="text-align:center">
+    <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(#1F7A46 0 92%,#EFEBE7 92% 100%);display:grid;place-items:center">
+      <div style="width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center;font:700 11px Arial;color:#1F7A46">92%</div></div>
+    <div style="font-size:9px;color:#666;margin-top:3px">办结率</div></div>
+  <div style="text-align:center">
+    <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(#B5651D 0 61%,#EFEBE7 61% 100%);display:grid;place-items:center">
+      <div style="width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center;font:700 11px Arial;color:#B5651D">61%</div></div>
+    <div style="font-size:9px;color:#666;margin-top:3px">上云率</div></div>
+  <div style="text-align:center">
+    <div style="width:52px;height:52px;border-radius:50%;background:conic-gradient(#C00000 0 34%,#EFEBE7 34% 100%);display:grid;place-items:center">
+      <div style="width:38px;height:38px;background:#fff;border-radius:50%;display:grid;place-items:center;font:700 11px Arial;color:#C00000">34%</div></div>
+    <div style="font-size:9px;color:#666;margin-top:3px">自动化</div></div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C418">
+  <div class="card-h">
+    <span class="code">C418</span>
+    <h3>图标网格</h3>
+    <span class="layer" style="color:#7D5B2F;border-color:#7D5B2F44;background:#7D5B2F0d">结构</span>
+    <span class="pri" style="background:#6b6560">P2</span>
+    <input type="checkbox" class="pick" id="k-C418" value="C418 图标网格" aria-label="选 C418">
+    <label for="k-C418" class="picklab">选</label>
+  </div>
+  <p class="effect">2×3 或 3×3 的图标格，每格图标 + 名词 + 一句</p>
+  <p class="problem">现在的问题：68 个组件里只有 2 个用到图标，六大能力这类并列只能排成文字</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:10.5px;line-height:1.95;color:#1D1D1A">
+  <div>· 数据目录：检索数据资产</div>
+  <div>· 共享服务：发布标准接口</div>
+  <div>· 质量规则：检查异常字段</div>
+  <div>· 权限管理：审核访问申请</div>
+</div>
+<div style="margin-top:5px;font-size:10px;color:#A8A29C">四条文字，扫读成本高</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C418</div><div class="sb"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 10px">
+  <div style="display:flex;gap:7px;align-items:flex-start">
+    <div style="flex:0 0 22px;height:22px;background:#FBECEB;border:1px solid #E6C4C0;display:grid;place-items:center;font-size:11px;color:#C00000;font-weight:700">目</div>
+    <div><b style="font-size:11px">数据目录</b><div style="font-size:9.5px;color:#666;line-height:1.45">检索资产</div></div></div>
+  <div style="display:flex;gap:7px;align-items:flex-start">
+    <div style="flex:0 0 22px;height:22px;background:#FBECEB;border:1px solid #E6C4C0;display:grid;place-items:center;font-size:11px;color:#C00000;font-weight:700">享</div>
+    <div><b style="font-size:11px">共享服务</b><div style="font-size:9.5px;color:#666;line-height:1.45">标准接口</div></div></div>
+  <div style="display:flex;gap:7px;align-items:flex-start">
+    <div style="flex:0 0 22px;height:22px;background:#FBECEB;border:1px solid #E6C4C0;display:grid;place-items:center;font-size:11px;color:#C00000;font-weight:700">质</div>
+    <div><b style="font-size:11px">质量规则</b><div style="font-size:9.5px;color:#666;line-height:1.45">异常字段</div></div></div>
+  <div style="display:flex;gap:7px;align-items:flex-start">
+    <div style="flex:0 0 22px;height:22px;background:#FBECEB;border:1px solid #E6C4C0;display:grid;place-items:center;font-size:11px;color:#C00000;font-weight:700">权</div>
+    <div><b style="font-size:11px">权限管理</b><div style="font-size:9.5px;color:#666;line-height:1.45">访问审核</div></div></div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C420">
+  <div class="card-h">
+    <span class="code">C420</span>
+    <h3>阶梯跃升</h3>
+    <span class="layer" style="color:#A71922;border-color:#A7192244;background:#A719220d">时序</span>
+    <span class="pri" style="background:#6b6560">P2</span>
+    <input type="checkbox" class="pick" id="k-C420" value="C420 阶梯跃升" aria-label="选 C420">
+    <label for="k-C420" class="picklab">选</label>
+  </div>
+  <p class="effect">数值按阶段逐级抬升，跳升段加粗并标出增速</p>
+  <p class="problem">现在的问题：AP 能力阶梯只讲能力不讲数值，WT 瀑布只讲增减不讲台阶</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="display:flex;gap:18px;align-items:flex-end;height:100px">
+  <div style="text-align:center"><div style="font:700 15px Arial;color:#C00000">860</div><div style="font-size:9.5px;color:#666">2024</div></div>
+  <div style="text-align:center"><div style="font:700 15px Arial;color:#C00000">1,050</div><div style="font-size:9.5px;color:#666">2025</div></div>
+  <div style="text-align:center"><div style="font:700 15px Arial;color:#C00000">1,200</div><div style="font-size:9.5px;color:#666">2026</div></div>
+</div>
+<div style="font-size:10px;color:#A8A29C">三个数字并排，跳升发生在哪一段看不出</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C420</div><div class="sb"><div style="padding-top:6px">
+  <div style="display:flex;align-items:flex-end;gap:0;height:104px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">
+      <div style="font:700 12px Arial;color:#77726C;margin-bottom:3px">860</div>
+      <div style="height:60%;background:#EDE9E5"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">
+      <div style="font:700 12px Arial;color:#77726C;margin-bottom:3px">1,050</div>
+      <div style="height:73%;background:#EDE9E5"></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%">
+      <div style="font:700 15px Arial;color:#C00000;margin-bottom:3px">1,200</div>
+      <div style="height:84%;background:#C00000;position:relative">
+        <span style="position:absolute;top:-2px;left:0;right:0;height:0;border-top:2px dashed #1D1D1A"></span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:0;margin-top:4px;font-size:9px;color:#A8A29C;text-align:center">
+    <div style="flex:1">2024</div><div style="flex:1">2025 <b style="color:#1D1D1A">+22%</b></div>
+    <div style="flex:1">2026 <b style="color:#C00000">+14%</b></div>
+  </div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C421">
+  <div class="card-h">
+    <span class="code">C421</span>
+    <h3>公式拆解</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#6b6560">P2</span>
+    <input type="checkbox" class="pick" id="k-C421" value="C421 公式拆解" aria-label="选 C421">
+    <label for="k-C421" class="picklab">选</label>
+  </div>
+  <p class="effect">目标 ＝ 期初 × 系数 ＋ 增量，每一项一个方框，可标注口径</p>
+  <p class="problem">现在的问题：现在只给结果数字，读者无法验证它是怎么算出来的</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:12px">
+  <div style="font:700 26px/1.2 Arial;color:#C00000">1,200 万户</div>
+  <div style="font-size:10.5px;color:#666;margin-top:3px">2026 年对公客户目标</div>
+</div>
+<div style="margin-top:8px;font-size:10px;color:#A8A29C">只有结果，看不出这个数怎么来的</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C421</div><div class="sb"><div style="font-size:10.5px">
+  <div style="display:flex;align-items:center;gap:7px">
+    <div style="border:1px solid #D9D3CD;padding:5px 8px;min-width:76px">
+      <div style="font-size:8.5px;color:#A8A29C">期初存量</div>
+      <b style="font-size:12.5px">860</b><span style="font-size:9px;color:#666"> 万户</span></div>
+    <span style="color:#A8A29C;font-weight:700">×</span>
+    <div style="border:1px solid #D9D3CD;padding:5px 8px;min-width:64px">
+      <div style="font-size:8.5px;color:#A8A29C">增长系数</div>
+      <b style="font-size:12.5px">1.40</b></div>
+    <span style="color:#A8A29C;font-weight:700">＋</span>
+    <div style="border:1px dashed #C00000;background:#FFF8F6;padding:5px 8px;min-width:64px">
+      <div style="font-size:8.5px;color:#C00000">并购带入</div>
+      <b style="font-size:12.5px;color:#C00000">0</b></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:7px;margin-top:5px">
+    <div style="width:2px;height:13px;background:#A8A29C;margin-left:16px"></div>
+    <span style="color:#A8A29C;font-weight:700">↓</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+    <div style="background:#1D1D1A;color:#fff;padding:6px 10px">
+      <span style="font-size:8.5px;letter-spacing:.1em;color:#E6A8A0">目标</span>
+      <b style="font-size:14px;margin-left:6px">1,200</b><span style="font-size:9.5px"> 万户</span></div>
+    <div style="font-size:9px;color:#666;line-height:1.45">期初取 2025 年末口径<br>系数按 40% 增速折算</div>
+  </div>
+</div></div></div>
+  </div>
+</article><article class="card" id="c-C426">
+  <div class="card-h">
+    <span class="code">C426</span>
+    <h3>双轴刻度带</h3>
+    <span class="layer" style="color:#1F5C8B;border-color:#1F5C8B44;background:#1F5C8B0d">量化</span>
+    <span class="pri" style="background:#6b6560">P2</span>
+    <input type="checkbox" class="pick" id="k-C426" value="C426 双轴刻度带" aria-label="选 C426">
+    <label for="k-C426" class="picklab">选</label>
+  </div>
+  <p class="effect">一条轨道两种量纲：条形表示规模，红色刻度线表示增速</p>
+  <p class="problem">现在的问题：两个量纲各画一条条，强弱只能靠眼估，不能直接比</p>
+  <div class="duo">
+    <div class="sample"><div class="st now">现在只能这样</div><div class="sb"><div style="font-size:10.5px">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:5px">
+    <span style="color:#666;width:38px">规模</span>
+    <div style="flex:1;height:11px;background:#EFEBE7"><div style="width:78%;height:100%;background:#1D1D1A"></div></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span style="color:#666;width:38px">增速</span>
+    <div style="flex:1;height:11px;background:#EFEBE7"><div style="width:30%;height:100%;background:#C00000"></div></div>
+  </div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:#A8A29C">两个量纲各画一条，谁强谁弱靠眼估</div></div></div>
+    <div class="sample sample--after"><div class="st new">有了 C426</div><div class="sb"><div style="padding-top:2px">
+  <div style="position:relative;height:14px;background:#F7F5F2;border-left:2px solid #1D1D1A">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:78%;background:#1D1D1A"></div>
+    <span style="position:absolute;left:78%;top:-1px;bottom:-1px;width:2px;background:#C00000"></span>
+    <span style="position:absolute;left:calc(78% - 42px);top:1px;font:700 9.5px Arial;color:#C00000">+12.4%</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:8.5px;color:#A8A29C;margin-top:3px">
+    <span>0</span><span>规模轴 · 万亿元</span><span>50</span>
+  </div>
+  <div style="margin-top:8px;font-size:9.5px;color:#666;line-height:1.5">
+    黑条是规模（读数在条上），<b style="color:#C00000">红刻度是增速</b>（读数挂在刻度旁）。
+    两个量纲同一条轨道，<b style="color:#1D1D1A">不用换算就能直接比</b>。</div>
+</div></div></div>
+  </div>
+</article></div>
+
+<h2>建议这一批先做 4 个</h2>
+<div class="box">
+<b>C415 大数字主视觉 + C422 多列对照 + C416 拼贴宫格 + C417 行内高亮</b><br>
+这四个各补一种<b>完全不同的画法</b>：放大、列式、错落、标注。做出来之后，同样一份素材能排出四种气质完全不同的页，
+而不是像现在这样——不管什么内容，最后都长成「方块 + 细条」。
+</div>
+
+<div class="box">如果只想要一个：<b>选 C415 大数字主视觉</b>。理由最硬——全库最大字号 32px，比页面标题还小，
+一个「50 万亿」放上去，气势出不来。这是「显示效果」里最直观的短板。</div>
+
+<div class="bar">
+  <span class="picked" id="picked">还没勾选</span>
+  <button class="btn" id="copy">复制清单</button>
+  <button class="btn btn--ghost" id="clear">清空</button>
+</div>
+
+<p class="foot">
+已入库的表达层：<b>S1 视觉权重三档</b>（全页规则）、<b>DN 对比差异标注</b>（C411）—— 这一页的 12 个是新的一批。<br>
+还挂着未入库的：S2 语义色板、S3 状态徽记、C410 焦点强调块、C412 引线标注、C413 分组容器、C414 目标缺口标注。<br>
+现有 68 个：<a href="lib/component-wall.html">组件总览墙</a> ·
+<a href="lib/component-collection.html">按族选拔台</a> · <a href="directions.html">上一批方向（含已入库的 S1 / DN）</a>
+</p>
+
+<script>
+const boxes = [...document.querySelectorAll('.pick')];
+const pickedEl = document.getElementById('picked');
+function sync() {
+  const on = boxes.filter(b => b.checked);
+  boxes.forEach(b => b.closest('.card').classList.toggle('dim', !b.checked));
+  pickedEl.textContent = on.length ? on.length + ' 个：' + on.map(b => b.value).join(' | ') : '还没勾选';
+}
+boxes.forEach(b => b.addEventListener('change', sync));
+document.getElementById('clear').onclick = () => { boxes.forEach(b => b.checked = false); sync(); };
+document.getElementById('copy').onclick = async () => {
+  const on = boxes.filter(b => b.checked).map(b => b.value);
+  if (!on.length) return;
+  const text = on.join('\n');
+  try { await navigator.clipboard.writeText(text); pickedEl.textContent = '已复制 ' + on.length + ' 个'; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove(); pickedEl.textContent = '已复制 ' + on.length + ' 个';
+  }
+};
+sync();
+</script>
+</div></body></html>
