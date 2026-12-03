@@ -1,0 +1,50 @@
+# C436 分诊矩阵 · 新方向候选契约（示例内容为占位数据）
+id: "C436"
+key: "dispatch-quad"
+name: "分诊矩阵"
+family: "流程"
+relationship: "按影响面 × 紧急度分四格，每格给出处理时限，工单落到格子里就有 SLA"
+content_shape: "4 格 × 每格 0–3 张工单；每格写处理动作与时限，每张单子写名称与归属"
+root: "ppt-dispatch-quad"
+use: "讲工单分诊、问题分级、缺陷优先级这类「先处理谁」时"
+not_for: "只是列清单不需要排先后（用 IL 问题清单）；只有一条判断轴（用 PM 优先级矩阵）"
+variants: "3 项（4 格 / 3 格；格子可写 SLA 时长或处理团队；卡片可带序号）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "轴线与格阵"
+  grid: "四格"
+  cell: "一格（动作 + 时限 + 若干工单）"
+demo:
+  topic: "运维分诊"
+  title: "同一批工单，时限差 20 倍"
+  takeaway: "结论：四格里 12 张单，「立刻处理」只占 3 张却吃掉一半值班人力——把「重复扣款」做成自动核对，就能省出半个人。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-dispatch-quad"><div class="ppt-dispatch-quad__head"><b>工单分诊</b><span>读法：横轴是影响面，纵轴是紧急度；每一格给出处理时限，右上角就是今天就得出结果的那一批</span></div><div class="ppt-dispatch-quad__body"><div class="ppt-dispatch-quad__y"><span>紧急</span><span>不急</span></div><div class="ppt-dispatch-quad__grid"><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--a"><div class="ppt-dispatch-quad__cap"><b>立刻处理</b><span>P0 · 2 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>额度冻结</b><span>系统·客户</span></i><i><b>重复扣款</b><span>系统·客户</span></i><i><b>支付失败</b><span>系统·客户</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--b"><div class="ppt-dispatch-quad__cap"><b>当日处理</b><span>P1 · 8 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>对账差异</b><span>财务</span></i><i><b>权限开通</b><span>内部</span></i><i><b>报表取数</b><span>业务</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--c"><div class="ppt-dispatch-quad__cap"><b>排期处理</b><span>P2 · 2 个工作日内</span></div><div class="ppt-dispatch-quad__items"><i><b>口径争议</b><span>业务</span></i><i><b>界面调整</b><span>体验</span></i><i><b>文案修订</b><span>运营</span></i></div></div><div class="ppt-dispatch-quad__cell ppt-dispatch-quad__cell--d"><div class="ppt-dispatch-quad__cap"><b>转派他团队</b><span>S2 · 24 小时内</span></div><div class="ppt-dispatch-quad__items"><i><b>机房施工</b><span>基础架构</span></i><i><b>数据合规</b><span>法务</span></i><i><b>合同用印</b><span>合规</span></i></div></div></div></div><div class="ppt-dispatch-quad__x"><span>影响面小</span><span>影响面大</span></div><div class="ppt-dispatch-quad__foot"><b>规则</b><span>每张工单只能落一格；同一张单子在格子里挪动一次就要写原因，挪两次进复盘。</span></div></div>
+css: |-
+  .ppt-dispatch-quad { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-dispatch-quad__head, .ppt-dispatch-quad__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-dispatch-quad__head b, .ppt-dispatch-quad__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-dispatch-quad__head span, .ppt-dispatch-quad__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-dispatch-quad__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; gap:8px; }
+  .ppt-dispatch-quad__y { display:flex; flex:0 0 34px; flex-direction:column; justify-content:space-between; align-items:center; padding:42px 0 6px; }
+  .ppt-dispatch-quad__y span { writing-mode:vertical-rl; color:#8C8C8C; font-size:9pt; letter-spacing:.1em; }
+  .ppt-dispatch-quad__grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:6px; flex:1 1 0; min-width:0; }
+  .ppt-dispatch-quad__cell { display:flex; flex-direction:column; gap:7px; padding:10px 12px; border:1px solid #E4E0DA; background:#FBFBFB; min-height:0; }
+  .ppt-dispatch-quad__cell--a { border-color:#C00000; border-left:4px solid #C00000; background:#FFF5F3; }
+  .ppt-dispatch-quad__cell--b { border-left:4px solid #E8837A; }
+  .ppt-dispatch-quad__cell--c { border-left:4px solid #B9B3AA; }
+  .ppt-dispatch-quad__cell--d { border-left:4px solid #1D1D1A; background:#F5F4F2; }
+  .ppt-dispatch-quad__cap { display:flex; align-items:baseline; gap:8px; }
+  .ppt-dispatch-quad__cap b { font-size:10.5pt; }
+  .ppt-dispatch-quad__cap span { color:#8C8C8C; font-size:9pt; }
+  .ppt-dispatch-quad__items { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:space-evenly; gap:3px; }
+  .ppt-dispatch-quad__items i { display:flex; align-items:baseline; gap:8px; padding:5px 8px; background:#FFFFFF; border:1px solid #EDE9E5; font-style:normal; }
+  .ppt-dispatch-quad__items b { font-size:10pt; font-weight:400; }
+  .ppt-dispatch-quad__items span { margin-left:auto; color:#9A948C; font-size:9pt; white-space:nowrap; }
+  .ppt-dispatch-quad__x { display:flex; justify-content:space-between; padding:0 4px 0 42px; color:#8C8C8C; font-size:9pt; }

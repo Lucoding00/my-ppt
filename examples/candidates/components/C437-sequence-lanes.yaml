@@ -1,0 +1,50 @@
+# C437 泳道时序图 · 新方向候选契约（示例内容为占位数据）
+id: "C437"
+key: "sequence-lanes"
+name: "泳道时序图"
+family: "流程"
+relationship: "每个参与方一条泳道，横轴是时间，竖箭头是跨系统的一次调用"
+content_shape: "3–6 条泳道 × 3–5 个时间刻度；每条泳道 1–3 个事件，跨泳道箭头 4–10 条"
+root: "ppt-lanes"
+use: "讲一笔交易、一次审批、一个故障在多个系统/角色之间怎么走、卡在哪一跳时"
+not_for: "只看先后顺序不关心谁跟谁交互（用 FL 流程图）；只看系统之间的数据量（用 C428 带宽流量）"
+variants: "3 项（3–6 条泳道；时间轴可写真实时刻或 T+n；箭头可区分同步/异步）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "时间轴 + 泳道 + 跨系统竖箭头"
+  lane: "一条泳道"
+  ev: "时间点上的事件"
+  arrow: "一次跨系统调用"
+demo:
+  topic: "链路分析"
+  title: "一笔转账穿过 4 个系统"
+  takeaway: "结论：一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉慢，就慢在这两根竖箭头里。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-lanes"><div class="ppt-lanes__head"><b>转账链路</b><span>读法：每条泳道是一个参与方，横轴是时间；竖箭头是一次跨系统调用，箭头越多、越往下，链路越长</span></div><div class="ppt-lanes__body"><div class="ppt-lanes__axis"><b></b><span>T0</span><span>T0+2s</span><span>T0+5s</span><span>T0+1m</span></div><div class="ppt-lanes__lane"><b>客户</b><span class="ppt-lanes__kind">客户侧</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">提交转账<em>1 笔</em></i><i class="ppt-lanes__ev" style="--l:37.50%">收到受理<em></em></i></div></div><div class="ppt-lanes__lane"><b>App / 网银</b><span class="ppt-lanes__kind">渠道</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">校验要素<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">转发核心<em></em></i></div></div><div class="ppt-lanes__lane"><b>账户核心</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:12.50%">记账·借方<em></em></i><i class="ppt-lanes__ev" style="--l:37.50%">受理成功<em></em></i><i class="ppt-lanes__ev" style="--l:62.50%">记账·贷方<em></em></i></div></div><div class="ppt-lanes__lane"><b>风控</b><span class="ppt-lanes__kind">系统</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:37.50%">风险评分<em>同步</em></i></div></div><div class="ppt-lanes__lane"><b>清算</b><span class="ppt-lanes__kind">外部</span><div class="ppt-lanes__track"><i class="ppt-lanes__ev" style="--l:62.50%">提交清算<em></em></i><i class="ppt-lanes__ev" style="--l:87.50%">清算回执<em>T+0</em></i></div></div><div class="ppt-lanes__flow"><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:13.20%;--y2:26.80%"><em>转账请求</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:12.50%;--y1:33.20%;--y2:46.80%"><em>记账</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:37.50%;--y1:33.20%;--y2:66.80%"><em>查风险</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--down" style="--x:62.50%;--y1:33.20%;--y2:86.80%"><em>清算</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:87.50%;--y1:86.80%;--y2:33.20%"><em>回执</em></i><i class="ppt-lanes__arrow ppt-lanes__arrow--up" style="--x:37.50%;--y1:26.80%;--y2:13.20%"><em>受理</em></i></div></div><div class="ppt-lanes__foot"><b>结论</b><span>一笔普通转账穿过 4 个系统、6 次调用，其中 2 次是同步等待——客户感觉「慢」，慢在这两根竖箭头里。</span></div></div>
+css: |-
+  .ppt-lanes { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-lanes__head, .ppt-lanes__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-lanes__head b, .ppt-lanes__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-lanes__head span, .ppt-lanes__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-lanes__body { position:relative; display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; }
+  .ppt-lanes__axis { display:flex; flex:0 0 22px; align-items:center; }
+  .ppt-lanes__axis b { flex:0 0 118px; }
+  .ppt-lanes__axis span { flex:1 1 0; min-width:0; text-align:center; color:#8C8C8C; font-size:9pt; }
+  .ppt-lanes__lane { display:flex; flex:1 1 0; min-height:0; align-items:center; }
+  .ppt-lanes__lane b { flex:0 0 76px; font-size:10pt; }
+  .ppt-lanes__kind { flex:0 0 42px; color:#A8A29A; font-size:9pt; }
+  .ppt-lanes__track { position:relative; display:flex; flex:1 1 0; min-width:0; align-self:stretch; border-bottom:1px dashed #E2DDD7; }
+  .ppt-lanes__ev { position:absolute; left:var(--l); top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0; padding:4px 10px; background:#FFFFFF; border:1px solid #1D1D1A; color:#1D1D1A; font-style:normal; font-size:9pt; white-space:nowrap; z-index:3; }
+  .ppt-lanes__ev em { color:#8C8C8C; font-style:normal; font-size:9pt; }
+  .ppt-lanes__flow { position:absolute; left:118px; right:0; top:22px; bottom:0; pointer-events:none; }
+  .ppt-lanes__arrow { position:absolute; left:var(--x); top:var(--y1); height:calc(var(--y2) - var(--y1)); border-left:2px solid #C00000; opacity:.5; z-index:2; }
+  .ppt-lanes__arrow--up { top:var(--y2); height:calc(var(--y1) - var(--y2)); }
+  .ppt-lanes__arrow--up::after { content:""; position:absolute; left:-6px; top:-1px; border:5px solid transparent; border-bottom:9px solid #C00000; }
+  .ppt-lanes__arrow--down::after { content:""; position:absolute; left:-6px; bottom:-1px; border:5px solid transparent; border-top:9px solid #C00000; }
+  .ppt-lanes__arrow em { position:absolute; left:7px; top:50%; transform:translateY(-50%); background:#FFFFFF; padding:0 3px; color:#8C8C8C; font-style:normal; font-size:9pt; white-space:nowrap; }

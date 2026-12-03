@@ -1,0 +1,49 @@
+# C435 能力热力格 · 新方向候选契约（示例内容为占位数据）
+id: "C435"
+key: "capability-heat"
+name: "能力热力格"
+family: "结构"
+relationship: "层级 × 能力域，格子的等级直接比出来，空白就是空白"
+content_shape: "3–6 个层级 × 4–6 个能力域，每格 0–3 级；左下空白最集中，结论从空白的形状里来"
+root: "ppt-cap-heat"
+use: "讲组织能力、渠道覆盖、系统支撑在各层级/各区域上的强弱时"
+not_for: "要看具体数值而不是等级（用 DH 变化率热力格）；只有一层对象（用 ST 构成条）"
+variants: "3 项（4 级 / 5 级强度；可把某一列整体加框标「短板域」；格子可写等级数字或写点名）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  main: "格阵、行标题与列头"
+  row: "一行（层级 + 各能力域格子）"
+  cell: "格子（0–3 级）"
+demo:
+  topic: "能力盘点"
+  title: "短板不在人，在支行和网点的作业方式"
+  takeaway: "结论：支行与网点的产品、数据两列大面积空白，是作业方式还停在人工，得先系统托底而不是先培训。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-cap-heat"><div class="ppt-cap-heat__head"><b>能力覆盖</b><span>读法：横向是能力域，纵向是层级；格子的深浅就是这一层在这个域上的能力强度——空白格是要补的，不是没有</span></div><div class="ppt-cap-heat__main"><div class="ppt-cap-heat__row ppt-cap-heat__row--head"><b class="ppt-cap-heat__lane"></b><span class="ppt-cap-heat__col">渠道</span><span class="ppt-cap-heat__col">产品</span><span class="ppt-cap-heat__col">数据</span><span class="ppt-cap-heat__col">风控</span><span class="ppt-cap-heat__col">运营</span></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">总行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">一级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--3"><span>强</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">二级分行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">支行</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--2"><span>中</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div><div class="ppt-cap-heat__row"><b class="ppt-cap-heat__lane">网点</b><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--0"><span>空白</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i><i class="ppt-cap-heat__cell ppt-cap-heat__cell--1"><span>弱</span></i></div></div><div class="ppt-cap-heat__foot"><b>结论</b><span>支行与网点的「产品 / 数据」两列大面积空白——不是培训问题，是这两层的作业方式还停在人工，得先把系统托底。</span></div></div>
+css: |-
+  .ppt-cap-heat { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-cap-heat__head, .ppt-cap-heat__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-cap-heat__head b, .ppt-cap-heat__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-cap-heat__head span, .ppt-cap-heat__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-cap-heat__main { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:4px; }
+  .ppt-cap-heat__row { display:flex; flex:1 1 0; min-height:0; align-items:stretch; gap:4px; }
+  .ppt-cap-heat__row--head { flex:0 0 auto; }
+  .ppt-cap-heat__lane { flex:0 0 88px; display:flex; align-items:center; font-size:10pt; font-weight:700; }
+  .ppt-cap-heat__row--head .ppt-cap-heat__lane { justify-content:flex-start; }
+  .ppt-cap-heat__col { flex:1 1 0; min-width:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:2px; color:#77726C; font-size:9.5pt; }
+  .ppt-cap-heat__cell { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; border:1px solid #FFFFFF; }
+  .ppt-cap-heat__cell span { font-style:normal; font-size:9pt; }
+  .ppt-cap-heat__cell--0 { background:#FFFFFF; border:1px dashed #D8D4CE; }
+  .ppt-cap-heat__cell--0 span { color:#B9B3AA; }
+  .ppt-cap-heat__cell--1 { background:#FBE7E3; }
+  .ppt-cap-heat__cell--1 span { color:#9A4A40; }
+  .ppt-cap-heat__cell--2 { background:#E8A79C; }
+  .ppt-cap-heat__cell--2 span { color:#5C2620; }
+  .ppt-cap-heat__cell--3 { background:#C00000; }
+  .ppt-cap-heat__cell--3 span { color:#FFFFFF; }

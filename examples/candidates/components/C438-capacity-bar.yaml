@@ -1,0 +1,43 @@
+# C438 容量负载条 · 新方向候选契约（示例内容为占位数据）
+id: "C438"
+key: "capacity-bar"
+name: "容量负载条"
+family: "量化"
+relationship: "每个资源一根条，长度就是负载占容量的比例，竖线是预警线"
+content_shape: "4–7 个资源；每根条写负载百分比、预警线位置与单位"
+root: "ppt-cap"
+use: "讲系统容量、人力负荷、预算使用率这类「离上限还有多少」时"
+not_for: "要比较多个体的绝对量（用 BC 条形对比）；要讲占比构成（用 ST 构成条）"
+variants: "3 项（4–7 行；预警线可多档 80/90/100；条上可标绝对量而非百分比）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "若干资源行"
+  row: "一行（名称 + 负载条 + 预警线 + 数值 + 说明）"
+demo:
+  topic: "容量管理"
+  title: "有两项不是优化问题，是扩容问题"
+  takeaway: "结论：批处理窗口 97%、账户核心 91%，都已越过预警线——这两项要按季度排扩容，不是再调一次参数。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-cap"><div class="ppt-cap__head"><b>容量水位</b><span>读法：每一根条是「当前负载 ÷ 容量上限」，竖线是预警线；条越长越接近上限，超过竖线就要扩容或限流</span></div><div class="ppt-cap__body"><div class="ppt-cap__row"><b>交易网关</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:72%"></i><span class="ppt-cap__mark" style="--m:78%"></span></div><em class="ppt-cap__num">72%</em><span class="ppt-cap__unit">预警线 78% · 台</span></div><div class="ppt-cap__row"><b>账户核心</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:91%"></i><span class="ppt-cap__mark" style="--m:94%"></span></div><em class="ppt-cap__num">91%</em><span class="ppt-cap__unit">预警线 94% · TPS 千</span></div><div class="ppt-cap__row"><b>风控引擎</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--c" style="--v:58%"></i><span class="ppt-cap__mark" style="--m:63%"></span></div><em class="ppt-cap__num">58%</em><span class="ppt-cap__unit">预警线 63% · 核</span></div><div class="ppt-cap__row"><b>数据仓库</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--b" style="--v:84%"></i><span class="ppt-cap__mark" style="--m:88%"></span></div><em class="ppt-cap__num">84%</em><span class="ppt-cap__unit">预警线 88% · TB/天</span></div><div class="ppt-cap__row"><b>批处理窗口</b><div class="ppt-cap__bar"><i class="ppt-cap__fill ppt-cap__fill--a" style="--v:97%"></i><span class="ppt-cap__mark" style="--m:99%"></span></div><em class="ppt-cap__num">97%</em><span class="ppt-cap__unit">预警线 99% · 小时</span></div></div><div class="ppt-cap__foot"><b>结论</b><span>批处理窗口已到 97%、账户核心 91%——这两项不是「再优化一下」，是按季度扩容排在前面。</span></div></div>
+css: |-
+  .ppt-cap { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-cap__head, .ppt-cap__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-cap__head b, .ppt-cap__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-cap__head span, .ppt-cap__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-cap__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; justify-content:space-between; padding:10px 0; }
+  .ppt-cap__row { display:flex; flex:1 1 0; min-height:0; align-items:center; gap:14px; }
+  .ppt-cap__row b { flex:0 0 108px; font-size:11pt; }
+  .ppt-cap__bar { position:relative; flex:1 1 0; min-width:0; align-self:stretch; margin:6px 0; background:#F4F1ED; border:1px solid #E4E0DA; }
+  .ppt-cap__fill { display:block; width:var(--v); height:100%; }
+  .ppt-cap__fill--a { background:#C00000; }
+  .ppt-cap__fill--b { background:#D9736A; }
+  .ppt-cap__fill--c { background:#1D1D1A; }
+  .ppt-cap__mark { position:absolute; left:var(--m); top:-4px; bottom:-4px; width:0; border-left:2px dashed #8C8C8C; }
+  .ppt-cap__num { flex:0 0 54px; text-align:right; font-style:normal; font-size:12pt; font-weight:700; }
+  .ppt-cap__unit { flex:0 0 148px; color:#8C8C8C; font-size:9.5pt; }

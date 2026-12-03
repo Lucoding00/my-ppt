@@ -1,0 +1,65 @@
+# C434 成本构成环 · 新方向候选契约（示例内容为占位数据）
+id: "C434"
+key: "cost-ring"
+name: "成本构成环"
+family: "量化"
+relationship: "总量在圆心，外环是表层构成，内环把每一块再拆一层，角度即占比"
+content_shape: "1 个总量 + 2 层构成：外环 3 块，其中两块在内环各拆 2 块；每块写占比与绝对值"
+root: "ppt-cost-ring"
+use: "讲成本、预算、收入、人力怎么一层层拆开、哪一块最值得动时"
+not_for: "只有一层构成（用 ST 构成条）；要看层级归属而不是占比（用 MT 构成树）"
+variants: "3 项（外环 2–4 块；内环每块可拆 1–3 块；图例可换「占比 + 绝对值」或「占比 + 同比变化」）"
+contexts:
+  - layout: focus
+    slot: main
+  - layout: sidebar
+    slot: main
+slots:
+  head: "读法说明"
+  body: "环图与图例"
+  canvas: "日冕环画布"
+  seg: "环块"
+  core: "总量"
+  legend: "带缩进图例"
+demo:
+  topic: "成本管理"
+  title: "降本该先看科技人力，不是先砍采购"
+  takeaway: "结论：人力占 52%，其中科技人力又拿走一半——降本先看科技人力花在维护还是新建，不是先砍软件许可。"
+  note: "口径：示例数据，仅用于演示组件结构。"
+  html: |-
+    <div class="ppt-cost-ring"><div class="ppt-cost-ring__head"><b>成本结构</b><span>读法：外环是一级拆分，内环是二级——内环每块都落在它所属的扇区里，角度就是占比</span></div><div class="ppt-cost-ring__body"><div class="ppt-cost-ring__canvas"><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a" style="clip-path:polygon(50.86% 0.67%,58.07% 1.33%,65.11% 3.04%,71.82% 5.76%,78.07% 9.43%,83.70% 13.97%,88.61% 19.30%,92.69% 25.28%,95.85% 31.80%,98.02% 38.70%,99.16% 45.86%,99.24% 53.10%,98.25% 60.27%,96.23% 67.23%,93.21% 73.81%,89.26% 79.88%,84.46% 85.30%,78.92% 89.97%,72.76% 93.77%,66.11% 96.63%,59.11% 98.49%,51.91% 99.30%,44.67% 99.04%,46.26% 84.46%,51.34% 84.64%,56.40% 84.07%,61.32% 82.77%,65.99% 80.76%,70.32% 78.08%,74.22% 74.81%,77.59% 70.99%,80.36% 66.73%,82.48% 62.10%,83.91% 57.22%,84.60% 52.18%,84.54% 47.09%,83.75% 42.06%,82.22% 37.21%,80.00% 32.63%,77.13% 28.42%,73.68% 24.68%,69.72% 21.49%,65.34% 18.91%,60.62% 17.00%,55.67% 15.80%,50.61% 15.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(50.58% 16.67%,52.75% 16.78%,54.91% 17.03%,57.05% 17.42%,59.16% 17.95%,61.23% 18.62%,63.25% 19.41%,65.22% 20.34%,67.12% 21.40%,68.95% 22.58%,70.70% 23.87%,72.36% 25.28%,73.92% 26.79%,75.38% 28.39%,76.74% 30.10%,77.98% 31.88%,79.10% 33.74%,80.10% 35.68%,80.97% 37.67%,81.71% 39.71%,82.31% 41.80%,82.78% 43.93%,83.10% 46.08%,68.54% 47.80%,68.35% 46.60%,68.09% 45.41%,67.76% 44.24%,67.34% 43.09%,66.86% 41.98%,66.30% 40.90%,65.67% 39.85%,64.97% 38.85%,64.21% 37.90%,63.40% 37.00%,62.52% 36.15%,61.59% 35.37%,60.61% 34.64%,59.59% 33.98%,58.52% 33.39%,57.42% 32.87%,56.29% 32.42%,55.13% 32.05%,53.95% 31.76%,52.75% 31.54%,51.54% 31.40%,50.33% 31.34%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--a2 ppt-cost-ring__seg--in" style="clip-path:polygon(83.22% 47.23%,83.33% 49.90%,83.23% 52.57%,82.92% 55.22%,82.40% 57.84%,81.67% 60.40%,80.73% 62.90%,79.60% 65.32%,78.28% 67.64%,76.78% 69.85%,75.11% 71.93%,73.27% 73.86%,71.29% 75.65%,69.17% 77.27%,66.92% 78.72%,64.57% 79.98%,62.13% 81.05%,59.60% 81.92%,57.02% 82.59%,54.39% 83.04%,51.73% 83.29%,49.06% 83.32%,46.40% 83.14%,47.98% 68.56%,49.48% 68.66%,50.97% 68.64%,52.46% 68.50%,53.93% 68.25%,55.38% 67.88%,56.79% 67.39%,58.16% 66.79%,59.48% 66.08%,60.73% 65.27%,61.92% 64.36%,63.03% 63.36%,64.06% 62.28%,65.00% 61.11%,65.84% 59.88%,66.58% 58.58%,67.21% 57.23%,67.73% 55.83%,68.14% 54.39%,68.44% 52.92%,68.61% 51.44%,68.67% 49.94%,68.60% 48.45%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b" style="clip-path:polygon(42.96% 98.83%,38.75% 98.03%,34.62% 96.88%,30.61% 95.36%,26.74% 93.51%,23.05% 91.32%,19.57% 88.83%,16.31% 86.04%,13.31% 82.98%,10.58% 79.66%,8.15% 76.13%,6.04% 72.40%,4.26% 68.50%,2.83% 64.45%,1.75% 60.30%,1.04% 56.07%,0.70% 51.80%,0.73% 47.51%,1.13% 43.24%,1.90% 39.02%,3.04% 34.89%,4.53% 30.87%,6.36% 26.99%,19.33% 33.83%,18.05% 36.56%,17.00% 39.38%,16.20% 42.29%,15.66% 45.25%,15.38% 48.25%,15.36% 51.26%,15.60% 54.27%,16.10% 57.24%,16.85% 60.16%,17.86% 63.00%,19.11% 65.74%,20.60% 68.36%,22.30% 70.85%,24.22% 73.17%,26.33% 75.32%,28.61% 77.28%,31.06% 79.04%,33.66% 80.57%,36.37% 81.88%,39.19% 82.94%,42.09% 83.75%,45.06% 84.31%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(45.25% 82.99%,43.76% 82.74%,42.28% 82.43%,40.82% 82.04%,39.37% 81.59%,37.95% 81.08%,36.56% 80.50%,35.19% 79.86%,33.85% 79.16%,32.54% 78.40%,31.28% 77.58%,30.04% 76.70%,28.86% 75.77%,27.71% 74.78%,26.61% 73.75%,25.56% 72.66%,24.55% 71.53%,23.60% 70.36%,22.71% 69.14%,21.87% 67.88%,21.09% 66.59%,20.37% 65.26%,19.70% 63.90%,33.03% 57.79%,33.40% 58.55%,33.81% 59.29%,34.25% 60.01%,34.72% 60.72%,35.22% 61.40%,35.75% 62.06%,36.31% 62.69%,36.90% 63.30%,37.52% 63.88%,38.16% 64.43%,38.83% 64.95%,39.51% 65.44%,40.22% 65.90%,40.96% 66.33%,41.70% 66.72%,42.47% 67.08%,43.25% 67.40%,44.05% 67.69%,44.86% 67.94%,45.68% 68.16%,46.50% 68.34%,47.34% 68.48%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--b2 ppt-cost-ring__seg--in" style="clip-path:polygon(19.24% 62.84%,18.75% 61.60%,18.31% 60.34%,17.92% 59.06%,17.58% 57.77%,17.30% 56.47%,17.07% 55.15%,16.89% 53.83%,16.76% 52.50%,16.69% 51.17%,16.67% 49.84%,16.70% 48.50%,16.79% 47.17%,16.93% 45.84%,17.12% 44.52%,17.36% 43.21%,17.66% 41.91%,18.01% 40.63%,18.41% 39.35%,18.86% 38.10%,19.37% 36.86%,19.92% 35.65%,20.51% 34.45%,33.49% 41.29%,33.15% 41.96%,32.84% 42.64%,32.56% 43.33%,32.31% 44.04%,32.09% 44.75%,31.89% 45.47%,31.72% 46.20%,31.59% 46.93%,31.48% 47.67%,31.40% 48.42%,31.35% 49.16%,31.33% 49.91%,31.34% 50.66%,31.39% 51.40%,31.46% 52.15%,31.56% 52.89%,31.69% 53.62%,31.85% 54.35%,32.04% 55.07%,32.25% 55.79%,32.50% 56.49%,32.77% 57.19%)"></i><i class="ppt-cost-ring__seg ppt-cost-ring__seg--c" style="clip-path:polygon(7.19% 25.48%,8.39% 23.50%,9.68% 21.58%,11.06% 19.71%,12.52% 17.92%,14.07% 16.19%,15.70% 14.55%,17.40% 12.97%,19.17% 11.48%,21.02% 10.08%,22.92% 8.76%,24.89% 7.54%,26.91% 6.40%,28.98% 5.37%,31.10% 4.43%,33.26% 3.59%,35.46% 2.86%,37.69% 2.23%,39.94% 1.70%,42.22% 1.28%,44.52% 0.97%,46.82% 0.77%,49.14% 0.67%,49.39% 15.34%,47.77% 15.41%,46.15% 15.55%,44.53% 15.77%,42.93% 16.06%,41.35% 16.43%,39.78% 16.87%,38.24% 17.39%,36.72% 17.98%,35.23% 18.64%,33.77% 19.37%,32.35% 20.16%,30.97% 21.02%,29.63% 21.95%,28.34% 22.93%,27.09% 23.98%,25.89% 25.09%,24.75% 26.24%,23.66% 27.46%,22.63% 28.72%,21.67% 30.03%,20.76% 31.38%,19.92% 32.77%)"></i><div class="ppt-cost-ring__core"><b>1.28 亿</b><span>年运营成本</span></div></div><div class="ppt-cost-ring__legend"><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a"></i>人力 52%</b><span>6,656 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 科技人力 45%</b><span>3,000 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--a2"></i>├ 业务人力 55%</b><span>3,656 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b"></i>科技投入 31%</b><span>3,968 万 · 外环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 软件与许可 53%</b><span>2,100 万 · 内环</span></div><div class="ppt-cost-ring__item ppt-cost-ring__item--sub"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--b2"></i>├ 云与机房 47%</b><span>1,868 万 · 内环</span></div><div class="ppt-cost-ring__item"><b><i class="ppt-cost-ring__dot ppt-cost-ring__dot--c"></i>运营 17%</b><span>2,176 万 · 外环</span></div></div></div><div class="ppt-cost-ring__foot"><b>结论</b><span>人力占 52%，其中科技人力又拿走一半——降本先看「科技人力花在维护还是新建」，不是先砍软件许可。</span></div></div>
+css: |-
+  .ppt-cost-ring { display:flex; flex:1 1 auto; min-height:0; min-width:0; flex-direction:column; gap:8px; color:#1D1D1A; font-size:10.5pt; line-height:1.35; }
+  .ppt-cost-ring__head, .ppt-cost-ring__foot { display:flex; align-items:center; gap:10px; padding:9px 14px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-cost-ring__head b, .ppt-cost-ring__foot b { flex:0 0 auto; color:#C00000; font-size:10.5pt; white-space:nowrap; }
+  .ppt-cost-ring__head span, .ppt-cost-ring__foot span { flex:1 1 0; min-width:0; color:#666666; font-size:9.5pt; }
+  .ppt-cost-ring__body { display:flex; flex:1 1 auto; min-height:0; min-width:0; align-items:center; gap:30px; }
+  .ppt-cost-ring__canvas { position:relative; flex:0 0 auto; width:min(44%, 292px); aspect-ratio:1 / 1; }
+  .ppt-cost-ring__seg { position:absolute; inset:0; }
+  .ppt-cost-ring__seg--a { background:#C00000; }
+  .ppt-cost-ring__seg--a2 { background:#E8837A; }
+  .ppt-cost-ring__seg--b { background:#1D1D1A; }
+  .ppt-cost-ring__seg--b2 { background:#6E6862; }
+  .ppt-cost-ring__seg--c { background:#B9B3AA; }
+  .ppt-cost-ring__seg--c2 { background:#DCD6CE; }
+  .ppt-cost-ring__seg--in { opacity:1; }
+  /* 内环换更亮的同色系，与外环拉开 */
+  .ppt-cost-ring__seg--a2 { background:#EF9A8E; }
+  .ppt-cost-ring__seg--b2 { background:#9A938C; }
+  .ppt-cost-ring__seg--c2 { background:#E8E2D9; }
+  .ppt-cost-ring__core { position:absolute; inset:31.5%; border-radius:50%; background:#FFFFFF; border:1px solid #EDE9E5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; }
+  .ppt-cost-ring__core b { font-size:11pt; white-space:nowrap; }
+  .ppt-cost-ring__core span { color:#8C8C8C; font-size:9pt; white-space:nowrap; }
+  .ppt-cost-ring__legend { display:flex; flex:1 1 0; min-width:0; flex-direction:column; gap:2px; }
+  .ppt-cost-ring__item { display:flex; align-items:baseline; gap:8px; padding:5px 0; border-bottom:1px solid #F2EEEA; }
+  .ppt-cost-ring__item b { display:flex; align-items:center; gap:7px; flex:0 0 178px; font-size:10.5pt; }
+  .ppt-cost-ring__item span { flex:1 1 0; min-width:0; color:#77726C; font-size:9.5pt; }
+  .ppt-cost-ring__item--sub { padding-left:16px; padding-top:2px; padding-bottom:2px; border-bottom:none; }
+  .ppt-cost-ring__item--sub b { font-weight:400; font-size:9.5pt; flex-basis:162px; }
+  .ppt-cost-ring__dot { flex:0 0 auto; width:9px; height:9px; }
+  .ppt-cost-ring__dot--a { background:#C00000; }
+  .ppt-cost-ring__dot--a2 { background:#E8837A; }
+  .ppt-cost-ring__dot--b { background:#1D1D1A; }
+  .ppt-cost-ring__dot--b2 { background:#6E6862; }
+  .ppt-cost-ring__dot--c { background:#B9B3AA; }
+  .ppt-cost-ring__dot--c2 { background:#DCD6CE; }
