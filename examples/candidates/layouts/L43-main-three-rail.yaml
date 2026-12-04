@@ -26,7 +26,7 @@ sample:
   slots:
     main:
     - fixture:
-        ref: TC
+        ref: DL
     background:
     - fixture:
         ref: $context

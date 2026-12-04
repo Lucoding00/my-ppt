@@ -59,6 +59,28 @@ SAMPLE_FIT = r"""() => {
     }
   }
 
+  // 矩阵行在短槽里可能仍有正高度，但文字行框已顶到相邻行。
+  // 通用探针对字形上下留有容差，这里单独要求文字落在格子边框内。
+  const matrixCells = [
+    '.ppt-raci-matrix__cell', '.ppt-raci-matrix__name',
+    '.ppt-risk-heat__cell', '.ppt-risk-heat__name',
+    '.ppt-score-matrix__cell', '.ppt-score-matrix__name',
+    '.ppt-priority-matrix__cell', '.ppt-priority-matrix__name',
+    '.ppt-delta-heat__cell', '.ppt-delta-heat__name',
+    '.ppt-channel-partner__stage', '.ppt-channel-partner__lane',
+  ];
+  for (const el of document.querySelectorAll(matrixCells.join(','))) {
+    const box = el.getBoundingClientRect(), css = getComputedStyle(el);
+    const top = box.top + parseFloat(css.borderTopWidth), bottom = box.bottom - parseFloat(css.borderBottomWidth);
+    for (const node of el.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+      const range = document.createRange(); range.selectNodeContents(node);
+      const lines = [...range.getClientRects()]; range.detach();
+      if (lines.some(line => line.top < top - .75 || line.bottom > bottom + .75))
+        add('矩阵行文字顶出格子：' + shortName(el));
+    }
+  }
+
   // BF 抑制标记与中央回路需要留白；几何检查已另行验证拓扑。
   for (const stage of document.querySelectorAll('.ppt-balance-loop__stage')) {
     const sign = stage.querySelector('.ppt-balance-loop__sign');

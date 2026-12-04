@@ -24,10 +24,10 @@ sample:
   slots:
     context:
     - fixture:
-        ref: $context
+        ref: $scope3
     criteria:
     - fixture:
-        ref: $list
+        ref: $boundary3
     main:
     - fixture:
-        ref: IP
+        ref: BE

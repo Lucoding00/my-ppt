@@ -32,10 +32,10 @@ sample:
         ref: DN
     note1:
     - fixture:
-        ref: $facts
+        ref: $context4
     note2:
     - fixture:
-        ref: $context
+        ref: $facts4
     main2:
     - fixture:
-        ref: $list
+        ref: GO

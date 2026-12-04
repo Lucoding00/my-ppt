@@ -32,7 +32,7 @@ sample:
         ref: $context
     proof2:
     - fixture:
-        ref: $numbers
+        ref: $status
     proof3:
     - fixture:
         ref: $quote

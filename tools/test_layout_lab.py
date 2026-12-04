@@ -195,6 +195,11 @@ class LayoutContractTests(unittest.TestCase):
             self.assertNotIn(code, manifest['slots']['L40']['first']['allowed'])
         for code in ('BB', 'AX', 'AS', 'DC'):
             self.assertIn(code, manifest['slots']['L33']['main']['allowed'])
+        # 槽位过短时矩阵格子可能仍有高度，但行文字会互相挤压。
+        self.assertNotIn('RH', manifest['slots']['L39']['proof2']['allowed'])
+        self.assertNotIn('SM', manifest['slots']['L36']['risk']['allowed'])
+        self.assertIn('RH', manifest['slots']['L36']['risk']['allowed'])
+        self.assertIn('SM', manifest['slots']['L35']['main2']['allowed'])
 
 
 class LayoutBrowserTests(unittest.TestCase):
@@ -266,6 +271,75 @@ class LayoutBrowserTests(unittest.TestCase):
                 self.page.locator('[data-slot="first"]').evaluate(
                     '(el,html) => el.innerHTML=html', self.book[code]['html'])
                 self.assertTrue(any(expected in issue for issue in self.page.evaluate(SAMPLE_FIT)))
+        for cid, slot, code in [('L39', 'proof2', 'RH'), ('L36', 'risk', 'SM')]:
+            with self.subTest(layout=cid, matrix=code):
+                item = next(item for item in self.items if item['id'] == cid)
+                self.page.set_content(render.render_layout(item)['page'], wait_until='load')
+                self.page.locator(f'[data-slot="{slot}"]').evaluate(
+                    '(el,html) => el.innerHTML=html', self.book[code]['html'])
+                self.assertTrue(any('矩阵行文字顶出格子' in issue
+                                    for issue in self.page.evaluate(SAMPLE_FIT)))
+
+    def test_support_density_and_compact_bands(self):
+        # 这些是用于展示的占位内容，不以填满每个像素为目标；较高的支持区
+        # 至少应有多条可辨信息，不能退回到一个孤零零的短句。
+        cases = {
+            'L32': {'basis': 4},
+            'L33': {'context': 3, 'criteria': 3},
+            'L35': {'note1': 4, 'note2': 4},
+            'L36': {'detail': 3, 'risk': 3},
+            'L37': {'left1': 3, 'left2': 3, 'right1': 3, 'right2': 3},
+            'L38': {'aside': 4},
+            'L40': {'third': 4},
+            'L41': {'third': 3},
+        }
+        for item in self.items:
+            if item['id'] not in cases and item['id'] != 'L42':
+                continue
+            self.page.set_viewport_size({'width': 1280, 'height': 720})
+            self.page.set_content(render.render_layout(item)['page'], wait_until='load')
+            for slot, minimum in cases.get(item['id'], {}).items():
+                with self.subTest(layout=item['id'], slot=slot):
+                    metrics = self.page.locator(f'[data-slot="{slot}"]').evaluate('''el => {
+                      const rows = [...el.querySelectorAll(
+                        ':scope > .ppt-numlist > .ppt-numlist__item, '
+                        + ':scope > .ppt-numlist > .ppt-numlist__body, '
+                        + ':scope > .ppt-facts > .ppt-facts__row')];
+                      const bounds = rows.map(row => row.getBoundingClientRect());
+                      const height = el.getBoundingClientRect().height;
+                      return {count: rows.length, span: bounds.length ?
+                        (Math.max(...bounds.map(r => r.bottom)) - Math.min(...bounds.map(r => r.top))) / height : 0};
+                    }''')
+                    self.assertGreaterEqual(metrics['count'], minimum)
+                    self.assertGreater(metrics['span'], .6, metrics)
+            if item['id'] == 'L42':
+                texts = [self.page.locator(f'[data-slot="{name}"]').inner_text()
+                         for name in ('pre1', 'pre2', 'post1', 'post2', 'post3')]
+                self.assertEqual(len(set(texts)), 5, '前提和后续不能全部重复同一句')
+                sizes = self.page.locator('[data-slot]').evaluate_all(
+                    'els => Object.fromEntries(els.map(el => [el.dataset.slot, el.getBoundingClientRect().height]))')
+                self.assertGreater(sizes['main'], sizes['pre1'] * 3)
+                self.assertGreater(sizes['main'], sizes['post1'] * 3)
+        self.assertIn('非真实引文', primitives()['$quote']['html'])
+
+    def test_dense_layouts_remain_replaceable(self):
+        self.page.goto(OUTPUT.resolve().as_uri())
+        self.page.locator('article[data-id="L37"] button.card-open').click()
+        self.assertEqual(self.page.locator('#slot-main').input_value(), 'PM')
+        self.page.locator('#slot-main').select_option('BF')
+        self.page.locator('#slot-left1').select_option('A')
+        frame = preview_frame(self.page, '.ppt-balance-loop')
+        frame.locator('.ppt-metric-ring').wait_for()
+        self.assertEqual(body_comments(frame), ['components: A=yes BF=yes'])
+        self.assert_render_ok(frame, ('BF',))
+
+        self.page.locator('article[data-id="L42"] button.card-open').click()
+        self.assertEqual(self.page.locator('#slot-main').input_value(), 'DF')
+        self.page.locator('#slot-main').select_option('GO')
+        frame = preview_frame(self.page, '.ppt-goal-attain')
+        self.assertEqual(body_comments(frame), ['components: GO=yes'])
+        self.assertEqual(frame.locator('[data-slot]').count(), 6)
+        self.assert_render_ok(frame)
 
     def test_interactive_swaps_export_and_selection(self):
         self.page.goto(OUTPUT.resolve().as_uri())
@@ -326,8 +400,8 @@ class LayoutBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator('#slot-main').input_value(), 'AS')
         self.page.locator('#search').fill('')
         self.page.locator('#reset').click()
-        self.assertEqual(self.page.locator('#slot-main').input_value(), 'IP')
-        self.assertEqual(self.page.locator('#slot-context').input_value(), '$context')
+        self.assertEqual(self.page.locator('#slot-main').input_value(), 'BE')
+        self.assertEqual(self.page.locator('#slot-context').input_value(), '$scope3')
         self.assertTrue(self.page.locator('#slot-main option[value="$note"]').is_disabled())
         self.page.locator('#clearPicked').click()
         self.assertEqual(self.page.locator('#picked').input_value(), '')

@@ -31,10 +31,10 @@ sample:
         ref: TC
     detail:
     - fixture:
-        ref: $facts
+        ref: $context3
     risk:
     - fixture:
-        ref: $context
+        ref: $facts3
     action:
     - fixture:
         ref: $action

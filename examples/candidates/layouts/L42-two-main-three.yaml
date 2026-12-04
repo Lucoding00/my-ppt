@@ -20,9 +20,9 @@ rows:
   - - post3
     - 1
 row_weights:
-- 0.8
-- 2.7
-- 0.9
+- 0.55
+- 3.2
+- 0.6
 regions:
   pre1: 前提一
   pre2: 前提二
@@ -36,19 +36,19 @@ sample:
   slots:
     pre1:
     - fixture:
-        ref: $pre
+        ref: $pre_scope
     pre2:
     - fixture:
-        ref: $pre
+        ref: $pre_basis
     main:
     - fixture:
         ref: DF
     post1:
     - fixture:
-        ref: $follow
+        ref: $follow_verify
     post2:
     - fixture:
-        ref: $follow
+        ref: $follow_owners
     post3:
     - fixture:
-        ref: $follow
+        ref: $follow_track

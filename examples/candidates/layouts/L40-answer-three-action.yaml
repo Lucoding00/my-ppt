@@ -39,10 +39,10 @@ sample:
         ref: QA
     second:
     - fixture:
-        ref: $facts
+        ref: AK
     third:
     - fixture:
-        ref: $context
+        ref: $review4
     action:
     - fixture:
         ref: $action

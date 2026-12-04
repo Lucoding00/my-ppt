@@ -29,10 +29,10 @@ sample:
   slots:
     main:
     - fixture:
-        ref: BF
+        ref: IP
     aside:
     - fixture:
-        ref: $context
+        ref: $review4
     proof1:
     - fixture:
         ref: $facts

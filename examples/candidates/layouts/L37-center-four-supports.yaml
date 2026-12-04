@@ -29,16 +29,16 @@ sample:
   slots:
     left1:
     - fixture:
-        ref: $context
+        ref: $scope3
     left2:
     - fixture:
-        ref: $note
+        ref: $reading3
     main:
     - fixture:
-        ref: SF
+        ref: PM
     right1:
     - fixture:
-        ref: $facts
+        ref: $evidence3
     right2:
     - fixture:
-        ref: $quote
+        ref: $actions3

@@ -29,7 +29,7 @@ sample:
   slots:
     main:
     - fixture:
-        ref: GT
+        ref: PY
     first:
     - fixture:
         ref: $context
@@ -38,4 +38,4 @@ sample:
         ref: $facts
     third:
     - fixture:
-        ref: $quote
+        ref: $reading3

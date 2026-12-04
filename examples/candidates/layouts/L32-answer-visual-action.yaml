@@ -36,7 +36,7 @@ sample:
         ref: BF
     basis:
     - fixture:
-        ref: $facts
+        ref: $review4
     action:
     - fixture:
         ref: $action
