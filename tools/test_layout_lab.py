@@ -333,6 +333,25 @@ class LayoutBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator('#picked').input_value(), '')
         self.assertEqual(self.page.locator('.layout-card').count(), 0)
 
+    def test_htmlpreview_style_script_replay(self):
+        # HTMLPreview adds a base element, makes inline scripts inert during document.write,
+        # then appends them again. Reproduce that locally without a network dependency.
+        self.page.goto('about:blank')
+        self.page.evaluate(r'''html => {
+          html = html.replace(/<head([^>]*)>/i, '<head$1><base href="https://example.invalid/layout.html">')
+            .replace(/<script(\s*src=["'][^"']*["'])?(\s*type=["'](text|application)\/javascript["'])?/gi,
+                     '<script type="text/htmlpreview"$1');
+          document.open(); document.write(html); document.close();
+          for (const node of document.querySelectorAll('script[type="text/htmlpreview"]')) {
+            const script=document.createElement('script'); script.innerHTML=node.innerHTML;
+            document.body.appendChild(script);
+          }
+        }''', OUTPUT.read_text(encoding='utf-8'))
+        self.assertEqual(self.page.locator('.layout-card').count(), 12)
+        self.page.locator('#slot-main').select_option('IP')
+        preview_frame(self.page, '.ppt-impact-paths')
+        self.assertEqual(self.page.locator('#currentRefs').inner_text(), '当前组件：IP')
+
     def test_mobile_and_sandboxed_fallback(self):
         self.page.set_viewport_size({'width': 320, 'height': 800})
         self.page.goto(OUTPUT.resolve().as_uri())
