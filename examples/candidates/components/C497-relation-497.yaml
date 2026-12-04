@@ -1,0 +1,109 @@
+id: C497
+status: candidate
+key: relation-497
+name: 重复消息去重
+family: 系统与连接
+relationship: 同一消息的重试通过幂等门，重复请求不应重复执行。
+content_shape: 7 个关系节点、7 条带方向或条件的连接。
+root: ppt-c497
+near: C427 网状关系图
+history_near: ''
+visual_type: 节点与连接
+similar_candidates: []
+use: 需要表达“同一消息的重试通过幂等门，重复请求不应重复执行”这一局部关系时。
+not_for: 与 C427 网状关系图 对照，已有能力足够时应复用或合并；节点位置和线长不是数量或时间，不能顶替明确的图表数据。
+variants: 对象、条件、方向按素材调整；示例为定性关系，线长与位置不表示数量或时间。
+contexts:
+- layout: focus
+  slot: main
+- layout: sidebar
+  slot: main
+slots:
+  head: 关系与读法
+  stage: 局部关系画布
+  node: 对象与状态
+  edge: 方向、条件或阻断
+  foot: 图例与读法边界
+demo:
+  topic: 系统与连接
+  title: 重复消息只执行一次
+  takeaway: 同一消息的重试通过幂等门，重复请求不应重复执行。
+  note: 说明：示例内容为虚构情境，只用于评审结构，实际使用以素材和业务口径为准。
+  companion:
+    aside:
+    - facts:
+        title: 读法与边界
+        rows:
+        - - 关系
+          - 同一消息的重试通过幂等门，重复请求不应重复执行。
+        - - 邻近
+          - C427 网状关系图
+        - - 图例
+          - 实线为指向、红线为重点、虚线为条件、短竖为阻断；位置与线长不代表数量。
+    - note:
+        text: 候选待评；与现有组件相近时可考虑合并，不自动入库。
+  html: |-
+    <div class="ppt-c497">
+    <div class="ppt-c497__head"><b>重复消息去重</b><span>同一消息的重试通过幂等门，重复请求不应重复执行。</span></div>
+    <div class="ppt-c497__stage" role="img" aria-label="发送方（同一请求）指向首条消息（到达）；发送方（同一请求）指向重试消息（再次到达）；首条消息（到达）指向幂等门（核对标识）；重试消息（再次到达）指向幂等门（核对标识）；幂等门（核对标识）重点指向首次执行（处理）；幂等门（核对标识）指向重复消息（跳过）；首次执行（处理）指向结果（返回）。">
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:12%;--y:51%;--w:20.5303%;--r:-22.2621deg"></i>
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:12%;--y:51%;--w:20.5303%;--r:22.2621deg"></i>
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:31%;--y:23%;--w:20.5303%;--r:22.2621deg"></i>
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:31%;--y:79%;--w:20.5303%;--r:-22.2621deg"></i>
+    <i class="ppt-c497__edge ppt-c497__edge--strong" aria-hidden="true" style="--x:50%;--y:51%;--w:20.5303%;--r:-22.2621deg"></i>
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:50%;--y:51%;--w:20.5303%;--r:22.2621deg"></i>
+    <i class="ppt-c497__edge" aria-hidden="true" style="--x:69%;--y:23%;--w:20.5303%;--r:22.2621deg"></i>
+    <div class="ppt-c497__node ppt-c497__node--round" style="--x:12%;--y:51%"><b>发送方</b><span>同一请求</span></div>
+    <div class="ppt-c497__node" style="--x:31%;--y:23%"><b>首条消息</b><span>到达</span></div>
+    <div class="ppt-c497__node" style="--x:31%;--y:79%"><b>重试消息</b><span>再次到达</span></div>
+    <div class="ppt-c497__node ppt-c497__node--gate" style="--x:50%;--y:51%"><b>幂等门</b><span>核对标识</span></div>
+    <div class="ppt-c497__node ppt-c497__node--major" style="--x:69%;--y:23%"><b>首次执行</b><span>处理</span></div>
+    <div class="ppt-c497__node" style="--x:69%;--y:79%"><b>重复消息</b><span>跳过</span></div>
+    <div class="ppt-c497__node" style="--x:88%;--y:51%"><b>结果</b><span>返回</span></div>
+    </div>
+    <div class="ppt-c497__foot"><b>图例</b><span>实线：指向　红线：重点　虚线：条件或待核　红色短竖：阻断　线长不代表数值或时间</span></div>
+    </div>
+css: |
+  .ppt-c497 { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-c497 *, .ppt-c497 *::before, .ppt-c497 *::after { box-sizing:border-box; }
+  .ppt-c497__head, .ppt-c497__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-c497__head b, .ppt-c497__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-c497__head span, .ppt-c497__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-c497__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; background:#F8F7F5; border:1px solid #E5E2DE; }
+  .ppt-c497__zone { position:absolute; z-index:0; left:var(--zx); top:var(--zy); width:var(--zw); height:var(--zh); border:1px dashed #B8A79A; background:rgba(226,215,202,.18); }
+  .ppt-c497__zone b { position:absolute; left:4px; top:-12px; padding:0 4px; background:#FFFFFF; color:#75645B; font-size:12px; font-weight:700; }
+  .ppt-c497__node { position:absolute; z-index:2; left:var(--x); top:var(--y); transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:7px 5px; border:1px solid #AAA6A1; background:#FFFFFF; text-align:center; }
+  .ppt-c497__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; }
+  .ppt-c497__node span { display:block; color:#666666; font-size:12px; line-height:1.2; }
+  .ppt-c497__node--major { border-color:#1D1D1A; background:#1D1D1A; }
+  .ppt-c497__node--major b { color:#FFFFFF; }
+  .ppt-c497__node--major span { color:#E4E0DB; }
+  .ppt-c497__node--accent { border-color:#C00000; background:#C00000; }
+  .ppt-c497__node--accent b, .ppt-c497__node--accent span { color:#FFFFFF; }
+  .ppt-c497__node--gate { border:2px solid #C00000; border-radius:30px; background:#FFF5F3; }
+  .ppt-c497__node--gate b { color:#A71922; }
+  .ppt-c497__node--unknown { border-style:dashed; border-color:#8C8C8C; background:#F5F5F5; }
+  .ppt-c497__node--round { border-radius:28px; background:#FFFFFF; }
+  .ppt-c497__edge { position:absolute; z-index:1; left:var(--x); top:var(--y); width:var(--w); height:0; border-top:2px solid #8C8985; transform:rotate(var(--r)); transform-origin:0 0; }
+  .ppt-c497__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #8C8985; }
+  .ppt-c497__edge--strong { border-top:3px solid #C00000; }
+  .ppt-c497__edge--strong::after { top:-6px; border-left-color:#C00000; }
+  .ppt-c497__edge--conditional { border-top-style:dashed; }
+  .ppt-c497__edge--block { border-top:2px dashed #C00000; }
+  .ppt-c497__edge--block::after { top:-7px; width:0; height:12px; border:0; border-left:3px solid #C00000; }
+  .ppt-c497__edge--both::before { content:""; position:absolute; top:-5px; left:38%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #8C8985; }
+  .ppt-c497__timeline { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:center; gap:9px; padding:10px; border:1px solid #E5E2DE; background:#F8F7F5; }
+  .ppt-c497__axis, .ppt-c497__trow { display:flex; min-width:0; align-items:center; gap:12px; }
+  .ppt-c497__tlabel { display:block; flex:0 0 98px; color:#5E5853; font-size:13px; font-weight:700; }
+  .ppt-c497__scale { display:flex; flex:1 1 auto; justify-content:space-between; min-width:0; padding-bottom:4px; border-bottom:2px solid #77726C; font-size:12px; color:#625C57; }
+  .ppt-c497__rail { position:relative; flex:1 1 auto; min-width:0; height:40px; background:repeating-linear-gradient(to right,#ECEAE6 0,#ECEAE6 1px,transparent 1px,transparent 20%); border-bottom:1px solid #D5D1CC; }
+  .ppt-c497__segment { position:absolute; top:5px; left:var(--start); width:var(--span); height:30px; display:flex; align-items:center; justify-content:center; border:1px solid #AAA6A1; background:#F2F1EF; color:#393632; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ppt-c497__segment--dark { color:#FFFFFF; border-color:#252525; background:#252525; }
+  .ppt-c497__segment--red { color:#FFFFFF; border-color:#C00000; background:#C00000; }
+  .ppt-c497__segment--dashed { border-style:dashed; background:#FFFFFF; color:#666666; }
+  .ppt-c497__point { position:absolute; left:var(--x); top:22px; width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid #77726C; border-radius:50%; background:#FFFFFF; }
+  .ppt-c497__point--dark { border-color:#252525; background:#252525; }
+  .ppt-c497__point--red { border-color:#C00000; background:#C00000; }
+  .ppt-c497__point b { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); white-space:nowrap; color:#5E5853; font-size:12px; }
+  .ppt-c497__point--red b { color:#A71922; }
+  .ppt-c497__node--round { border-radius:30px; border-width:2px; }

@@ -1,0 +1,193 @@
+id: C451
+status: candidate
+key: relation-451
+name: 条件优先级
+family: 条件与授权
+relationship: 高优先级规则先判断，未命中才看下一规则。
+content_shape: 专用局部结构：规则优先级；以示例文字和关系展示，不表示实际业务数据。
+root: ppt-c451
+near: CO 条件路由
+history_near: ''
+visual_type: 规则优先级
+similar_candidates: []
+use: 需要表达“高优先级规则先判断，未命中才看下一规则”这一局部关系时。
+not_for: 与 CO 条件路由 对照，已有能力足够时应复用或合并；示例图形不能顶替输入中明确要求的图表。
+variants: 对象与说明按素材调整；示意尺寸不表示数量。
+contexts:
+- layout: focus
+  slot: main
+- layout: sidebar
+  slot: main
+slots:
+  head: 关系与读法
+  body: 规则优先级的对象与关系
+  foot: 读法与边界
+demo:
+  topic: 条件与授权
+  title: 高优先级规则先判断，未命中才看下一规则。
+  takeaway: 高优先级规则先判断，未命中才看下一规则。
+  note: 说明：示例内容为虚构情境，只用于评审结构，实际使用以素材和业务口径为准。
+  companion:
+    aside:
+    - facts:
+        title: 读法与边界
+        rows:
+        - - 关系
+          - 高优先级规则先判断，未命中才看下一规则。
+        - - 邻近
+          - CO 条件路由
+        - - 图例
+          - 从上到下依次判断；命中即停止，未命中才继续。
+    - note:
+        text: 候选待评；与现有组件相近时可考虑合并，不自动入库。
+  html: |-
+    <div class="ppt-c451"><div class="ppt-c451__head"><b>条件优先级</b><span>高优先级规则先判断，未命中才看下一规则。</span></div><div class="ppt-c451__special ppt-c451__special--stack" role="img" aria-label="高优先级规则先判断，未命中才看下一规则。 图示内容：优先 1、规则一、先判断、命中 →、高优先处理、命中时停止、优先 2、规则二、规则一未命中再判断、命中 →、次优先处理、命中时停止、兜底、默认处理、前两条均未命中、→、默认结果、没有匹配规则。从上到下依次判断；命中即停止，未命中才继续。"><div class="ppt-c451__row"><div class="ppt-c451__step">优先 1</div><div class="ppt-c451__rule"><b>规则一</b><span>先判断</span></div><span class="ppt-c451__op" aria-hidden="true">命中 →</span><div class="ppt-c451__tile ppt-c451__tile--red"><b>高优先处理</b><span>命中时停止</span></div></div><div class="ppt-c451__row"><div class="ppt-c451__step">优先 2</div><div class="ppt-c451__rule"><b>规则二</b><span>规则一未命中再判断</span></div><span class="ppt-c451__op" aria-hidden="true">命中 →</span><div class="ppt-c451__tile"><b>次优先处理</b><span>命中时停止</span></div></div><div class="ppt-c451__row"><div class="ppt-c451__step">兜底</div><div class="ppt-c451__rule"><b>默认处理</b><span>前两条均未命中</span></div><span class="ppt-c451__op" aria-hidden="true">→</span><div class="ppt-c451__tile ppt-c451__tile--dashed"><b>默认结果</b><span>没有匹配规则</span></div></div></div><div class="ppt-c451__foot"><b>读法</b><span>从上到下依次判断；命中即停止，未命中才继续。</span></div></div>
+css: |
+  .ppt-c451 { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-c451 *, .ppt-c451 *::before, .ppt-c451 *::after { box-sizing:border-box; }
+  .ppt-c451__head, .ppt-c451__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-c451__head b, .ppt-c451__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-c451__head span, .ppt-c451__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-c451__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; background:#F8F7F5; border:1px solid #E5E2DE; }
+  .ppt-c451__zone { position:absolute; z-index:0; left:var(--zx); top:var(--zy); width:var(--zw); height:var(--zh); border:1px dashed #B8A79A; background:rgba(226,215,202,.18); }
+  .ppt-c451__zone b { position:absolute; left:4px; top:-12px; padding:0 4px; background:#FFFFFF; color:#75645B; font-size:12px; font-weight:700; }
+  .ppt-c451__node { position:absolute; z-index:2; left:var(--x); top:var(--y); transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:7px 5px; border:1px solid #AAA6A1; background:#FFFFFF; text-align:center; }
+  .ppt-c451__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; }
+  .ppt-c451__node span { display:block; color:#666666; font-size:12px; line-height:1.2; }
+  .ppt-c451__node--major { border-color:#1D1D1A; background:#1D1D1A; }
+  .ppt-c451__node--major b { color:#FFFFFF; }
+  .ppt-c451__node--major span { color:#E4E0DB; }
+  .ppt-c451__node--accent { border-color:#C00000; background:#C00000; }
+  .ppt-c451__node--accent b, .ppt-c451__node--accent span { color:#FFFFFF; }
+  .ppt-c451__node--gate { border:2px solid #C00000; border-radius:30px; background:#FFF5F3; }
+  .ppt-c451__node--gate b { color:#A71922; }
+  .ppt-c451__node--unknown { border-style:dashed; border-color:#8C8C8C; background:#F5F5F5; }
+  .ppt-c451__node--round { border-radius:28px; background:#FFFFFF; }
+  .ppt-c451__edge { position:absolute; z-index:1; left:var(--x); top:var(--y); width:var(--w); height:0; border-top:2px solid #8C8985; transform:rotate(var(--r)); transform-origin:0 0; }
+  .ppt-c451__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #8C8985; }
+  .ppt-c451__edge--strong { border-top:3px solid #C00000; }
+  .ppt-c451__edge--strong::after { top:-6px; border-left-color:#C00000; }
+  .ppt-c451__edge--conditional { border-top-style:dashed; }
+  .ppt-c451__edge--block { border-top:2px dashed #C00000; }
+  .ppt-c451__edge--block::after { top:-7px; width:0; height:12px; border:0; border-left:3px solid #C00000; }
+  .ppt-c451__edge--both::before { content:""; position:absolute; top:-5px; left:38%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #8C8985; }
+  .ppt-c451__timeline { display:flex; flex:1 1 auto; min-height:0; flex-direction:column; justify-content:center; gap:9px; padding:10px; border:1px solid #E5E2DE; background:#F8F7F5; }
+  .ppt-c451__axis, .ppt-c451__trow { display:flex; min-width:0; align-items:center; gap:12px; }
+  .ppt-c451__tlabel { display:block; flex:0 0 98px; color:#5E5853; font-size:13px; font-weight:700; }
+  .ppt-c451__scale { display:flex; flex:1 1 auto; justify-content:space-between; min-width:0; padding-bottom:4px; border-bottom:2px solid #77726C; font-size:12px; color:#625C57; }
+  .ppt-c451__rail { position:relative; flex:1 1 auto; min-width:0; height:40px; background:repeating-linear-gradient(to right,#ECEAE6 0,#ECEAE6 1px,transparent 1px,transparent 20%); border-bottom:1px solid #D5D1CC; }
+  .ppt-c451__segment { position:absolute; top:5px; left:var(--start); width:var(--span); height:30px; display:flex; align-items:center; justify-content:center; border:1px solid #AAA6A1; background:#F2F1EF; color:#393632; font-size:12px; font-weight:700; white-space:nowrap; }
+  .ppt-c451__segment--dark { color:#FFFFFF; border-color:#252525; background:#252525; }
+  .ppt-c451__segment--red { color:#FFFFFF; border-color:#C00000; background:#C00000; }
+  .ppt-c451__segment--dashed { border-style:dashed; background:#FFFFFF; color:#666666; }
+  .ppt-c451__point { position:absolute; left:var(--x); top:22px; width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid #77726C; border-radius:50%; background:#FFFFFF; }
+  .ppt-c451__point--dark { border-color:#252525; background:#252525; }
+  .ppt-c451__point--red { border-color:#C00000; background:#C00000; }
+  .ppt-c451__point b { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); white-space:nowrap; color:#5E5853; font-size:12px; }
+  .ppt-c451__point--red b { color:#A71922; }
+
+
+  .ppt-c451__special { display:flex; flex:0 0 auto; width:100%; height:230px; min-width:0; align-items:center; justify-content:center; gap:10px; padding:13px; border:1px solid #E5E2DE; background:#F8F7F5; }
+  .ppt-c451__special--stack { flex-direction:column; align-items:stretch; gap:8px; }
+  .ppt-c451__special--logic { gap:8px; }
+  .ppt-c451__special--balance { flex-direction:column; gap:9px; }
+  .ppt-c451__special--sample { gap:16px; }
+  .ppt-c451__special--nest { align-items:stretch; }
+  .ppt-c451__special--loop { position:relative; display:block; }
+  .ppt-c451__special--matrix { flex-direction:column; align-items:stretch; gap:3px; }
+  .ppt-c451__special--pool { gap:8px; }
+  .ppt-c451__special--funnel { gap:12px; }
+  .ppt-c451__special--wall { gap:7px; }
+  .ppt-c451__special--sieve { gap:12px; }
+  .ppt-c451__special--contrast { gap:10px; }
+  .ppt-c451__special--mask { gap:10px; }
+  .ppt-c451__special--handoff { gap:10px; }
+  .ppt-c451__special--chat { flex-direction:column; gap:9px; }
+  .ppt-c451__tile { display:flex; flex:1 1 0; min-width:0; min-height:0; flex-direction:column; justify-content:center; align-items:center; gap:4px; padding:9px; border:1px solid #AAA6A1; background:#FFFFFF; color:#242323; text-align:center; }
+  .ppt-c451__tile b { font-size:15px; line-height:1.2; }
+  .ppt-c451__tile span { font-size:12px; line-height:1.3; color:#666666; }
+  .ppt-c451__tile--red { border-color:#C00000; background:#C00000; color:#FFFFFF; }
+  .ppt-c451__tile--red span, .ppt-c451__tile--dark span { color:#FFFFFF; }
+  .ppt-c451__tile--dark { border-color:#262524; background:#262524; color:#FFFFFF; }
+  .ppt-c451__tile--dashed { border-style:dashed; background:#FFFFFF; }
+  .ppt-c451__tile--soft { border-color:#D9B1AB; background:#FFF5F3; }
+  .ppt-c451__tile--soft b { color:#A71922; }
+  .ppt-c451__tile--bubble { border-radius:16px 16px 16px 3px; }
+  .ppt-c451__op { flex:0 0 auto; color:#B32127; font-size:19px; font-weight:700; white-space:nowrap; }
+  .ppt-c451__row { display:flex; flex:1 1 0; min-height:0; min-width:0; width:100%; align-items:stretch; gap:8px; }
+  .ppt-c451__row > .ppt-c451__op { align-self:center; }
+  .ppt-c451__step { display:flex; flex:0 0 60px; justify-content:center; align-items:center; border-right:3px solid #C00000; background:#F2E7E4; color:#A71922; font-size:14px; font-weight:700; }
+  .ppt-c451__rule { display:flex; flex:1 1 0; min-width:0; align-items:center; gap:8px; padding:7px 10px; background:#FFFFFF; border:1px solid #D7D2CC; }
+  .ppt-c451__rule b { flex:0 0 auto; font-size:14px; }
+  .ppt-c451__rule span { color:#666666; font-size:12px; }
+  .ppt-c451__banner { width:100%; padding:8px 12px; border-left:4px solid #C00000; background:#FFF2EF; color:#9D1C23; font-size:13px; font-weight:700; }
+  .ppt-c451__balancebeam { position:relative; flex:0 0 21px; width:70%; border-top:3px solid #8B8680; }
+  .ppt-c451__balancebeam::after { content:""; position:absolute; top:0; left:50%; transform:translateX(-50%); width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:16px solid #8B8680; }
+  .ppt-c451__samplearea { display:flex; flex:2 1 0; min-width:0; align-self:stretch; flex-direction:column; gap:8px; padding:10px; border:2px solid #9B9690; background:#FFFFFF; }
+  .ppt-c451__samplearea > b { font-size:13px; }
+  .ppt-c451__sample-parts { display:flex; flex:1 1 auto; min-height:0; gap:7px; }
+  .ppt-c451__sample-parts > div { display:flex; flex:1 1 0; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:6px; font-size:14px; font-weight:700; text-align:center; }
+  .ppt-c451__sample-in { background:#262524; color:#FFFFFF; }
+  .ppt-c451__sample-out { background:repeating-linear-gradient(135deg,#F8EFEC 0,#F8EFEC 7px,#EBDAD5 7px,#EBDAD5 9px); border:1px dashed #B65B53; color:#9D1C23; }
+  .ppt-c451__sample-parts small { font-size:12px; font-weight:400; }
+  .ppt-c451__nest { display:flex; flex:1 1 auto; min-width:0; align-self:stretch; flex-direction:column; gap:8px; padding:9px 12px; border:2px solid #625C57; background:#FFFFFF; }
+  .ppt-c451__nest-title { color:#242323; font-size:14px; line-height:1.2; }
+  .ppt-c451__nest-title span { margin-left:8px; color:#77716B; font-size:12px; font-weight:400; }
+  .ppt-c451__nest-children { display:flex; flex:1 1 auto; min-height:0; gap:10px; }
+  .ppt-c451__nest-child { display:flex; flex:1 1 0; min-width:0; flex-direction:column; justify-content:center; gap:8px; padding:10px 12px; border:1px solid #B85D56; background:#FFF7F5; }
+  .ppt-c451__nest-child b { color:#9D1C23; font-size:14px; }
+  .ppt-c451__nest-action { padding:8px 10px; border:1px solid #D8CBC5; background:#FFFFFF; color:#4D4843; font-size:13px; }
+  .ppt-c451__loop-node { position:absolute; z-index:2; display:flex; width:27%; height:48px; flex-direction:column; align-items:center; justify-content:center; border:1px solid #AAA6A1; background:#FFFFFF; text-align:center; }
+  .ppt-c451__loop-node b { font-size:14px; }
+  .ppt-c451__loop-node span { color:#666666; font-size:12px; }
+  .ppt-c451__loop-node--tl { left:9%; top:22%; transform:translateY(-50%); }
+  .ppt-c451__loop-node--tr { right:9%; top:22%; transform:translateY(-50%); }
+  .ppt-c451__loop-node--bl { left:9%; top:78%; transform:translateY(-50%); }
+  .ppt-c451__loop-node--br { right:9%; top:78%; transform:translateY(-50%); }
+  .ppt-c451__loop-core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; width:100px; height:72px; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; border:2px solid #C00000; background:#FFF5F3; color:#A71922; }
+  .ppt-c451__loop-core b { font-size:24px; line-height:1; }
+  .ppt-c451__loop-core span { font-size:12px; font-weight:700; }
+  .ppt-c451__loop-edge { position:absolute; color:#8B8680; }
+  .ppt-c451__loop-edge::after { content:""; position:absolute; width:0; height:0; }
+  .ppt-c451__loop-edge--top { left:36%; right:36%; top:22%; border-top:2px solid #8B8680; }
+  .ppt-c451__loop-edge--top::after { left:55%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #8B8680; }
+  .ppt-c451__loop-edge--right { right:22.5%; top:32%; bottom:32%; border-left:2px solid #8B8680; }
+  .ppt-c451__loop-edge--right::after { top:55%; left:-5px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:7px solid #8B8680; }
+  .ppt-c451__loop-edge--bottom { left:36%; right:36%; top:78%; border-top:2px solid #8B8680; }
+  .ppt-c451__loop-edge--bottom::after { left:45%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #8B8680; }
+  .ppt-c451__loop-edge--top::before, .ppt-c451__loop-edge--right::before, .ppt-c451__loop-edge--bottom::before { content:"+"; position:absolute; z-index:1; color:#5E5853; font-size:13px; font-weight:700; line-height:1; }
+  .ppt-c451__loop-edge--top::before { left:42%; top:-15px; }
+  .ppt-c451__loop-edge--right::before { left:7px; top:32%; }
+  .ppt-c451__loop-edge--bottom::before { left:55%; top:3px; }
+  .ppt-c451__loop-edge--left { left:22.5%; top:32%; bottom:32%; border-left:2px solid #8B8680; }
+  .ppt-c451__loop-edge--left::after { top:45%; left:-5px; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:7px solid #8B8680; }
+  .ppt-c451__loop-edge--inhibit { border-left:2px dashed #C00000; }
+  .ppt-c451__loop-edge--inhibit::after { top:45%; left:-6px; width:10px; height:0; border:0; border-top:3px solid #C00000; }
+  .ppt-c451__loop-sign { position:absolute; left:26%; top:48%; color:#A71922; font-size:13px; font-weight:700; }
+  .ppt-c451__matrix-row { display:grid; flex:1 1 0; min-height:0; grid-template-columns:1.2fr repeat(3,1fr); gap:4px; }
+  .ppt-c451__matrix-cell { display:flex; min-width:0; align-items:center; justify-content:center; padding:3px 5px; border:1px solid #DDD8D2; background:#FFFFFF; color:#625C57; font-size:13px; text-align:center; }
+  .ppt-c451__matrix-cell--head { border-color:#666666; background:#666666; color:#FFFFFF; font-weight:700; }
+  .ppt-c451__matrix-cell--yes { border-color:#BF817D; background:#FFF1EE; color:#A71922; font-weight:700; }
+  .ppt-c451__matrix-cell--missing { border-style:dashed; background:#F8F7F5; color:#9A4B4C; }
+  .ppt-c451__pool { display:flex; flex:1 1 0; height:135px; flex-direction:column; align-items:center; justify-content:center; gap:7px; border:2px dashed #A71922; border-radius:50% / 22%; background:#FFF5F3; color:#A71922; text-align:center; }
+  .ppt-c451__pool b { font-size:17px; }
+  .ppt-c451__pool span { color:#666666; font-size:12px; }
+  .ppt-c451__narrow { position:relative; display:flex; flex:1 1 0; height:150px; align-items:center; justify-content:center; color:#FFFFFF; text-align:center; }
+  .ppt-c451__narrow::before { content:""; position:absolute; inset:0; background:#A71922; clip-path:polygon(0 0,100% 32%,100% 68%,0 100%); }
+  .ppt-c451__narrow b { position:relative; z-index:1; padding:5px; font-size:15px; }
+  .ppt-c451__wall { display:flex; flex:1 1 0; height:135px; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:7px; border-left:7px solid #C00000; border-right:1px solid #DAB0AB; background:#FFF5F3; text-align:center; }
+  .ppt-c451__wall b { color:#9D1C23; font-size:14px; }
+  .ppt-c451__wall span { color:#666666; font-size:12px; }
+  .ppt-c451__sieve { display:flex; flex:0 0 100px; height:160px; align-items:center; justify-content:center; border:2px solid #A71922; background:repeating-linear-gradient(0deg,#FFF7F5 0,#FFF7F5 10px,#E9C3BC 10px,#E9C3BC 12px); }
+  .ppt-c451__sieve b { padding:7px; background:#FFFFFF; color:#A71922; font-size:14px; }
+  .ppt-c451__double { display:flex; flex:1 1 0; min-width:0; align-self:stretch; flex-direction:column; gap:8px; }
+  .ppt-c451__double > .ppt-c451__tile { flex:1 1 0; }
+  .ppt-c451__forbid { display:flex; flex:0 0 80px; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#A71922; text-align:center; }
+  .ppt-c451__forbid b { font-size:28px; }
+  .ppt-c451__forbid span { font-size:12px; font-weight:700; }
+  .ppt-c451__masked { font-family:Consolas,monospace; letter-spacing:.03em; font-size:19px; }
+  .ppt-c451__carrier { display:flex; flex:1 1 0; min-width:0; flex-direction:column; align-items:center; gap:7px; }
+  .ppt-c451__carrier > .ppt-c451__tile { width:100%; flex:none; }
+  .ppt-c451__carrier span { font-size:12px; color:#666666; }
+  .ppt-c451__context { padding:8px; border:1px dashed #A71922; background:#FFFFFF; color:#A71922; font-size:13px; font-weight:700; text-align:center; }
+  .ppt-c451__return { display:flex; width:78%; justify-content:center; align-items:center; padding:5px 8px; border:1px dashed #A71922; color:#A71922; font-size:13px; font-weight:700; }

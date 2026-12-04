@@ -15,6 +15,10 @@ dependencies = [
     "langchain-deepseek>=1.0",
 ]
 
+[project.optional-dependencies]
+# 候选生成 / 评审工具使用；Chromium 浏览器需另行安装。
+review = ["PyYAML>=6,<7", "playwright>=1.42,<2"]
+
 [project.scripts]
 myppt-client = "myppt.client:main"
 

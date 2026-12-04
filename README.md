@@ -22,6 +22,9 @@ tools/test_formal_catalog.py 正式库注册、候选状态与静态副本一致
 tools/test_candidate_status_render.py 候选总览与评审册状态、勾选交互回归
 tools/sync_site_catalog.py 生成 docs/site 的自包含选型册
 tools/build_information_review.py 用候选截图重建信息组件评审页
+tools/generate_batch100.py   生成 C447–C546 的候选契约（不修改正式库）
+tools/build_batch100_review.py 检查两种版式并生成 100 项自包含评审页
+tools/test_batch100.py       100 项契约、数值和评审交互回归
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
 inputs/source-10pages.md 输入素材样例（10 页，一整份）
@@ -47,7 +50,26 @@ out/                     生成的页面
 
 **S1 视觉权重三档（不是组件，是全页规则）**：`ppt-wt` 配 `--primary` / `--secondary` / `--tertiary`，把块分成深底反白、左红条、灰字分隔线三档，一页最多 1 个主块；校验器 R40 会把「主块超过 1 个」和「一个块两个档位」判为错误，规则写在 `assets/prompt-v2.md` §3.6。
 
-结构方向 C427 网状关系图、C428 带宽流量图、C431 影响圈层仍在候选池，C430 已入库为 SF（候选契约留作对照）。本批信息展示方向中，C443 已入库为 AG，C444 到期资金阶梯图、C445 事件—指标滞后对照带、C446 多源指标核对桥仍待评；详见[信息组件评审页](docs/site/information-components.html)。
+结构方向 C427 网状关系图、C428 带宽流量图、C431 影响圈层仍在候选池，C430 已入库为 SF（候选契约留作对照）。信息展示方向中，C443 已入库为 AG，C444 到期资金阶梯图、C445 事件—指标滞后对照带、C446 多源指标核对桥仍待评；详见[信息组件评审页](docs/site/information-components.html)。
+
+新增 **100 个待选方向 C447–C546**：[打开自包含评审页](docs/site/batch100-components.html)。支持分类、搜索、多选、原尺寸预览和复制 / 导出；每项都有 focus 和 sidebar 两种 1280×720 实渲图、关系与相近参考，示例内容均为虚构。候选中部分骨架接近，页面有初筛提示，**不能把 100 个方向视为 100 套已去重的正式组件**；用户挑选后再确认保留、合并或淘汰。现在共 118 份候选契约，其中 3 份已入库留档、115 份待评；正式库仍为 70 个。
+
+重建本批评审页需 PyYAML、Playwright 和 Chromium（不调用模型；不使用 `--publish` 覆盖历史快照）。在项目虚拟环境中先安装可选依赖及浏览器：
+
+```bash
+python -m pip install -e ".[review]"
+python -m playwright install chromium
+```
+
+然后在仓库根目录运行：
+
+```bash
+python -m tools.generate_batch100
+python -m tools.build_batch100_review
+python -m tools.test_batch100
+# 仅更改评审页模板时，可复用未过期的渲染检查与截图
+python -m tools.build_batch100_review --reuse-render
+```
 
 运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：70 个正式组件按同一套骨架分成 23 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 

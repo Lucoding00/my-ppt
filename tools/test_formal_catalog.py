@@ -87,7 +87,7 @@ class FormalCatalogTests(unittest.TestCase):
         by_id = {item['id']: item for item in items}
         formal = {item['id']: item['formal_code'] for item in items if item['status'] == 'formal'}
         self.assertEqual(formal, {'C411': 'DN', 'C430': 'SF', 'C443': 'AG'})
-        self.assertEqual(sum(item['status'] == 'candidate' for item in items), 15)
+        self.assertEqual(sum(item['status'] == 'candidate' for item in items), 115)
         for code in ('C444', 'C445', 'C446'):
             self.assertEqual(by_id[code]['status'], 'candidate')
             self.assertNotIn('formal_code', by_id[code])
@@ -98,8 +98,8 @@ class FormalCatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = overview.write_overview(Path(tmp) / 'overview.html', links=False)
             doc = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
-        self.assertIn('15 个候选待评，3 个已入库', doc.select_one('.ov-head p').get_text())
-        self.assertEqual(len(doc.select('.ov-cand')), 18)
+        self.assertIn('115 个候选待评，3 个已入库', doc.select_one('.ov-head p').get_text())
+        self.assertEqual(len(doc.select('.ov-cand')), 118)
         self.assertEqual(doc.select_one('#C443')['data-status'], 'formal')
         self.assertIn('已入库 · AG', doc.select_one('#C443 .ov-status').get_text())
         for code in ('C444', 'C445', 'C446'):
@@ -132,6 +132,7 @@ class FormalCatalogTests(unittest.TestCase):
 
     def test_review_status_and_site_entry(self):
         doc = parse('docs/site/information-components.html')
+        self.assertIsNotNone(doc.select_one('a[href="batch100-components.html"]'))
         self.assertEqual(len(doc.select('article.card')), 4)
         self.assertEqual(len(doc.select('.zoom img')), 8)
         self.assertEqual(len(doc.select('#C443 .pick input')), 0)
