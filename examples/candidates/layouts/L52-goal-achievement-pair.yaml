@@ -1,0 +1,35 @@
+id: L52
+key: goal-achievement-pair
+name: 目标拆解与达成对照
+family: 数据与结构
+narrative: 口径提示 → 目标拆解与达成读数
+use: 需要并列展示目标分解和指标达成两个视图。
+not_for: 分项和指标口径不同，不能未经核实合并或求和。
+similar: 短提示下并列两幅同级图，与单一主图的 L39 不同。
+rows:
+- - - scope
+    - 1
+- - - split
+    - 1
+  - - attain
+    - 1
+row_weights:
+- 0.55
+- 3.45
+regions:
+  scope: 独立口径
+  split: 目标分解
+  attain: 目标达成
+sample:
+  topic: 组件组合 · 独立示意
+  title: 目标拆解与达成读数示意
+  slots:
+    scope:
+    - fixture:
+        ref: $example_scope
+    split:
+    - fixture:
+        ref: GS
+    attain:
+    - fixture:
+        ref: GO

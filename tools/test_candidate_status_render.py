@@ -30,10 +30,11 @@ def sample_entries():
     """只替换浏览器测试用的图片；状态和条目都从真实契约与生成器取得。"""
     entries = []
     image = ('data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=')
-    for item in contracts.load('components'):
-        view = {'label': 'focus 版式', 'page': 'about:blank', 'shot': image,
-                'report': SimpleNamespace(errors=[], warns=[]), 'render': {'ok': True}}
-        entries.append(build._entry(item, 'components', [view]))
+    for kind in ('components', 'layouts'):
+        for item in contracts.load(kind):
+            view = {'label': '示意视图', 'page': 'about:blank', 'shot': image,
+                    'report': SimpleNamespace(errors=[], warns=[]), 'render': {'ok': True}}
+            entries.append(build._entry(item, kind, [view]))
     return entries
 
 
@@ -105,6 +106,21 @@ def run():
                     page.locator('#ovPickAll').click()
                     page.goto(base + '/index.html')
                     assert page.locator('#picked').input_value() == 'C445'
+                    # 已认可的 L32–L43 留档但不可重复勾选，新增 L44–L63 仍待评。
+                    assert '32 份版式契约（20 待评，12 已入库留档）' in page.locator('#summary').inner_text()
+                    page.locator('[data-kind="layouts"]').click()
+                    assert page.locator('#count').inner_text() == '32 份版式契约'
+                    assert page.locator('article.card').count() == 32
+                    formal_card = page.locator('article.card:has(a[href="#L32"])')
+                    assert '已入库 · answer-visual-action' in formal_card.inner_text()
+                    assert formal_card.locator('input[type=checkbox]').count() == 0
+                    candidate_card = page.locator('article.card:has(a[href="#L44"])')
+                    assert '候选待评' in candidate_card.inner_text()
+                    assert candidate_card.locator('input[type=checkbox]').count() == 1
+                    page.locator('#selectVisible').click()
+                    selected = set(page.locator('#picked').input_value().split('、'))
+                    assert {'C445', *('L' + str(i) for i in range(44, 64))} == selected
+                    assert not {'L' + str(i) for i in range(32, 44)} & selected
                     page.set_viewport_size({'width': 320, 'height': 800})
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     page.goto(base + '/overview.html')

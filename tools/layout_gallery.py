@@ -11,6 +11,8 @@ from bs4 import BeautifulSoup
 from myppt.layouts import LAYOUTS, compose, slot_names
 from tools.validate import COMPONENT_MAP, check
 from tools.wrap_page import wrap
+from tools.formal_layout_samples import SAMPLES as APPROVED_SAMPLES
+from tools.candidates.layout_fixtures import fixture
 
 DEST = ROOT / "out" / "layout-gallery"
 GROW = "flex:1;min-height:0;min-width:0;"
@@ -250,6 +252,13 @@ def samples():
     ]
 
 
+def approved_samples():
+    """已确认版式复用正式组件和图元，示例数据仅用于预览。"""
+    return [(item['key'], item['name'], item['family'], item['use'], item['topic'], item['title'],
+             [fixture(item['refs'][name]) for name in slot_names(LAYOUTS[item['key']][1])])
+            for item in APPROVED_SAMPLES]
+
+
 def build_component_reuse(css):
     """Use the same catalog fragment in two existing production layouts."""
     catalog = BeautifulSoup((ROOT / "examples/component-catalog.html").read_text(encoding="utf8"),
@@ -313,7 +322,8 @@ body {margin:0;padding:0;background:white}
 def build():
     DEST.mkdir(parents=True, exist_ok=True)
     entries = []
-    recent = {row[0] for row in geometric_samples()}
+    recent = {row[0] for row in geometric_samples()} | {item['key'] for item in APPROVED_SAMPLES}
+    approved_regions = {item['key']: item['regions'] for item in APPROVED_SAMPLES}
     region_names = {
         "cutaway":"分层拆解", "foundation":"支撑事实", "application":"应用说明", "share":"占比主图", "profile":"规模背景",
         "exchange":"双向传递", "entry":"发布前", "handling":"使用中", "acceptance":"反馈后", "index":"范围索引", "boundaries":"嵌套范围", "limit":"统计边界",
@@ -332,11 +342,13 @@ def build():
     standalone_css = "\n".join((ROOT / "assets" / name).read_text(encoding="utf-8-sig")
                                for name in ("base-shell.css", "components-v2.css"))
     build_component_reuse(standalone_css)
-    for key, name, group, use, topic, title, contents in samples():
+    for key, name, group, use, topic, title, contents in samples() + approved_samples():
         names = slot_names(LAYOUTS[key][1])
         if len(names) != len(contents):
             raise ValueError(f"{key} 示例的槽位数量不一致")
-        slots = "".join(f'<div data-slot="{n}" data-region="{region_names[n]}">{c}</div>' for n, c in zip(names, contents))
+        labels = approved_regions.get(key, region_names)
+        slots = "".join(f'<div data-slot="{n}" data-region="{escape(labels.get(n, n))}">{c}</div>'
+                        for n, c in zip(names, contents))
         blocks = BeautifulSoup(slots, "html.parser")
         used = sorted(code for code, roots in COMPONENT_MAP.items() if any(blocks.select_one("." + r) for r in roots))
         decl = " ".join(c+"=yes" for c in used) or "none"

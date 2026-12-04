@@ -1,0 +1,35 @@
+id: L53
+key: range-change-readout
+name: 分布与变化双层观察
+family: 数据与结构
+narrative: 区间分布 → 变化热力与口径
+use: 同时展示一组区间分布和另一组时间变化。
+not_for: 区间与变化来源不一致时，不能合并解释。
+similar: 上方单幅，下方主图配说明，强调两种不同读法。
+rows:
+- - - range
+    - 1
+- - - change
+    - 2
+  - - guide
+    - 1
+row_weights:
+- 1.35
+- 1.5
+regions:
+  range: 区间分布
+  change: 变化热力
+  guide: 指标口径
+sample:
+  topic: 组件组合 · 独立示意
+  title: 区间分布与变化热力示意
+  slots:
+    range:
+    - fixture:
+        ref: RD
+    change:
+    - fixture:
+        ref: DH
+    guide:
+    - fixture:
+        ref: $metric_read

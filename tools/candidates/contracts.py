@@ -74,9 +74,17 @@ def _check_layout(path: Path, data: dict) -> dict:
         raise ContractError(f"{path.name}: 版式 id 应为 L+数字")
     if not KEY_RE.match(str(data["key"])):
         raise ContractError(f"{path.name}: key 应为小写字母与连字符")
-    from myppt.layouts import LAYOUTS
-    if data["key"] in LAYOUTS:
-        raise ContractError(f"{path.name}: 候选 key 不能覆盖正式版式 {data['key']}")
+    from myppt.layouts import APPROVED_LAYOUT_IDS, LAYOUTS, LAYOUT_ROW_WEIGHTS, COMPACT_ROWS
+    status = data.get("status", "candidate")
+    if status not in ("candidate", "formal"):
+        raise ContractError(f"{path.name}: status 应为 candidate 或 formal")
+    if status == "formal":
+        if (APPROVED_LAYOUT_IDS.get(data["id"]) != data["key"] or
+                data.get("formal_code") != data["key"] or data["key"] not in LAYOUTS):
+            raise ContractError(f"{path.name}: 已入库版式的编号与正式 key 不一致")
+    elif (data["key"] in LAYOUTS or data["id"] in APPROVED_LAYOUT_IDS or
+          data["key"].upper() in APPROVED_LAYOUT_IDS or data.get("formal_code") is not None):
+        raise ContractError(f"{path.name}: 候选不能覆盖已入库版式或声明 formal_code")
     rows = _rows(path, data["rows"])
     names = [name for row in rows for cell, _ in row for name in cell]
     if len(names) != len(set(names)):
@@ -101,11 +109,17 @@ def _check_layout(path: Path, data: dict) -> dict:
         if (len(row_weights) != len(rows) or compact or
                 any(not isfinite(weight) or weight <= 0 for weight in row_weights)):
             raise ContractError(f"{path.name}: row_weights 须与行数一致、全部为正，且不能和 compact 同用")
+    if status == "formal":
+        key = data["key"]
+        formal_compact = {index for name, index in COMPACT_ROWS if name == key}
+        if (rows != LAYOUTS[key][1] or row_weights != LAYOUT_ROW_WEIGHTS.get(key) or
+                set(compact) != formal_compact):
+            raise ContractError(f"{path.name}: 已入库契约必须与正式槽位及权重一致")
     regions = data.get("regions") or {}
     unknown = sorted(set(regions) - set(names))
     if unknown:
         raise ContractError(f"{path.name}: regions 出现未知槽位 {unknown}")
-    data = dict(data, rows=rows, compact=compact, row_weights=row_weights, regions=regions, path=path)
+    data = dict(data, status=status, rows=rows, compact=compact, row_weights=row_weights, regions=regions, path=path)
     return data
 
 

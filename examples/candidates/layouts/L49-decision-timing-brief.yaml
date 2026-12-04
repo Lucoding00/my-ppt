@@ -1,0 +1,42 @@
+id: L49
+key: decision-timing-brief
+name: 路由与决策时限
+family: 对比与决策
+narrative: 提示 → 条件路由与时限 → 下一步
+use: 判断分流和决策时限均有素材，需要同时核查。
+not_for: 路由条件未能互斥穷尽时，不能把示意当作规则。
+similar: 顶底提示带之间是非等宽双组件，不同于三栏 L40。
+rows:
+- - - summary
+    - 1
+- - - route
+    - 3
+  - - deadline
+    - 2
+- - - action
+    - 1
+row_weights:
+- 0.55
+- 3.2
+- 0.55
+regions:
+  summary: 口径提示
+  route: 条件路由
+  deadline: 决策时限
+  action: 后续复核
+sample:
+  topic: 组件组合 · 独立示意
+  title: 区分路由条件与决策时限
+  slots:
+    summary:
+    - fixture:
+        ref: $example_scope
+    route:
+    - fixture:
+        ref: CO
+    deadline:
+    - fixture:
+        ref: DS
+    action:
+    - fixture:
+        ref: $action

@@ -11,10 +11,15 @@ from __future__ import annotations
 
 import base64
 import copy
+import hashlib
 import json
 import os
+import re
+import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -28,6 +33,7 @@ from tools.candidates import contracts, render
 from tools.candidates.layout_fixtures import formal_components, primitives
 from tools.candidates.layout_fit import SAMPLE_FIT
 from tools.candidates.render_check import ARGS, PROBE, summarize
+from tools.formal_layout_samples import SAMPLES as APPROVED_SAMPLES
 
 ROOT = Path(__file__).resolve().parents[1]
 FORMAL_LAYOUTS = {
@@ -64,11 +70,39 @@ class LayoutContractTests(unittest.TestCase):
         html = OUTPUT.read_text(encoding='utf-8')
         cls.payload = json.loads(html.split('const DATA=', 1)[1].split(';\nconst $=', 1)[0])
 
-    def test_candidates_are_separate_and_formal_layouts_unchanged(self):
-        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS)
-        self.assertEqual([item['id'] for item in self.items], [f'L{i}' for i in range(32, 44)])
-        self.assertEqual(len({item['key'] for item in self.items}), 12)
-        self.assertTrue(all(item['key'] not in L.LAYOUTS for item in self.items))
+    def test_approved_layouts_are_registered_candidates_separate_and_legacy_unchanged(self):
+        self.assertEqual([item['id'] for item in self.items], [f'L{i}' for i in range(32, 64)])
+        approved, candidates = self.items[:12], self.items[12:]
+        self.assertTrue(all(item['status'] == 'formal' for item in approved))
+        self.assertTrue(all(item['status'] == 'candidate' for item in candidates))
+        self.assertEqual(len({item['key'] for item in self.items}), 32)
+        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS | {item['key'] for item in approved})
+        self.assertTrue(all(item['key'] not in L.LAYOUTS for item in candidates))
+        old = {key: L.LAYOUTS[key] for key in sorted(FORMAL_LAYOUTS)}
+        digest = hashlib.sha256(json.dumps(old, ensure_ascii=False, sort_keys=True,
+                                           separators=(',', ':')).encode()).hexdigest()
+        self.assertEqual(digest, 'bfdae1161b5fdc96bef0accca74dc41e77adb9ac0fd5127058a4c2a0ad531e10')
+        from myppt.pipeline import parse_args
+        for item in approved:
+            with self.subTest(layout=item['id']):
+                self.assertEqual(L.resolve_layout(item['id']), item['key'])
+                self.assertEqual(L.resolve_layout(item['id'].lower()), item['key'])
+                self.assertEqual(parse_args(['inputs/p01.md', '--layout', item['id']])['layout'], item['key'])
+                self.assertEqual(parse_args(['--layout=' + item['id'].lower()])['layout'], item['key'])
+                self.assertEqual(L.LAYOUTS[item['key']][1], item['rows'])
+                self.assertEqual(L.LAYOUT_ROW_WEIGHTS[item['key']], item['row_weights'])
+                normal, _ = L.compose(bare_body(item['key']), item['key'])
+                alias, chosen = L.compose(bare_body(item['key']).replace(
+                    'data-layout="' + item['key'] + '"', 'data-layout="' + item['id'] + '"'), item['id'])
+                self.assertEqual(chosen, item['key'])
+                self.assertEqual(alias, normal)
+                self.assertIn(item['key'], L.layout_contract(item['id']))
+        with self.assertRaises(ValueError):
+            parse_args(['--layout', 'L44'])
+        # 不同结构和行权重的组合应覆盖多种实际版式，而非只换文案。
+        shapes = {(tuple(tuple((len(cell), width) for cell, width in row) for row in item['rows']),
+                   item['row_weights']) for item in candidates}
+        self.assertGreaterEqual(len(shapes), 18)
         self.assertEqual(set(L.MAIN_COMPONENTS), {
             'layer-cutaway', 'exchange-brief', 'scope-atlas', 'dependency-review',
         })
@@ -77,6 +111,25 @@ class LayoutContractTests(unittest.TestCase):
             L.compose(bare_body('dependency-review'), 'dependency-review')
         with self.assertRaises(ValueError):
             L.compose(bare_body('briefing'), 'briefing')
+
+    def test_legacy_composition_matches_pre_expansion(self):
+        outputs = {}
+        for key in sorted(FORMAL_LAYOUTS):
+            mandatory = {}
+            if key in L.MAIN_COMPONENTS:
+                name, root, _ = L.MAIN_COMPONENTS[key]
+                mandatory[name] = root
+            if key == 'briefing':
+                mandatory['metrics'] = 'ppt-numwall ppt-numwall--strip'
+            names = L.slot_names(L.LAYOUTS[key][1])
+            slots = ''.join(f'<div data-slot="{name}"><div class="{mandatory.get(name, "test-slot")}">'
+                            f'<p>{name}</p></div></div>' for name in names)
+            body = (f'<body><div id="slideContent"><div class="row-main" data-layout="{key}">'
+                    f'{slots}</div></div></body>')
+            outputs[key], _ = L.compose(body, key)
+        digest = hashlib.sha256(json.dumps(outputs, ensure_ascii=False, sort_keys=True,
+                                           separators=(',', ':')).encode()).hexdigest()
+        self.assertEqual(digest, '62078d5322ed0ad544960a2fee61a8b160b2e18bc0fe216e2f9726e3a54e288e')
 
     def test_row_weights_are_opt_in_and_cannot_override_compact(self):
         original = bare_body('quadrants')
@@ -125,7 +178,21 @@ class LayoutContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render.render_layout(broken)
         self.assertEqual(L.LAYOUTS, snapshot)
-        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS)
+        compact_snapshot = copy.deepcopy(L.COMPACT_ROWS)
+        broken_candidate = copy.deepcopy(self.items[12])
+        broken_candidate['sample']['slots']['flow'][0]['fixture']['ref'] = 'NOT_A_COMPONENT'
+        with self.assertRaises(ValueError):
+            render.render_layout(broken_candidate)
+        self.assertEqual(L.LAYOUTS, snapshot)
+        self.assertEqual(L.COMPACT_ROWS, compact_snapshot)
+        candidate = copy.deepcopy(self.items[12])
+        for update in ({'key': original['key']}, {'id': original['id']},
+                       {'formal_code': candidate['key']}, {'status': 'formal'}, {'status': 'unknown'}):
+            with self.subTest(update=update), self.assertRaises(contracts.ContractError):
+                contracts._check_layout(path, dict(candidate, **update))
+        for update in ({'formal_code': 'focus'}, {'row_weights': [1, 1, 1]}, {'status': 'candidate'}):
+            with self.subTest(update=update), self.assertRaises(contracts.ContractError):
+                contracts._check_layout(path, dict(original, **update))
 
     def test_all_default_bodies_use_unchanged_components_and_validate(self):
         self.assertEqual(len(self.book), 73)
@@ -140,8 +207,9 @@ class LayoutContractTests(unittest.TestCase):
                 self.assertFalse(result['report'].errors, result['report'].errors)
                 self.assertFalse(result['report'].warns, result['report'].warns)
                 chosen = [ref for ref in defaults.values() if not ref.startswith('$')]
-                self.assertGreaterEqual(len(chosen), 1)
-                self.assertLessEqual(len(chosen), 2)
+                self.assertGreaterEqual(len(chosen), 2 if item['status'] == 'candidate' else 1)
+                self.assertLessEqual(len(chosen), validate.MAX_TOTAL)
+                self.assertLessEqual(len(set(chosen) & validate.STRUCT_LETTERS), 2)
                 self.assertEqual(len(set(chosen)), len(chosen))
                 self.assertEqual(render.used_components(result['body']), sorted(chosen))
                 body = BeautifulSoup(result['body'], 'html.parser')
@@ -149,7 +217,155 @@ class LayoutContractTests(unittest.TestCase):
                     expected = self.auxiliary[ref]['html'] if ref.startswith('$') else self.book[ref]['html']
                     actual = body.select_one(f'[data-slot="{slot}"]')
                     self.assertEqual(actual.decode_contents(), str(BeautifulSoup(expected, 'html.parser')))
-        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS)
+        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS | set(L.APPROVED_LAYOUT_IDS.values()))
+
+    def test_approved_aliases_generate_through_pipeline_without_network(self):
+        from myppt import pipeline
+
+        class FakeModel:
+            model, thinking, _session_usage = 'fixture', False, {}
+            def __init__(self, html, key):
+                self.html, self.key = html, key
+            def chat(self, messages, max_tokens):
+                assert self.key in messages[0]['content']
+                return self.html
+
+        for item in self.items[:12]:
+            with self.subTest(id=item['id']):
+                # 模拟模型输出未经组装的槽位，流水线负责装配、验证和规范化 key。
+                doc = BeautifulSoup(render.render_layout(item)['body'], 'html.parser')
+                main = doc.select_one('.row-main')
+                slots = [node.extract() for node in main.select('[data-slot]')]
+                main.clear()
+                main['data-layout'] = item['id']
+                for slot in slots:
+                    main.append(slot)
+                fake = FakeModel(str(doc.body) + '</html>', item['key'])
+                body, report = pipeline.generate_page('示例素材。', fake, layout=item['id'], rounds=1, verbose=False)
+                self.assertTrue(report['ok'], report)
+                self.assertEqual(report['layout'], item['key'])
+                self.assertFalse(validate.check(body).errors)
+                self.assertEqual(BeautifulSoup(body, 'html.parser').select_one('.row-main')['data-layout'], item['key'])
+
+    def test_formal_gallery_and_approved_sample_snapshots(self):
+        from tools import layout_gallery
+        approved = [item for item in self.items if item['status'] == 'formal']
+        self.assertEqual(len(APPROVED_SAMPLES), len(approved))
+        for saved, contract in zip(APPROVED_SAMPLES, approved):
+            for key in ('id', 'key', 'name', 'family', 'use', 'regions'):
+                self.assertEqual(saved[key], contract[key], (contract['id'], key))
+            self.assertEqual(saved['topic'], contract['sample']['topic'])
+            self.assertEqual(saved['title'], contract['sample']['title'])
+            self.assertEqual(saved['refs'], slot_defaults(contract))
+        # 正式选型册可在不安装 PyYAML 的基础环境构建；候选契约只用于此回归比对。
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            with patch.object(layout_gallery, 'DEST', dest), patch.object(layout_gallery, 'build_component_reuse'):
+                layout_gallery.build()
+            page = (dest / 'index.html').read_text(encoding='utf8')
+            entries = json.loads(re.search(r'const layouts=(.*?);\n', page).group(1))
+            self.assertEqual({entry['key'] for entry in entries}, set(L.LAYOUTS))
+            for item in approved:
+                doc = BeautifulSoup((dest / (item['key'] + '.html')).read_text(encoding='utf8'), 'html.parser')
+                main = doc.select_one('[data-layout]')
+                self.assertEqual(main['data-layout'], item['key'])
+                self.assertEqual({el['data-slot'] for el in main.select('[data-slot]')},
+                                 set(slot_defaults(item)))
+                expected = sorted(ref for ref in slot_defaults(item).values() if not ref.startswith('$'))
+                self.assertEqual(render.used_components(str(doc.body)), expected)
+                self.assertFalse(validate.check(str(doc.body) + '</html>').errors)
+                self.assertFalse(doc.select('link[rel=stylesheet]'))
+
+    def test_sample_numeric_rules_and_raci_are_internally_consistent(self):
+        def doc(code):
+            return BeautifulSoup(self.book[code]['html'], 'html.parser')
+
+        goal = doc('GO')
+        self.assertIn('达成率', goal.select_one('.ppt-goal-attain__head').get_text())
+        for row in goal.select('.ppt-goal-attain__item'):
+            actual = Decimal(re.search(r'--w:\s*([\d.]+)%', row.select_one('i')['style']).group(1))
+            target = Decimal(re.search(r'--t:\s*([\d.]+)%', row.select_one('em')['style']).group(1))
+            ratio = Decimal(row.select_one('.ppt-goal-attain__v').get_text(strip=True).rstrip('%'))
+            detail = row.select_one('.ppt-goal-attain__m').get_text(strip=True)
+            parsed = re.fullmatch(r'([\d.]+)%\s*/\s*([\d.]+)%\s*·\s*差([\d.]+)pt', detail)
+            self.assertIsNotNone(parsed, detail)
+            self.assertEqual((Decimal(parsed[1]), Decimal(parsed[2])), (actual, target))
+            self.assertEqual(Decimal(parsed[3]), target - actual)
+            self.assertEqual(ratio, (actual / target * 100).quantize(Decimal('1')))
+
+        split = doc('GS')
+        amount = lambda text: int(re.search(r'([\d,]+)\s*件', text).group(1).replace(',', ''))
+        total = amount(split.select_one('.ppt-goal-split__root').get_text())
+        self.assertEqual(total, sum(amount(el.get_text()) for el in split.select('.ppt-goal-split__v')))
+        for row in split.select('.ppt-goal-split__item'):
+            self.assertIn('实际', row.select_one('.ppt-goal-split__d').get_text())
+            self.assertLessEqual(amount(row.select_one('.ppt-goal-split__d').get_text()),
+                                 amount(row.select_one('.ppt-goal-split__v').get_text()))
+
+        matrix = doc('RM')
+        roles = [el.get_text(strip=True) for el in matrix.select('.ppt-raci-matrix__col')]
+        chain = doc('OC').select('.ppt-owner-chain__step')
+        rows = matrix.select('.ppt-raci-matrix__row:not(.ppt-raci-matrix__row--head)')
+        self.assertEqual(len(rows), len(chain))
+        for row, step in zip(rows, chain):
+            cells = [cell.get_text(strip=True) for cell in row.select('.ppt-raci-matrix__cell')]
+            self.assertEqual(cells.count('A'), 1)
+            self.assertEqual(cells.count('R'), 1)
+            self.assertEqual(roles[cells.index('R')], step.select_one('.ppt-owner-chain__role').get_text(strip=True))
+            self.assertEqual(row.select_one('.ppt-raci-matrix__name').get_text(strip=True), step.find('b').get_text(strip=True))
+
+        for row in doc('PM').select('.ppt-priority-matrix__row:not(.ppt-priority-matrix__row--head)'):
+            cover, impact, effort, priority = [cell.get_text(strip=True)
+                                               for cell in row.select('.ppt-priority-matrix__cell')]
+            if priority == 'P0':
+                self.assertEqual((cover, impact), ('高', '高'))
+                self.assertNotEqual(effort, '高')
+            if cover == impact == '高' and effort != '高':
+                self.assertEqual(priority, 'P0')
+            if effort == '高':
+                self.assertNotEqual(priority, 'P0')
+
+        for row in doc('DN').select('.ppt-delta-note__row'):
+            left, right = [Decimal(item.find('b').get_text(strip=True).rstrip('%'))
+                           for item in row.select('.ppt-delta-note__item')]
+            gap = row.select_one('.ppt-delta-note__gap b').get_text(strip=True).replace('−', '-').rstrip('pt')
+            self.assertEqual(right - left, Decimal(gap))
+
+        for row in doc('RD').select('.ppt-range-dist__item'):
+            points = [Decimal(re.search(r'--x:([\d.]+)', el['style']).group(1))
+                      for el in row.select('.ppt-range-dist__pt')]
+            median = Decimal(re.search(r'--x:([\d.]+)', row.select_one('.ppt-range-dist__med')['style']).group(1))
+            style = row.select_one('.ppt-range-dist__box')['style']
+            lower = Decimal(re.search(r'--l:([\d.]+)', style).group(1))
+            upper = lower + Decimal(re.search(r'--w:([\d.]+)', style).group(1))
+            note = row.select_one('.ppt-range-dist__m').get_text(strip=True)
+            minimum, maximum, sample = re.fullmatch(r'([\d.]+)–([\d.]+)%\s*·\s*样本\s*(\d+)', note).groups()
+            self.assertEqual(points, [Decimal(minimum), Decimal(maximum)])
+            self.assertTrue(points[0] <= lower <= median <= upper <= points[1])
+            self.assertEqual(median, Decimal(row.select_one('.ppt-range-dist__v').get_text(strip=True).rstrip('%')))
+            self.assertGreater(int(sample), 0)
+
+        channel = doc('CH')
+        columns = [col.get_text(strip=True) for col in channel.select('.ppt-channel-partner__col')]
+        expected_stage = {'产品浏览': '获客', '线上签约': '签约', '电子签约': '签约',
+                          '账单提醒': '服务', '账户查询': '服务', '客户回访': '留存'}
+        for row in channel.select('.ppt-channel-partner__row:not(.ppt-channel-partner__row--head)'):
+            for stage, cell in zip(columns, row.select('.ppt-channel-partner__stage')):
+                value = cell.get_text(strip=True)
+                if 'ppt-channel-partner__stage--on' in cell['class']:
+                    self.assertEqual(expected_stage[value], stage)
+                else:
+                    self.assertEqual(value, '—')
+        self.assertIn('示意', doc('LC').select_one('.ppt-lifecycle-card__foot').get_text())
+        self.assertEqual([node.get_text(strip=True) for node in doc('DF').select('.ppt-data-flow__item > b')],
+                         ['客户经营', '营销分析', '效果评估', '权限审计'])
+        catalog = BeautifulSoup((ROOT / 'examples/component-catalog.html').read_text(encoding='utf8'), 'html.parser')
+        for code in ('GO', 'GS', 'RM', 'PM', 'DN', 'RD', 'CH', 'DF', 'LC'):
+            root = validate.COMPONENT_MAP[code][0]
+            self.assertEqual(str(catalog.select_one(f'#{code} .{root}')), str(doc(code).select_one('.' + root)))
+        archived = next(item for item in contracts.load('components') if item['id'] == 'C411')
+        self.assertEqual(str(BeautifulSoup(archived['demo']['html'], 'html.parser').select_one('.ppt-delta-note')),
+                         str(doc('DN').select_one('.ppt-delta-note')))
 
     def test_manifest_and_page_match_current_sources(self):
         manifest, payload = self.manifest, self.payload
@@ -158,8 +374,14 @@ class LayoutContractTests(unittest.TestCase):
         self.assertEqual(manifest['viewport'], [1280, 720])
         self.assertTrue(manifest['environment']['browser'].startswith('Chromium '))
         self.assertEqual(payload['summary']['environment'], manifest['environment'])
-        self.assertEqual(manifest['layouts'], 12)
+        self.assertEqual(manifest['layouts'], 32)
+        self.assertEqual(manifest['approved_layouts'], 12)
+        self.assertEqual(manifest['candidate_layouts'], 20)
         self.assertEqual(manifest['formal_components'], 73)
+        self.assertEqual(payload['summary']['candidate_layouts'], 20)
+        self.assertEqual(payload['rules']['maxTypes'], validate.MAX_TOTAL)
+        self.assertEqual(payload['rules']['maxStructure'], 2)
+        self.assertEqual(set(payload['rules']['structural']), validate.STRUCT_LETTERS & set(self.book))
         self.assertEqual(set(manifest['covered_components']), set(self.book))
         self.assertEqual(manifest['unplaced_components'], [])
         self.assertEqual([item['id'] for item in payload['layouts']], [item['id'] for item in self.items])
@@ -168,6 +390,8 @@ class LayoutContractTests(unittest.TestCase):
         passed = 0
         for contract, page_item in zip(self.items, payload['layouts']):
             matrix = manifest['slots'][contract['id']]
+            self.assertEqual(page_item['status'], contract['status'])
+            self.assertEqual(page_item['formalCode'], contract.get('formal_code'))
             defaults = slot_defaults(contract)
             self.assertEqual(set(matrix), set(defaults))
             self.assertEqual({s['name'] for s in page_item['slots']}, set(defaults))
@@ -253,7 +477,7 @@ class LayoutBrowserTests(unittest.TestCase):
         result = self.page.evaluate(PROBE)
         self.assertTrue(result['clipped'], '被裁切的真实文字必须被发现')
 
-    def test_twelve_defaults_and_known_narrow_collisions(self):
+    def test_all_defaults_and_known_narrow_collisions(self):
         for item in self.items:
             with self.subTest(layout=item['id']):
                 rendered = render.render_layout(item)
@@ -280,6 +504,20 @@ class LayoutBrowserTests(unittest.TestCase):
                 self.assertTrue(any('矩阵行文字顶出格子' in issue
                                     for issue in self.page.evaluate(SAMPLE_FIT)))
 
+    def test_formal_gallery_previews_are_renderable(self):
+        from tools import layout_gallery
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp)
+            with patch.object(layout_gallery, 'DEST', dest), patch.object(layout_gallery, 'build_component_reuse'):
+                layout_gallery.build()
+            self.page.set_viewport_size({'width': 1280, 'height': 720})
+            for item in self.items[:12]:
+                with self.subTest(layout=item['id']):
+                    self.page.goto((dest / (item['key'] + '.html')).as_uri(), wait_until='load')
+                    self.page.evaluate('() => document.fonts.ready')
+                    codes = [ref for ref in slot_defaults(item).values() if not ref.startswith('$')]
+                    self.assert_render_ok(self.page, codes)
+
     def test_support_density_and_compact_bands(self):
         # 这些是用于展示的占位内容，不以填满每个像素为目标；较高的支持区
         # 至少应有多条可辨信息，不能退回到一个孤零零的短句。
@@ -292,6 +530,13 @@ class LayoutBrowserTests(unittest.TestCase):
             'L38': {'aside': 4},
             'L40': {'third': 4},
             'L41': {'third': 3},
+            'L44': {'guide': 3},
+            'L47': {'guide': 3},
+            'L50': {'guide': 3, 'check': 4},
+            'L53': {'guide': 3},
+            'L57': {'guide': 3},
+            'L59': {'guide': 3},
+            'L62': {'guide': 3},
         }
         for item in self.items:
             if item['id'] not in cases and item['id'] != 'L42':
@@ -324,6 +569,7 @@ class LayoutBrowserTests(unittest.TestCase):
 
     def test_dense_layouts_remain_replaceable(self):
         self.page.goto(OUTPUT.resolve().as_uri())
+        self.page.get_by_role('button', name='已入库', exact=True).click()
         self.page.locator('article[data-id="L37"] button.card-open').click()
         self.assertEqual(self.page.locator('#slot-main').input_value(), 'PM')
         self.page.locator('#slot-main').select_option('BF')
@@ -345,9 +591,20 @@ class LayoutBrowserTests(unittest.TestCase):
         self.page.goto(OUTPUT.resolve().as_uri())
         self.page.evaluate('localStorage.clear()')
         self.page.reload()
-        self.assertEqual(self.page.locator('.layout-card').count(), 12)
-        self.assertEqual(self.page.locator('#layoutCount').inner_text(), '12')
+        self.assertEqual(self.page.locator('.layout-card').count(), 20)
+        self.assertEqual(self.page.locator('#candidateCount').inner_text(), '20')
+        self.assertEqual(self.page.locator('#layoutCount').inner_text(), '32')
         self.assertEqual(self.page.locator('#componentCount').inner_text(), '73')
+        self.assertEqual(self.page.locator('#activeId').inner_text(), 'L44')
+        self.assertIn('新候选', self.page.locator('#activeStatus').inner_text())
+        self.assertEqual(self.page.locator('article[data-id="L44"] .card-status').inner_text(), '待评')
+        self.page.get_by_role('button', name='全部', exact=True).click()
+        self.assertEqual(self.page.locator('.layout-card').count(), 32)
+        self.page.get_by_role('button', name='已入库', exact=True).click()
+        self.assertEqual(self.page.locator('.layout-card').count(), 12)
+        self.assertEqual(self.page.locator('article[data-id="L32"] .card-status').inner_text(), '已入库')
+        self.page.locator('article[data-id="L32"] button.card-open').click()
+        self.assertIn('已入库', self.page.locator('#activeStatus').inner_text())
         self.assertEqual(self.page.locator('#slot-main').input_value(), 'BF')
         self.page.locator('#slot-main').select_option('IP')
         self.page.locator('#slot-basis').select_option('A')
@@ -407,6 +664,52 @@ class LayoutBrowserTests(unittest.TestCase):
         self.assertEqual(self.page.locator('#picked').input_value(), '')
         self.assertEqual(self.page.locator('.layout-card').count(), 0)
 
+    def test_each_new_candidate_opens_with_full_default_combination(self):
+        self.page.goto(OUTPUT.resolve().as_uri())
+        self.assertEqual(self.page.locator('.layout-card').count(), 20)
+        for item in self.items[12:]:
+            with self.subTest(layout=item['id']):
+                self.page.locator(f'article[data-id="{item["id"]}"] button.card-open').evaluate('el => el.click()')
+                self.assertEqual(self.page.locator('#activeId').inner_text(), item['id'])
+                self.assertIn('待评', self.page.locator('#activeStatus').inner_text())
+                for name, ref in slot_defaults(item).items():
+                    self.assertEqual(self.page.locator(f'#slot-{name}').input_value(), ref)
+                frame = preview_frame(self.page, f'[data-layout="{item["key"]}"]')
+                chosen = [ref for ref in slot_defaults(item).values() if not ref.startswith('$')]
+                self.assertGreaterEqual(len(chosen), 2)
+                self.assertEqual(body_comments(frame), ['components: ' + ' '.join(ref + '=yes' for ref in sorted(chosen))])
+
+    def test_new_candidates_swap_three_component_cap_and_export(self):
+        self.page.goto(OUTPUT.resolve().as_uri())
+        self.page.locator('article[data-id="L50"] button.card-open').click()
+        self.assertEqual(self.page.locator('#slot-process').input_value(), 'PL')
+        self.assertEqual(self.page.locator('#slot-flow').input_value(), 'DF')
+        # 两种主结构已经占满：第三个主结构禁用，但 DN 表达组件可作为第三类。
+        self.assertTrue(self.page.locator('#slot-guide option[value="A"]').is_disabled())
+        self.assertFalse(self.page.locator('#slot-guide option[value="DN"]').is_disabled())
+        self.page.locator('#slot-guide').select_option('DN')
+        preview_frame(self.page, '.ppt-delta-note')
+        self.assertTrue(self.page.locator('#slot-check option[value="A"]').is_disabled())
+        self.assertTrue(self.page.locator('#slot-check option[value="DN"]').is_disabled())
+        # 替换掉一个主结构后，另一槽的主结构选项恢复；整体仍是三种。
+        self.page.locator('#slot-process').select_option('$note')
+        self.assertFalse(self.page.locator('#slot-check option[value="A"]').is_disabled())
+        self.page.locator('#slot-check').select_option('A')
+        frame = preview_frame(self.page, '.ppt-metric-ring')
+        frame.locator('.ppt-data-flow').wait_for()
+        frame.locator('.ppt-delta-note').wait_for()
+        self.assertEqual(body_comments(frame), ['components: A=yes DF=yes DN=yes'])
+        self.assert_render_ok(frame)
+        self.page.locator('#source summary').click()
+        self.page.wait_for_function("document.querySelector('#htmlOutput').value.length>1000")
+        exported = BeautifulSoup(self.page.locator('#htmlOutput').input_value(), 'html.parser')
+        self.assertEqual(render.used_components(str(exported.body)), ['A', 'DF', 'DN'])
+        self.assertFalse(validate.check(str(exported.body) + '</html>').errors)
+        self.assertFalse(exported.select('script, link[rel=stylesheet]'))
+        self.page.locator('#reset').click()
+        self.assertEqual(self.page.locator('#slot-process').input_value(), 'PL')
+        self.assertEqual(self.page.locator('#slot-guide').input_value(), '$data_read')
+
     def test_htmlpreview_style_script_replay(self):
         # HTMLPreview adds a base element, makes inline scripts inert during document.write,
         # then appends them again. Reproduce that locally without a network dependency.
@@ -421,10 +724,10 @@ class LayoutBrowserTests(unittest.TestCase):
             document.body.appendChild(script);
           }
         }''', OUTPUT.read_text(encoding='utf-8'))
-        self.assertEqual(self.page.locator('.layout-card').count(), 12)
-        self.page.locator('#slot-main').select_option('IP')
-        preview_frame(self.page, '.ppt-impact-paths')
-        self.assertEqual(self.page.locator('#currentRefs').inner_text(), '当前组件：IP')
+        self.assertEqual(self.page.locator('.layout-card').count(), 20)
+        self.page.locator('#slot-flow').select_option('DN')
+        preview_frame(self.page, '.ppt-delta-note')
+        self.assertEqual(self.page.locator('#currentRefs').inner_text(), '当前组件：DN / IL')
 
     def test_mobile_and_sandboxed_fallback(self):
         self.page.set_viewport_size({'width': 320, 'height': 800})
@@ -438,12 +741,12 @@ class LayoutBrowserTests(unittest.TestCase):
         self.page.locator('#restricted').evaluate('(el,html) => el.srcdoc=html', OUTPUT.read_text(encoding='utf-8'))
         lab = self.page.locator('#restricted').element_handle().content_frame()
         lab.locator('.layout-card').first.wait_for()
-        self.assertEqual(lab.locator('.layout-card').count(), 12)
+        self.assertEqual(lab.locator('.layout-card').count(), 20)
         self.assertIn('无法保存', lab.locator('#storageStatus').inner_text())
-        lab.locator('#slot-main').select_option('IP')
-        lab.frame_locator('#mainFrame iframe').locator('.ppt-impact-paths').wait_for()
-        lab.locator('article[data-id="L33"] input').check()
-        self.assertEqual(lab.locator('#picked').input_value(), 'L33')
+        lab.locator('#slot-flow').select_option('DN')
+        lab.frame_locator('#mainFrame iframe').locator('.ppt-delta-note').wait_for()
+        lab.locator('article[data-id="L45"] input').check()
+        self.assertEqual(lab.locator('#picked').input_value(), 'L45')
         lab.locator('#enlarge').click()
         self.assertTrue(lab.locator('#viewer').evaluate('el => el.open'))
         lab.locator('#closeViewer').click()

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>版式与组件组合 · 候选实验室</title>
+<title>版式与组件组合 · 版式实验室</title>
 <style>
 :root{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#262423;background:#f4f2ef;--ink:#262423;--red:#a71e28;--red-dark:#871821;--line:#dfdad5;--muted:#716b66;--paper:#fff}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c54943;outline-offset:2px}
@@ -22,27 +22,28 @@ details.source{margin-top:14px;border-top:1px solid #ece7e3;padding-top:14px}sum
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.filters button{border:1px solid transparent;background:transparent;color:#615952;padding:7px 10px;border-radius:3px;font-size:13px}.filters button[aria-pressed=true]{background:#f7e5e1;border-color:#e6c7c0;color:var(--red);font-weight:700}
 .pickbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:10px 12px;background:#eae6e1}.pickbar label{font-size:12px;font-weight:700;white-space:nowrap}.pickbar input{min-width:120px;flex:1;background:white;border:1px solid #d7d0c9;padding:8px;font:13px Consolas,monospace}.pickbar span{width:100%;color:#776d65;font-size:12px}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.layout-card{min-width:0;background:white;border:1px solid var(--line);display:flex;flex-direction:column}.layout-card.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.layout-card .card-open{display:block;width:100%;padding:10px;border:0;background:#efedeb;text-align:left}.layout-card .card-open:hover{background:#e6e1dc}.card-open img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:white;border:1px solid #e3deda}.card-body{flex:1;padding:14px 16px 8px}.card-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card-title strong{font-size:16px;line-height:1.3}.card-id{font:700 12px Consolas,monospace;color:var(--red)}.family{margin-left:auto;color:#82786f;font-size:11px}.card-body p{margin:7px 0 0;color:#6e6760;font-size:12px;line-height:1.55}.card-body .similar{color:#8b8178}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 14px}.card-foot label{display:flex;align-items:center;gap:6px;font-size:13px}.card-foot input{accent-color:var(--red)}.card-foot button{border:0;background:none;padding:4px;color:var(--red);font-size:13px;font-weight:700}.card-foot button:hover{text-decoration:underline}
+.card-status{font-size:11px;font-weight:700;color:#8b4740;background:#faf0ed;border:1px solid #edd9d4;padding:2px 5px;border-radius:2px;white-space:nowrap}
 .empty{grid-column:1/-1;padding:32px;text-align:center;background:white;color:var(--muted)}
 dialog{width:min(96vw,1320px);max-width:none;max-height:95vh;border:0;background:#f4f2ef;padding:12px}dialog::backdrop{background:#181514c9}.dialog-bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}.dialog-bar strong{font-size:15px}.dialog-bar span{color:var(--muted);font-size:12px}.dialog-bar button{margin-left:auto}.modal-scroll{max-height:78vh;overflow:auto;background:#e9e4df}.modal-scroll iframe{display:block;width:1280px;height:720px;border:0;background:white}.foot{margin-top:35px;color:#8b8178;font-size:12px;line-height:1.7}
 @media(max-width:1050px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid{grid-template-columns:minmax(0,1fr) minmax(250px,300px)}.stats{gap:12px}.stat{padding-left:12px}}
 @media(max-width:760px){main{padding-top:24px}.masthead{display:block}.stats{margin-top:20px}.work-head{display:block}.controls-bar{justify-content:flex-start;margin-top:14px}.work-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.section-head{align-items:start}.notice{display:block}.notice strong{display:block}.panel{padding:14px}.slot select{font-size:16px}.preview-mat{padding:8px}.dialog-bar span{display:none}}
 </style></head><body><div class="topline"></div><main>
-<header class="masthead"><div><div class="eyebrow">MY-PPT · LAYOUT LAB</div><h1>版式与组件，自由组合</h1><p class="lead">先挑阅读结构，再为每个区域替换合适的组件。切换后会即时渲染真实页面，而不是只改变示意图。</p></div>
-<div class="stats"><div class="stat"><b id="layoutCount">—</b><span>个待评版式</span></div><div class="stat"><b id="componentCount">—</b><span>个正式组件样例</span></div></div></header>
-<div class="notice"><strong>先试用，再定稿</strong><span>本批均为候选，原有 17 个正式版式不变。默认示例按区域尺寸搭配，辅助文字是占位；替换组件后请同步调整说明。下拉项按 1280 × 720 <b>单槽内置样例</b>筛选，其他槽位使用短占位，并未穷举组合；通过检查不保证替换后视觉密度相同，组件示例彼此独立。不同浏览器和字体可能改变排版；使用真实素材时仍需核验语义、来源、字号与溢出。</span></div>
+<header class="masthead"><div><div class="eyebrow">MY-PPT · LAYOUT LAB</div><h1>版式与组件，自由组合</h1><p class="lead">先看完整的组件组合，再逐槽替换。新的一批优先展示多组件实稿，而不是空分区。</p></div>
+<div class="stats"><div class="stat"><b id="candidateCount">—</b><span>个新候选</span></div><div class="stat"><b id="layoutCount">—</b><span>个版式可试用</span></div><div class="stat"><b id="componentCount">—</b><span>个正式组件样例</span></div></div></header>
+<div class="notice"><strong>版本状态与使用边界</strong><span>L32–L43 已按你的选择入库，L44–L63 是新候选。默认组合使用正式组件样例及说明图元；不同组件的数值和业务语境可能彼此独立，不表示它们有关联。下拉项按 1280 × 720 <b>单槽内置样例</b>筛选，其他槽位使用短占位，未穷举组合；通过检查不保证替换后视觉密度相同。实际素材仍需核验语义、来源、字号、数值与溢出。</span></div>
 <section class="workspace" id="workspace" aria-label="版式组合预览">
-  <div class="work-head"><div><div><span id="activeId" class="chip"></span><span class="state">版式候选 · 未入库</span></div><h2 id="activeName"></h2><p id="activeNarrative"></p></div>
+  <div class="work-head"><div><div><span id="activeId" class="chip"></span><span class="state" id="activeStatus"></span></div><h2 id="activeName"></h2><p id="activeNarrative"></p></div>
   <div class="controls-bar" aria-label="预览操作"><button class="btn" id="contentMode" type="button" aria-pressed="true">实稿</button><button class="btn" id="wireMode" type="button" aria-pressed="false">看分区</button><button class="btn" id="enlarge" type="button">放大预览 ↗</button><button class="btn" id="reset" type="button">恢复默认</button><button class="btn primary" id="download" type="button">下载示意页</button></div></div>
   <div class="work-grid"><div class="preview-pane"><div class="preview-mat"><div class="frame" id="mainFrame"><iframe title="1280 × 720 版式组合预览" sandbox=""></iframe></div></div>
     <div class="preview-caption"><b>实际画布 · 1280 × 720</b><span id="currentRefs" aria-live="polite"></span></div><p class="hint" id="activeUse"></p></div>
-    <aside class="panel"><h3>替换各区域内容</h3><p>请选择适合该槽位的内容。每页保留 1–2 个不同正式组件，其余可放说明图元。</p><label class="hint" for="search">查找组件代号或名称</label><input class="search" id="search" type="search" placeholder="例如 BF、账龄、流程" autocomplete="off"><div id="slots"></div><p class="hint">未出现的组件是其内置样例未通过本次单槽检查，不代表组件本身不可用；当前组合与实际内容需重新校验。</p></aside></div>
-  <details class="source" id="source"><summary>查看 / 复制当前示意页 HTML</summary><p>下载被预览环境拦截时，可全选下方源码手动保存为 .html。候选未接入正式生成流水线，源码仅用于离线预览。</p><textarea id="htmlOutput" readonly aria-label="当前示意页 HTML"></textarea><div><button class="btn" id="copyHtml" type="button">复制 HTML</button><span id="htmlStatus" role="status"></span></div></details>
+    <aside class="panel"><h3>替换各区域内容</h3><p>请选择适合该槽位的内容。每页 1–3 个不同组件，并按现行 R07 限制主结构不超过 2 类；其余可放说明图元。</p><label class="hint" for="search">查找组件代号或名称</label><input class="search" id="search" type="search" placeholder="例如 BF、账龄、流程" autocomplete="off"><div id="slots"></div><p class="hint">未出现的组件是其内置样例未通过本次单槽检查，不代表组件本身不可用；当前组合与实际内容需重新校验。</p></aside></div>
+  <details class="source" id="source"><summary>查看 / 复制当前示意页 HTML</summary><p>下载被预览环境拦截时，可全选下方源码手动保存为 .html。已入库版式可用于正式流水线；新候选的源码仅用于离线预览。</p><textarea id="htmlOutput" readonly aria-label="当前示意页 HTML"></textarea><div><button class="btn" id="copyHtml" type="button">复制 HTML</button><span id="htmlStatus" role="status"></span></div></details>
 </section>
-<div class="section-head"><div><div class="eyebrow">EXPLORE LAYOUTS</div><h2>挑选页面阅读结构</h2><p>卡片展示默认实稿；选择版式后，可在上方逐槽切换。近形标注便于合并或筛选。</p></div><span class="counter" id="visibleCount" aria-live="polite"></span></div>
-<nav class="filters" id="filters" aria-label="按叙事族筛选版式"></nav>
-<div class="pickbar"><label for="picked">已选候选</label><input id="picked" readonly placeholder="勾选你希望保留的版式"><button class="btn" id="copyPicked" type="button">复制编号</button><button class="btn" id="clearPicked" type="button">清空</button><span id="storageStatus" role="status"></span></div>
+<div class="section-head"><div><div class="eyebrow">EXPLORE LAYOUTS</div><h2>挑选页面阅读结构</h2><p>默认先展示新候选；可切到已入库版式对照。每张卡都是组件组合的实际渲染。</p></div><span class="counter" id="visibleCount" aria-live="polite"></span></div>
+<nav class="filters" id="filters" aria-label="按状态或叙事族筛选版式"></nav>
+<div class="pickbar"><label for="picked">收藏对照</label><input id="picked" readonly placeholder="勾选想比较的版式"><button class="btn" id="copyPicked" type="button">复制编号</button><button class="btn" id="clearPicked" type="button">清空</button><span id="storageStatus" role="status"></span></div>
 <div class="gallery" id="gallery"></div>
-<p class="foot">示意内容均为占位或组件示例；仅测试本页内置内容，不对业务关系、事实或任意文本长度作保证。<br>正式组件与既有版式未因本批候选改动，候选确认后再接入正式生成流程。</p>
+<p class="foot">示意内容均为占位或组件样例；仅测试内置内容，不对业务关系、事实或任意文本长度作保证。<br>已入库版式与新候选均可逐槽替换；新候选待你确认后再进入正式生成流程。</p>
 </main>
 <dialog id="viewer" aria-labelledby="viewerTitle"><div class="dialog-bar"><strong id="viewerTitle">原尺寸预览</strong><span>1280 × 720 · 可横向、纵向滚动</span><button class="btn" id="closeViewer" type="button">关闭 ×</button></div><div class="modal-scroll"><iframe id="largeFrame" title="原尺寸版式组合预览" sandbox=""></iframe></div></dialog>
 <noscript>此版式实验室需要启用 JavaScript 才能切换组件。</noscript>
@@ -52,10 +53,12 @@ const $=selector=>document.querySelector(selector);
 const layouts=DATA.layouts, byId=new Map(layouts.map(item=>[item.id,item]));
 const states=new Map(), favourites=new Set();
 const storeKey="my-ppt:layout-lab:favourites:v1";
-let storageAvailable=true, active=layouts[0], mode="content", filter="全部";
+let storageAvailable=true, active=layouts.find(item=>item.status==="candidate")||layouts[0], mode="content", filter="本批新增";
 try{for(const id of JSON.parse(localStorage.getItem(storeKey)||"[]"))if(byId.has(id))favourites.add(id)}catch{storageAvailable=false}
+$("#candidateCount").textContent=DATA.summary.candidate_layouts;
 $("#layoutCount").textContent=DATA.summary.layouts;
 $("#componentCount").textContent=DATA.summary.formal_components;
+const structural=new Set(DATA.rules.structural);
 function layoutState(item){if(!states.has(item.id))states.set(item.id,Object.fromEntries(item.slots.map(s=>[s.name,s.default])));return states.get(item.id)}
 function isFormal(ref){return !ref.startsWith("$")}
 function itemFor(ref){return isFormal(ref)?DATA.components[ref]:DATA.primitives[ref]}
@@ -84,8 +87,11 @@ function refreshPreview(){
 function appendOption(group,ref,state,slot){
   const option=document.createElement("option");option.value=ref;option.textContent=labelFor(ref);
   const others=Object.entries(state).filter(([key,value])=>key!==slot.name && isFormal(value)).map(([,value])=>value);
-  if(isFormal(ref))option.disabled=others.length>=2 || others.includes(ref);
-  else option.disabled=isFormal(state[slot.name]) && others.length===0;
+  if(isFormal(ref)){
+    const trial=[...others,ref];
+    option.disabled=others.includes(ref) || trial.length>DATA.rules.maxTypes ||
+      trial.filter(code=>structural.has(code)).length>DATA.rules.maxStructure;
+  }else option.disabled=isFormal(state[slot.name]) && others.length===0;
   group.append(option);
 }
 function renderSlots(){
@@ -114,6 +120,7 @@ function renderSlots(){
 }
 function setActive(id,scroll){
   active=byId.get(id);$("#activeId").textContent=active.id;$("#activeName").textContent=active.name;
+  $("#activeStatus").textContent=active.status==="formal"?"已入库 · "+active.formalCode:"新候选 · 待评";
   $("#activeNarrative").textContent=active.narrative;$("#activeUse").textContent="适用："+active.use+" 不适用："+active.notFor;
   $("#search").value="";renderSlots();refreshPreview();renderCards();
   if(scroll)$("#workspace").scrollIntoView({behavior:"smooth",block:"start"});
@@ -138,13 +145,15 @@ $("#copyPicked").onclick=()=>copyValue($("#picked"),$("#storageStatus"));
 $("#clearPicked").onclick=()=>{favourites.clear();updateFavourites();renderCards()};
 function renderFilters(){
   const nav=$("#filters");nav.replaceChildren();
-  for(const name of ["全部","仅看已选",...new Set(layouts.map(item=>item.family))]){
+  for(const name of ["本批新增","全部","已入库","仅看已选",...new Set(layouts.map(item=>item.family))]){
     const b=document.createElement("button");b.type="button";b.textContent=name;b.setAttribute("aria-pressed",name===filter);
     b.onclick=()=>{filter=name;renderFilters();renderCards()};nav.append(b);
   }
 }
 function renderCards(){
-  const visible=layouts.filter(item=>filter==="全部"||(filter==="仅看已选"?favourites.has(item.id):item.family===filter));
+  const visible=layouts.filter(item=>filter==="全部"||
+    (filter==="本批新增"?item.status==="candidate":filter==="已入库"?item.status==="formal":
+     filter==="仅看已选"?favourites.has(item.id):item.family===filter));
   $("#visibleCount").textContent=visible.length+" / "+layouts.length+" 个版式";const gallery=$("#gallery");gallery.replaceChildren();
   if(!visible.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="当前没有符合条件的版式。";gallery.append(empty);return}
   for(const item of visible){
@@ -155,11 +164,12 @@ function renderCards(){
     const title=document.createElement("div");title.className="card-title";
     const code=document.createElement("span");code.className="card-id";code.textContent=item.id;
     const name=document.createElement("strong");name.textContent=item.name;
-    const family=document.createElement("span");family.className="family";family.textContent=item.family;title.append(code,name,family);
+    const family=document.createElement("span");family.className="family";family.textContent=item.family;
+    const status=document.createElement("span");status.className="card-status";status.textContent=item.status==="formal"?"已入库":"待评";title.append(code,name,family,status);
     const narrative=document.createElement("p");narrative.textContent=item.narrative;
     const similar=document.createElement("p");similar.className="similar";similar.textContent="近形："+item.similar;body.append(title,narrative,similar);
     const foot=document.createElement("div");foot.className="card-foot";const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=favourites.has(item.id);check.setAttribute("aria-label","选中 "+item.id+" "+item.name);
-    check.onchange=()=>{if(check.checked)favourites.add(item.id);else favourites.delete(item.id);updateFavourites();if(filter==="仅看已选")renderCards()};label.append(check,"选中保留");
+    check.onchange=()=>{if(check.checked)favourites.add(item.id);else favourites.delete(item.id);updateFavourites();if(filter==="仅看已选")renderCards()};label.append(check,"收藏对照");
     const apply=document.createElement("button");apply.type="button";apply.textContent="试用此版式 →";apply.onclick=()=>setActive(item.id,true);foot.append(label,apply);card.append(open,body,foot);gallery.append(card);
   }
 }

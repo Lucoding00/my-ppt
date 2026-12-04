@@ -1,0 +1,40 @@
+id: L55
+key: comparison-issue-stack
+name: 对照、差异与问题三视图
+family: 对比与决策
+narrative: 口径提示 → 前后对照 → 差异与问题
+use: 需同时展示两个比较视图和一个问题列表。
+not_for: 三组样例口径不同，不能直接相加或关联。
+similar: 宽主区加上下两幅侧图；本页在现行规则下使用 3 类组件。
+rows:
+- - - scope
+    - 1
+- - - compare
+    - 3
+  - - - delta
+      - issues
+    - 2
+row_weights:
+- 0.55
+- 3.45
+regions:
+  scope: 独立口径
+  compare: 前后双条
+  delta: 差异标注
+  issues: 问题清单
+sample:
+  topic: 组件组合 · 独立示意
+  title: 三种观察视图并列示意
+  slots:
+    scope:
+    - fixture:
+        ref: $example_scope
+    compare:
+    - fixture:
+        ref: BC
+    delta:
+    - fixture:
+        ref: DN
+    issues:
+    - fixture:
+        ref: IL

@@ -65,11 +65,11 @@ python -m tools.build_selected_review
 python -m tools.test_causal_components
 ```
 
-### 版式候选：可替换组件
+### 版式组合实验室：可替换组件
 
-[打开版式与组件组合实验室](docs/site/layout-candidates.html)。本批有 **12 个版式候选 L32–L43**，正式版式仍为 17 个；未确认前候选不写入正式 `LAYOUTS`。每张版式按阅读顺序分槽，可逐槽替换通过样例检查的正式组件或辅助图元；当前页最多放 2 个不同的正式组件，其余槽位用图元。73 个正式组件的 Playbook 样例都至少在一个候选槽位通过了检查，但不是每个组件都适合每个槽位。
+[打开版式与组件组合实验室](docs/site/layout-candidates.html)。**L32–L43 已按选择入库**，连同原有版式共 29 个正式版式；新增 **20 个待评候选 L44–L63**，默认先展示这一批，覆盖流程、风险、指标、数据、对照和战略等组合。每个新候选默认含至少两个正式组件。槽位可替换通过样例检查的正式组件或辅助图元：按 R07，单页最多 3 类组件、其中最多 2 类主结构组件；实验室还要求至少保留一个组件、不重复使用同一组件。
 
-可切换实稿 / 分区图、放大、搜索组件、勾选版式、下载示意页或复制 HTML。默认示例按槽位尺寸搭配不同内容密度的图元和组件，辅助文字是占位，更换组件时需同步调整；示例彼此独立，不能作为业务结论。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同。实际组合或真实素材仍需核验语义、数值、来源、字号及溢出。下载的候选页可离线预览，候选编号尚不能传给正式流水线的 `--layout`，待选择后再接入。
+可切换实稿 / 分区图、放大、搜索组件、勾选收藏、下载示意页或复制 HTML。示例彼此独立，辅助文字仅作占位，不能直接作为业务结论。73 个正式组件的 Playbook 样例都至少在一个实验室槽位通过了检查，但不是每个组件都适合每个槽位。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同；真实素材仍需核验语义、数值、来源、字号及溢出。L32–L43 或其正式 key 可传给流水线 `--layout`；L44–L63 仍只供评审，下载的候选示意页可离线预览。
 
 重建与测试（需要 review 依赖、Playwright / Chromium）：
 
@@ -123,8 +123,20 @@ python -m tools.test_candidate_status_render
 | evidence | 双栏正文，紧凑数据底栏 | 两条主线与共同依据 |
 | triptych | 等宽三栏 | 三项战略支柱 |
 | sixup | 两行三列 | 六大业务板块 |
+| L32 / answer-visual-action | 结论、主图与侧注、行动 | 判断、依据与下一步 |
+| L33 / guide-right-visual | 左侧两项引导、右侧主图 | 先交代背景和边界，再读主体 |
+| L34 / proofs-then-map | 三项依据、底部主图 | 并列依据汇总到总体解释 |
+| L35 / alternating-comparison | 交错主次双行 | 两组内容分别配说明 |
+| L36 / feature-notes-action | 主图、双注、底部行动 | 关系、条件与下一步 |
+| L37 / center-four-supports | 中轴主图、四角支撑 | 主体及四方面说明 |
+| L38 / map-side-two-proofs | 主图侧注、下方双依据 | 主体、边界和两项依据 |
+| L39 / two-proofs-one-map | 双证据、下方主图 | 先观察，再汇总解释 |
+| L40 / answer-three-action | 结论、三项展开、行动 | 一项判断分三方面展开 |
+| L41 / main-weighted-supports | 主图、非等宽三项支撑 | 三项支撑突出中间重点 |
+| L42 / two-main-three | 双提示、主图、三项收束 | 前提、主体和后续事项 |
+| L43 / main-three-rail | 宽主图、三级侧栏 | 主体配背景、边界及下一步 |
 
-运行 `.venv\Scripts\python.exe tools\layout_gallery.py` 可重建[版式选型册](out/layout-gallery/index.html)。点击缩略图放大，用左右方向键切换。“版式结构”显示实际分区。可勾选并复制版式代号，每个代号可直接传给 `--layout`。
+运行 `.venv\Scripts\python.exe tools\layout_gallery.py` 可重建[版式选型册](out/layout-gallery/index.html)。点击缩略图放大，用左右方向键切换。“版式结构”显示实际分区。可勾选并复制正式版式 key，每个 key 可直接传给 `--layout`；L32–L43 也可作为别名。
 
 `briefing` 适用于有多个指标和分组说明的素材。指标带借鉴 IVS1800 第 4 页的等宽列和共用底线，横向条目借鉴 DME IQ 第 6 页的关键词与说明行，分类栏目借鉴 ICT 人才生态第 4 页的并列服务目录。三种外观分别通过 `ppt-numwall--strip`、`ppt-numlist--rail` 和 `ppt-cards--catalog` 复用，在其他版式中也可独立使用。
 

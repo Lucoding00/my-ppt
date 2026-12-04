@@ -1,0 +1,39 @@
+id: L63
+key: strategy-priority-center
+name: 战略中轴与排序侧栏
+family: 总览与解析
+narrative: 左侧背景 → 中央战略结构 → 右侧优先级
+use: 中央主题需同时给出阅读背景和举措排序。
+not_for: 战略与排序的对应关系未经核实前，不作业务结论。
+similar: 左窄中宽右中三栏；左栏上下分层，右栏也是完整组件。
+rows:
+- - - - context
+      - guide
+    - 1
+  - - strategy
+    - 2.2
+  - - priority
+    - 1.5
+row_weights:
+- 1
+regions:
+  context: 背景
+  guide: 核验提示
+  strategy: 战略结构
+  priority: 优先级矩阵
+sample:
+  topic: 组件组合 · 独立示意
+  title: 战略结构与排序视图示意
+  slots:
+    context:
+    - fixture:
+        ref: $context
+    guide:
+    - fixture:
+        ref: $strategy_check
+    strategy:
+    - fixture:
+        ref: BQ
+    priority:
+    - fixture:
+        ref: PM

@@ -1,0 +1,35 @@
+id: L48
+key: ticket-state-columns
+name: 状态回退与工单处置
+family: 流程与协作
+narrative: 状态流转与回退 → 工单及复核
+use: 左侧放工单与处理口径，右侧放宽幅状态图。
+not_for: 状态转移或回退条件不清时不适合状态机。
+similar: 先用较浅通栏放状态机，再在下行并列工单和处置。
+rows:
+- - - state
+    - 1
+- - - tickets
+    - 2
+  - - note
+    - 1
+row_weights:
+- 1.7
+- 1.3
+regions:
+  tickets: 工单流转
+  note: 处置与复核
+  state: 状态回退
+sample:
+  topic: 组件组合 · 独立示意
+  title: 工单处理与状态回退并列示意
+  slots:
+    tickets:
+    - fixture:
+        ref: TF
+    note:
+    - fixture:
+        ref: $ops_next
+    state:
+    - fixture:
+        ref: SF

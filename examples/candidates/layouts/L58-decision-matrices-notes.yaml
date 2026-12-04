@@ -1,0 +1,41 @@
+id: L58
+key: decision-matrices-notes
+name: 评分与风险双矩阵
+family: 对比与决策
+narrative: 两类矩阵 → 各自口径与使用边界
+use: 评分比较和风险评估需并列审阅。
+not_for: 打分维度不同，不能把两个矩阵直接相加。
+similar: 两幅等宽矩阵加双说明栏，强调同级比较。
+rows:
+- - - score
+    - 1
+  - - risk
+    - 1
+- - - basis
+    - 1
+  - - check
+    - 1
+row_weights:
+- 2.8
+- 1.2
+regions:
+  score: 方案评分
+  risk: 风险矩阵
+  basis: 评分口径
+  check: 风险边界
+sample:
+  topic: 组件组合 · 独立示意
+  title: 评分与风险分别核对
+  slots:
+    score:
+    - fixture:
+        ref: SM
+    risk:
+    - fixture:
+        ref: RH
+    basis:
+    - fixture:
+        ref: $metric_check
+    check:
+    - fixture:
+        ref: $risk_check

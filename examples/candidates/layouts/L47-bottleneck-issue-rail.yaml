@@ -1,0 +1,35 @@
+id: L47
+key: bottleneck-issue-rail
+name: 节拍、提示与问题清单
+family: 流程与协作
+narrative: 节拍与说明 → 问题清单
+use: 一个横向流程为主，同时要展示问题清单。
+not_for: 两项内容不是同一案例时不可直接断言瓶颈成因。
+similar: 上方宽窄双区、下方通栏；节拍和问题各占一行。
+rows:
+- - - timing
+    - 2.3
+  - - guide
+    - 1
+- - - issues
+    - 1
+row_weights:
+- 1.35
+- 1.65
+regions:
+  timing: 流程节拍
+  issues: 问题清单
+  guide: 阅读提示
+sample:
+  topic: 组件组合 · 独立示意
+  title: 同时查看流程节拍与问题清单
+  slots:
+    timing:
+    - fixture:
+        ref: TT
+    issues:
+    - fixture:
+        ref: IL
+    guide:
+    - fixture:
+        ref: $ops_read

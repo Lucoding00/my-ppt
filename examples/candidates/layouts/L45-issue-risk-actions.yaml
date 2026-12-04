@@ -1,0 +1,42 @@
+id: L45
+key: issue-risk-actions
+name: 问题、风险与处置
+family: 风险与治理
+narrative: 提示 → 问题清单与风险矩阵 → 复核
+use: 问题与风险需要并列审阅，顶部和底部留出提示。
+not_for: 清单和矩阵没有可比较的对象时不可把示例当成因果。
+similar: 与 L40 同为顶底短带，但中间改为两幅并列组件。
+rows:
+- - - summary
+    - 1
+- - - issues
+    - 1
+  - - risks
+    - 1
+- - - action
+    - 1
+row_weights:
+- 0.55
+- 3.2
+- 0.55
+regions:
+  summary: 口径提示
+  issues: 问题清单
+  risks: 风险矩阵
+  action: 后续复核
+sample:
+  topic: 组件组合 · 独立示意
+  title: 并列审阅问题与风险
+  slots:
+    summary:
+    - fixture:
+        ref: $example_scope
+    issues:
+    - fixture:
+        ref: IL
+    risks:
+    - fixture:
+        ref: RH
+    action:
+    - fixture:
+        ref: $action

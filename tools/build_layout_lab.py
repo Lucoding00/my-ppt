@@ -3,9 +3,9 @@
 
     python -m tools.build_layout_lab
 
-需要 PyYAML、Playwright 与 Chromium。只读取当前候选契约和正式组件样例，不调用模型，
-不会将候选注册为正式版式，也不会覆盖组件历史总览。检查范围为内置示例，不能代替
-实际素材的语义、内容长度和最终页面核验。
+需要 PyYAML、Playwright 与 Chromium。读取已确认和待评的版式契约及正式组件样例，
+不调用模型，也不会覆盖组件历史总览。检查范围为内置示例，不能代替实际素材的
+语义、内容长度和最终页面核验。
 """
 from __future__ import annotations
 
@@ -102,6 +102,8 @@ def build() -> dict:
             raise ValueError(f"正式组件 {code} 的 Playbook 示例结构有误：{errors}")
 
     payload = {"layouts": [], "components": book, "primitives": auxiliary,
+               "rules": {"maxTypes": validate.MAX_TOTAL, "maxStructure": 2,
+                         "structural": sorted(validate.STRUCT_LETTERS & set(book))},
                "css": render.BASE_CSS + "\n" + render.SHELL_CSS}
     matrix, tested, passed = {}, 0, 0
     with tempfile.TemporaryDirectory(prefix="myppt-layout-lab-") as tmp, sync_playwright() as p:
@@ -119,11 +121,10 @@ def build() -> dict:
             for candidate in candidates:
                 cid = candidate["id"]
                 defaults = slot_defaults(candidate)
-                if not 1 <= sum(not ref.startswith("$") for ref in defaults.values()) <= 2:
-                    raise ValueError(f"{cid}: 示例须有 1–2 个正式组件")
-                if len({ref for ref in defaults.values() if not ref.startswith('$')}) != sum(
-                        not ref.startswith('$') for ref in defaults.values()):
-                    raise ValueError(f"{cid}: 示例不重复放同一个正式组件")
+                formal = [ref for ref in defaults.values() if not ref.startswith('$')]
+                if (not 1 <= len(formal) <= validate.MAX_TOTAL or len(set(formal)) != len(formal) or
+                        len(set(formal) & validate.STRUCT_LETTERS) > 2):
+                    raise ValueError(f"{cid}: 默认组合须符合 R07，且不重复放同一个组件")
                 rendered = render.render_layout(candidate)
                 if rendered["report"].errors or rendered["report"].warns:
                     raise ValueError(f"{cid} 默认示例结构未通过：{rendered['report'].errors} {rendered['report'].warns}")
@@ -176,6 +177,7 @@ def build() -> dict:
                 matrix[cid] = by_slot
                 payload["layouts"].append({
                     "id": cid, "key": candidate["key"], "name": candidate["name"],
+                    "status": candidate["status"], "formalCode": candidate.get("formal_code"),
                     "family": candidate["family"], "narrative": candidate["narrative"],
                     "use": candidate["use"], "notFor": candidate["not_for"],
                     "similar": candidate.get("similar", ""),
@@ -194,11 +196,13 @@ def build() -> dict:
     fingerprint = source_fingerprint()
     manifest = {"version": 1, "source_fingerprint": fingerprint, "viewport": [1280, 720],
                 "environment": {"browser": f"Chromium {browser_version}", "fonts": "system fallback; not embedded"},
-                "layouts": len(candidates), "formal_components": len(book),
-                "tested_single_slots": tested, "passed_single_slots": passed,
+                "layouts": len(candidates),
+                "approved_layouts": sum(item['status'] == 'formal' for item in candidates),
+                "candidate_layouts": sum(item['status'] == 'candidate' for item in candidates),
+                "formal_components": len(book), "tested_single_slots": tested, "passed_single_slots": passed,
                 "covered_components": covered, "unplaced_components": unplaced, "slots": matrix}
     payload["summary"] = {key: manifest[key] for key in (
-        "layouts", "formal_components", "tested_single_slots", "passed_single_slots",
+        "layouts", "approved_layouts", "candidate_layouts", "formal_components", "tested_single_slots", "passed_single_slots",
         "covered_components", "unplaced_components", "source_fingerprint", "environment")}
     template = TEMPLATE.read_text(encoding="utf-8")
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

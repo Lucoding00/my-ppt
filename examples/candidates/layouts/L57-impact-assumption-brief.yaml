@@ -1,0 +1,33 @@
+id: L57
+key: impact-assumption-brief
+name: 假设与影响路径
+family: 证据与推导
+narrative: 影响路径与读法 → 假设清单
+use: 关系图需同时列出尚待验证的前提。
+not_for: 路径不是因果证明，假设和样例的关联需要核验。
+similar: 左侧上下分区，右侧完整清单；避免拉高横向关系图。
+rows:
+- - - - impact
+      - guide
+    - 2
+  - - assumptions
+    - 3
+row_weights:
+- 1
+regions:
+  impact: 影响路径
+  assumptions: 前提假设
+  guide: 关系核验
+sample:
+  topic: 组件组合 · 独立示意
+  title: 影响路径与假设核验示意
+  slots:
+    impact:
+    - fixture:
+        ref: IP
+    assumptions:
+    - fixture:
+        ref: AK
+    guide:
+    - fixture:
+        ref: $impact_read

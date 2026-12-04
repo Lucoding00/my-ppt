@@ -37,7 +37,75 @@ LAYOUTS = {
               ((("first", 1),), (("second", 1),), (("third", 1),))),
     "sixup": ("六个同级主题，两行三列，每区适合短标题与一两条事实",
               ((("one", 1), ("two", 1), ("three", 1)), (("four", 1), ("five", 1), ("six", 1)))),
+    # L32 · 结论、主图与行动，槽位与评审版保持一致。
+    'answer-visual-action': ('结论 → 主图与依据 → 下一步；有明确判断，需要用一张主图解释并落到行动。',
+        (((('answer',), 1.0),), ((('main',), 3.0), (('basis',), 1.0)), ((('action',), 1.0),))),
+    # L33 · 左侧引导、右侧主图，槽位与评审版保持一致。
+    'guide-right-visual': ('左侧背景与约束 → 右侧主体；读者需要先了解背景和判断边界，再阅读宽幅主图。',
+        (((('context', 'criteria'), 1.0), (('main',), 3.0)),)),
+    # L34 · 三条依据、底部主图，槽位与评审版保持一致。
+    'proofs-then-map': ('三项依据 → 汇总到一张主图；先列并行依据，再用一张较大主图统一解释。',
+        (((('proof1',), 1.0), (('proof2',), 1.0), (('proof3',), 1.0)), ((('main',), 1.0),))),
+    # L35 · 交错主次双行，槽位与评审版保持一致。
+    'alternating-comparison': ('第一组主项与解释 → 第二组解释与主项；两组对象需要交替强调，且每组都有自己的说明。',
+        (((('main1',), 2.0), (('note1',), 1.0)), ((('note2',), 1.0), (('main2',), 2.0)))),
+    # L36 · 主图、双注与行动，槽位与评审版保持一致。
+    'feature-notes-action': ('主图 → 两项说明 → 底部行动；主体关系较复杂，同时需要解释条件与后续动作。',
+        (((('main',), 3.0), (('detail', 'risk'), 2.0)), ((('action',), 1.0),))),
+    # L37 · 中轴主图、四角支撑，槽位与评审版保持一致。
+    'center-four-supports': ('中央主体 ↔ 四项外围支撑；一个主体需要从四个方向补充条件、证据或应用。',
+        (((('left1', 'left2'), 1.0), (('main',), 2.4), (('right1', 'right2'), 1.0)),)),
+    # L38 · 主图侧注、下方双依据，槽位与评审版保持一致。
+    'map-side-two-proofs': ('主图与侧注 → 两条独立依据；一张主图需要同步提示边界，再用两栏解释依据。',
+        (((('main',), 3.0), (('aside',), 1.0)), ((('proof1',), 1.0), (('proof2',), 1.0)))),
+    # L39 · 双证据、下方主图，槽位与评审版保持一致。
+    'two-proofs-one-map': ('两条证据 → 主体解释；先给两类观察，再用完整主图整理关系。',
+        (((('proof1',), 1.0), (('proof2',), 1.0)), ((('main',), 1.0),))),
+    # L40 · 结论、三项展开与行动，槽位与评审版保持一致。
+    'answer-three-action': ('结论 → 三项并列展开 → 下一步；已有一个判断，需要分成三个方面解释并结束在行动。',
+        (((('answer',), 1.0),),
+ ((('first',), 1.0), (('second',), 1.0), (('third',), 1.0)),
+ ((('action',), 1.0),))),
+    # L41 · 主图、非等宽三项支撑，槽位与评审版保持一致。
+    'main-weighted-supports': ('整体主图 → 三项支撑（中间重点）；总览之后有三项支撑，其中中项需要更多空间。',
+        (((('main',), 1.0),), ((('first',), 1.0), (('middle',), 2.0), (('third',), 1.0)))),
+    # L42 · 双提示、主图、三项收束，槽位与评审版保持一致。
+    'two-main-three': ('两项前提 → 通栏主体 → 三项后续；主体关系需要先明确两个前提，最后分三个方面交代。',
+        (((('pre1',), 1.0), (('pre2',), 1.0)),
+ ((('main',), 1.0),),
+ ((('post1',), 1.0), (('post2',), 1.0), (('post3',), 1.0)))),
+    # L43 · 主图与三级侧栏，槽位与评审版保持一致。
+    'main-three-rail': ('宽主图 + 侧栏三个连续说明；一张主图需要附带背景、边界及下一步三个短区。',
+        (((('main',), 2.0), (('background', 'boundary', 'next'), 1.0)),)),
 }
+
+# 已确认的评审编号可以作为 --layout 的别名；模型和输出使用正式 key。
+APPROVED_LAYOUT_IDS = {'L32': 'answer-visual-action',
+ 'L33': 'guide-right-visual',
+ 'L34': 'proofs-then-map',
+ 'L35': 'alternating-comparison',
+ 'L36': 'feature-notes-action',
+ 'L37': 'center-four-supports',
+ 'L38': 'map-side-two-proofs',
+ 'L39': 'two-proofs-one-map',
+ 'L40': 'answer-three-action',
+ 'L41': 'main-weighted-supports',
+ 'L42': 'two-main-three',
+ 'L43': 'main-three-rail'}
+
+# 行高权重仅用于这批已确认版式；原有版式继续按原有规则组装。
+LAYOUT_ROW_WEIGHTS = {'answer-visual-action': (0.55, 3.2, 0.55),
+ 'guide-right-visual': (1.0,),
+ 'proofs-then-map': (1.0, 2.5),
+ 'alternating-comparison': (1.0, 1.0),
+ 'feature-notes-action': (3.4, 0.6),
+ 'center-four-supports': (1.0,),
+ 'map-side-two-proofs': (2.5, 1.2),
+ 'two-proofs-one-map': (1.0, 2.1),
+ 'answer-three-action': (0.55, 3.2, 0.55),
+ 'main-weighted-supports': (2.2, 1.2),
+ 'two-main-three': (0.55, 3.2, 0.6),
+ 'main-three-rail': (1.0,)}
 
 MAIN_COMPONENTS = {
     "layer-cutaway": ("cutaway", "ppt-cutaway", "AV 分层拆解图"),
@@ -55,7 +123,13 @@ def slot_names(rows):
             for name in ((cell,) if isinstance(cell, str) else cell)]
 
 
+def resolve_layout(name: str) -> str:
+    """已确认的评审编号与正式 key 指向同一版式，不增加重复的自动选项。"""
+    return APPROVED_LAYOUT_IDS.get(name.upper(), name)
+
+
 def layout_contract(requested: str) -> str:
+    requested = resolve_layout(requested)
     choices = LAYOUTS if requested == "auto" else {requested: LAYOUTS[requested]}
     lines = []
     for name, (description, rows) in choices.items():
@@ -82,16 +156,19 @@ briefing 版式的 metrics 放 ppt-numwall ppt-numwall--strip（保留原有子�
 
 
 def compose(body: str, requested: str, *, row_weights: tuple[float, ...] | None = None) -> tuple[str, str]:
-    """装配槽位；row_weights 供候选版式测试不等高行，不改变正式版式默认行为。"""
+    """装配槽位；正式版式使用注册的行权重，候选可显式传入权重。"""
     soup = BeautifulSoup(body, "html.parser")
     mains = soup.select("#slideContent > .row-main")
     if len(mains) != 1:
         raise ValueError("需要唯一的 .row-main 主区")
     main = mains[0]
-    layout = main.get("data-layout", "")
+    layout = resolve_layout(main.get("data-layout", ""))
+    requested = resolve_layout(requested)
     if layout not in LAYOUTS or requested not in ("auto", layout):
         raise ValueError(f"data-layout={layout!r} 不符合版式要求 {requested}")
     rows = LAYOUTS[layout][1]
+    if row_weights is None:
+        row_weights = LAYOUT_ROW_WEIGHTS.get(layout)
     if row_weights is not None:
         if not isinstance(row_weights, (list, tuple)) or any(isinstance(weight, bool) for weight in row_weights):
             raise ValueError("版式行权重必须是正数列表")
@@ -126,6 +203,7 @@ def compose(body: str, requested: str, *, row_weights: tuple[float, ...] | None 
         if not slots["metrics"].select_one(".ppt-numwall.ppt-numwall--strip"):
             raise ValueError("briefing 的 metrics 需要 ppt-numwall ppt-numwall--strip")
     main.clear()
+    main["data-layout"] = layout
     main["class"] = ["row", "row-main"]
     main["style"] = "flex: 1; min-height: 0; gap: 14px;"
     for index, row in enumerate(rows):

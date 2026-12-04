@@ -1,0 +1,40 @@
+id: L51
+key: risk-priority-brief
+name: 风险矩阵与优先级
+family: 风险与治理
+narrative: 提示 → 风险矩阵 → 优先级与阅读说明
+use: 一张较大的风险矩阵旁放排序与核验说明。
+not_for: 风险事件和举措不对应时，不能据此推导处置优先级。
+similar: 与 L36 近形，但右上区放第二个正式组件。
+rows:
+- - - summary
+    - 1
+- - - risk
+    - 3
+  - - - priority
+      - guide
+    - 2
+row_weights:
+- 0.55
+- 3.45
+regions:
+  summary: 口径提示
+  risk: 风险矩阵
+  priority: 优先级矩阵
+  guide: 阅读提示
+sample:
+  topic: 组件组合 · 独立示意
+  title: 区分风险分布与举措排序
+  slots:
+    summary:
+    - fixture:
+        ref: $example_scope
+    risk:
+    - fixture:
+        ref: RH
+    priority:
+    - fixture:
+        ref: PM
+    guide:
+    - fixture:
+        ref: $risk_read

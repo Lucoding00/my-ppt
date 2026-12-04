@@ -1,0 +1,41 @@
+id: L50
+key: data-chain-cross
+name: 加工与流向交错展开
+family: 数据与结构
+narrative: 加工链与口径 → 核验与数据流向
+use: 数据加工和流向需要各自展开，再配相应说明。
+not_for: 缺少来源或授权依据时，不应虚构数据链路。
+similar: 与 L35 都是交错双行；本版两行主次比例为 3∶2 和 2∶3。
+rows:
+- - - process
+    - 3
+  - - guide
+    - 2
+- - - check
+    - 2
+  - - flow
+    - 3
+row_weights:
+- 1
+- 1
+regions:
+  process: 数据加工
+  guide: 阅读提示
+  check: 数据核验
+  flow: 数据流向
+sample:
+  topic: 组件组合 · 独立示意
+  title: 数据加工与流向分别核对
+  slots:
+    process:
+    - fixture:
+        ref: PL
+    guide:
+    - fixture:
+        ref: $data_read
+    check:
+    - fixture:
+        ref: $data_check4
+    flow:
+    - fixture:
+        ref: DF

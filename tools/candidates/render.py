@@ -92,20 +92,24 @@ def shell(body: str, title: str, css: str) -> str:
 
 
 def render_layout(contract: dict) -> dict:
+    # 已确认的契约复用正式注册；未确认候选只做临时注册，不得覆盖正式 key。
+    from tools.candidates.contracts import _check_layout
+    contract = _check_layout(contract.get("path", Path("<memory>")), contract)
     key = contract["key"]
-    if key in L.LAYOUTS:
-        raise ValueError(f"候选 key 不能覆盖现有版式 {key}")
-    L.LAYOUTS[key] = (f'{contract["narrative"]}。{contract["use"]}', contract["rows"])
-    L.COMPACT_ROWS.update((key, index) for index in contract["compact"])
+    temporary = contract["status"] == "candidate"
+    if temporary:
+        L.LAYOUTS[key] = (f'{contract["narrative"]}。{contract["use"]}', contract["rows"])
+        L.COMPACT_ROWS.update((key, index) for index in contract["compact"])
     try:
         slots = {name: render_blocks(blocks)
                  for name, blocks in contract["sample"]["slots"].items()}
         body = build_body(key, slots, contract["regions"],
                           contract["sample"]["topic"], contract["sample"]["title"],
-                          row_weights=contract.get("row_weights"))
+                          row_weights=contract.get("row_weights") if temporary else None)
     finally:
-        L.LAYOUTS.pop(key, None)
-        L.COMPACT_ROWS.difference_update((key, index) for index in contract["compact"])
+        if temporary:
+            L.LAYOUTS.pop(key, None)
+            L.COMPACT_ROWS.difference_update((key, index) for index in contract["compact"])
     report = validate_body(body)
     page = shell(body, f'{contract["name"]} · {contract["sample"]["title"]}', BASE_CSS)
     return {"body": body, "page": page, "report": report}

@@ -1,0 +1,35 @@
+id: L44
+key: process-issue-readout
+name: 流程主线与问题清单
+family: 流程与协作
+narrative: 先看流程 → 再查问题与复核
+use: 流程说明和问题列表都需要完整呈现。
+not_for: 只有单条流程、没有问题材料时不强配清单。
+similar: 上宽下分，与单主图版式不同：上下各有一个正式组件。
+rows:
+- - - flow
+    - 1
+- - - issues
+    - 2
+  - - guide
+    - 1
+row_weights:
+- 1.35
+- 1.65
+regions:
+  flow: 投入产出链
+  issues: 问题清单
+  guide: 阅读提示
+sample:
+  topic: 组件组合 · 独立示意
+  title: 先看流程，再核对问题与交接
+  slots:
+    flow:
+    - fixture:
+        ref: IO
+    issues:
+    - fixture:
+        ref: IL
+    guide:
+    - fixture:
+        ref: $ops_read

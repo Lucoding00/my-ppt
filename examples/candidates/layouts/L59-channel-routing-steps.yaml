@@ -1,0 +1,48 @@
+id: L59
+key: channel-routing-steps
+name: 覆盖、路由与后续
+family: 流程与协作
+narrative: 两个前提 → 渠道覆盖 → 路由与阅读提示
+use: 需先列范围，再展示渠道覆盖和条件路由。
+not_for: 渠道覆盖与条件路由来自不同材料时不可直接关联。
+similar: 三段 2 / 1 / 2 分区，下段仍有一个正式组件。
+rows:
+- - - pre1
+    - 1
+  - - pre2
+    - 1
+- - - channel
+    - 1
+- - - route
+    - 2
+  - - guide
+    - 1
+row_weights:
+- 0.55
+- 1.7
+- 2
+regions:
+  pre1: 观察对象
+  pre2: 资料口径
+  channel: 渠道覆盖
+  route: 条件路由
+  guide: 阅读提示
+sample:
+  topic: 组件组合 · 独立示意
+  title: 渠道覆盖与条件路由示意
+  slots:
+    pre1:
+    - fixture:
+        ref: $pre_scope
+    pre2:
+    - fixture:
+        ref: $pre_basis
+    channel:
+    - fixture:
+        ref: CH
+    route:
+    - fixture:
+        ref: CO
+    guide:
+    - fixture:
+        ref: $channel_read

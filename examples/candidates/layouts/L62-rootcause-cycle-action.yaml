@@ -1,0 +1,40 @@
+id: L62
+key: rootcause-cycle-action
+name: 归因、读法与改进闭环
+family: 风险与治理
+narrative: 原因与核验 → 改进循环 → 后续动作
+use: 需要并排检查原因分类与改进循环。
+not_for: 未核实的原因不能直接当作事实或因果关系。
+similar: 左侧上下分区、右侧循环，再以短行动带收束。
+rows:
+- - - - causes
+      - guide
+    - 2.2
+  - - cycle
+    - 1.5
+- - - action
+    - 1
+row_weights:
+- 3.4
+- 0.6
+regions:
+  causes: 原因分类
+  cycle: PDCA 循环
+  action: 后续复核
+  guide: 原因复核
+sample:
+  topic: 组件组合 · 独立示意
+  title: 归因视图与改进循环示意
+  slots:
+    causes:
+    - fixture:
+        ref: BI
+    cycle:
+    - fixture:
+        ref: PD
+    action:
+    - fixture:
+        ref: $action
+    guide:
+    - fixture:
+        ref: $cause_read

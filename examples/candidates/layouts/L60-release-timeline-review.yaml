@@ -1,0 +1,35 @@
+id: L60
+key: release-timeline-review
+name: 放量阶段与项目排期
+family: 流程与协作
+narrative: 发布阶段 → 排期与核验
+use: 阶段计划和项目时点需在同一页分别展示。
+not_for: 排期和放量不是同一项目时，只能作为独立示例。
+similar: 上方通栏阶段带，下方宽排期加复核侧栏。
+rows:
+- - - release
+    - 1
+- - - timeline
+    - 2.5
+  - - guide
+    - 1.5
+row_weights:
+- 1.35
+- 1.65
+regions:
+  release: 分批发布
+  timeline: 项目排期
+  guide: 上线核验
+sample:
+  topic: 组件组合 · 独立示意
+  title: 分批发布与排期分别审阅
+  slots:
+    release:
+    - fixture:
+        ref: CN
+    timeline:
+    - fixture:
+        ref: GT
+    guide:
+    - fixture:
+        ref: $release_read

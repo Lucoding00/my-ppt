@@ -1,0 +1,35 @@
+id: L61
+key: exchange-capability-map
+name: 双向交接与能力全景
+family: 数据与结构
+narrative: 交换关系与口径 → 能力主图
+use: 交付与反馈先交代，再以较大区域展示相关能力。
+not_for: 两张图来自不同材料时，不能暗示已存在业务连接。
+similar: 上方主次分栏，下方较高的通栏主图；上下都有正式组件。
+rows:
+- - - exchange
+    - 3.4
+  - - check
+    - 2
+- - - capability
+    - 1
+row_weights:
+- 1.05
+- 2
+regions:
+  exchange: 双向交换
+  check: 数据核验
+  capability: 能力辐射
+sample:
+  topic: 组件组合 · 独立示意
+  title: 交换关系与数据能力示意
+  slots:
+    exchange:
+    - fixture:
+        ref: AX
+    check:
+    - fixture:
+        ref: $data_check
+    capability:
+    - fixture:
+        ref: BB

@@ -1,0 +1,41 @@
+id: L54
+key: funnel-lifecycle-notes
+name: 转化漏斗与阶段侧视
+family: 数据与结构
+narrative: 漏斗与阶段 → 各自口径说明
+use: 两种视图都有足够空间，且需明确样例边界。
+not_for: 没有转化分母或阶段标准时不应使用示例数值。
+similar: 上方不等宽双组件，下方两栏给出说明。
+rows:
+- - - funnel
+    - 3
+  - - lifecycle
+    - 2
+- - - scope
+    - 1
+  - - basis
+    - 1
+row_weights:
+- 2.5
+- 1.2
+regions:
+  funnel: 转化漏斗
+  lifecycle: 生命周期
+  scope: 观察对象
+  basis: 统计口径
+sample:
+  topic: 组件组合 · 独立示意
+  title: 转化漏斗与生命周期示意
+  slots:
+    funnel:
+    - fixture:
+        ref: FN
+    lifecycle:
+    - fixture:
+        ref: LC
+    scope:
+    - fixture:
+        ref: $context
+    basis:
+    - fixture:
+        ref: $facts

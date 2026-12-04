@@ -1,0 +1,41 @@
+id: L56
+key: assumption-treatment-columns
+name: 对照与前提双视图
+family: 证据与推导
+narrative: 前提与对照 → 比较读法与适用边界
+use: 左侧先核验前提，右侧保留一张较大的对照图。
+not_for: 没有分组可比性依据时，不能把差异当成因果。
+similar: 上方主次双组件，下方双说明；干预和前提都保留完整骨架。
+rows:
+- - - treatment
+    - 3
+  - - assumptions
+    - 2
+- - - guide
+    - 1
+  - - scope
+    - 1
+row_weights:
+- 2.5
+- 1.2
+regions:
+  assumptions: 前提假设
+  guide: 比较读法
+  treatment: 干预与对照
+  scope: 适用边界
+sample:
+  topic: 组件组合 · 独立示意
+  title: 先核对前提，再观察分组
+  slots:
+    assumptions:
+    - fixture:
+        ref: AK
+    guide:
+    - fixture:
+        ref: $review_read
+    treatment:
+    - fixture:
+        ref: TC
+    scope:
+    - fixture:
+        ref: $facts

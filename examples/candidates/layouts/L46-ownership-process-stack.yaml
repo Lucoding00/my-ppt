@@ -1,0 +1,29 @@
+id: L46
+key: ownership-process-stack
+name: 职责矩阵与责任链
+family: 流程与协作
+narrative: 先分工 → 再看责任链
+use: 需要把角色分工和执行步骤分成上下两个完整视图。
+not_for: 缺少明确责任或步骤时，不应虚构角色。
+similar: 双通栏的等高上下结构；每一行都是独立组件。
+rows:
+- - - matrix
+    - 1
+- - - process
+    - 1
+row_weights:
+- 1
+- 1
+regions:
+  matrix: 职责矩阵
+  process: 责任链
+sample:
+  topic: 组件组合 · 独立示意
+  title: 从职责分工到执行步骤
+  slots:
+    matrix:
+    - fixture:
+        ref: RM
+    process:
+    - fixture:
+        ref: OC

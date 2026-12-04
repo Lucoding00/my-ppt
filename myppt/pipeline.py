@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 from .client import DeepSeek, DeepSeekError
-from .layouts import LAYOUTS, compose, layout_contract
+from .layouts import LAYOUTS, compose, layout_contract, resolve_layout
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_PATH = ROOT / "assets" / "prompt-v2.md"
@@ -153,9 +153,9 @@ def parse_args(argv: list[str]) -> dict:
         elif a == "--layout" or a.startswith("--layout="):
             if a == "--layout" and i + 1 >= len(argv):
                 raise ValueError("--layout 需要指定版式名")
-            opts["layout"] = a.split("=", 1)[1] if "=" in a else argv[i + 1]
+            opts["layout"] = resolve_layout(a.split("=", 1)[1] if "=" in a else argv[i + 1])
             if opts["layout"] not in ("auto", *LAYOUTS):
-                raise ValueError("可选版式：" + ", ".join(("auto", *LAYOUTS)))
+                raise ValueError("可选版式：" + ", ".join(("auto", *LAYOUTS)) + "；L32–L43 也可作别名")
             i += 0 if "=" in a else 1
         elif a == "--rounds" or a.startswith("--rounds="):
             opts["rounds"] = int(a.split("=", 1)[1] if "=" in a else argv[i + 1])

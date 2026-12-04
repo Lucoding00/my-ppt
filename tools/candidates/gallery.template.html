@@ -62,7 +62,7 @@ footer{justify-content:space-between;flex-wrap:wrap}footer span{font-size:14px;c
 </head>
 <body><main>
 <header><div><h1>候选评审与入库对照</h1><p id="summary"></p></div>
-<div class="switch" aria-label="契约类型"><button data-kind="components" aria-pressed="true">组件契约</button><button data-kind="layouts" aria-pressed="false">版式候选</button></div></header>
+<div class="switch" aria-label="契约类型"><button data-kind="components" aria-pressed="true">组件契约</button><button data-kind="layouts" aria-pressed="false">版式契约</button></div></header>
 <nav aria-label="筛选候选"><div class="filters" id="filters"></div><span id="count" aria-live="polite"></span></nav>
 <div class="pickbar">
 <div class="selection"><input id="picked" readonly aria-label="已选候选代号" placeholder="勾选想保留的候选"><button id="copy" type="button" disabled>复制代号</button><button id="export" type="button" disabled>导出</button><button id="clear" type="button" disabled>清空</button></div>
@@ -136,7 +136,7 @@ exportBtn.onclick=()=>{
 function items(){return DATA.filter(item=>item.kind===kind)}
 function render(){
   visible=items().filter(i=>filter==="全部"||(filter==="仅看已选"?selected.has(i.id):filter==="仅看通过"?i.ok:filter==="仅看有问题"?!i.ok:i.family===filter));
-  document.querySelector("#count").textContent=visible.length+(kind==="components"?" 份组件契约":" 个版式候选");
+  document.querySelector("#count").textContent=visible.length+(kind==="components"?" 份组件契约":" 份版式契约");
   clearFrames(gallery);
   for(const item of visible){
     const card=document.createElement("article");card.className="card";
@@ -216,11 +216,11 @@ viewer.addEventListener("cancel",e=>{e.preventDefault();closeViewer()});
 viewer.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)});
 window.addEventListener("hashchange",show);
 const total=DATA.length,passed=DATA.filter(i=>i.ok).length;
-const components=DATA.filter(i=>i.kind==="components");
-const formal=components.filter(i=>!isCandidate(i)).length;
+const components=DATA.filter(i=>i.kind==="components"),layouts=DATA.filter(i=>i.kind==="layouts");
+const formal=components.filter(i=>!isCandidate(i)).length,formalLayouts=layouts.filter(i=>!isCandidate(i)).length;
 document.querySelector("#summary").textContent=
   components.length+" 份组件契约（"+(components.length-formal)+" 待评，"+formal+" 已入库留档） · "+
-  DATA.filter(i=>i.kind==="layouts").length+" 个版式候选 · 自检通过 "+passed+" / "+total+
+  layouts.length+" 份版式契约（"+(layouts.length-formalLayouts)+" 待评，"+formalLayouts+" 已入库留档） · 自检通过 "+passed+" / "+total+
   " · 只有待评候选可勾选 · 缩略图是 1280×720 渲染截图，点开看实页";
 updateSelection();renderFilters();render();show();
 </script>
