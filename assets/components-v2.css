@@ -3337,3 +3337,102 @@
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__track { height:32px; }
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__queue { gap:0; padding:1px 8px; }
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__risk { gap:0; padding:0 3px; }
+
+
+/* BF 平衡反馈环：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-balance-loop { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-balance-loop *, .ppt-balance-loop *::before, .ppt-balance-loop *::after { box-sizing:border-box; }
+.ppt-balance-loop__head, .ppt-balance-loop__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-balance-loop__head b, .ppt-balance-loop__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-balance-loop__head span, .ppt-balance-loop__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-balance-loop__stage { position:relative; flex:0 0 auto; width:100%; height:230px; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-balance-loop__node { position:absolute; z-index:2; display:flex; width:27%; min-height:48px; padding:4px; flex-direction:column; align-items:center; justify-content:center; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-balance-loop__node b { font-size:14px; line-height:1.2; }
+.ppt-balance-loop__node span { color:#666666; font-size:12px; line-height:1.2; }
+.ppt-balance-loop__node--tl { left:9%; top:22%; transform:translateY(-50%); }
+.ppt-balance-loop__node--tr { right:9%; top:22%; transform:translateY(-50%); }
+.ppt-balance-loop__node--bl { left:9%; top:78%; transform:translateY(-50%); }
+.ppt-balance-loop__node--br { right:9%; top:78%; transform:translateY(-50%); }
+.ppt-balance-loop__core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; width:100px; height:72px; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; border:2px solid #C00000; background:#FFF5F3; color:#A71922; }
+.ppt-balance-loop__core b { font-size:24px; line-height:1; }
+.ppt-balance-loop__core span { font-size:12px; font-weight:700; }
+.ppt-balance-loop__edge { position:absolute; color:#666666; }
+.ppt-balance-loop__edge::after { content:""; position:absolute; width:0; height:0; }
+.ppt-balance-loop__edge--top { left:36%; right:36%; top:22%; border-top:2px solid #666666; }
+.ppt-balance-loop__edge--top::after { left:55%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-balance-loop__edge--right { right:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+.ppt-balance-loop__edge--right::after { top:55%; left:-5px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:7px solid #666666; }
+.ppt-balance-loop__edge--bottom { left:36%; right:36%; top:78%; border-top:2px solid #666666; }
+.ppt-balance-loop__edge--bottom::after { left:45%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #666666; }
+.ppt-balance-loop__edge--top::before, .ppt-balance-loop__edge--right::before, .ppt-balance-loop__edge--bottom::before { content:"+"; position:absolute; z-index:1; color:#666666; font-size:13px; font-weight:700; line-height:1; }
+.ppt-balance-loop__edge--top::before { left:42%; top:-15px; }
+.ppt-balance-loop__edge--right::before { left:7px; top:32%; }
+.ppt-balance-loop__edge--bottom::before { left:55%; top:3px; }
+.ppt-balance-loop__edge--left { left:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+.ppt-balance-loop__edge--inhibit { border-left:2px dashed #C00000; }
+.ppt-balance-loop__edge--inhibit::after { top:45%; left:-6px; width:10px; height:0; border:0; border-top:3px solid #C00000; }
+.ppt-balance-loop__sign { position:absolute; left:26%; top:48%; color:#A71922; font-size:13px; font-weight:700; }
+
+
+/* IP 直接与间接影响：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-impact-paths { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-impact-paths *, .ppt-impact-paths *::before, .ppt-impact-paths *::after { box-sizing:border-box; }
+.ppt-impact-paths__head, .ppt-impact-paths__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-impact-paths__head b, .ppt-impact-paths__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-impact-paths__head span, .ppt-impact-paths__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-impact-paths__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-impact-paths__node { position:absolute; z-index:2; transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; min-height:48px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-impact-paths__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-impact-paths__node span { display:block; color:#666666; font-size:12px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-impact-paths__edge { position:absolute; z-index:1; height:0; border-top:2px solid #666666; transform-origin:0 0; }
+.ppt-impact-paths__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-impact-paths__node--start { left:12%; top:51%; }
+.ppt-impact-paths__node--direct { left:31%; top:23%; }
+.ppt-impact-paths__node--mediator { left:31%; top:79%; }
+.ppt-impact-paths__node--indirect { left:50%; top:79%; }
+.ppt-impact-paths__node--combine { left:69%; top:51%; }
+.ppt-impact-paths__node--outcome { left:88%; top:51%; }
+.ppt-impact-paths__edge--start-direct { left:12%; top:51%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-impact-paths__edge--start-mediator { left:12%; top:51%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-impact-paths__edge--direct-combine { left:31%; top:23%; width:38.7878%; transform:rotate(11.5674deg); }
+.ppt-impact-paths__edge--mediator-indirect { left:31%; top:79%; width:19%; transform:rotate(0deg); }
+.ppt-impact-paths__edge--indirect-combine { left:50%; top:79%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-impact-paths__edge--combine-outcome { left:69%; top:51%; width:19%; transform:rotate(0deg); }
+.ppt-impact-paths__node--start { border-radius:28px; border-width:2px; }
+.ppt-impact-paths__node--combine { border:2px solid #C00000; border-radius:28px; background:#FFF5F3; }
+.ppt-impact-paths__node--combine b { color:#A71922; }
+.ppt-impact-paths__node--outcome { border-color:#C00000; background:#C00000; }
+.ppt-impact-paths__node--outcome b, .ppt-impact-paths__node--outcome span { color:#FFFFFF; }
+.ppt-impact-paths__edge--combine-outcome { border-top:3px solid #C00000; }
+.ppt-impact-paths__edge--combine-outcome::after { top:-6px; border-left-color:#C00000; }
+
+
+/* TC 干预与对照：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-treatment-control { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-treatment-control *, .ppt-treatment-control *::before, .ppt-treatment-control *::after { box-sizing:border-box; }
+.ppt-treatment-control__head, .ppt-treatment-control__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-treatment-control__head b, .ppt-treatment-control__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-treatment-control__head span, .ppt-treatment-control__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-treatment-control__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-treatment-control__node { position:absolute; z-index:2; transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; min-height:48px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-treatment-control__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-treatment-control__node span { display:block; color:#666666; font-size:12px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-treatment-control__edge { position:absolute; z-index:1; height:0; border-top:2px solid #666666; transform-origin:0 0; }
+.ppt-treatment-control__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-treatment-control__node--check { left:12%; top:51%; }
+.ppt-treatment-control__node--treatment { left:31%; top:23%; }
+.ppt-treatment-control__node--control { left:31%; top:79%; }
+.ppt-treatment-control__node--treated-result { left:69%; top:23%; }
+.ppt-treatment-control__node--control-result { left:69%; top:79%; }
+.ppt-treatment-control__node--comparison { left:88%; top:51%; }
+.ppt-treatment-control__edge--check-treatment { left:12%; top:51%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-treatment-control__edge--check-control { left:12%; top:51%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-treatment-control__edge--treatment-result { left:31%; top:23%; width:38%; transform:rotate(0deg); }
+.ppt-treatment-control__edge--control-result { left:31%; top:79%; width:38%; transform:rotate(0deg); }
+.ppt-treatment-control__edge--treated-comparison { left:69%; top:23%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-treatment-control__edge--control-comparison { left:69%; top:79%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-treatment-control__node--check { border:2px solid #C00000; border-radius:28px; background:#FFF5F3; }
+.ppt-treatment-control__node--check b { color:#A71922; }
+.ppt-treatment-control__node--comparison { border-color:#1D1D1A; background:#1D1D1A; }
+.ppt-treatment-control__node--comparison b { color:#FFFFFF; }
+.ppt-treatment-control__node--comparison span { color:#FFFFFF; }

@@ -8,7 +8,7 @@
 渲染（缩到 50%），勾选 = 保留、取消 = 同意删除，可复制代号或导出 .txt。
 
 分族原则：DOM 顺序一致、主区重复单元的字段数一致，或两者可以互相替换的，归为一族；
-族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，第五批 1 个（DN）在 D5，状态机（SF）在 S1，积压账龄（AG）在 D6。
+族内编号越靠前越通用。原有 36 个在 O 族，流程与决策 19 个在 N 族，第四批 12 个在 D 族，DN 在 D5，SF 在 S1，AG 在 D6；BF / IP / TC 在 C1。
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
        "FN GC GT VC QD DL").split()
-NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK CN GO GS VR GP RD MT DH LC DF DV PL CH DN SF AG").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK CN GO GS VR GP RD MT DH LC DF DV PL CH DN SF AG BF IP TC").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -118,6 +118,10 @@ FAMILIES = [
          note="AG 比较多队列积压规模和账龄构成；分段长度共用件数刻度，SLA 已知时再汇总超时风险。"
               "与 ST 的单个构成条、TF 的单张工单时限不是同一种关系。",
          keep=["AG"], members="AG"),
+    dict(key="C1", kind="new", keep_all=True, title="因果与反馈：平衡回路 / 影响路径 / 干预对照",
+         note="BF 表达带抑制的平衡回路，IP 展示直接与间接影响的汇合，TC 展示可比前提下的干预与对照；"
+              "关系须有素材依据，组间差异不自动证明因果。",
+         keep=[], members="BF IP TC"),
     dict(key="D4", kind="new", keep_all=True, title="第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖",
          note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
               "CH 是渠道 × 环节的覆盖矩阵。",
@@ -356,7 +360,7 @@ body.only .fam.on { display:block; }
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1。</li>
   </ul>
   <nav class="idx" aria-label="跳到各族">__INDEX__</nav>
 </div>

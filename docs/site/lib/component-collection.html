@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 70 个正式组件按样式去重</title>
+<title>组件库选拔台 · 73 个正式组件按样式去重</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -3386,6 +3386,105 @@ body {
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__track { height:32px; }
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__queue { gap:0; padding:1px 8px; }
 .ppt-queue-aging:has(.ppt-queue-aging__detail) .ppt-queue-aging__risk { gap:0; padding:0 3px; }
+
+
+/* BF 平衡反馈环：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-balance-loop { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-balance-loop *, .ppt-balance-loop *::before, .ppt-balance-loop *::after { box-sizing:border-box; }
+.ppt-balance-loop__head, .ppt-balance-loop__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-balance-loop__head b, .ppt-balance-loop__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-balance-loop__head span, .ppt-balance-loop__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-balance-loop__stage { position:relative; flex:0 0 auto; width:100%; height:230px; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-balance-loop__node { position:absolute; z-index:2; display:flex; width:27%; min-height:48px; padding:4px; flex-direction:column; align-items:center; justify-content:center; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-balance-loop__node b { font-size:14px; line-height:1.2; }
+.ppt-balance-loop__node span { color:#666666; font-size:12px; line-height:1.2; }
+.ppt-balance-loop__node--tl { left:9%; top:22%; transform:translateY(-50%); }
+.ppt-balance-loop__node--tr { right:9%; top:22%; transform:translateY(-50%); }
+.ppt-balance-loop__node--bl { left:9%; top:78%; transform:translateY(-50%); }
+.ppt-balance-loop__node--br { right:9%; top:78%; transform:translateY(-50%); }
+.ppt-balance-loop__core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; width:100px; height:72px; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; border:2px solid #C00000; background:#FFF5F3; color:#A71922; }
+.ppt-balance-loop__core b { font-size:24px; line-height:1; }
+.ppt-balance-loop__core span { font-size:12px; font-weight:700; }
+.ppt-balance-loop__edge { position:absolute; color:#666666; }
+.ppt-balance-loop__edge::after { content:""; position:absolute; width:0; height:0; }
+.ppt-balance-loop__edge--top { left:36%; right:36%; top:22%; border-top:2px solid #666666; }
+.ppt-balance-loop__edge--top::after { left:55%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-balance-loop__edge--right { right:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+.ppt-balance-loop__edge--right::after { top:55%; left:-5px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:7px solid #666666; }
+.ppt-balance-loop__edge--bottom { left:36%; right:36%; top:78%; border-top:2px solid #666666; }
+.ppt-balance-loop__edge--bottom::after { left:45%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #666666; }
+.ppt-balance-loop__edge--top::before, .ppt-balance-loop__edge--right::before, .ppt-balance-loop__edge--bottom::before { content:"+"; position:absolute; z-index:1; color:#666666; font-size:13px; font-weight:700; line-height:1; }
+.ppt-balance-loop__edge--top::before { left:42%; top:-15px; }
+.ppt-balance-loop__edge--right::before { left:7px; top:32%; }
+.ppt-balance-loop__edge--bottom::before { left:55%; top:3px; }
+.ppt-balance-loop__edge--left { left:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+.ppt-balance-loop__edge--inhibit { border-left:2px dashed #C00000; }
+.ppt-balance-loop__edge--inhibit::after { top:45%; left:-6px; width:10px; height:0; border:0; border-top:3px solid #C00000; }
+.ppt-balance-loop__sign { position:absolute; left:26%; top:48%; color:#A71922; font-size:13px; font-weight:700; }
+
+
+/* IP 直接与间接影响：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-impact-paths { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-impact-paths *, .ppt-impact-paths *::before, .ppt-impact-paths *::after { box-sizing:border-box; }
+.ppt-impact-paths__head, .ppt-impact-paths__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-impact-paths__head b, .ppt-impact-paths__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-impact-paths__head span, .ppt-impact-paths__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-impact-paths__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-impact-paths__node { position:absolute; z-index:2; transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; min-height:48px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-impact-paths__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-impact-paths__node span { display:block; color:#666666; font-size:12px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-impact-paths__edge { position:absolute; z-index:1; height:0; border-top:2px solid #666666; transform-origin:0 0; }
+.ppt-impact-paths__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-impact-paths__node--start { left:12%; top:51%; }
+.ppt-impact-paths__node--direct { left:31%; top:23%; }
+.ppt-impact-paths__node--mediator { left:31%; top:79%; }
+.ppt-impact-paths__node--indirect { left:50%; top:79%; }
+.ppt-impact-paths__node--combine { left:69%; top:51%; }
+.ppt-impact-paths__node--outcome { left:88%; top:51%; }
+.ppt-impact-paths__edge--start-direct { left:12%; top:51%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-impact-paths__edge--start-mediator { left:12%; top:51%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-impact-paths__edge--direct-combine { left:31%; top:23%; width:38.7878%; transform:rotate(11.5674deg); }
+.ppt-impact-paths__edge--mediator-indirect { left:31%; top:79%; width:19%; transform:rotate(0deg); }
+.ppt-impact-paths__edge--indirect-combine { left:50%; top:79%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-impact-paths__edge--combine-outcome { left:69%; top:51%; width:19%; transform:rotate(0deg); }
+.ppt-impact-paths__node--start { border-radius:28px; border-width:2px; }
+.ppt-impact-paths__node--combine { border:2px solid #C00000; border-radius:28px; background:#FFF5F3; }
+.ppt-impact-paths__node--combine b { color:#A71922; }
+.ppt-impact-paths__node--outcome { border-color:#C00000; background:#C00000; }
+.ppt-impact-paths__node--outcome b, .ppt-impact-paths__node--outcome span { color:#FFFFFF; }
+.ppt-impact-paths__edge--combine-outcome { border-top:3px solid #C00000; }
+.ppt-impact-paths__edge--combine-outcome::after { top:-6px; border-left-color:#C00000; }
+
+
+/* TC 干预与对照：固定语义位置与方向，输入仅填节点内容。 */
+.ppt-treatment-control { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+.ppt-treatment-control *, .ppt-treatment-control *::before, .ppt-treatment-control *::after { box-sizing:border-box; }
+.ppt-treatment-control__head, .ppt-treatment-control__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-treatment-control__head b, .ppt-treatment-control__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+.ppt-treatment-control__head span, .ppt-treatment-control__foot span { min-width:0; color:#666666; font-size:12px; }
+.ppt-treatment-control__stage { position:relative; flex:0 0 auto; width:100%; aspect-ratio:18 / 5; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+.ppt-treatment-control__node { position:absolute; z-index:2; transform:translate(-50%,-50%); display:flex; width:17%; min-width:0; min-height:48px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+.ppt-treatment-control__node b { display:block; color:#1D1D1A; font-size:14px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-treatment-control__node span { display:block; color:#666666; font-size:12px; line-height:1.2; overflow-wrap:anywhere; }
+.ppt-treatment-control__edge { position:absolute; z-index:1; height:0; border-top:2px solid #666666; transform-origin:0 0; }
+.ppt-treatment-control__edge::after { content:""; position:absolute; top:-5px; left:50%; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+.ppt-treatment-control__node--check { left:12%; top:51%; }
+.ppt-treatment-control__node--treatment { left:31%; top:23%; }
+.ppt-treatment-control__node--control { left:31%; top:79%; }
+.ppt-treatment-control__node--treated-result { left:69%; top:23%; }
+.ppt-treatment-control__node--control-result { left:69%; top:79%; }
+.ppt-treatment-control__node--comparison { left:88%; top:51%; }
+.ppt-treatment-control__edge--check-treatment { left:12%; top:51%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-treatment-control__edge--check-control { left:12%; top:51%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-treatment-control__edge--treatment-result { left:31%; top:23%; width:38%; transform:rotate(0deg); }
+.ppt-treatment-control__edge--control-result { left:31%; top:79%; width:38%; transform:rotate(0deg); }
+.ppt-treatment-control__edge--treated-comparison { left:69%; top:23%; width:20.5303%; transform:rotate(22.2621deg); }
+.ppt-treatment-control__edge--control-comparison { left:69%; top:79%; width:20.5303%; transform:rotate(-22.2621deg); }
+.ppt-treatment-control__node--check { border:2px solid #C00000; border-radius:28px; background:#FFF5F3; }
+.ppt-treatment-control__node--check b { color:#A71922; }
+.ppt-treatment-control__node--comparison { border-color:#1D1D1A; background:#1D1D1A; }
+.ppt-treatment-control__node--comparison b { color:#FFFFFF; }
+.ppt-treatment-control__node--comparison span { color:#FFFFFF; }
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -3479,25 +3578,25 @@ body.only .fam.on { display:block; }
 </head>
 <body>
 <div class="bar">
-  <h1>组件库选拔台 · 70 个正式组件</h1>
-  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">70</span> 总数</span>
+  <h1>组件库选拔台 · 73 个正式组件</h1>
+  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">73</span> 总数</span>
   <input class="picked" id="picked" readonly aria-label="保留的组件代号" placeholder="勾选后这里汇总代号">
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
   <button type="button" id="sugBtn">只看建议保留</button>
-  <button type="button" id="batchBtn">只看 2026-12 新增 34 个</button>
+  <button type="button" id="batchBtn">只看 2026-12 新增 37 个</button>
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
-  <p><b>怎么用</b>：这里把正式库里的 70 个组件按「同一套骨架 / 肉眼难分」分成
-  23 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
+  <p><b>怎么用</b>：这里把正式库里的 73 个组件按「同一套骨架 / 肉眼难分」分成
+  24 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
   我按清单删除组件，并把留下的族写成「适用 / 不适用」，避免以后再撞。</p>
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1。</li>
   </ul>
-  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D6">D6 信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
+  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D6">D6 信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</a><a href="#C1">C1 因果与反馈：平衡回路 / 影响路径 / 干预对照</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
 </div>
 <main>
 
@@ -5177,6 +5276,163 @@ body.only .fam.on { display:block; }
       </article>
     </div>
   </section>
+  <section class="fam" id="C1" data-fam="C1" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">C1</span>因果与反馈：平衡回路 / 影响路径 / 干预对照</h2>
+        <p class="note">BF 表达带抑制的平衡回路，IP 展示直接与间接影响的汇合，TC 展示可比前提下的干预与对照；关系须有素材依据，组间差异不自动证明因果。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>3</b> 个</span>
+        <button type="button" data-fam-all="C1">本族全选</button>
+        <button type="button" data-fam-none="C1">本族清空</button>
+        <button type="button" data-fam-open="C1" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：整族保留（形状互不重复）</p>
+    <div class="grid">
+      <article class="card keep" id="c-BF" data-code="BF"
+        data-fam="C1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 BF 平衡反馈环"
+            checked><span class="code">BF</span>
+            <span class="name">平衡反馈环</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">偏离触发纠偏，纠偏反过来抑制原有偏离</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">平衡反馈环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-balance-loop">
+  <div class="ppt-balance-loop__head"><b>平衡反馈环</b><span>偏离触发纠偏，纠偏反过来抑制偏离</span></div>
+  <div class="ppt-balance-loop__stage" role="img" aria-label="示意：积压量上升使等待压力上升，等待压力推动增派人手，增派人手提升处理能力，处理能力增加抑制积压量；实际关系需核验。">
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--tl"><b>积压量</b><span>目标偏离</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--tr"><b>等待压力</b><span>随积压增强</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--br"><b>增派人手</b><span>纠偏动作</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--bl"><b>处理能力</b><span>反馈作用</span></div>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--top" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--right" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--bottom" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--left ppt-balance-loop__edge--inhibit" aria-hidden="true"></i>
+    <div class="ppt-balance-loop__core"><b>B</b><span>平衡回路</span></div>
+    <span class="ppt-balance-loop__sign">－ 抑制</span>
+  </div>
+  <div class="ppt-balance-loop__foot"><b>读法</b><span>＋ 表示同向作用，红色短竖线表示抑制；图示关系需核验。</span></div>
+</div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>四个变量构成可确认的平衡反馈回路</dd><dt>不适用</dt><dd>只讲循环步骤（用 V），或关系方向与抑制作用没有依据</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-balance-loop&quot;&gt;
+  &lt;div class=&quot;ppt-balance-loop__head&quot;&gt;&lt;b&gt;平衡反馈环&lt;/b&gt;&lt;span&gt;偏离触发纠偏，纠偏反过来抑制偏离&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-balance-loop__stage&quot; role=&quot;img&quot; aria-label=&quot;示意：积压量上升使等待压力上升，等待压力推动增派人手，增派人手提升处理能力，处理能力增加抑制积压量；实际关系需核验。&quot;&gt;
+    &lt;div class=&quot;ppt-balance-loop__node ppt-balance-loop__node--tl&quot;&gt;&lt;b&gt;积压量&lt;/b&gt;&lt;span&gt;目标偏离&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-balance-loop__node ppt-balance-loop__node--tr&quot;&gt;&lt;b&gt;等待压力&lt;/b&gt;&lt;span&gt;随积压增强&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-balance-loop__node ppt-balance-loop__node--br&quot;&gt;&lt;b&gt;增派人手&lt;/b&gt;&lt;span&gt;纠偏动作&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-balance-loop__node ppt-balance-loop__node--bl&quot;&gt;&lt;b&gt;处理能力&lt;/b&gt;&lt;span&gt;反馈作用&lt;/span&gt;&lt;/div&gt;
+    &lt;i class=&quot;ppt-balance-loop__edge ppt-balance-loop__edge--top&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-balance-loop__edge ppt-balance-loop__edge--right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-balance-loop__edge ppt-balance-loop__edge--bottom&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-balance-loop__edge ppt-balance-loop__edge--left ppt-balance-loop__edge--inhibit&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;div class=&quot;ppt-balance-loop__core&quot;&gt;&lt;b&gt;B&lt;/b&gt;&lt;span&gt;平衡回路&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;ppt-balance-loop__sign&quot;&gt;－ 抑制&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-balance-loop__foot&quot;&gt;&lt;b&gt;读法&lt;/b&gt;&lt;span&gt;＋ 表示同向作用，红色短竖线表示抑制；图示关系需核验。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </article>
+      <article class="card keep" id="c-IP" data-code="IP"
+        data-fam="C1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 IP 直接与间接影响"
+            checked><span class="code">IP</span>
+            <span class="name">直接与间接影响</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">同一变化通过直接及中介路径汇合，继而影响结果</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">直接与间接影响</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-impact-paths">
+  <div class="ppt-impact-paths__head"><b>直接与间接影响</b><span>同一变化经直接及中介路径汇合后影响结果</span></div>
+  <div class="ppt-impact-paths__stage" role="img" aria-label="示意：政策变化通过费用调整直接影响综合影响；也可能通过客户行为、使用变化间接影响综合影响，再指向业务结果。实际关系需核验。">
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--start"><b>政策变化</b><span>起点</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--direct"><b>费用调整</b><span>直接路径</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--mediator"><b>客户行为</b><span>传导机制</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--indirect"><b>使用变化</b><span>间接路径</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--combine"><b>综合影响</b><span>两路汇合</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--outcome"><b>业务结果</b><span>待核验</span></div>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--start-direct" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--start-mediator" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--direct-combine" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--mediator-indirect" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--indirect-combine" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--combine-outcome" aria-hidden="true"></i>
+  </div>
+  <div class="ppt-impact-paths__foot"><b>读法</b><span>线表示关系方向，不代表强度或时间；相关不等于因果。</span></div>
+</div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>素材明确描述两条路径及汇合关系</dd><dt>不适用</dt><dd>只有单一路径或只有相关性而无关系依据</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-impact-paths&quot;&gt;
+  &lt;div class=&quot;ppt-impact-paths__head&quot;&gt;&lt;b&gt;直接与间接影响&lt;/b&gt;&lt;span&gt;同一变化经直接及中介路径汇合后影响结果&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-impact-paths__stage&quot; role=&quot;img&quot; aria-label=&quot;示意：政策变化通过费用调整直接影响综合影响；也可能通过客户行为、使用变化间接影响综合影响，再指向业务结果。实际关系需核验。&quot;&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--start&quot;&gt;&lt;b&gt;政策变化&lt;/b&gt;&lt;span&gt;起点&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--direct&quot;&gt;&lt;b&gt;费用调整&lt;/b&gt;&lt;span&gt;直接路径&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--mediator&quot;&gt;&lt;b&gt;客户行为&lt;/b&gt;&lt;span&gt;传导机制&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--indirect&quot;&gt;&lt;b&gt;使用变化&lt;/b&gt;&lt;span&gt;间接路径&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--combine&quot;&gt;&lt;b&gt;综合影响&lt;/b&gt;&lt;span&gt;两路汇合&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-impact-paths__node ppt-impact-paths__node--outcome&quot;&gt;&lt;b&gt;业务结果&lt;/b&gt;&lt;span&gt;待核验&lt;/span&gt;&lt;/div&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--start-direct&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--start-mediator&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--direct-combine&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--mediator-indirect&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--indirect-combine&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-impact-paths__edge ppt-impact-paths__edge--combine-outcome&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-impact-paths__foot&quot;&gt;&lt;b&gt;读法&lt;/b&gt;&lt;span&gt;线表示关系方向，不代表强度或时间；相关不等于因果。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </article>
+      <article class="card keep" id="c-TC" data-code="TC"
+        data-fam="C1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 TC 干预与对照"
+            checked><span class="code">TC</span>
+            <span class="name">干预与对照</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">先核验分组可比，再按统一口径观察并比较两组结果</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">干预与对照</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-treatment-control">
+  <div class="ppt-treatment-control__head"><b>干预与对照</b><span>先核验分组可比，再观察和比较两组结果</span></div>
+  <div class="ppt-treatment-control__stage" role="img" aria-label="示意：先核验可比性；干预组实施行动后观察结果一，对照组不实施并观察结果二，再比较差异观察；差异本身不能证明因果。">
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--check"><b>可比性</b><span>先核验</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--treatment"><b>干预组</b><span>实施行动</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--control"><b>对照组</b><span>不实施</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--treated-result"><b>结果一</b><span>统一口径</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--control-result"><b>结果二</b><span>统一口径</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--comparison"><b>差异观察</b><span>待分析</span></div>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--check-treatment" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--check-control" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--treatment-result" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--control-result" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--treated-comparison" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--control-comparison" aria-hidden="true"></i>
+  </div>
+  <div class="ppt-treatment-control__foot"><b>读法</b><span>同口径比较；组间可比是前提，观察到的差异不等于已证明因果。</span></div>
+</div></div></div></div></div></div></div></div></div></div>
+        <dl class="meta"><dt>适用</dt><dd>讲干预组与对照组的比较设计</dd><dt>不适用</dt><dd>没有对照组或分组、观察口径无法说明</dd></dl>
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-treatment-control&quot;&gt;
+  &lt;div class=&quot;ppt-treatment-control__head&quot;&gt;&lt;b&gt;干预与对照&lt;/b&gt;&lt;span&gt;先核验分组可比，再观察和比较两组结果&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ppt-treatment-control__stage&quot; role=&quot;img&quot; aria-label=&quot;示意：先核验可比性；干预组实施行动后观察结果一，对照组不实施并观察结果二，再比较差异观察；差异本身不能证明因果。&quot;&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--check&quot;&gt;&lt;b&gt;可比性&lt;/b&gt;&lt;span&gt;先核验&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--treatment&quot;&gt;&lt;b&gt;干预组&lt;/b&gt;&lt;span&gt;实施行动&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--control&quot;&gt;&lt;b&gt;对照组&lt;/b&gt;&lt;span&gt;不实施&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--treated-result&quot;&gt;&lt;b&gt;结果一&lt;/b&gt;&lt;span&gt;统一口径&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--control-result&quot;&gt;&lt;b&gt;结果二&lt;/b&gt;&lt;span&gt;统一口径&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ppt-treatment-control__node ppt-treatment-control__node--comparison&quot;&gt;&lt;b&gt;差异观察&lt;/b&gt;&lt;span&gt;待分析&lt;/span&gt;&lt;/div&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--check-treatment&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--check-control&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--treatment-result&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--control-result&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--treated-comparison&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;ppt-treatment-control__edge ppt-treatment-control__edge--control-comparison&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ppt-treatment-control__foot&quot;&gt;&lt;b&gt;读法&lt;/b&gt;&lt;span&gt;同口径比较；组间可比是前提，观察到的差异不等于已证明因果。&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
   <section class="fam" id="D4" data-fam="D4" data-kind="new">
     <div class="fam-h">
       <div>
@@ -5336,7 +5592,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 70 个' : `只看 2026-12 新增 ${34} 个`;
+  e.currentTarget.textContent = onlyNew ? '显示全部 73 个' : `只看 2026-12 新增 ${37} 个`;
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

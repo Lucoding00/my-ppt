@@ -27,10 +27,10 @@ except ImportError:
 
 STRUCT_LETTERS = set("BIJNPV") | {
                                   "B","I","J","N","P","V","AD","AG","AH","AK","AP","AS","AV","AX","AY",
-                                  "BB","BD","BE","BQ","BR","BT","BU","CH","CN","CO","DC","DF","DH",
+                                  "BB","BD","BE","BF","BQ","BR","BT","BU","CH","CN","CO","DC","DF","DH",
                                   "DL","DS","DV","FN","FW","GC","GO","GP","GS","GT","IL","IO","LC",
-                                  "MT","OC","OO","PA","PD","PK","PL","PM","PY","QD","RD","RH","RM",
-                                  "SF","SM","ST","SY","TF","TT","VC","VR",
+                                  "IP","MT","OC","OO","PA","PD","PK","PL","PM","PY","QD","RD","RH","RM",
+                                  "SF","SM","ST","SY","TC","TF","TT","VC","VR",
                                   "A","AL","BC","BI","QA","SL","WT",
                                   }
 DATA_LETTERS = {"A","BC","SL","WT"}
@@ -112,9 +112,33 @@ COMPONENT_MAP = {
     "SF": ["ppt-state-machine"],
     # —— 信息展示组件（2026-12-03 入库：C443 → AG）
     "AG": ["ppt-queue-aging"],
+    # —— 因果关系组件（用户选择 C474–C476）
+    "BF": ["ppt-balance-loop"],
+    "IP": ["ppt-impact-paths"],
+    "TC": ["ppt-treatment-control"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
+
+# 固定语义拓扑：每种节点与连线修饰类各出现一次，CSS 负责方向和位置。
+# 自然语言中的因果、可比性和抑制关系仍须根据素材人工核验。
+CAUSAL_TOPOLOGIES = {
+    "ppt-balance-loop": {
+        "nodes": ("tl", "tr", "br", "bl"),
+        "edges": ("top", "right", "bottom", "left"),
+        "loop": True,
+    },
+    "ppt-impact-paths": {
+        "nodes": ("start", "direct", "mediator", "indirect", "combine", "outcome"),
+        "edges": ("start-direct", "start-mediator", "direct-combine", "mediator-indirect",
+                  "indirect-combine", "combine-outcome"),
+    },
+    "ppt-treatment-control": {
+        "nodes": ("check", "treatment", "control", "treated-result", "control-result", "comparison"),
+        "edges": ("check-treatment", "check-control", "treatment-result", "control-result",
+                  "treated-comparison", "control-comparison"),
+    },
+}
 
 FLOW_SKELETON = {
     # 流程与决策组件骨架：main = 根节点下 __head 与 __foot 之间的块（顺序固定）；
@@ -167,6 +191,11 @@ FLOW_SKELETON = {
                         "counts": {'legend-item': (3, 5)},
                         "each": (('row', 'queue', 1, 1), ('row', 'track', 1, 1),
                                  ('row', 'segment', 3, 5))},
+    # 三张因果关系图均为固定拓扑；R43 进一步检查位置配对和无障碍说明。
+    **{root: {"main": ['stage'], "unit": ('node', len(spec['nodes']), len(spec['nodes'])),
+              "once": ['stage'], "counts": {'edge': (len(spec['edges']), len(spec['edges']))},
+              "mods": [('node', spec['nodes'], 'stage'), ('edge', spec['edges'], 'stage')]}
+       for root, spec in CAUSAL_TOPOLOGIES.items()},
 }
 FLOW_CODE = {root: code for code, roots in COMPONENT_MAP.items()
              for root in roots if root in FLOW_SKELETON}
@@ -632,6 +661,107 @@ def check_queue_aging(scope, r):
         r.ok("R42", "未使用积压账龄分布带，跳过")
 
 
+def check_causal_components(scope, r):
+    """R43: 固定拓扑、节点归属、抑制标记和无障碍描述。
+
+    CSS 固定三种关系的连线，禁止组件内部内联样式覆盖几何。此规则只能
+    检查结构和标签一致性，不能证明因果、可比性、关系方向或数据真实。
+    """
+    seen = False
+    for prefix, spec in CAUSAL_TOPOLOGIES.items():
+        roots = scope.select('.' + prefix)
+        orphans = [tag for tag in scope.find_all(True)
+                   if any(cls.startswith(prefix + '__') for cls in tag.get('class', []))
+                   and not tag.find_parent(class_=prefix)]
+        if orphans:
+            seen = True
+            r.err('R43', f'{prefix} 有 {len(orphans)} 个子元素不在组件根节点内')
+        for index, component in enumerate(roots, 1):
+            seen = True
+            code = FLOW_CODE[prefix]
+            bad = []
+            if component.find_parent(class_=prefix):
+                bad.append('根节点不可互相嵌套')
+            if any((tag.get('style') or '').strip() for tag in [component] + component.find_all(True)):
+                bad.append('组件内部不得用内联样式覆盖固定拓扑')
+            stages = [tag for tag in component.find_all(recursive=False)
+                      if prefix + '__stage' in tag.get('class', [])]
+            if len(stages) != 1:
+                bad.append('根节点需要一个直接子节点 __stage')
+                stage = None
+            else:
+                stage = stages[0]
+            aria = (stage.get('aria-label') or '').strip() if stage else ''
+            if stage and (stage.get('role') != 'img' or not aria):
+                bad.append('__stage 需要 role=img 及描述节点和方向的 aria-label')
+
+            for kind in ('node', 'edge'):
+                base = prefix + '__' + kind
+                members = component.select('.' + base)
+                expected = spec[kind + 's']
+                if len(members) != len(expected):
+                    bad.append(f'需要 {len(expected)} 个 __{kind}（当前 {len(members)} 个）')
+                modifiers = []
+                for member in members:
+                    if member.parent is not stage:
+                        bad.append(f'__{kind} 必须是 __stage 的直接子节点')
+                    attrs = member.get('class', [])
+                    choices = [c[len(base) + 2:] for c in attrs if c.startswith(base + '--')]
+                    inhibit = kind == 'edge' and spec.get('loop') and 'inhibit' in choices
+                    if inhibit:
+                        choices.remove('inhibit')
+                    if len(choices) != 1 or choices[0] not in expected:
+                        bad.append(f'每个 __{kind} 必须且只能有一个有效的位置修饰类')
+                        continue
+                    pos = choices[0]
+                    modifiers.append(pos)
+                    if kind == 'node':
+                        children = member.find_all(recursive=False)
+                        if [child.name for child in children] != ['b', 'span'] or any(
+                                child.find(True) or not child.get_text(strip=True) for child in children):
+                            bad.append('每个节点需要非空的 b 名称和 span 说明')
+                        else:
+                            title, description = (child.get_text(strip=True) for child in children)
+                            if aria and title not in aria:
+                                bad.append(f'aria-label 未包含节点「{title}」')
+                            if len(title) > 8 or len(description) > 10:
+                                r.warn('R43', f'{code} 节点「{title[:12]}」文字较长，请检查渲染并保留完整原文')
+                    else:
+                        if member.name != 'i' or member.get('aria-hidden') != 'true' or member.get_text(strip=True) or member.find(True):
+                            bad.append('连线需用空的 i 并加 aria-hidden=true')
+                        if spec.get('loop') and bool(inhibit) != (pos == 'left'):
+                            bad.append('BF 仅左侧连线需要 --inhibit 抑制标记')
+                if Counter(modifiers) != Counter(expected):
+                    bad.append(f'__{kind} 位置应各出现一次')
+
+            if stage:
+                bases = {prefix + '__node', prefix + '__edge'}
+                if spec.get('loop'):
+                    bases |= {prefix + '__core', prefix + '__sign'}
+                for child in stage.find_all(recursive=False):
+                    if len(bases.intersection(child.get('class', []))) != 1:
+                        bad.append('__stage 只允许规定的节点、连线与回路标记')
+                        break
+            if spec.get('loop'):
+                cores = component.select('.' + prefix + '__core')
+                signs = component.select('.' + prefix + '__sign')
+                if (len(cores) != 1 or cores[0].parent is not stage
+                        or not cores[0].find('b', recursive=False)
+                        or cores[0].find('b', recursive=False).get_text(strip=True) != 'B'
+                        or not cores[0].find('span', recursive=False)
+                        or cores[0].find('span', recursive=False).get_text(strip=True) != '平衡回路'):
+                    bad.append('BF 需要一个 B / 平衡回路中心标记')
+                if (len(signs) != 1 or signs[0].parent is not stage
+                        or signs[0].get_text(strip=True) != '－ 抑制'):
+                    bad.append('BF 需要一个「－ 抑制」标记')
+            if bad:
+                r.err('R43', f'{code} 第 {index} 个实例不合规：' + '；'.join(bad[:4]), bad)
+            else:
+                r.ok('R43', f'{code} 第 {index} 个实例的拓扑与标签通过；关系本身仍须核验')
+    if not seen:
+        r.ok('R43', '未使用因果关系组件，跳过')
+
+
 def check(html: str) -> Report:
     r = Report()
     soup = BeautifulSoup(html, "html.parser")
@@ -836,6 +966,9 @@ def check(html: str) -> Report:
 
     # ------------------------------------------------ R42 积压账龄分布（AG）
     check_queue_aging(scope, r)
+
+    # ------------------------------------------------ R43 因果关系组件拓扑（BF / IP / TC）
+    check_causal_components(scope, r)
 
     # ------------------------------------------------ R31 等大卡片堆
     cards = scope.select(".card")

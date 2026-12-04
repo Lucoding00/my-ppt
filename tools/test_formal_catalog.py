@@ -32,11 +32,11 @@ def parse(path):
 class FormalCatalogTests(unittest.TestCase):
     def test_registry_and_batch_membership(self):
         active = set(validate.COMPONENT_MAP)
-        self.assertEqual(len(active), 70)
+        self.assertEqual(len(active), 73)
         self.assertEqual(len(selection_board.OLD), 36)
-        self.assertEqual(len(selection_board.NEW), 34)
+        self.assertEqual(len(selection_board.NEW), 37)
         self.assertEqual(set(selection_board.OLD + selection_board.NEW), active)
-        self.assertIn('AG', active)
+        self.assertTrue({'AG', 'BF', 'IP', 'TC'} <= active)
         # C444–C446 尚未获准入库，不能出现在正式注册或样式里。
         candidate_roots = {'ppt-maturity-cashflow', 'ppt-event-metric-lag', 'ppt-source-reconcile'}
         self.assertTrue(candidate_roots.isdisjoint(validate.COMPONENT_PREFIXES))
@@ -55,6 +55,13 @@ class FormalCatalogTests(unittest.TestCase):
             sample = catalog.select_one('#AG .ppt-queue-aging')
             self.assertEqual(str(sample), str(book))
             self.assertEqual(catalog.select_one('#AG')['data-category'], '运营监控')
+            for code, root in (('BF', 'ppt-balance-loop'), ('IP', 'ppt-impact-paths'),
+                               ('TC', 'ppt-treatment-control')):
+                sample = catalog.select_one(f'#{code} .{root}')
+                book_sample = BeautifulSoup(skeletons()[code], 'html.parser').select_one('.' + root)
+                self.assertEqual(str(sample), str(book_sample))
+                self.assertEqual(catalog.select_one(f'#{code}')['data-category'], '因果与反馈')
+                self.assertEqual(prompt.decode().count(f'| {code} |'), 1)
 
     def test_generated_boards_are_up_to_date(self):
         board = selection_board.build()
@@ -67,7 +74,10 @@ class FormalCatalogTests(unittest.TestCase):
         wall_soup = BeautifulSoup(wall, 'html.parser')
         self.assertEqual({node['data-code'] for node in board_soup.select('article.card')}, set(validate.ACTIVE))
         self.assertEqual({node['id'] for node in wall_soup.select('article.c')}, set(validate.ACTIVE))
-        self.assertEqual(len(board_soup.select('section.fam')), 23)
+        self.assertEqual(len(board_soup.select('section.fam')), 24)
+        for code in ('BF', 'IP', 'TC'):
+            self.assertEqual(board_soup.select_one(f'#c-{code}')['data-fam'], 'C1')
+            self.assertEqual(wall_soup.select_one(f'#{code}')['data-cat'], '因果与反馈')
         self.assertEqual(board_soup.select_one('#c-AG')['data-batch'], 'new')
         self.assertEqual(board_soup.select_one('#c-CN')['data-batch'], 'new')
         self.assertEqual(wall_soup.select_one('#AG')['data-cat'], '运营监控')
@@ -86,8 +96,11 @@ class FormalCatalogTests(unittest.TestCase):
         items = contracts.load('components')
         by_id = {item['id']: item for item in items}
         formal = {item['id']: item['formal_code'] for item in items if item['status'] == 'formal'}
-        self.assertEqual(formal, {'C411': 'DN', 'C430': 'SF', 'C443': 'AG'})
-        self.assertEqual(sum(item['status'] == 'candidate' for item in items), 115)
+        self.assertEqual(formal, {'C411': 'DN', 'C430': 'SF', 'C443': 'AG',
+                                  'C474': 'BF', 'C475': 'IP', 'C476': 'TC'})
+        self.assertEqual(sum(item['status'] == 'candidate' for item in items), 15)
+        self.assertEqual({item['id'] for item in items if 447 <= int(item['id'][1:]) <= 546},
+                         {'C474', 'C475', 'C476'})
         for code in ('C444', 'C445', 'C446'):
             self.assertEqual(by_id[code]['status'], 'candidate')
             self.assertNotIn('formal_code', by_id[code])
@@ -98,10 +111,14 @@ class FormalCatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = overview.write_overview(Path(tmp) / 'overview.html', links=False)
             doc = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
-        self.assertIn('115 个候选待评，3 个已入库', doc.select_one('.ov-head p').get_text())
-        self.assertEqual(len(doc.select('.ov-cand')), 118)
+        self.assertIn('15 个候选待评，6 个已入库', doc.select_one('.ov-head p').get_text())
+        self.assertEqual(len(doc.select('.ov-cand')), 21)
         self.assertEqual(doc.select_one('#C443')['data-status'], 'formal')
         self.assertIn('已入库 · AG', doc.select_one('#C443 .ov-status').get_text())
+        for code, formal_code in (('C474', 'BF'), ('C475', 'IP'), ('C476', 'TC')):
+            self.assertEqual(doc.select_one(f'#{code}')['data-status'], 'formal')
+            self.assertIn(f'已入库 · {formal_code}', doc.select_one(f'#{code} .ov-status').get_text())
+            self.assertIsNone(doc.select_one(f'#{code} .ov-pickbox'))
         for code in ('C444', 'C445', 'C446'):
             self.assertEqual(doc.select_one(f'#{code}')['data-status'], 'candidate')
             self.assertIn('待评', doc.select_one(f'#{code} .ov-status').get_text())
@@ -126,9 +143,25 @@ class FormalCatalogTests(unittest.TestCase):
             page = path.read_text(encoding='utf-8')
         data = json.loads(re.search(r'const DATA=(.*);', page).group(1))
         self.assertEqual({item['id']: item['formal_code'] for item in data if item['status'] == 'formal'},
-                         {'C411': 'DN', 'C430': 'SF', 'C443': 'AG'})
+                         {'C411': 'DN', 'C430': 'SF', 'C443': 'AG',
+                          'C474': 'BF', 'C475': 'IP', 'C476': 'TC'})
         self.assertEqual({item['id'] for item in data if item['status'] == 'candidate'},
-                         set(current) - {'C411', 'C430', 'C443'})
+                         set(current) - {'C411', 'C430', 'C443', 'C474', 'C475', 'C476'})
+
+    def test_selected_review_is_current_and_self_contained(self):
+        doc = parse('docs/site/batch100-components.html')
+        self.assertEqual({c['id'] for c in doc.select('article.card')}, {'C474', 'C475', 'C476'})
+        self.assertEqual(len(doc.select('.zoom img')), 6)
+        self.assertFalse(doc.select('link[rel=stylesheet], script[src]'))
+        self.assertIn('本批其余 97 项已删除', doc.select_one('.notice').get_text())
+        for cid, code in (('C474', 'BF'), ('C475', 'IP'), ('C476', 'TC')):
+            card = doc.select_one(f'#{cid}')
+            self.assertEqual(card.select_one('.status')['href'], 'lib/component-catalog.html')
+            self.assertIn(code, card.select_one('.status').get_text())
+            self.assertEqual(card.select_one('pre code').get_text().strip(), skeletons()[code].strip())
+            self.assertTrue(all(img['src'].startswith('data:image/png;base64,')
+                                for img in card.select('.zoom img')))
+            self.assertFalse(card.select('input[type=checkbox]'))
 
     def test_review_status_and_site_entry(self):
         doc = parse('docs/site/information-components.html')

@@ -765,3 +765,85 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 - 没有明确 SLA 阈值时，根节点改为 `ppt-queue-aging ppt-queue-aging--no-risk`，不写 `data-risk-from`，删除图例风险说明、轴末尾的风险标题和各行的 `__risk`，不编造超时值；色段只表示账龄顺序，颜色本身不等同 SLA。
 - 零值或某段过窄而放不下数字时：保持真实 `--w`，加 `__segment--tiny`，写数字到 `data-value` 并留空色段；同一 `__row` 增加 `__detail`，内含 `<span class="ppt-queue-aging__detail-item" data-bucket="a">0–1 天：<b>0</b> 件</span>`，字母对应图例及色段。其余过窄段照此处理；空间不足应拆页或使用更宽槽，不得人为拉宽。
 - 账龄区间需互不重叠、覆盖同一统计对象与时点；数据缺项不得编造。除色段的 `--w` 外不写组件内联样式；自行添加的无障碍描述也须随数据同步。R42 能核对数值和结构，无法判断自然语言中的区间边界、SLA 与素材是否一致，须人工复核。输入明确给出 `【本页图表数据】` 时仍须按图表规范出图，AG 不替代图表占位。
+
+
+## BF 平衡反馈环
+
+偏离触发纠偏，纠偏反过来抑制原有偏离。适用：四个变量构成可确认的平衡反馈回路；不适用：只讲循环步骤（用 V），或关系方向与抑制作用没有依据。
+
+```html
+<div class="ppt-balance-loop">
+  <div class="ppt-balance-loop__head"><b>平衡反馈环</b><span>偏离触发纠偏，纠偏反过来抑制偏离</span></div>
+  <div class="ppt-balance-loop__stage" role="img" aria-label="示意：积压量上升使等待压力上升，等待压力推动增派人手，增派人手提升处理能力，处理能力增加抑制积压量；实际关系需核验。">
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--tl"><b>积压量</b><span>目标偏离</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--tr"><b>等待压力</b><span>随积压增强</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--br"><b>增派人手</b><span>纠偏动作</span></div>
+    <div class="ppt-balance-loop__node ppt-balance-loop__node--bl"><b>处理能力</b><span>反馈作用</span></div>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--top" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--right" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--bottom" aria-hidden="true"></i>
+    <i class="ppt-balance-loop__edge ppt-balance-loop__edge--left ppt-balance-loop__edge--inhibit" aria-hidden="true"></i>
+    <div class="ppt-balance-loop__core"><b>B</b><span>平衡回路</span></div>
+    <span class="ppt-balance-loop__sign">－ 抑制</span>
+  </div>
+  <div class="ppt-balance-loop__foot"><b>读法</b><span>＋ 表示同向作用，红色短竖线表示抑制；图示关系需核验。</span></div>
+</div>
+```
+
+四个节点按左上 → 右上 → 右下 → 左下排列；前三条为同向作用，左侧红色短竖线为抑制。中心固定 B。`aria-label` 随节点与路径内容更新；示例为假设，必须根据素材核对每条边与方向。只讲步骤回环时使用 V，不把图当作因果证明。
+
+
+## IP 直接与间接影响
+
+同一变化通过直接及中介路径汇合，继而影响结果。适用：素材明确描述两条路径及汇合关系；不适用：只有单一路径或只有相关性而无关系依据。
+
+```html
+<div class="ppt-impact-paths">
+  <div class="ppt-impact-paths__head"><b>直接与间接影响</b><span>同一变化经直接及中介路径汇合后影响结果</span></div>
+  <div class="ppt-impact-paths__stage" role="img" aria-label="示意：政策变化通过费用调整直接影响综合影响；也可能通过客户行为、使用变化间接影响综合影响，再指向业务结果。实际关系需核验。">
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--start"><b>政策变化</b><span>起点</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--direct"><b>费用调整</b><span>直接路径</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--mediator"><b>客户行为</b><span>传导机制</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--indirect"><b>使用变化</b><span>间接路径</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--combine"><b>综合影响</b><span>两路汇合</span></div>
+    <div class="ppt-impact-paths__node ppt-impact-paths__node--outcome"><b>业务结果</b><span>待核验</span></div>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--start-direct" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--start-mediator" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--direct-combine" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--mediator-indirect" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--indirect-combine" aria-hidden="true"></i>
+    <i class="ppt-impact-paths__edge ppt-impact-paths__edge--combine-outcome" aria-hidden="true"></i>
+  </div>
+  <div class="ppt-impact-paths__foot"><b>读法</b><span>线表示关系方向，不代表强度或时间；相关不等于因果。</span></div>
+</div>
+```
+
+六个节点与六条固定方向的连线见骨架：起点 → 直接路径 → 汇合 → 结果；起点 → 传导机制 → 间接路径 → 汇合 → 结果。标注为假设或待验证时不得改写成已证明因果。线长与位置不表示数值或时间；`aria-label` 应包含全部节点及两条路径。
+
+
+## TC 干预与对照
+
+先核验分组可比，再按统一口径观察并比较两组结果。适用：讲干预组与对照组的比较设计；不适用：没有对照组或分组、观察口径无法说明。
+
+```html
+<div class="ppt-treatment-control">
+  <div class="ppt-treatment-control__head"><b>干预与对照</b><span>先核验分组可比，再观察和比较两组结果</span></div>
+  <div class="ppt-treatment-control__stage" role="img" aria-label="示意：先核验可比性；干预组实施行动后观察结果一，对照组不实施并观察结果二，再比较差异观察；差异本身不能证明因果。">
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--check"><b>可比性</b><span>先核验</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--treatment"><b>干预组</b><span>实施行动</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--control"><b>对照组</b><span>不实施</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--treated-result"><b>结果一</b><span>统一口径</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--control-result"><b>结果二</b><span>统一口径</span></div>
+    <div class="ppt-treatment-control__node ppt-treatment-control__node--comparison"><b>差异观察</b><span>待分析</span></div>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--check-treatment" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--check-control" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--treatment-result" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--control-result" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--treated-comparison" aria-hidden="true"></i>
+    <i class="ppt-treatment-control__edge ppt-treatment-control__edge--control-comparison" aria-hidden="true"></i>
+  </div>
+  <div class="ppt-treatment-control__foot"><b>读法</b><span>同口径比较；组间可比是前提，观察到的差异不等于已证明因果。</span></div>
+</div>
+```
+
+固定为可比性 → 干预组 / 对照组 → 各自结果 → 差异观察。结果须保留同一指标、时点与单位；可比性是前提而不是因果证明，混杂、选择偏差等应据素材交代。缺少证据时用待核验，不能把组间差异写成确定的因果效果。`aria-label` 需随节点和路径更新。

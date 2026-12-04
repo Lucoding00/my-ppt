@@ -128,7 +128,7 @@ dialog img{display:block;width:100%;max-width:none;height:auto;border:1px solid 
 </style></head><body><main class="wrap">
 <h1>信息展示组件 · C443 已入库，3 个待评</h1>
 <p class="lead">按选定的四个方向制作：每个组件表达一种信息关系，示例数据仅用于演示结构。</p>
-<div class="status"><b>当前状态：</b>C443 积压账龄分布带已入正式库，代号 <b>AG</b>；C444、C445、C446 仍是待评候选。四个方向均完成 focus / sidebar 两种 1280×720 实际渲染检查。<br><a href="batch100-components.html">查看新一批 100 个组件候选 →</a></div>
+<div class="status"><b>当前状态：</b>C443 积压账龄分布带已入正式库，代号 <b>AG</b>；C444、C445、C446 仍是待评候选。四个方向均完成 focus / sidebar 两种 1280×720 实际渲染检查。<br><a href="batch100-components.html">查看后续一批的选择结果 →</a></div>
 <nav class="nav" aria-label="信息组件目录">NAV</nav>
 <div class="grid">
 CARDS

@@ -1,0 +1,88 @@
+id: C474
+status: formal
+formal_code: BF
+key: balance-loop
+name: 平衡反馈环
+family: 因果与反馈
+relationship: 偏离触发纠偏动作，纠偏抑制原有偏离。
+content_shape: 固定节点、方向连接和读法说明；示意位置及线长不表示数值或时间。
+root: ppt-balance-loop
+near: V 闭环循环图
+use: 素材有依据地说明四个变量构成平衡反馈时。
+not_for: 只讲循环步骤时用 V；关系方向或抑制作用没有依据时不用。
+variants: 节点内容依据素材替换；不改变固定拓扑、方向或抑制符号。
+contexts:
+- layout: focus
+  slot: main
+- layout: sidebar
+  slot: main
+slots:
+  head: 标题与读法
+  stage: 固定关系节点和连接
+  foot: 解读边界
+demo:
+  topic: 因果与反馈
+  title: 积压压力触发纠偏，处理能力反过来抑制积压
+  takeaway: 偏离触发纠偏动作，纠偏抑制原有偏离。
+  note: 示例情境为虚构，仅演示结构；真实关系与数据需按素材核验。
+  companion:
+    aside:
+    - facts:
+        title: 使用边界
+        rows:
+        - - 状态
+          - 已入正式库 · BF
+        - - 提示
+          - 正向作用与抑制方向须逐条核验。
+    - note:
+        text: 节点与方向按素材核对，不以示意图替代证据。
+  html: |-
+    <div class="ppt-balance-loop">
+      <div class="ppt-balance-loop__head"><b>平衡反馈环</b><span>偏离触发纠偏，纠偏反过来抑制偏离</span></div>
+      <div class="ppt-balance-loop__stage" role="img" aria-label="示意：积压量上升使等待压力上升，等待压力推动增派人手，增派人手提升处理能力，处理能力增加抑制积压量；实际关系需核验。">
+        <div class="ppt-balance-loop__node ppt-balance-loop__node--tl"><b>积压量</b><span>目标偏离</span></div>
+        <div class="ppt-balance-loop__node ppt-balance-loop__node--tr"><b>等待压力</b><span>随积压增强</span></div>
+        <div class="ppt-balance-loop__node ppt-balance-loop__node--br"><b>增派人手</b><span>纠偏动作</span></div>
+        <div class="ppt-balance-loop__node ppt-balance-loop__node--bl"><b>处理能力</b><span>反馈作用</span></div>
+        <i class="ppt-balance-loop__edge ppt-balance-loop__edge--top" aria-hidden="true"></i>
+        <i class="ppt-balance-loop__edge ppt-balance-loop__edge--right" aria-hidden="true"></i>
+        <i class="ppt-balance-loop__edge ppt-balance-loop__edge--bottom" aria-hidden="true"></i>
+        <i class="ppt-balance-loop__edge ppt-balance-loop__edge--left ppt-balance-loop__edge--inhibit" aria-hidden="true"></i>
+        <div class="ppt-balance-loop__core"><b>B</b><span>平衡回路</span></div>
+        <span class="ppt-balance-loop__sign">－ 抑制</span>
+      </div>
+      <div class="ppt-balance-loop__foot"><b>读法</b><span>＋ 表示同向作用，红色短竖线表示抑制；图示关系需核验。</span></div>
+    </div>
+css: |
+  .ppt-balance-loop { display:flex; flex:1 1 auto; min-width:0; min-height:0; flex-direction:column; justify-content:center; gap:8px; color:#1D1D1A; font-size:14px; line-height:1.3; }
+  .ppt-balance-loop *, .ppt-balance-loop *::before, .ppt-balance-loop *::after { box-sizing:border-box; }
+  .ppt-balance-loop__head, .ppt-balance-loop__foot { display:flex; flex:0 0 auto; align-items:center; gap:10px; min-width:0; padding:8px 11px; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-balance-loop__head b, .ppt-balance-loop__foot b { flex:0 0 auto; color:#C00000; font-size:14px; white-space:nowrap; }
+  .ppt-balance-loop__head span, .ppt-balance-loop__foot span { min-width:0; color:#666666; font-size:12px; }
+  .ppt-balance-loop__stage { position:relative; flex:0 0 auto; width:100%; height:230px; min-width:0; border:1px solid #C2C2C2; background:#FBFBFB; }
+  .ppt-balance-loop__node { position:absolute; z-index:2; display:flex; width:27%; min-height:48px; padding:4px; flex-direction:column; align-items:center; justify-content:center; border:1px solid #C2C2C2; background:#FFFFFF; text-align:center; }
+  .ppt-balance-loop__node b { font-size:14px; line-height:1.2; }
+  .ppt-balance-loop__node span { color:#666666; font-size:12px; line-height:1.2; }
+  .ppt-balance-loop__node--tl { left:9%; top:22%; transform:translateY(-50%); }
+  .ppt-balance-loop__node--tr { right:9%; top:22%; transform:translateY(-50%); }
+  .ppt-balance-loop__node--bl { left:9%; top:78%; transform:translateY(-50%); }
+  .ppt-balance-loop__node--br { right:9%; top:78%; transform:translateY(-50%); }
+  .ppt-balance-loop__core { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; width:100px; height:72px; flex-direction:column; align-items:center; justify-content:center; border-radius:50%; border:2px solid #C00000; background:#FFF5F3; color:#A71922; }
+  .ppt-balance-loop__core b { font-size:24px; line-height:1; }
+  .ppt-balance-loop__core span { font-size:12px; font-weight:700; }
+  .ppt-balance-loop__edge { position:absolute; color:#666666; }
+  .ppt-balance-loop__edge::after { content:""; position:absolute; width:0; height:0; }
+  .ppt-balance-loop__edge--top { left:36%; right:36%; top:22%; border-top:2px solid #666666; }
+  .ppt-balance-loop__edge--top::after { left:55%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-left:7px solid #666666; }
+  .ppt-balance-loop__edge--right { right:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+  .ppt-balance-loop__edge--right::after { top:55%; left:-5px; border-left:4px solid transparent; border-right:4px solid transparent; border-top:7px solid #666666; }
+  .ppt-balance-loop__edge--bottom { left:36%; right:36%; top:78%; border-top:2px solid #666666; }
+  .ppt-balance-loop__edge--bottom::after { left:45%; top:-5px; border-top:4px solid transparent; border-bottom:4px solid transparent; border-right:7px solid #666666; }
+  .ppt-balance-loop__edge--top::before, .ppt-balance-loop__edge--right::before, .ppt-balance-loop__edge--bottom::before { content:"+"; position:absolute; z-index:1; color:#666666; font-size:13px; font-weight:700; line-height:1; }
+  .ppt-balance-loop__edge--top::before { left:42%; top:-15px; }
+  .ppt-balance-loop__edge--right::before { left:7px; top:32%; }
+  .ppt-balance-loop__edge--bottom::before { left:55%; top:3px; }
+  .ppt-balance-loop__edge--left { left:22.5%; top:32%; bottom:32%; border-left:2px solid #666666; }
+  .ppt-balance-loop__edge--inhibit { border-left:2px dashed #C00000; }
+  .ppt-balance-loop__edge--inhibit::after { top:45%; left:-6px; width:10px; height:0; border:0; border-top:3px solid #C00000; }
+  .ppt-balance-loop__sign { position:absolute; left:26%; top:48%; color:#A71922; font-size:13px; font-weight:700; }

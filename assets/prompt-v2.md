@@ -140,6 +140,9 @@
 | DN | 对比差异标注 | `ppt-delta-note`，`__head` + `__rows`（2–3 个 `__row`，每个含 `__item` + `__gap` + `__item`） + `__foot`；`__gap` 加 `--up`（向上或改善）/ `--down`（向下或恶化）/ `--flat`（持平），两侧读数各写一项指标与口径。适用：讲「差多少」「朝哪个方向变」时——目标缺口、同比环比、与同行或基准的差距；不适用：只有绝对值、没有第二个对照读数（用 VR 数值排名条）；或三组以上多标准打分（用 SM 方案评分矩阵）。 |
 | SF | 状态机（带回退） | `ppt-state-machine`，`__head` + `__stage`（`__node` 与 `__arrow` 交替，`--c` 写列号 1/3/5/7/9 放状态、2/4/6/8 放箭头） + `__foot`；`__back` 用 `--c:起/止` 横跨若干列画红虚线回退带，线中 span 写触发条件，`__node--done` 绿顶标已完成、`__node--end` 灰底标终态。3–5 个状态、1–2 条回退。适用：讲订单、工单、审批件、账号这类「会往回退」的生命周期时；异常就写进回退带，不要另挂小方框；不适用：单向推进、没有退回的动作链（用 I 流程图）；一个判断点分岔到多条路（用 CO 条件路由）。 |
 | AG | 积压账龄分布带 | `ppt-queue-aging`，`__head` + `__legend` + `__body`（`__axis` + 3–5 行 `__row`）+ `__foot`；每行含队列及总量、3–5 个按账龄排序的 `__segment` 与可选 `__risk`。根节点 `data-scale-max` 写各行共用上限，段宽 `--w`＝段件数÷上限×100%（至少两位小数，极小非零值保留更多位），图例与各行的 `--a` 至 `--e` 一一对应。已知 SLA 时用 `data-risk-from` 指明首个超时段，风险件数及比例由该段往后汇总；无阈值加 `--no-risk` 并省略风险列和风险说明；颜色只表示账龄次序。零值或过窄段用 `__segment--tiny` + `data-value` 和同一行的 `__detail` 标数，不能改真实段宽；组件内除色段 `--w` 外不写内联样式，区间与阈值须据素材人工复核。适用：比较不同队列的积压总量及账龄构成；不适用：单一构成（用 ST）、单张工单时限（用 TF）、缺少分段数据，或替代明确要求的图表。 |
+| BF | 平衡反馈环 | `ppt-balance-loop`：`__head` + `__stage` + `__foot`；stage 内 4 个 `__node` 分别带 `--tl`、`--tr`、`--br`、`--bl`，各写 b 名称 + span 说明；4 个空的 `__edge` 分别带 `--top`、`--right`、`--bottom`、`--left`，最后一条另加 `--inhibit` 表示抑制，各加 `aria-hidden="true"`；中心 `__core` 固定 B / 平衡回路，`__sign` 固定「－ 抑制」。前三段同向、末段抑制，不能把纯循环步骤冒充平衡反馈；路径和极性须有素材依据。 |
+| IP | 直接与间接影响 | `ppt-impact-paths`：`__head` + `__stage` + `__foot`；stage 内 6 个 `__node` 的位置分别为 `--start`、`--direct`、`--mediator`、`--indirect`、`--combine`、`--outcome`，各写 b 名称 + span 说明；6 个空的 `__edge` 分别带 `--start-direct`、`--start-mediator`、`--direct-combine`、`--mediator-indirect`、`--indirect-combine`、`--combine-outcome`，各加 `aria-hidden="true"`。上下两路在共同结果汇合；无证据时说明只是待核验的假设，不能把相关写成因果。 |
+| TC | 干预与对照 | `ppt-treatment-control`：`__head` + `__stage` + `__foot`；6 个 `__node` 分别带 `--check`、`--treatment`、`--control`、`--treated-result`、`--control-result`、`--comparison`，各写 b 名称 + span 说明；6 个空的 `__edge` 分别带 `--check-treatment`、`--check-control`、`--treatment-result`、`--control-result`、`--treated-comparison`、`--control-comparison`，各加 `aria-hidden="true"`。先核验分组可比，再分别观察并按同一指标、时点与单位比较；组间可比及观察差异本身均不证明因果。 |
 | OC | 责任链 | `ppt-owner-chain`，`__head` + `__row`（`__step`） + `__foot`；3–5 步，每步写责任角色、动作与完成标准。适用：流程职责不清、交接扯皮时；不适用：只讲顺序不讲责任（用流程图）、或一人包办全流程。 |
 | TT | 节拍条 | `ppt-takt-time`，`__head` + `__row`（`__step`） + `__foot`；3–5 步，每步写耗时与一条长度按耗时占比的条。适用：流程提速、找出瓶颈环节时；不适用：需要精确排期（用甘特）、或各步耗时差异很小。 |
 | SY | 系统落点 | `ppt-system-touchpoints`，`__head` + `__row`（`__step`） + `__foot`；3–5 步，每步写动作与所在系统。适用：梳理系统边界、找重复录入时；不适用：系统与流程一一对应、没有断点时。 |
@@ -159,6 +162,8 @@
 | AK | 前提假设卡 | `ppt-assumption-check`，`__head` + `__list`（`__item`） + `__foot`；3–4 条，每条写假设、验证方式、状态与影响。适用：方案评审前排查前提、防止决策建立在未验证的假设上；不适用：假设已经全部验证（用决策请求卡）、或没有可验证的方法。 |
 | DS | 决策时限表 | `ppt-decision-sla`，`__head` + `__list`（`__item`） + `__foot`；3–4 类，每类写时限、决策人与超时处理。适用：建立决策时限、减少议而不决；不适用：决策没有时限要求（用决策日志）、或决策人不明确。 |
 | PK | 流程指标卡 | `ppt-process-kpi`，`__head` + `__list`（`__item`） + `__foot`；3–5 个指标，每个写目标、当前值、趋势与状态。适用：流程例会、月度复盘、改进效果跟踪；不适用：指标没有目标值（用指标趋势环）、或数据不可靠。 |
+BF / IP / TC 的 `__stage` 必须写 `role="img"` 和随内容更新的 `aria-label`（写全所有节点及其关系方向）；所有节点和连线必须直接放在 stage 内，组件内不写内联样式。节点名称建议不超过 6 个汉字、说明不超过 8 个汉字；过长内容保留在组件外。线长、位置不表示数值或时间；R43 只检查拓扑和标签，不能验证因果、可比性或事实真伪。图表数据仍按图表规范出图，不用这些定性图代替。
+
 只使用表内的正式组件。最多 3 类，其中主结构至多 2 类。A、BC、SL、WT 为数据组件，AL 为标注组件，QA 为内容组件。声明按字母排序，只写实际使用的组件，如 `<!-- components: AL=yes I=yes -->`。只用辅助图元时声明 none。
 组件的完整 HTML 骨架都在 `component-playbook.md`（标题为「代号 + 名称」）：先按「适用 / 不适用」选型，同类只选一个，照抄骨架后只替换文字与 `--w` 等变量。
 根据关系选择主图，再选择版式。直接采用附录中的对应 HTML 骨架，替换文本、属性及有依据的数值。可复用本文件列出的辅助图元、图标及基础外壳。

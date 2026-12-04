@@ -109,7 +109,7 @@ class QueueAgingTests(unittest.TestCase):
         self.assertEqual(validate.COMPONENT_MAP['AG'], [PREFIX])
         self.assertIn('AG', validate.STRUCT_LETTERS)
         self.assertIn(PREFIX, validate.FLOW_SKELETON)
-        self.assertEqual(len(validate.COMPONENT_MAP), 70)
+        self.assertEqual(len(validate.COMPONENT_MAP), 73)
         html = skeletons()['AG']
         self.assertValid(html)
         body = render.build_body('focus', {'main': html}, {'main': '队列'}, '运营时效', '比较积压账龄')

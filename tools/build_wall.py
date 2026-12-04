@@ -33,6 +33,7 @@ CATEGORY = {
     "流程与决策": "I VC FN GT AD GO GS VR GP RD DH LC DF DV PL CH OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO CN PK SF",
     "数据与证据": "A SL QA DN",
     "运营监控": "AG",
+    "因果与反馈": "BF IP TC",
     "治理与风险": "RM RH SM PM",
     "协作与执行": "BE AX OC PA IO",
     "辅助说明": "AL AK DS",
@@ -63,6 +64,9 @@ h1{margin:0 0 4px;font-size:26px} .lead{margin:0 0 16px;color:#5F5954;font-size:
 .sample--aging .ppt-queue-aging__head b, .sample--aging .ppt-queue-aging__foot b { font-size:14px; }
 .sample--aging .ppt-queue-aging__queue b { font-size:13px; }
 .sample--aging .ppt-queue-aging__risk b { font-size:15px; }
+/* 关系图在窄屏保留最低绘图区宽度，可在预览框内横向滚动。 */
+.sample--causal { height:auto; min-height:340px; }
+.sample--causal > * { min-width:460px; }
 """
 
 
@@ -104,6 +108,8 @@ def build() -> str:
                                             "CO", "PA", "PD", "OO", "AK", "DS", "PK", "SF", "AG") else ""
         if code == "AG":
             flow += ' sample--aging'
+        if code in ("BF", "IP", "TC"):
+            flow += ' sample--causal'
         cards.append(f'''<article class="c" id="{code}" data-cat="{cat}">
       <header><span class="code">{code}</span><b>{name}</b><span class="cat">{cat}</span></header>
       <p class="d">{desc}</p><div class="shot"><div class="sample{flow}">{html}</div></div>
@@ -119,7 +125,7 @@ def build() -> str:
 <style>{comp_css}</style>
 <style>{STAGE_CSS}</style></head><body>
 <h1>正式组件 {count} 个 · 总览墙</h1>
-<p class="lead">36 个原有 + 19 个流程与决策 + 12 个数据与结构 + 1 个对比差异 + 1 个状态机 + 1 个积压账龄；同族只留一个代表，变体写在说明里（ST 份额条 / RD 波动区间带）。点上方关系族按钮可按族筛选。</p>
+<p class="lead">36 个原有 + 19 个流程与决策 + 12 个数据与结构 + 1 个对比差异 + 1 个状态机 + 1 个积压账龄 + 3 个因果与反馈组件。部分变体写在说明里（ST 份额条 / RD 波动区间带）；点上方关系族按钮可按族筛选。</p>
 <div class="chips" id="chips"></div>
 <div class="grid">
 {chr(10).join(cards)}

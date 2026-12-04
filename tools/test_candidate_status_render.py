@@ -60,11 +60,12 @@ def run():
                     base = f'http://127.0.0.1:{server.server_port}'
                     page.goto(base + '/index.html')
                     # 旧选择里的已入库项必须清除，待评项仍保留。
-                    page.evaluate("localStorage.setItem('my-ppt:candidates:selection', JSON.stringify(['C443','C444']))")
+                    page.evaluate("localStorage.setItem('my-ppt:candidates:selection', JSON.stringify(['C443','C444','C474','C447']))")
                     page.reload()
-                    assert '115 待评，3 已入库' in page.locator('#summary').inner_text()
-                    assert page.locator('article.card').count() == 118
-                    for code, formal in (('C411', 'DN'), ('C430', 'SF'), ('C443', 'AG')):
+                    assert '15 待评，6 已入库' in page.locator('#summary').inner_text()
+                    assert page.locator('article.card').count() == 21
+                    for code, formal in (('C411', 'DN'), ('C430', 'SF'), ('C443', 'AG'),
+                                         ('C474', 'BF'), ('C475', 'IP'), ('C476', 'TC')):
                         card = page.locator(f'article.card:has(a[href="#{code}"])')
                         assert f'已入库 · {formal}' in card.inner_text()
                         assert card.locator('input[type=checkbox]').count() == 0
@@ -75,8 +76,8 @@ def run():
                     assert page.locator('#picked').input_value() == 'C444'
                     page.locator('#selectVisible').click()
                     selected = page.locator('#picked').input_value().split('、')
-                    assert len(selected) == 115 and {'C444', 'C445', 'C446', 'C447', 'C546'} <= set(selected)
-                    assert not {'C411', 'C430', 'C443'} & set(selected)
+                    assert len(selected) == 15 and {'C444', 'C445', 'C446'} <= set(selected)
+                    assert not {'C411', 'C430', 'C443', 'C474', 'C475', 'C476', 'C447', 'C546'} & set(selected)
                     page.locator('#clear').click()
                     page.locator('#byCode').fill('C443 C444')
                     page.locator('#byCodeForm button[type=submit]').click()
@@ -85,15 +86,15 @@ def run():
 
                     # 另一张页面读取同一存储，保留候选但不重选已入库的契约。
                     page.goto(base + '/overview.html')
-                    assert '115 个候选待评，3 个已入库' in page.locator('.ov-head p').inner_text()
-                    assert page.locator('.ov-cand').count() == 118
+                    assert '15 个候选待评，6 个已入库' in page.locator('.ov-head p').inner_text()
+                    assert page.locator('.ov-cand').count() == 21
                     assert page.locator('#C443 .ov-pickbox').count() == 0
                     assert page.locator('#C444 .ov-pickbox').is_checked()
-                    assert page.locator('.ov-pickbox').count() == 115
+                    assert page.locator('.ov-pickbox').count() == 15
                     page.locator('#ovPickAll').click()
                     selected = page.locator('#ovPicked').input_value().split('、')
-                    assert len(selected) == 115 and {'C444', 'C445', 'C446', 'C447', 'C546'} <= set(selected)
-                    assert not {'C411', 'C430', 'C443'} & set(selected)
+                    assert len(selected) == 15 and {'C444', 'C445', 'C446'} <= set(selected)
+                    assert not {'C411', 'C430', 'C443', 'C474', 'C475', 'C476', 'C447', 'C546'} & set(selected)
                     page.locator('#ovPickClear').click()
                     page.locator('#ovPickInput').fill('C443 C445')
                     page.locator('#ovPickForm button').click()
@@ -115,7 +116,7 @@ def run():
             server.shutdown()
             server.server_close()
             thread.join()
-    print('候选总览及评审册：3 项已入库、115 项待评；选择、跨页同步及 320px 布局通过')
+    print('候选总览及评审册：6 项已入库、15 项待评；选择、跨页同步及 320px 布局通过')
     return 0
 
 
