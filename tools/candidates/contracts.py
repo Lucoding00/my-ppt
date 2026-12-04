@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import re
+from math import isfinite
 from pathlib import Path
 
 import yaml
@@ -35,17 +36,32 @@ def _require(path: Path, data: dict, fields) -> None:
 
 def _rows(path: Path, raw) -> tuple:
     """YAML 的行列表 → myppt.layouts 的 rows 结构。"""
+    if not isinstance(raw, (list, tuple)) or not raw:
+        raise ContractError(f"{path.name}: rows 应为非空行列表")
     rows = []
-    for r, row in enumerate(raw or []):
+    for r, row in enumerate(raw):
+        if not isinstance(row, (list, tuple)) or not row:
+            raise ContractError(f"{path.name}: 第 {r + 1} 行应为非空单元格列表")
         cells = []
         for cell in row:
             if not isinstance(cell, (list, tuple)) or len(cell) != 2:
                 raise ContractError(f"{path.name}: 第 {r + 1} 行的单元格应写成 [槽位, 宽度]")
             slots, weight = cell
-            slots = (slots,) if isinstance(slots, str) else tuple(slots)
-            if not slots or not all(isinstance(s, str) and s for s in slots):
+            if isinstance(slots, str):
+                slots = (slots,)
+            elif isinstance(slots, (list, tuple)):
+                slots = tuple(slots)
+            else:
                 raise ContractError(f"{path.name}: 第 {r + 1} 行槽位名无效")
-            cells.append((slots, float(weight)))
+            if not slots or not all(isinstance(s, str) and re.fullmatch(r"[a-z][a-z0-9_]*", s) for s in slots):
+                raise ContractError(f"{path.name}: 第 {r + 1} 行槽位名无效")
+            try:
+                weight = float(weight)
+            except (TypeError, ValueError) as exc:
+                raise ContractError(f"{path.name}: 第 {r + 1} 行宽度须为正数") from exc
+            if not isfinite(weight) or weight <= 0:
+                raise ContractError(f"{path.name}: 第 {r + 1} 行宽度须为正数")
+            cells.append((slots, weight))
         rows.append(tuple(cells))
     if not rows:
         raise ContractError(f"{path.name}: rows 不能为空")
@@ -58,6 +74,9 @@ def _check_layout(path: Path, data: dict) -> dict:
         raise ContractError(f"{path.name}: 版式 id 应为 L+数字")
     if not KEY_RE.match(str(data["key"])):
         raise ContractError(f"{path.name}: key 应为小写字母与连字符")
+    from myppt.layouts import LAYOUTS
+    if data["key"] in LAYOUTS:
+        raise ContractError(f"{path.name}: 候选 key 不能覆盖正式版式 {data['key']}")
     rows = _rows(path, data["rows"])
     names = [name for row in rows for cell, _ in row for name in cell]
     if len(names) != len(set(names)):
@@ -71,11 +90,22 @@ def _check_layout(path: Path, data: dict) -> dict:
     compact = [int(i) for i in data.get("compact", [])]
     if any(not 0 <= i < len(rows) for i in compact):
         raise ContractError(f"{path.name}: compact 行号越界")
+    row_weights = data.get("row_weights")
+    if row_weights is not None:
+        if not isinstance(row_weights, (list, tuple)) or any(isinstance(weight, bool) for weight in row_weights):
+            raise ContractError(f"{path.name}: row_weights 须为正数列表")
+        try:
+            row_weights = tuple(float(weight) for weight in row_weights)
+        except (TypeError, ValueError) as exc:
+            raise ContractError(f"{path.name}: row_weights 须为正数列表") from exc
+        if (len(row_weights) != len(rows) or compact or
+                any(not isfinite(weight) or weight <= 0 for weight in row_weights)):
+            raise ContractError(f"{path.name}: row_weights 须与行数一致、全部为正，且不能和 compact 同用")
     regions = data.get("regions") or {}
     unknown = sorted(set(regions) - set(names))
     if unknown:
         raise ContractError(f"{path.name}: regions 出现未知槽位 {unknown}")
-    data = dict(data, rows=rows, compact=compact, regions=regions, path=path)
+    data = dict(data, rows=rows, compact=compact, row_weights=row_weights, regions=regions, path=path)
     return data
 
 

@@ -67,7 +67,7 @@ def validate_body(body: str, extra_css: str = ""):
 
 
 def build_body(layout: str, slots: dict, regions: dict, topic: str, title: str,
-               after: str = "") -> str:
+               after: str = "", *, row_weights: tuple[float, ...] | None = None) -> str:
     names = L.slot_names(L.LAYOUTS[layout][1])
     if set(slots) != set(names):
         raise ValueError(f"{layout} 需要槽位 {names}，实际 {sorted(slots)}")
@@ -82,7 +82,7 @@ def build_body(layout: str, slots: dict, regions: dict, topic: str, title: str,
             '<div id="slideContainer" class="slide-container">'
             f'<div id="slideContent" class="content-wrapper">{header}{main}{after}</div></div>'
             "</body></html>")
-    return L.compose(body, layout)[0]
+    return L.compose(body, layout, row_weights=row_weights)[0]
 
 
 def shell(body: str, title: str, css: str) -> str:
@@ -93,13 +93,16 @@ def shell(body: str, title: str, css: str) -> str:
 
 def render_layout(contract: dict) -> dict:
     key = contract["key"]
+    if key in L.LAYOUTS:
+        raise ValueError(f"候选 key 不能覆盖现有版式 {key}")
     L.LAYOUTS[key] = (f'{contract["narrative"]}。{contract["use"]}', contract["rows"])
     L.COMPACT_ROWS.update((key, index) for index in contract["compact"])
     try:
         slots = {name: render_blocks(blocks)
                  for name, blocks in contract["sample"]["slots"].items()}
         body = build_body(key, slots, contract["regions"],
-                          contract["sample"]["topic"], contract["sample"]["title"])
+                          contract["sample"]["topic"], contract["sample"]["title"],
+                          row_weights=contract.get("row_weights"))
     finally:
         L.LAYOUTS.pop(key, None)
         L.COMPACT_ROWS.difference_update((key, index) for index in contract["compact"])

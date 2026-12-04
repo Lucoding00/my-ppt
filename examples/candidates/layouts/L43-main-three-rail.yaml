@@ -1,0 +1,38 @@
+id: L43
+key: main-three-rail
+name: 主图与三级侧栏
+family: 流程与协作
+narrative: 宽主图 + 侧栏三个连续说明
+use: 一张主图需要附带背景、边界及下一步三个短区。
+not_for: 侧栏需要完整长文或主图必须占据全宽时。
+similar: 与 feature 相近；侧栏由上下两区增加到三个独立槽位。
+rows:
+- - - main
+    - 2
+  - - - background
+      - boundary
+      - next
+    - 1
+row_weights:
+- 1
+regions:
+  main: 主图
+  background: 背景
+  boundary: 边界
+  next: 下一步
+sample:
+  topic: 版式组合 · 示意内容
+  title: 一张主体关系图配三级侧栏
+  slots:
+    main:
+    - fixture:
+        ref: TC
+    background:
+    - fixture:
+        ref: $context
+    boundary:
+    - fixture:
+        ref: $facts
+    next:
+    - fixture:
+        ref: $list

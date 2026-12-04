@@ -1,0 +1,41 @@
+id: L35
+key: alternating-comparison
+name: 交错主次双行
+family: 对比与决策
+narrative: 第一组主项与解释 → 第二组解释与主项
+use: 两组对象需要交替强调，且每组都有自己的说明。
+not_for: 需要严格等宽、等位置的数值对照时，优先 compare。
+similar: 接近 quadrants，但两行主次宽度相反；不用于精确等宽对比。
+rows:
+- - - main1
+    - 2
+  - - note1
+    - 1
+- - - note2
+    - 1
+  - - main2
+    - 2
+row_weights:
+- 1
+- 1
+regions:
+  main1: 第一组主项
+  note1: 第一组说明
+  note2: 第二组说明
+  main2: 第二组主项
+sample:
+  topic: 版式组合 · 示意内容
+  title: 交替展开两组内容与解释
+  slots:
+    main1:
+    - fixture:
+        ref: DN
+    note1:
+    - fixture:
+        ref: $facts
+    note2:
+    - fixture:
+        ref: $context
+    main2:
+    - fixture:
+        ref: $list

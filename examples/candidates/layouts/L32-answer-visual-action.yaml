@@ -1,0 +1,42 @@
+id: L32
+key: answer-visual-action
+name: 结论、主图与行动
+family: 结论与行动
+narrative: 结论 → 主图与依据 → 下一步
+use: 有明确判断，需要用一张主图解释并落到行动。
+not_for: 素材没有结论或没有后续动作时，不应凭空补齐。
+similar: 接近 briefing：这里增加独立的底部行动带；可视作其扩展变体。
+rows:
+- - - answer
+    - 1
+- - - main
+    - 3
+  - - basis
+    - 1
+- - - action
+    - 1
+row_weights:
+- 0.55
+- 3.2
+- 0.55
+regions:
+  answer: 结论
+  main: 主图
+  basis: 依据 / 边界
+  action: 后续行动
+sample:
+  topic: 版式组合 · 示意内容
+  title: 先给出结论，再看关系与下一步
+  slots:
+    answer:
+    - fixture:
+        ref: $summary
+    main:
+    - fixture:
+        ref: BF
+    basis:
+    - fixture:
+        ref: $facts
+    action:
+    - fixture:
+        ref: $action

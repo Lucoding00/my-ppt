@@ -1,0 +1,35 @@
+id: L39
+key: two-proofs-one-map
+name: 双证据、下方主图
+family: 证据与推导
+narrative: 两条证据 → 主体解释
+use: 先给两类观察，再用完整主图整理关系。
+not_for: 主图高度不足以表达复杂结构时。
+similar: 与 evidence 都是上双栏、下通栏；这里下区是较高的主图而非紧凑底栏，属于尺寸变体。
+rows:
+- - - proof1
+    - 1
+  - - proof2
+    - 1
+- - - main
+    - 1
+row_weights:
+- 1
+- 2.1
+regions:
+  proof1: 证据一
+  proof2: 证据二
+  main: 综合主图
+sample:
+  topic: 版式组合 · 示意内容
+  title: 从两条证据进入整体关系
+  slots:
+    proof1:
+    - fixture:
+        ref: $facts
+    proof2:
+    - fixture:
+        ref: $context
+    main:
+    - fixture:
+        ref: GO

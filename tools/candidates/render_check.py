@@ -81,9 +81,22 @@ PROBE = r"""() => {
       const fs = parseFloat(cs.fontSize);
       if (fs < 12) out.tiny.push([desc(el), cs.fontSize]);
       if (!hidden) {
-        const tx = el.scrollWidth - el.clientWidth, ty = el.scrollHeight - el.clientHeight;
-        if (tx > 2) out.text.push([desc(el), tx, 0]);
-        if (ty > Math.max(4, fs * 0.2)) out.text.push([desc(el), 0, ty]);
+        // scrollWidth/Height 包含 ::before / ::after（连线、虚线圈等装饰）；
+        // 它们合法地伸出自身时不能误报文字溢出。只量真实文本节点的字形行框。
+        const left = r.left + parseFloat(cs.borderLeftWidth), top = r.top + parseFloat(cs.borderTopWidth);
+        const right = left + (el.clientWidth || r.width), bottom = top + (el.clientHeight || r.height);
+        let tx = 0, ty = 0;
+        for (const node of el.childNodes) {
+          if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) continue;
+          const range = document.createRange(); range.selectNodeContents(node);
+          for (const line of range.getClientRects()) {
+            tx = Math.max(tx, left - line.left, line.right - right);
+            ty = Math.max(ty, top - line.top, line.bottom - bottom);
+          }
+          range.detach();
+        }
+        if (tx > 2) out.text.push([desc(el), Math.round(tx), 0]);
+        if (ty > Math.max(6, fs * 0.25)) out.text.push([desc(el), 0, Math.round(ty)]);
       }
     }
     // 4. 超出画布

@@ -1,0 +1,44 @@
+id: L37
+key: center-four-supports
+name: 中轴主图、四角支撑
+family: 总览与解析
+narrative: 中央主体 ↔ 四项外围支撑
+use: 一个主体需要从四个方向补充条件、证据或应用。
+not_for: 外围事项过长，或中心图需要全页宽度时。
+similar: 基于 hub 将两翼各分成上下两区；不是新的关系图组件。
+rows:
+- - - - left1
+      - left2
+    - 1
+  - - main
+    - 2.4
+  - - - right1
+      - right2
+    - 1
+row_weights:
+- 1
+regions:
+  left1: 左上支撑
+  left2: 左下支撑
+  main: 中央主体
+  right1: 右上支撑
+  right2: 右下支撑
+sample:
+  topic: 版式组合 · 示意内容
+  title: 围绕中心主体阅读四项支撑
+  slots:
+    left1:
+    - fixture:
+        ref: $context
+    left2:
+    - fixture:
+        ref: $note
+    main:
+    - fixture:
+        ref: SF
+    right1:
+    - fixture:
+        ref: $facts
+    right2:
+    - fixture:
+        ref: $quote

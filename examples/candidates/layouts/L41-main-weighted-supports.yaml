@@ -1,0 +1,41 @@
+id: L41
+key: main-weighted-supports
+name: 主图、非等宽三项支撑
+family: 总览与解析
+narrative: 整体主图 → 三项支撑（中间重点）
+use: 总览之后有三项支撑，其中中项需要更多空间。
+not_for: 三项必须等宽、等权比较时，优先 panorama。
+similar: panorama 的宽度变体：下方按 1∶2∶1 分区。
+rows:
+- - - main
+    - 1
+- - - first
+    - 1
+  - - middle
+    - 2
+  - - third
+    - 1
+row_weights:
+- 2.2
+- 1.2
+regions:
+  main: 整体主图
+  first: 左支撑
+  middle: 重点支撑
+  third: 右支撑
+sample:
+  topic: 版式组合 · 示意内容
+  title: 整体关系下展开重点支撑
+  slots:
+    main:
+    - fixture:
+        ref: GT
+    first:
+    - fixture:
+        ref: $context
+    middle:
+    - fixture:
+        ref: $facts
+    third:
+    - fixture:
+        ref: $quote

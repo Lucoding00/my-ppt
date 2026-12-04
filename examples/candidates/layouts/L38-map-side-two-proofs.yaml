@@ -1,0 +1,41 @@
+id: L38
+key: map-side-two-proofs
+name: 主图侧注、下方双依据
+family: 证据与推导
+narrative: 主图与侧注 → 两条独立依据
+use: 一张主图需要同步提示边界，再用两栏解释依据。
+not_for: 没有足够依据支撑两栏时。
+similar: 接近 overview；上方不是通栏，而是主图加侧注。
+rows:
+- - - main
+    - 3
+  - - aside
+    - 1
+- - - proof1
+    - 1
+  - - proof2
+    - 1
+row_weights:
+- 2.5
+- 1.2
+regions:
+  main: 主图
+  aside: 侧注
+  proof1: 依据一
+  proof2: 依据二
+sample:
+  topic: 版式组合 · 示意内容
+  title: 先读主体，再核对两条依据
+  slots:
+    main:
+    - fixture:
+        ref: BF
+    aside:
+    - fixture:
+        ref: $context
+    proof1:
+    - fixture:
+        ref: $facts
+    proof2:
+    - fixture:
+        ref: $list

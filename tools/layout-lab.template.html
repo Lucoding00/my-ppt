@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>版式与组件组合 · 候选实验室</title>
+<style>
+:root{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#262423;background:#f4f2ef;--ink:#262423;--red:#a71e28;--red-dark:#871821;--line:#dfdad5;--muted:#716b66;--paper:#fff}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c54943;outline-offset:2px}
+.topline{height:5px;background:var(--red)}main{max-width:1536px;margin:auto;padding:36px clamp(16px,4vw,56px) 80px}
+.masthead{display:flex;justify-content:space-between;align-items:end;gap:28px;padding-bottom:26px;border-bottom:1px solid #cfc8c1}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:800;letter-spacing:.13em}
+.eyebrow:before{content:"";width:26px;height:3px;background:var(--red)}h1{margin:10px 0 10px;font-size:clamp(29px,3.4vw,46px);letter-spacing:-.04em;line-height:1.14}
+.lead{margin:0;max-width:780px;color:#665f5a;font-size:15px;line-height:1.7}.stats{display:flex;flex:none;gap:26px}.stat{border-left:1px solid var(--line);padding-left:18px}.stat b{display:block;font-size:25px;line-height:1.15}.stat span{font-size:12px;color:var(--muted)}
+.notice{margin:18px 0 22px;display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border:1px solid #e6dbd4;background:#fffaf6;color:#625b56;font-size:13px;line-height:1.65}.notice strong{color:var(--red);white-space:nowrap}
+.workspace{background:white;border:1px solid var(--line);box-shadow:0 7px 24px #21160f09;padding:clamp(16px,2vw,26px);scroll-margin-top:12px}
+.work-head{display:flex;align-items:start;justify-content:space-between;gap:15px;margin-bottom:18px}.work-head h2{font-size:22px;line-height:1.25;margin:6px 0 5px}.work-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.chip{display:inline-block;font-size:11px;font-weight:800;color:white;background:var(--red);padding:3px 7px;letter-spacing:.04em}.state{display:inline-block;margin-left:7px;color:#786b60;font-size:12px;font-weight:600}
+.controls-bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.btn{border:1px solid #d8d0ca;background:#fff;color:#443d3a;padding:8px 11px;border-radius:3px;font-size:13px;line-height:1.3}.btn:hover{border-color:var(--red);color:var(--red)}.btn.primary{background:var(--red);border-color:var(--red);color:white}.btn.primary:hover{background:var(--red-dark)}.btn[aria-pressed=true]{background:#292725;border-color:#292725;color:white}
+.work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:22px;align-items:start}.preview-pane{min-width:0}.preview-mat{padding:12px;background:#ece9e5;border:1px solid #dfd9d3}.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;box-shadow:0 2px 8px #21150f14}.frame iframe{position:absolute;top:0;left:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none;background:white}
+.preview-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:9px 0 0;color:var(--muted);font-size:12px}.preview-caption b{color:#554d47}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.panel{min-width:0;background:#f8f7f5;border:1px solid #e8e3de;padding:16px}.panel h3{font-size:15px;margin:0 0 5px}.panel>p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}.search{display:block;width:100%;min-width:0;border:1px solid #d8d2cc;background:#fff;padding:9px 10px;font-size:13px;margin-bottom:14px}.slot{padding:11px 0;border-top:1px solid #e1dcd6}.slot:first-of-type{border-top:0}.slot label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;margin-bottom:6px}.slot label small{font-size:11px;color:#8b8178;font-weight:400;white-space:nowrap}.slot select{width:100%;min-width:0;border:1px solid #d7d0c9;background:white;color:#292623;border-radius:2px;padding:8px 7px;font-size:13px}.slot .fit{margin:5px 0 0;color:#8a8178;font-size:11px;line-height:1.5}.panel .hint{margin:10px 0 0}
+details.source{margin-top:14px;border-top:1px solid #ece7e3;padding-top:14px}summary{cursor:pointer;color:var(--red);font-weight:700;font-size:13px}details.source p{margin:8px 0;font-size:12px;color:var(--muted)}textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #d8d2cc;background:#faf9f8;padding:10px;font:12px/1.5 Consolas,monospace;color:#403c39}#htmlStatus{font-size:12px;color:#645c56;margin-left:8px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:44px 0 16px}.section-head h2{margin:3px 0 4px;font-size:26px;letter-spacing:-.02em}.section-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.counter{font-size:13px;color:var(--muted);white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.filters button{border:1px solid transparent;background:transparent;color:#615952;padding:7px 10px;border-radius:3px;font-size:13px}.filters button[aria-pressed=true]{background:#f7e5e1;border-color:#e6c7c0;color:var(--red);font-weight:700}
+.pickbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:10px 12px;background:#eae6e1}.pickbar label{font-size:12px;font-weight:700;white-space:nowrap}.pickbar input{min-width:120px;flex:1;background:white;border:1px solid #d7d0c9;padding:8px;font:13px Consolas,monospace}.pickbar span{width:100%;color:#776d65;font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.layout-card{min-width:0;background:white;border:1px solid var(--line);display:flex;flex-direction:column}.layout-card.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}.layout-card .card-open{display:block;width:100%;padding:10px;border:0;background:#efedeb;text-align:left}.layout-card .card-open:hover{background:#e6e1dc}.card-open img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:white;border:1px solid #e3deda}.card-body{flex:1;padding:14px 16px 8px}.card-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card-title strong{font-size:16px;line-height:1.3}.card-id{font:700 12px Consolas,monospace;color:var(--red)}.family{margin-left:auto;color:#82786f;font-size:11px}.card-body p{margin:7px 0 0;color:#6e6760;font-size:12px;line-height:1.55}.card-body .similar{color:#8b8178}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px 14px}.card-foot label{display:flex;align-items:center;gap:6px;font-size:13px}.card-foot input{accent-color:var(--red)}.card-foot button{border:0;background:none;padding:4px;color:var(--red);font-size:13px;font-weight:700}.card-foot button:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:32px;text-align:center;background:white;color:var(--muted)}
+dialog{width:min(96vw,1320px);max-width:none;max-height:95vh;border:0;background:#f4f2ef;padding:12px}dialog::backdrop{background:#181514c9}.dialog-bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}.dialog-bar strong{font-size:15px}.dialog-bar span{color:var(--muted);font-size:12px}.dialog-bar button{margin-left:auto}.modal-scroll{max-height:78vh;overflow:auto;background:#e9e4df}.modal-scroll iframe{display:block;width:1280px;height:720px;border:0;background:white}.foot{margin-top:35px;color:#8b8178;font-size:12px;line-height:1.7}
+@media(max-width:1050px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid{grid-template-columns:minmax(0,1fr) minmax(250px,300px)}.stats{gap:12px}.stat{padding-left:12px}}
+@media(max-width:760px){main{padding-top:24px}.masthead{display:block}.stats{margin-top:20px}.work-head{display:block}.controls-bar{justify-content:flex-start;margin-top:14px}.work-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.section-head{align-items:start}.notice{display:block}.notice strong{display:block}.panel{padding:14px}.slot select{font-size:16px}.preview-mat{padding:8px}.dialog-bar span{display:none}}
+</style></head><body><div class="topline"></div><main>
+<header class="masthead"><div><div class="eyebrow">MY-PPT · LAYOUT LAB</div><h1>版式与组件，自由组合</h1><p class="lead">先挑阅读结构，再为每个区域替换合适的组件。切换后会即时渲染真实页面，而不是只改变示意图。</p></div>
+<div class="stats"><div class="stat"><b id="layoutCount">—</b><span>个待评版式</span></div><div class="stat"><b id="componentCount">—</b><span>个正式组件样例</span></div></div></header>
+<div class="notice"><strong>先试用，再定稿</strong><span>本批均为候选，原有 17 个正式版式不变。下拉项按 1280 × 720 <b>单槽内置样例</b>筛选，其他槽位使用短占位，并未穷举组合；组件示例彼此独立，不表示业务上有关联。不同浏览器和字体可能改变排版；组合或更换真实素材后仍需核验语义、来源、字号与溢出。</span></div>
+<section class="workspace" id="workspace" aria-label="版式组合预览">
+  <div class="work-head"><div><div><span id="activeId" class="chip"></span><span class="state">版式候选 · 未入库</span></div><h2 id="activeName"></h2><p id="activeNarrative"></p></div>
+  <div class="controls-bar" aria-label="预览操作"><button class="btn" id="contentMode" type="button" aria-pressed="true">实稿</button><button class="btn" id="wireMode" type="button" aria-pressed="false">看分区</button><button class="btn" id="enlarge" type="button">放大预览 ↗</button><button class="btn" id="reset" type="button">恢复默认</button><button class="btn primary" id="download" type="button">下载示意页</button></div></div>
+  <div class="work-grid"><div class="preview-pane"><div class="preview-mat"><div class="frame" id="mainFrame"><iframe title="1280 × 720 版式组合预览" sandbox=""></iframe></div></div>
+    <div class="preview-caption"><b>实际画布 · 1280 × 720</b><span id="currentRefs" aria-live="polite"></span></div><p class="hint" id="activeUse"></p></div>
+    <aside class="panel"><h3>替换各区域内容</h3><p>请选择适合该槽位的内容。每页保留 1–2 个不同正式组件，其余可放说明图元。</p><label class="hint" for="search">查找组件代号或名称</label><input class="search" id="search" type="search" placeholder="例如 BF、账龄、流程" autocomplete="off"><div id="slots"></div><p class="hint">未出现的组件是其内置样例未通过本次单槽检查，不代表组件本身不可用；当前组合与实际内容需重新校验。</p></aside></div>
+  <details class="source" id="source"><summary>查看 / 复制当前示意页 HTML</summary><p>下载被预览环境拦截时，可全选下方源码手动保存为 .html。候选未接入正式生成流水线，源码仅用于离线预览。</p><textarea id="htmlOutput" readonly aria-label="当前示意页 HTML"></textarea><div><button class="btn" id="copyHtml" type="button">复制 HTML</button><span id="htmlStatus" role="status"></span></div></details>
+</section>
+<div class="section-head"><div><div class="eyebrow">EXPLORE LAYOUTS</div><h2>挑选页面阅读结构</h2><p>卡片展示默认实稿；选择版式后，可在上方逐槽切换。近形标注便于合并或筛选。</p></div><span class="counter" id="visibleCount" aria-live="polite"></span></div>
+<nav class="filters" id="filters" aria-label="按叙事族筛选版式"></nav>
+<div class="pickbar"><label for="picked">已选候选</label><input id="picked" readonly placeholder="勾选你希望保留的版式"><button class="btn" id="copyPicked" type="button">复制编号</button><button class="btn" id="clearPicked" type="button">清空</button><span id="storageStatus" role="status"></span></div>
+<div class="gallery" id="gallery"></div>
+<p class="foot">示意内容均为占位或组件示例；仅测试本页内置内容，不对业务关系、事实或任意文本长度作保证。<br>正式组件与既有版式未因本批候选改动，候选确认后再接入正式生成流程。</p>
+</main>
+<dialog id="viewer" aria-labelledby="viewerTitle"><div class="dialog-bar"><strong id="viewerTitle">原尺寸预览</strong><span>1280 × 720 · 可横向、纵向滚动</span><button class="btn" id="closeViewer" type="button">关闭 ×</button></div><div class="modal-scroll"><iframe id="largeFrame" title="原尺寸版式组合预览" sandbox=""></iframe></div></dialog>
+<noscript>此版式实验室需要启用 JavaScript 才能切换组件。</noscript>
+<script>
+const DATA=/*LAYOUT_LAB_DATA*/null;
+const $=selector=>document.querySelector(selector);
+const layouts=DATA.layouts, byId=new Map(layouts.map(item=>[item.id,item]));
+const states=new Map(), favourites=new Set();
+const storeKey="my-ppt:layout-lab:favourites:v1";
+let storageAvailable=true, active=layouts[0], mode="content", filter="全部";
+try{for(const id of JSON.parse(localStorage.getItem(storeKey)||"[]"))if(byId.has(id))favourites.add(id)}catch{storageAvailable=false}
+$("#layoutCount").textContent=DATA.summary.layouts;
+$("#componentCount").textContent=DATA.summary.formal_components;
+function layoutState(item){if(!states.has(item.id))states.set(item.id,Object.fromEntries(item.slots.map(s=>[s.name,s.default])));return states.get(item.id)}
+function isFormal(ref){return !ref.startsWith("$")}
+function itemFor(ref){return isFormal(ref)?DATA.components[ref]:DATA.primitives[ref]}
+function labelFor(ref){const item=itemFor(ref);return isFormal(ref)?ref+" · "+item.name:item.name}
+function escapeText(value){return String(value).replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\x27":"&#39;"}[c]))}
+function buildPage(item,state,wire){
+  const doc=new DOMParser().parseFromString(item.body,"text/html");
+  for(const slot of item.slots){const node=doc.querySelector('[data-slot="'+slot.name+'"]');node.innerHTML=itemFor(state[slot.name]).html}
+  const formal=[...new Set(Object.values(state).filter(isFormal))].sort();
+  const declaration=[...doc.body.childNodes].find(n=>n.nodeType===8 && /^\s*components\s*:/.test(n.data));
+  if(!declaration)throw new Error("缺少组件声明");
+  declaration.data=" components: "+(formal.length?formal.map(code=>code+"=yes").join(" "):"none")+" ";
+  return '<!doctype html><html lang="zh-CN"'+(wire?' class="wire"':'')+'><head><meta charset="utf-8"><title>'+escapeText(item.name)+' · 版式示意</title><style>'+DATA.css+'</style></head>'+doc.body.outerHTML+'</html>';
+}
+const mainFrame=$("#mainFrame"), preview=mainFrame.querySelector("iframe"), large=$("#largeFrame");
+const observer=new ResizeObserver(entries=>{for(const entry of entries){const frame=entry.target.querySelector("iframe");if(frame)frame.style.transform="scale("+(entry.contentRect.width/1280)+")"}});
+observer.observe(mainFrame);
+function refreshPreview(){
+  const state=layoutState(active), html=buildPage(active,state,mode==="wire");
+  preview.srcdoc=html;
+  if($("#viewer").open)large.srcdoc=html;
+  const used=Object.values(state).filter(isFormal);
+  $("#currentRefs").textContent="当前组件："+(used.length?used.join(" / "):"无");
+  if($("#source").open)$("#htmlOutput").value=buildPage(active,state,false);
+}
+function appendOption(group,ref,state,slot){
+  const option=document.createElement("option");option.value=ref;option.textContent=labelFor(ref);
+  const others=Object.entries(state).filter(([key,value])=>key!==slot.name && isFormal(value)).map(([,value])=>value);
+  if(isFormal(ref))option.disabled=others.length>=2 || others.includes(ref);
+  else option.disabled=isFormal(state[slot.name]) && others.length===0;
+  group.append(option);
+}
+function renderSlots(){
+  const state=layoutState(active), box=$("#slots"),query=$("#search").value.trim().toLowerCase();box.replaceChildren();
+  for(const slot of active.slots){
+    const wrap=document.createElement("div");wrap.className="slot";
+    const label=document.createElement("label"),small=document.createElement("small"),select=document.createElement("select");
+    const labelText=document.createElement("span");labelText.textContent=slot.label;small.textContent=slot.size[0]+" × "+slot.size[1]+" px";
+    select.id="slot-"+slot.name;label.htmlFor=select.id;label.append(labelText,small);
+    const prim=document.createElement("optgroup");prim.label="辅助信息图元";
+    for(const ref of slot.allowed.filter(x=>!isFormal(x))){if(!query||labelFor(ref).toLowerCase().includes(query)||state[slot.name]===ref)appendOption(prim,ref,state,slot)}
+    if(prim.children.length)select.append(prim);
+    const groups=new Map();
+    for(const ref of slot.allowed.filter(isFormal)){
+      const item=DATA.components[ref];
+      if(query && !(ref+" "+item.name+" "+item.category).toLowerCase().includes(query) && state[slot.name]!==ref)continue;
+      if(!groups.has(item.category)){const group=document.createElement("optgroup");group.label="正式组件 · "+item.category;groups.set(item.category,group)}
+      appendOption(groups.get(item.category),ref,state,slot);
+    }
+    for(const group of groups.values())select.append(group);
+    select.value=state[slot.name];
+    select.addEventListener("change",()=>{state[slot.name]=select.value;renderSlots();refreshPreview()});
+    const fit=document.createElement("p");fit.className="fit";fit.textContent="单槽测试通过 "+slot.allowed.filter(isFormal).length+" 个正式组件样例 · 未通过项已隐藏";
+    wrap.append(label,select,fit);box.append(wrap);
+  }
+}
+function setActive(id,scroll){
+  active=byId.get(id);$("#activeId").textContent=active.id;$("#activeName").textContent=active.name;
+  $("#activeNarrative").textContent=active.narrative;$("#activeUse").textContent="适用："+active.use+" 不适用："+active.notFor;
+  $("#search").value="";renderSlots();refreshPreview();renderCards();
+  if(scroll)$("#workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setMode(next){mode=next;$("#contentMode").setAttribute("aria-pressed",mode==="content");$("#wireMode").setAttribute("aria-pressed",mode==="wire");refreshPreview()}
+$("#contentMode").onclick=()=>setMode("content");$("#wireMode").onclick=()=>setMode("wire");
+$("#search").addEventListener("input",renderSlots);
+$("#reset").onclick=()=>{states.delete(active.id);renderSlots();refreshPreview()};
+$("#enlarge").onclick=()=>{$("#viewerTitle").textContent=active.id+" · "+active.name;large.srcdoc=buildPage(active,layoutState(active),mode==="wire");$("#viewer").showModal()};
+$("#closeViewer").onclick=()=>$("#viewer").close();
+$("#source").addEventListener("toggle",()=>{if($("#source").open)$("#htmlOutput").value=buildPage(active,layoutState(active),false)});
+async function copyValue(input,status){try{await navigator.clipboard.writeText(input.value);status.textContent="已复制"}catch{input.focus();input.select();status.textContent="请手动复制选中的内容"}}
+$("#copyHtml").onclick=()=>copyValue($("#htmlOutput"),$("#htmlStatus"));
+$("#download").onclick=()=>{const text=buildPage(active,layoutState(active),false),url=URL.createObjectURL(new Blob([text],{type:"text/html;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download=active.id+"-layout-example.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$("#htmlStatus").textContent="若下载被拦截，请展开下方源码手动保存。";$("#source").open=true};
+function updateFavourites(){
+  const ids=layouts.filter(item=>favourites.has(item.id)).map(item=>item.id);$("#picked").value=ids.join("、");
+  $("#copyPicked").disabled=!ids.length;$("#clearPicked").disabled=!ids.length;
+  if(storageAvailable){try{localStorage.setItem(storeKey,JSON.stringify(ids))}catch{storageAvailable=false}}
+  $("#storageStatus").textContent=storageAvailable?"选择保存在当前浏览器；换设备前请复制编号。":"当前受限预览无法保存选择；请复制或记下编号。";
+}
+$("#copyPicked").onclick=()=>copyValue($("#picked"),$("#storageStatus"));
+$("#clearPicked").onclick=()=>{favourites.clear();updateFavourites();renderCards()};
+function renderFilters(){
+  const nav=$("#filters");nav.replaceChildren();
+  for(const name of ["全部","仅看已选",...new Set(layouts.map(item=>item.family))]){
+    const b=document.createElement("button");b.type="button";b.textContent=name;b.setAttribute("aria-pressed",name===filter);
+    b.onclick=()=>{filter=name;renderFilters();renderCards()};nav.append(b);
+  }
+}
+function renderCards(){
+  const visible=layouts.filter(item=>filter==="全部"||(filter==="仅看已选"?favourites.has(item.id):item.family===filter));
+  $("#visibleCount").textContent=visible.length+" / "+layouts.length+" 个版式";const gallery=$("#gallery");gallery.replaceChildren();
+  if(!visible.length){const empty=document.createElement("p");empty.className="empty";empty.textContent="当前没有符合条件的版式。";gallery.append(empty);return}
+  for(const item of visible){
+    const card=document.createElement("article");card.className="layout-card"+(item===active?" active":"");card.dataset.id=item.id;
+    const open=document.createElement("button");open.type="button";open.className="card-open";open.setAttribute("aria-label","试用 "+item.id+" "+item.name);open.onclick=()=>setActive(item.id,true);
+    const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";open.append(img);
+    const body=document.createElement("div");body.className="card-body";
+    const title=document.createElement("div");title.className="card-title";
+    const code=document.createElement("span");code.className="card-id";code.textContent=item.id;
+    const name=document.createElement("strong");name.textContent=item.name;
+    const family=document.createElement("span");family.className="family";family.textContent=item.family;title.append(code,name,family);
+    const narrative=document.createElement("p");narrative.textContent=item.narrative;
+    const similar=document.createElement("p");similar.className="similar";similar.textContent="近形："+item.similar;body.append(title,narrative,similar);
+    const foot=document.createElement("div");foot.className="card-foot";const label=document.createElement("label"),check=document.createElement("input");check.type="checkbox";check.checked=favourites.has(item.id);check.setAttribute("aria-label","选中 "+item.id+" "+item.name);
+    check.onchange=()=>{if(check.checked)favourites.add(item.id);else favourites.delete(item.id);updateFavourites();if(filter==="仅看已选")renderCards()};label.append(check,"选中保留");
+    const apply=document.createElement("button");apply.type="button";apply.textContent="试用此版式 →";apply.onclick=()=>setActive(item.id,true);foot.append(label,apply);card.append(open,body,foot);gallery.append(card);
+  }
+}
+renderFilters();updateFavourites();setActive(active.id,false);
+</script></body></html>

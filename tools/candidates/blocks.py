@@ -205,6 +205,12 @@ def b_html(p):
     return p["markup"]
 
 
+def b_fixture(p):
+    """候选版式复用正式 Playbook 骨架或共享占位图元。"""
+    from tools.candidates.layout_fixtures import fixture
+    return fixture(p["ref"])
+
+
 # ------------------------------------------------------------- 正式组件块
 def c_waterfall(p):
     cols = []
@@ -357,7 +363,7 @@ BLOCKS = {
     "deflist": b_deflist, "ring": b_ring, "stats": b_stats, "rankbar": b_rankbar,
     "quote": b_quote, "flow": b_flow, "timeline": b_timeline, "panel": b_panel,
     "row": b_row, "stack": b_stack, "component": b_component, "html": b_html,
-    "wt": b_wt,
+    "fixture": b_fixture, "wt": b_wt,
 }
 
 

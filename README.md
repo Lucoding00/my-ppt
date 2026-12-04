@@ -24,6 +24,8 @@ tools/sync_site_catalog.py 生成 docs/site 的自包含选型册
 tools/build_information_review.py 用候选截图重建信息组件评审页
 tools/build_selected_review.py 重新渲染 BF / IP / TC 并生成本批结果页
 tools/test_causal_components.py 因果组件的结构、状态与渲染回归
+tools/build_layout_lab.py 生成版式候选及可替换组件的自包含评审页
+tools/test_layout_lab.py 版式契约、适配矩阵与交互回归
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
 inputs/source-10pages.md 输入素材样例（10 页，一整份）
@@ -63,7 +65,22 @@ python -m tools.build_selected_review
 python -m tools.test_causal_components
 ```
 
-运行 `python tools/layout_gallery.py` 生成版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：73 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+### 版式候选：可替换组件
+
+[打开版式与组件组合实验室](docs/site/layout-candidates.html)。本批有 **12 个版式候选 L32–L43**，正式版式仍为 17 个；未确认前候选不写入正式 `LAYOUTS`。每张版式按阅读顺序分槽，可逐槽替换通过样例检查的正式组件或辅助图元；当前页最多放 2 个不同的正式组件，其余槽位用图元。73 个正式组件的 Playbook 样例都至少在一个候选槽位通过了检查，但不是每个组件都适合每个槽位。
+
+可切换实稿 / 分区图、放大、搜索组件、勾选版式、下载示意页或复制 HTML。示例彼此独立，不能作为业务结论；单槽测试时其余槽是短占位，没有穷举多个槽位的组合。实际组合或真实素材仍需核验语义、数值、来源、字号及溢出。下载的候选页可离线预览，候选编号尚不能传给正式流水线的 `--layout`，待选择后再接入。
+
+重建与测试（需要 review 依赖、Playwright / Chromium）：
+
+```bash
+python -m tools.build_layout_lab
+python -m tools.test_layout_lab
+```
+
+兼容矩阵保存在 `examples/candidates/layout-compatibility.json`；候选契约在 `examples/candidates/layouts/`，截图与交互数据内嵌于评审页。生成器用 Chromium 和构建环境的系统字体检查 1280×720 渲染、组件示例结构、BF / IP / TC 和 AG 的部分几何，以及短标签、SF / BF / AG 的部分可读性；不同浏览器或字体可能影响排版，这不是所有视觉细节或业务语义的穷举检查。
+
+运行 `python tools/layout_gallery.py` 可生成已有正式版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：73 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
 AG 的回归命令（不调用模型）：
 
@@ -85,7 +102,7 @@ python -m tools.test_candidate_status_render
 
 打开 `out/composed/page-p01.html` 查看成品。同目录的 `body-p01.html` 是正文片段，`p01.report.json` 记录所选版式和各轮校验结果。
 
-默认 `--layout auto` 让模型按素材选择版式，也可以指定下表中的名称。每个内容区可独立组合现有组件和图元，页头、结论条和图表脚本沿用原有规则。
+默认 `--layout auto` 让模型按素材选择正式版式，也可以指定下表中的名称。通用版式的内容区可组合现有组件和图元；`layer-cutaway`、`exchange-brief`、`scope-atlas`、`dependency-review` 是保留原行为的签名版式，主槽仍绑定指定组件。`briefing` 的指标带仍要求指定图元。页头、结论条和图表脚本沿用原有规则。
 
 | 名称 | 内容区 | 适合的组合示例 |
 |---|---|---|

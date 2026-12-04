@@ -1,0 +1,48 @@
+id: L40
+key: answer-three-action
+name: 结论、三项展开与行动
+family: 结论与行动
+narrative: 结论 → 三项并列展开 → 下一步
+use: 已有一个判断，需要分成三个方面解释并结束在行动。
+not_for: 三个方面不是同级，或没有结论与行动依据时。
+similar: 基于 triptych 增加顶、底两条短带；与三项组件无绑定。
+rows:
+- - - answer
+    - 1
+- - - first
+    - 1
+  - - second
+    - 1
+  - - third
+    - 1
+- - - action
+    - 1
+row_weights:
+- 0.55
+- 3.2
+- 0.55
+regions:
+  answer: 结论
+  first: 第一项
+  second: 第二项
+  third: 第三项
+  action: 行动
+sample:
+  topic: 版式组合 · 示意内容
+  title: 结论先行，三项展开，最后行动
+  slots:
+    answer:
+    - fixture:
+        ref: $summary
+    first:
+    - fixture:
+        ref: QA
+    second:
+    - fixture:
+        ref: $facts
+    third:
+    - fixture:
+        ref: $context
+    action:
+    - fixture:
+        ref: $action

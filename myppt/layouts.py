@@ -1,4 +1,6 @@
 """将模型填好的内容区组装成固定的 Flex 版式。"""
+from math import isfinite
+
 from bs4 import BeautifulSoup, Comment, Tag
 
 # 每行包含 (槽位名, 相对宽度)。一列里的槽位名元组表示纵向分区。
@@ -79,7 +81,8 @@ briefing 版式的 metrics 放 ppt-numwall ppt-numwall--strip（保留原有子�
 """ + "\n".join(lines)
 
 
-def compose(body: str, requested: str) -> tuple[str, str]:
+def compose(body: str, requested: str, *, row_weights: tuple[float, ...] | None = None) -> tuple[str, str]:
+    """装配槽位；row_weights 供候选版式测试不等高行，不改变正式版式默认行为。"""
     soup = BeautifulSoup(body, "html.parser")
     mains = soup.select("#slideContent > .row-main")
     if len(mains) != 1:
@@ -89,6 +92,19 @@ def compose(body: str, requested: str) -> tuple[str, str]:
     if layout not in LAYOUTS or requested not in ("auto", layout):
         raise ValueError(f"data-layout={layout!r} 不符合版式要求 {requested}")
     rows = LAYOUTS[layout][1]
+    if row_weights is not None:
+        if not isinstance(row_weights, (list, tuple)) or any(isinstance(weight, bool) for weight in row_weights):
+            raise ValueError("版式行权重必须是正数列表")
+        try:
+            weights = tuple(float(weight) for weight in row_weights)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("版式行权重必须是正数") from exc
+        if len(weights) != len(rows) or any(not isfinite(weight) or weight <= 0 for weight in weights):
+            raise ValueError("版式行权重须为与行数一致的正数")
+        if any((layout, index) in COMPACT_ROWS for index in range(len(rows))):
+            raise ValueError("不等高行权重不能与内容自适应行同时使用")
+    else:
+        weights = None
     expected = slot_names(rows)
     slots = {}
     for child in main.children:
@@ -114,7 +130,10 @@ def compose(body: str, requested: str) -> tuple[str, str]:
     main["style"] = "flex: 1; min-height: 0; gap: 14px;"
     for index, row in enumerate(rows):
         compact = (layout, index) in COMPACT_ROWS
-        style = "flex: 0 0 auto;" if compact else main["style"]
+        if weights is not None:
+            style = f"flex: {weights[index]:g}; min-height: 0; min-width: 0; gap: 14px;"
+        else:
+            style = "flex: 0 0 auto;" if compact else main["style"]
         band = soup.new_tag("div", attrs={"class": "row", "style": style})
         main.append(band)
         for cell, weight in row:

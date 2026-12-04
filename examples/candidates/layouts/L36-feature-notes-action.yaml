@@ -1,0 +1,40 @@
+id: L36
+key: feature-notes-action
+name: 主图、双注与行动
+family: 结论与行动
+narrative: 主图 → 两项说明 → 底部行动
+use: 主体关系较复杂，同时需要解释条件与后续动作。
+not_for: 正文已密集到没有空间容纳独立行动带时。
+similar: 在 feature 的主图加双注基础上，增加底部行动带。
+rows:
+- - - main
+    - 3
+  - - - detail
+      - risk
+    - 2
+- - - action
+    - 1
+row_weights:
+- 3.4
+- 0.6
+regions:
+  main: 主图
+  detail: 解释
+  risk: 边界 / 风险
+  action: 后续行动
+sample:
+  topic: 版式组合 · 示意内容
+  title: 主体关系、使用边界与下一步
+  slots:
+    main:
+    - fixture:
+        ref: TC
+    detail:
+    - fixture:
+        ref: $facts
+    risk:
+    - fixture:
+        ref: $context
+    action:
+    - fixture:
+        ref: $action

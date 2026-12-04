@@ -1,0 +1,41 @@
+id: L34
+key: proofs-then-map
+name: 三条依据、底部主图
+family: 证据与推导
+narrative: 三项依据 → 汇总到一张主图
+use: 先列并行依据，再用一张较大主图统一解释。
+not_for: 三项之间并不平行，或没有汇总关系时。
+similar: 是 panorama 的上下反转：先依据，后主图。
+rows:
+- - - proof1
+    - 1
+  - - proof2
+    - 1
+  - - proof3
+    - 1
+- - - main
+    - 1
+row_weights:
+- 1
+- 2.5
+regions:
+  proof1: 依据一
+  proof2: 依据二
+  proof3: 依据三
+  main: 汇总主图
+sample:
+  topic: 版式组合 · 示意内容
+  title: 先看并列依据，再读总体情况
+  slots:
+    proof1:
+    - fixture:
+        ref: $context
+    proof2:
+    - fixture:
+        ref: $numbers
+    proof3:
+    - fixture:
+        ref: $quote
+    main:
+    - fixture:
+        ref: AG

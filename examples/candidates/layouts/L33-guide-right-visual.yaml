@@ -1,0 +1,33 @@
+id: L33
+key: guide-right-visual
+name: 左侧引导、右侧主图
+family: 总览与解析
+narrative: 左侧背景与约束 → 右侧主体
+use: 读者需要先了解背景和判断边界，再阅读宽幅主图。
+not_for: 主图无法在右侧宽区清晰展开或缺少背景时。
+similar: 接近 feature 的镜像：双注在左，主视觉在右；方向和阅读顺序不同。
+rows:
+- - - - context
+      - criteria
+    - 1
+  - - main
+    - 3
+row_weights:
+- 1
+regions:
+  context: 背景
+  criteria: 前提 / 边界
+  main: 主图
+sample:
+  topic: 版式组合 · 示意内容
+  title: 先交代背景，再展开主体关系
+  slots:
+    context:
+    - fixture:
+        ref: $context
+    criteria:
+    - fixture:
+        ref: $list
+    main:
+    - fixture:
+        ref: IP
