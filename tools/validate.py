@@ -33,6 +33,7 @@ STRUCT_LETTERS = set("BIJNPV") | {
                                   "SF","SM","ST","SY","TC","TF","TT","VC","VR",
                                   "A","AL","BC","BI","QA","SL","WT",
                                   "SW","PF","PE",
+                                  "SW","PF","PE","SC",
                                   }
 DATA_LETTERS = {"A","BC","SL","WT"}
 AUX_LETTERS = {"AL","QA"}
@@ -121,6 +122,7 @@ COMPONENT_MAP = {
     "SW": ["ppt-swot"],
     "PF": ["ppt-five-forces"],
     "PE": ["ppt-pest"],
+    "SC": ["ppt-bench"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -666,6 +668,52 @@ def check_queue_aging(scope, r):
         r.ok("R42", "未使用积压账龄分布带，跳过")
 
 
+def check_bench(scope, r):
+    """R44: SC 多主体对标表的列数、行数、单元数与最优格数量。"""
+    instances = scope.select(".ppt-bench")
+    if not instances:
+        r.ok("R44", "未使用多主体对标表，跳过")
+        return
+    for index, root in enumerate(instances, 1):
+        bad = []
+        style = root.get("style") or ""
+        match = re.search(r"--cols\s*:\s*(\d+)", style)
+        cols = None
+        if not match:
+            bad.append("根节点缺少 --cols（3–5 个主体）")
+        else:
+            cols = int(match.group(1))
+            if not 3 <= cols <= 5:
+                bad.append(f"--cols={cols} 超出 3–5")
+        kids = [el for el in root.find_all(recursive=False) if getattr(el, "name", None)]
+        heads = [el for el in kids if "ppt-bench__h" in (el.get("class") or [])]
+        keys = [el for el in kids if "ppt-bench__k" in (el.get("class") or [])]
+        vals = [el for el in kids if "ppt-bench__v" in (el.get("class") or [])]
+        rest = [el for el in kids if el not in heads + keys + vals]
+        if rest:
+            bad.append(f"{len(rest)} 个子元素不是 __h / __k / __v")
+        if cols is not None and len(heads) != cols + 1:
+            bad.append(f"表头应为 {cols + 1} 个（1 个空格 + {cols} 个主体），实际 {len(heads)}")
+        if not 3 <= len(keys) <= 5:
+            bad.append(f"维度应为 3–5 行，实际 {len(keys)} 行")
+        if cols is not None and len(vals) != len(keys) * cols:
+            bad.append(f"数据单元应为 {len(keys) * cols} 个，实际 {len(vals)}")
+        best = [el for el in vals if "ppt-bench__v--best" in (el.get("class") or [])]
+        if len(best) > len(keys):
+            bad.append(f"最优格 {len(best)} 个，超过维度数 {len(keys)}")
+        if cols:
+            crowded = []
+            for row in range(len(keys)):
+                hits = [el for el in vals[row * cols:(row + 1) * cols]
+                        if "ppt-bench__v--best" in (el.get("class") or [])]
+                if len(hits) > 1:
+                    crowded.append(str(row + 1))
+            if crowded:
+                bad.append("第 " + "、".join(crowded) + " 行出现多个最优格")
+        if bad:
+            r.err("R44", f"SC 第 {index} 个实例不合规：" + "；".join(bad[:4]), bad)
+        else:
+            r.ok("R44", f"SC 第 {index} 个实例：{len(keys)} 个维度 × {cols} 个主体")
 def check_causal_components(scope, r):
     """R43: 固定拓扑、节点归属、抑制标记和无障碍描述。
 
@@ -974,6 +1022,7 @@ def check(html: str) -> Report:
 
     # ------------------------------------------------ R43 因果关系组件拓扑（BF / IP / TC）
     check_causal_components(scope, r)
+    check_bench(scope, r)
 
     # ------------------------------------------------ R31 等大卡片堆
     cards = scope.select(".card")

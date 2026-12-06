@@ -6,8 +6,11 @@
     python -m myppt.pipeline inputs/p01.md --rounds=4 --thinking
     python -m myppt.pipeline --all                      # inputs/p01..p10 全跑
     python -m myppt.pipeline inputs/p01.md --out=out --model=deepseek-v4-pro
+    python -m myppt.pipeline --all --no-rhythm           # 关掉跨页节奏提示
 
 默认 deepseek-flash + 关闭思考（思考 token 与答案共享 max_tokens 预算，长页容易被截断）。
+一次跑多页时，前几页用过的版式与组件会作为「跨页节奏」注入下一页的 user message；
+若某页与前面某页的版式+组件+图元完全相同，report.json 的 rhythm.repeat_of_earlier_page 为 true。
 产物：out/body-pNN.html + out/pNN.report.json（每轮的错误数与耗时都在里面）。
 """
 from __future__ import annotations
@@ -21,6 +24,7 @@ from pathlib import Path
 
 from .client import DeepSeek, DeepSeekError
 from .layouts import LAYOUTS, compose, layout_contract, resolve_layout
+from .rhythm import deck_hint, is_repeat, parse_page
 
 ROOT = Path(__file__).resolve().parent.parent
 PROMPT_PATH = ROOT / "assets" / "prompt-v2.md"
@@ -47,12 +51,16 @@ def load_system_prompt() -> str:
     )
 
 
-def build_user_message(page_md: str) -> str:
-    return (
+def build_user_message(page_md: str, hint: str = "") -> str:
+    """素材 + 可选的跨页节奏提示；hint 为空时输出与旧版逐字相同。"""
+    message = (
         "下面是一页素材。严格按系统提示词只生成**这一页**的 body 片段："
         "不合并、不拆分、不跨页取材。\n\n"
         "<素材>\n" + page_md.strip() + "\n</素材>"
     )
+    if hint.strip():
+        message += "\n\n" + hint.strip()
+    return message
 
 
 def extract_body(text: str) -> str:
@@ -95,12 +103,13 @@ def run_validator(body: str) -> tuple[int, list[str], dict]:
 
 # ------------------------------------------------------------------ 主循环
 def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool = True,
-                  layout: str = "auto"):
+                  layout: str = "auto", history: str = ""):
     messages = [
         {"role": "system", "content": load_system_prompt() + "\n" + layout_contract(layout)},
-        {"role": "user", "content": build_user_message(page_md)},
+        {"role": "user", "content": build_user_message(page_md, history)},
     ]
-    record: dict = {"model": ds.model, "thinking": ds.thinking, "rounds": [], "ok": False}
+    record: dict = {"model": ds.model, "thinking": ds.thinking, "rounds": [], "ok": False,
+                    "history": bool(history.strip())}
     body = ""
 
     for i in range(1, rounds + 1):
@@ -140,7 +149,8 @@ def generate_page(page_md: str, ds: DeepSeek, *, rounds: int = 3, verbose: bool 
 # ------------------------------------------------------------------ CLI
 def parse_args(argv: list[str]) -> dict:
     opts = {"paths": [], "all": False, "rounds": 3, "out": DEFAULT_OUT,
-            "model": "deepseek-flash", "thinking": False, "quiet": False, "layout": "auto"}
+            "model": "deepseek-flash", "thinking": False, "quiet": False, "layout": "auto",
+            "rhythm": True}
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -150,6 +160,8 @@ def parse_args(argv: list[str]) -> dict:
             opts["thinking"] = True
         elif a == "--quiet":
             opts["quiet"] = True
+        elif a == "--no-rhythm":
+            opts["rhythm"] = False
         elif a == "--layout" or a.startswith("--layout="):
             if a == "--layout" and i + 1 >= len(argv):
                 raise ValueError("--layout 需要指定版式名")
@@ -202,21 +214,35 @@ def main(argv: list[str] | None = None) -> int:
           f"每页最多 {opts['rounds']} 轮 · 共 {len(opts['paths'])} 页", flush=True)
 
     failed = []
+    pages: list[dict] = []
     for path in opts["paths"]:
         page_md = Path(path).read_text(encoding="utf-8")
         name = Path(path).stem
-        print(f"\n[{name}] {Path(path).name}", flush=True)
+        hint = deck_hint(pages) if opts["rhythm"] else ""
+        print(f"\n[{name}] {Path(path).name}" + ("（已注入跨页节奏）" if hint else ""), flush=True)
         try:
             body, record = generate_page(page_md, ds, rounds=opts["rounds"],
-                                        verbose=not opts["quiet"], layout=opts["layout"])
+                                        verbose=not opts["quiet"], layout=opts["layout"],
+                                        history=hint)
         except DeepSeekError as exc:
             print(f"  [失败] {exc}", file=sys.stderr, flush=True)
             failed.append(name)
             continue
 
+        page = parse_page(body)
+        record["rhythm"] = {
+            "index": len(pages) + 1,
+            "hint": bool(hint),
+            "layout": page["layout"],
+            "components": page["components"],
+            "repeat_of_earlier_page": is_repeat(page, pages),
+        }
         (out_dir / f"body-{name}.html").write_text(body, encoding="utf-8")
         (out_dir / f"{name}.report.json").write_text(
             json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        pages.append(page)
+        if record["rhythm"]["repeat_of_earlier_page"]:
+            print("  提示：本页的版式+组件+图元与前面某页完全相同，可换版式重跑", flush=True)
         verdict = "通过" if record["ok"] else f"未通过（{len(record['rounds'])} 轮后放弃）"
         print(f"  → {verdict}；{out_dir / f'body-{name}.html'}", flush=True)
         if not record["ok"]:

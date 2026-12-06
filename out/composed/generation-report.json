@@ -1,0 +1,274 @@
+{
+  "input_dir": "inputs\\v2",
+  "output_dir": "out\\composed",
+  "mode": "plain-markdown / deterministic content compiler",
+  "pages": 10,
+  "valid_pages": 10,
+  "errors": 0,
+  "layout_library_count": 37,
+  "component_library_count": 77,
+  "unique_ids": true,
+  "offline_embedded_assets": true,
+  "echarts_sha256": "bf4a223524e40b77c304bec67e1222cf551f14880cf42c69dc046558e11c07b1",
+  "deck_sha256": "3233ab3d8d56cbdd89be36797448fa907d70123fa40d4dbc1d5be28985593fa8",
+  "page_reports": [
+    {
+      "file": "p01.md",
+      "page": 1,
+      "title": "国有大行龙头：1,560 万对公客户",
+      "kicker": "客户基础",
+      "layout": "briefing",
+      "components": [
+        "B"
+      ],
+      "bullet_count": 7,
+      "consumed_bullets": [
+        "上市",
+        "产品矩阵",
+        "定位",
+        "客户分层",
+        "成立",
+        "服务理念",
+        "结论"
+      ],
+      "source_sha256": "6839a68b577e784c7adbafff032a285aa83b808756690793ea66d43c2a0bbc66",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p02.md",
+      "page": 2,
+      "title": "50 万亿资产领跑全球银行业",
+      "kicker": "经营实力",
+      "layout": "overview",
+      "components": [],
+      "bullet_count": 9,
+      "consumed_bullets": [
+        "人力资源",
+        "关键动态",
+        "市场地位",
+        "控股机构",
+        "社会声誉",
+        "结论",
+        "网络布局",
+        "行业赛道",
+        "资产规模"
+      ],
+      "source_sha256": "2ab9ed054da0df889305b450eee9b94f7651825ba68a0067a40b5e9eb2e80f5f",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p03.md",
+      "page": 3,
+      "title": "不良率降至约 1.3%，风险抵补厚实",
+      "kicker": "资产质量",
+      "layout": "feature",
+      "components": [
+        "A"
+      ],
+      "bullet_count": 7,
+      "consumed_bullets": [
+        "总资产",
+        "拨备覆盖",
+        "拨贷水平",
+        "条线营收",
+        "核销力度",
+        "结论",
+        "资产质量"
+      ],
+      "source_sha256": "36d8c5401523527bca641f50dcb26cc295c66a6e9a9f690b7467119ed4913c0a",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p04.md",
+      "page": 4,
+      "title": "百亿级投资锚定「科技 + 渠道」双轮",
+      "kicker": "投资预算",
+      "layout": "sidebar",
+      "components": [],
+      "bullet_count": 8,
+      "consumed_bullets": [
+        "专项预算",
+        "区域战略",
+        "口径",
+        "基础设施",
+        "建设节点",
+        "渠道建设",
+        "结论",
+        "金融科技"
+      ],
+      "source_sha256": "78dd97639be6fd5576d39d4863c7c265b7a4b979c158e32ae009a106dee8b336",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 1
+    },
+    {
+      "file": "p05.md",
+      "page": 5,
+      "title": "服务立行：六大板块协同发力",
+      "kicker": "业务板块",
+      "layout": "sixup",
+      "components": [],
+      "bullet_count": 7,
+      "consumed_bullets": [
+        "个人金融",
+        "公司金融",
+        "养老 · 绿色金融",
+        "普惠 · 乡村振兴",
+        "结论",
+        "跨境 · 国际化",
+        "金融市场"
+      ],
+      "source_sha256": "eb3367312de6775d41cfee591c4bb4b9e7d92454624344911c4430eb6ad0b349",
+      "errors": [],
+      "warnings": [
+        {
+          "level": "WARN",
+          "rule": "R33",
+          "msg": "本页有 6 个图标（建议 ≤4 个）",
+          "detail": null
+        }
+      ],
+      "chart_count": 0
+    },
+    {
+      "file": "p06.md",
+      "page": 6,
+      "title": "区域布局、运营新布局与风险战略",
+      "kicker": "战略支撑",
+      "layout": "focus",
+      "components": [
+        "BQ"
+      ],
+      "bullet_count": 10,
+      "consumed_bullets": [
+        "区域布局",
+        "口径",
+        "数据运营",
+        "生态拓展",
+        "示范分行",
+        "结论",
+        "落地协同",
+        "风险处置",
+        "风险抵补",
+        "风险理念"
+      ],
+      "source_sha256": "e0677b814ca2bae78ea8f2aa745d02d62c390579a4853a3b057cce3e6b66f9d7",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p07.md",
+      "page": 7,
+      "title": "沿 e-ICBC 三步演进至 AI-ICBC",
+      "kicker": "科技强行",
+      "layout": "overview",
+      "components": [
+        "AP"
+      ],
+      "bullet_count": 10,
+      "consumed_bullets": [
+        "AI-ICBC",
+        "d-ICBC",
+        "e-ICBC",
+        "安全运营",
+        "投入与人才",
+        "数据能力",
+        "新技术应用",
+        "算力底座",
+        "算法与模型",
+        "结论"
+      ],
+      "source_sha256": "3a4bd2a113e7192e9e9e94199168c15e9fd2bee52408139fcfe84cdbe99f0ef4",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p08.md",
+      "page": 8,
+      "title": "三会审议 + 数业融合，激活创新活力",
+      "kicker": "治理机制",
+      "layout": "sidebar",
+      "components": [
+        "J"
+      ],
+      "bullet_count": 8,
+      "consumed_bullets": [
+        "创新机制",
+        "工作机制",
+        "数业融合",
+        "数字金融委员会",
+        "结论",
+        "金融科技推进与评审委员会",
+        "金融科技架构评审会",
+        "风险管控"
+      ],
+      "source_sha256": "c9166406abb2add58e7e3d0680df8efe0326ebfb5c71afb5777b7b1259780547",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p09.md",
+      "page": 9,
+      "title": "37 个部门 + 9 个直属机构",
+      "kicker": "组织架构",
+      "layout": "map-side-two-proofs",
+      "components": [
+        "N"
+      ],
+      "bullet_count": 8,
+      "consumed_bullets": [
+        "工会机构调整",
+        "总行架构",
+        "数据管理调整",
+        "新设部门",
+        "科技支撑",
+        "科技组织",
+        "结论",
+        "部门划分"
+      ],
+      "source_sha256": "db509b5135eb1cc22e343773328955b3a6d3647d490b66a2dce29c109a557a47",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    },
+    {
+      "file": "p10.md",
+      "page": 10,
+      "title": "一部、三中心、一公司、一研究院",
+      "kicker": "科技组织",
+      "layout": "feature",
+      "components": [
+        "I",
+        "J"
+      ],
+      "bullet_count": 12,
+      "consumed_bullets": [
+        "全链路",
+        "决策层 · 数字金融委员会",
+        "副行长团队 · 高级业务总监",
+        "执行层 · 业务研发中心",
+        "执行层 · 数据中心",
+        "执行层 · 软件开发中心",
+        "科技组织 · 公司与研究院",
+        "管控层 · 数据管理部",
+        "管控层 · 金融科技部",
+        "结论",
+        "董事长",
+        "行长"
+      ],
+      "source_sha256": "56ba8197d4e939d64193f56ca8503b05e86f0a750d971c518d06ce2effb68147",
+      "errors": [],
+      "warnings": [],
+      "chart_count": 0
+    }
+  ]
+}

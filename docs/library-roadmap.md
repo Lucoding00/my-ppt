@@ -13,7 +13,7 @@
 | 层 | 现有 | 位置 | 问题 |
 |---|---|---|---|
 | 正式组件 | 76 个 | `assets/components-v2.css`、`tools/validate.py` | 原有 36 + 流程与决策 19 + 数据与结构 12 + DN / SF / AG 各 1 + BF / IP / TC 各 1 + 2026-12-06 战略分析 3（SW / PF / PE）；另有全页规则 S1 视觉权重三档（`ppt-wt`，R40 校验） |
-| 正式版式 | 29 个 | `myppt/layouts.py` | 原有 17 个加已认可的 L32–L43；原签名版式继续绑定指定组件（`MAIN_COMPONENTS`） |
+| 正式版式 | 37 个 | `myppt/layouts.py` | 原有 17 个、已认可的 L32–L43，加 2026-12-06 补齐的 8 类新骨架（`split-contrast` / `timeline-rail` / `data-table` / `axis-matrix` / `radial-fan` / `bleed-editorial` / `five-step` / `long-list`），按行×列骨架去重后为 27 种；原签名版式继续绑定指定组件（`MAIN_COMPONENTS`） |
 | 组件候选 | 15 个待评；另有 6 份已入库契约存档 | `examples/candidates/components/` | C444–C446 与其他 12 个旧方向继续待评；C474 → BF、C475 → IP、C476 → TC 入库，本批另 97 项删除。旧的 172 个候选已按历史清单处理 |
 | 版式候选 | 20 个待评；另有 12 份已入库契约存档 | `examples/candidates/layouts/`、`docs/site/layout-candidates.html` | L44–L63 待评；可按槽位替换正式组件或图元，旧 18 个、L19–L30 及 L31 仍不恢复 |
 | 图元 | facts / numwall / rankbar / numlist / deflist / callout / note / quote | `assets/components-v2.css` | 可复用，但没有被当成“内容块”来统计 |

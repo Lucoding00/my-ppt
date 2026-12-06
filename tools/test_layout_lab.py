@@ -41,6 +41,11 @@ FORMAL_LAYOUTS = {
     'focus', 'compare', 'sidebar', 'overview', 'briefing', 'triptych',
     'quadrants', 'feature', 'panorama', 'evidence', 'hub', 'bands', 'sixup',
 }
+# 2026-12-06 补齐的 8 类新骨架（L44–L63 代号已被候选占用，只用正式 key）。
+SKELETON_LAYOUTS = {
+    'split-contrast', 'timeline-rail', 'data-table', 'axis-matrix',
+    'radial-fan', 'bleed-editorial', 'five-step', 'long-list',
+}
 
 
 def bare_body(layout: str) -> str:
@@ -76,7 +81,7 @@ class LayoutContractTests(unittest.TestCase):
         self.assertTrue(all(item['status'] == 'formal' for item in approved))
         self.assertTrue(all(item['status'] == 'candidate' for item in candidates))
         self.assertEqual(len({item['key'] for item in self.items}), 32)
-        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS | {item['key'] for item in approved})
+        self.assertEqual(set(L.LAYOUTS), FORMAL_LAYOUTS | SKELETON_LAYOUTS | {item['key'] for item in approved})
         self.assertTrue(all(item['key'] not in L.LAYOUTS for item in candidates))
         old = {key: L.LAYOUTS[key] for key in sorted(FORMAL_LAYOUTS)}
         digest = hashlib.sha256(json.dumps(old, ensure_ascii=False, sort_keys=True,

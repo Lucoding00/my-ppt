@@ -87,17 +87,19 @@
 
 ## A 指标趋势环
 
-突出一个指标的当前值及有依据的涨跌方向。
+突出一个指标的当前数值及有依据的涨跌方向。上方为红色数值，↑ / ↓ 自动紧跟在数值右侧，留少量间距；下方为深色指标名。圆环、数值与标签不随方向翻转，不添加额外 SVG 或箭头节点。
 
 ```html
-<div class="ppt-metric-ring ppt-metric-ring--up">
+<div class="ppt-metric-ring ppt-metric-ring--down">
 <div class="ppt-metric-ring__dial">
-<span class="ppt-metric-ring__label">对公客户</span>
-<span class="ppt-metric-ring__value">1,560 万户</span>
+<span class="ppt-metric-ring__label">不良贷款率</span>
+<span class="ppt-metric-ring__value">约1.3%</span>
 </div>
-<div class="ppt-metric-ring__caption">较上年末增加 60 万户</div>
+<div class="ppt-metric-ring__caption">不良贷款率稳步下降</div>
 </div>
 ```
+
+上升时改为 `ppt-metric-ring--up`，并同步比较说明。`__value` 只填数值及必要的单位、约数修饰，指标名称只填在 `__label`；保留真实口径，不因箭头挤占空间删掉“约”或改换单位。箭头位置与间距由库 CSS 统一负责。
 
 ## B 时间轴
 
@@ -863,6 +865,20 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 ```html
 <div class="ppt-five-forces"><div class="ppt-five-forces__force ppt-five-forces__force--top"><b>新进入者威胁</b><span>持牌门槛高，短期压力有限</span></div><div class="ppt-five-forces__force ppt-five-forces__force--left"><b>供应商议价能力</b><span>算力与数据采购集中</span></div><div class="ppt-five-forces__force ppt-five-forces__force--center"><b>行业竞争</b><span>同类产品 5 家，价格战初现</span></div><div class="ppt-five-forces__force ppt-five-forces__force--right"><b>购买者议价能力</b><span>分行可自主选择，转换成本低</span></div><div class="ppt-five-forces__force ppt-five-forces__force--bottom"><b>替代品威胁</b><span>轻量报表分流基础需求</span></div></div>
 ```
+
+## SC 多主体对标表
+
+3–5 个对象 × 3–5 个维度，逐格写短文本；每行最多 1 个最优格，未披露写「—」。
+
+```html
+<div class="ppt-bench" style="--cols:3"><div class="ppt-bench__h"></div><div class="ppt-bench__h ppt-bench__h--own">我行</div><div class="ppt-bench__h">A 行</div><div class="ppt-bench__h">B 行</div><div class="ppt-bench__k">数据目录覆盖</div><div class="ppt-bench__v ppt-bench__v--best">92%</div><div class="ppt-bench__v">78%</div><div class="ppt-bench__v">85%</div><div class="ppt-bench__k">实时链路覆盖</div><div class="ppt-bench__v ppt-bench__v--weak">30%</div><div class="ppt-bench__v">45%</div><div class="ppt-bench__v ppt-bench__v--weak">22%</div><div class="ppt-bench__k">已发布口径</div><div class="ppt-bench__v">186 条</div><div class="ppt-bench__v">120 条</div><div class="ppt-bench__v ppt-bench__v--best">210 条</div></div>
+```
+
+类名：`ppt-bench`、`__h`、`__k`、`__v`；修饰 `__h--own`（本方表头，红字）、`__v--best`（最优格，红底红字，**每行至多 1 个**）、`__v--weak`（明显落后，灰字）。
+变量：`--cols`（主体列数，3–5，**必写**）。
+约束：维度 3–5 行；表头 = 1 个空格 + `--cols` 个主体；数据单元 = 行数 × `--cols`；不得出现其它子类。R44 检查列数、行数、单元数与最优格数量。
+不适用：只有两方对比用 P；表达占比用 ST；排名用 VR；数值差距用 DN。
+
 
 ## PE PEST 宏观环境
 
