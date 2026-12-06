@@ -32,6 +32,7 @@ STRUCT_LETTERS = set("BIJNPV") | {
                                   "IP","MT","OC","OO","PA","PD","PK","PL","PM","PY","QD","RD","RH","RM",
                                   "SF","SM","ST","SY","TC","TF","TT","VC","VR",
                                   "A","AL","BC","BI","QA","SL","WT",
+                                  "SW","PF","PE",
                                   }
 DATA_LETTERS = {"A","BC","SL","WT"}
 AUX_LETTERS = {"AL","QA"}
@@ -116,6 +117,10 @@ COMPONENT_MAP = {
     "BF": ["ppt-balance-loop"],
     "IP": ["ppt-impact-paths"],
     "TC": ["ppt-treatment-control"],
+    # —— 2026-12-06 扩充批次（战略分析 3；可视化 / 旅程 / 组织 / 对照 11 项经评估未入正式库）
+    "SW": ["ppt-swot"],
+    "PF": ["ppt-five-forces"],
+    "PE": ["ppt-pest"],
 }
 
 ACTIVE = sorted(COMPONENT_MAP)
@@ -994,7 +999,7 @@ def check(html: str) -> Report:
     # ------------------------------------------------ R22 原生表格
     tables = scope.find_all("table")
     if tables:
-        r.err("R22", f"出现原生 <table>（{len(tables)} 处）：定性多维对照用 AM，可量化对照用 §5 图表")
+        r.err("R22", f"出现原生 <table>（{len(tables)} 处）：定性多维对照用 SM 评分矩阵或 P 双侧对比，可量化对照用 §5 图表")
     else:
         r.ok("R22", "无原生 <table>")
 

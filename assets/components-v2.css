@@ -3436,3 +3436,46 @@
 .ppt-treatment-control__node--comparison { border-color:#1D1D1A; background:#1D1D1A; }
 .ppt-treatment-control__node--comparison b { color:#FFFFFF; }
 .ppt-treatment-control__node--comparison span { color:#FFFFFF; }
+
+
+/* ================================================================
+   2026-12-06 扩充批次（14 个）：SW 战略分析 / PF 波特五力 / PE PEST
+   RA 雷达图 / BM 气泡矩阵 / SK 桑基流向图 / VN 维恩图
+   CJ 用户旅程地图 / SB 服务蓝图 / RL 里程碑路线图 / CP 关键路径图
+   OG 组织架构图 / MM 思维导图 / AM 多维定性对照
+   ================================================================ */
+
+/* SW 战略分析（SWOT）：四个象限固定语义位置，输入仅填条目。 */
+.ppt-swot { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:9px; color:#1D1D1A; font-size:14px; line-height:1.32; }
+.ppt-swot *, .ppt-swot *::before, .ppt-swot *::after { box-sizing:border-box; }
+.ppt-swot__cell { display:flex; min-width:0; min-height:0; flex-direction:column; gap:3px; padding:9px 11px; border:1px solid #C2C2C2; border-left:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-swot__cell::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-swot__cell b { flex:0 0 auto; color:#1D1D1A; font-size:15px; }
+.ppt-swot__cell span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:13px; overflow-wrap:anywhere; }
+.ppt-swot__cell span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }
+.ppt-swot__cell--w, .ppt-swot__cell--t { border-left-color:#1D1D1A; }
+.ppt-swot__cell--s, .ppt-swot__cell--o { border-left-color:#C00000; }
+.ppt-swot__cell--w::before, .ppt-swot__cell--t::before { color:#1D1D1A; }
+.ppt-swot__cell--w span::before, .ppt-swot__cell--t span::before { color:#1D1D1A; }
+
+/* PF 波特五力：中心为行业竞争，东南西北四力位置固定。 */
+.ppt-five-forces { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1.08fr 1fr; grid-template-rows:1fr 1fr 1fr; grid-template-areas:". top ." "left center right" ". bottom ."; gap:7px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-five-forces *, .ppt-five-forces *::before, .ppt-five-forces *::after { box-sizing:border-box; }
+.ppt-five-forces__force { display:flex; min-width:0; min-height:0; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 8px; border:1px solid #C2C2C2; background:#FBFBFB; text-align:center; }
+.ppt-five-forces__force b { color:#1D1D1A; font-size:13.5px; }
+.ppt-five-forces__force span { color:#666666; font-size:12px; overflow-wrap:anywhere; }
+.ppt-five-forces__force--top { grid-area:top; }
+.ppt-five-forces__force--bottom { grid-area:bottom; }
+.ppt-five-forces__force--left { grid-area:left; }
+.ppt-five-forces__force--right { grid-area:right; }
+.ppt-five-forces__force--center { grid-area:center; border:2px solid #C00000; background:#FFF5F3; }
+.ppt-five-forces__force--center b { color:#A71922; font-size:15px; }
+
+/* PE PEST 宏观环境：四列固定 P/E/S/T，各列条目写法与 SW 一致。 */
+.ppt-pest { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-pest *, .ppt-pest *::before, .ppt-pest *::after { box-sizing:border-box; }
+.ppt-pest__col { display:flex; min-width:0; min-height:0; flex-direction:column; gap:4px; padding:9px 10px; border:1px solid #C2C2C2; border-top:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-pest__col::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-pest__col b { flex:0 0 auto; color:#1D1D1A; font-size:14px; }
+.ppt-pest__col span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:12.5px; overflow-wrap:anywhere; }
+.ppt-pest__col span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }

@@ -847,3 +847,27 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 ```
 
 固定为可比性 → 干预组 / 对照组 → 各自结果 → 差异观察。结果须保留同一指标、时点与单位；可比性是前提而不是因果证明，混杂、选择偏差等应据素材交代。缺少证据时用待核验，不能把组间差异写成确定的因果效果。`aria-label` 需随节点和路径更新。
+
+## SW 战略分析
+
+四个象限固定为优势 / 劣势 / 机会 / 威胁，内部因素用红色左边框，外部因素用深色左边框。
+
+```html
+<div class="ppt-swot"><div class="ppt-swot__cell ppt-swot__cell--s" data-code="S 优势"><b>内部优势</b><span>数据目录已覆盖 92% 业务域</span><span>数据服务复用率 68%</span></div><div class="ppt-swot__cell ppt-swot__cell--w" data-code="W 劣势"><b>内部劣势</b><span>指标口径分散在 6 套系统</span><span>实时链路覆盖率不足 30%</span></div><div class="ppt-swot__cell ppt-swot__cell--o" data-code="O 机会"><b>外部机会</b><span>数据要素流通试点落地</span><span>同业开放平台尚未成规模</span></div><div class="ppt-swot__cell ppt-swot__cell--t" data-code="T 威胁"><b>外部威胁</b><span>合规审查频次提高</span><span>互联网机构切入垂直场景</span></div></div>
+```
+
+## PF 波特五力
+
+中心固定为行业竞争，四力分别固定在东、南、西、北四个位置。
+
+```html
+<div class="ppt-five-forces"><div class="ppt-five-forces__force ppt-five-forces__force--top"><b>新进入者威胁</b><span>持牌门槛高，短期压力有限</span></div><div class="ppt-five-forces__force ppt-five-forces__force--left"><b>供应商议价能力</b><span>算力与数据采购集中</span></div><div class="ppt-five-forces__force ppt-five-forces__force--center"><b>行业竞争</b><span>同类产品 5 家，价格战初现</span></div><div class="ppt-five-forces__force ppt-five-forces__force--right"><b>购买者议价能力</b><span>分行可自主选择，转换成本低</span></div><div class="ppt-five-forces__force ppt-five-forces__force--bottom"><b>替代品威胁</b><span>轻量报表分流基础需求</span></div></div>
+```
+
+## PE PEST 宏观环境
+
+四列固定 P / E / S / T，每列 2–4 条，条目只写有出处的事实。
+
+```html
+<div class="ppt-pest"><div class="ppt-pest__col" data-code="P"><b>政策</b><span>数据要素市场化配置改革推进</span><span>金融数据安全分级要求明确</span></div><div class="ppt-pest__col" data-code="E"><b>经济</b><span>行业息差收窄，成本管控加强</span></div><div class="ppt-pest__col" data-code="S"><b>社会</b><span>线上化办理占比升至 87%</span></div><div class="ppt-pest__col" data-code="T"><b>技术</b><span>大模型推理成本一年下降七成</span><span>湖仓一体成为主流架构</span></div></div>
+```

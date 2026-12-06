@@ -12,7 +12,7 @@ assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
 assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
 tools/validate.py        结构与数值校验器 R01~R43
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
-tools/selection_board.py 组件库选拔台：73 个正式组件按样式分族，供勾选去重
+tools/selection_board.py 组件库选拔台：76 个正式组件按样式分族，供勾选去重
 tools/build_wall.py     正式组件总览墙：把每个组件的一张真实样例拼成一页，可按族筛选
 tools/test_r36.py        已注册骨架的 R36 正负回归
 tools/test_queue_aging.py AG 数值与结构回归
@@ -36,7 +36,7 @@ out/                     生成的页面
 
 ## 版式与组件
 
-[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。**正式组件共 73 个**：
+[打开组件选型册](examples/component-catalog.html)。新增候选前先对照正式选型册，已选组件直接复用，不再作为新候选生成。**正式组件共 76 个**：
 
 - 原有 36 个：**BQ、BR、BT、BE、BI、BD、BB、BC、AV、AX、AY、AS、AP、AL、A、B、I、J、N、P、V、FW、AD、PY、BU、DC、ST、SL、WT、QA、FN、GC、GT、VC、QD、DL**（按选定顺序）。
 - 流程与决策 19 个（2026-12-03 从第三批 100 个里按组件库选拔台去重保留）：**AH、IL、PK、AK、DS、OC、TT、RM、PM、TF、SY、IO、CO、PA、PD、RH、SM、OO、CN**。
@@ -48,7 +48,7 @@ out/                     生成的页面
 
 同一套骨架只留一个代表，其余写成变体：C213 份额条并入 **ST**（段宽写数值、图例写「名称 + 数值」），C236 波动区间带并入 **RD**（去掉最小/最大值点，只留上下限带与均值线）。第三批其余 81 个、第四批其余 158 个候选已删除，根类在 `tools/validate.py` 的 `DEPRECATED` 里登记。
 
-另有一页 [正式组件总览墙](examples/component-wall.html)，73 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
+另有一页 [正式组件总览墙](examples/component-wall.html)，76 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
 
 **S1 视觉权重三档（不是组件，是全页规则）**：`ppt-wt` 配 `--primary` / `--secondary` / `--tertiary`，把块分成深底反白、左红条、灰字分隔线三档，一页最多 1 个主块；校验器 R40 会把「主块超过 1 个」和「一个块两个档位」判为错误，规则写在 `assets/prompt-v2.md` §3.6。
 
@@ -69,7 +69,7 @@ python -m tools.test_causal_components
 
 [打开版式与组件组合实验室](docs/site/layout-candidates.html)。**L32–L43 已按选择入库**，连同原有版式共 29 个正式版式；新增 **20 个待评候选 L44–L63**，默认先展示这一批，覆盖流程、风险、指标、数据、对照和战略等组合。每个新候选默认含至少两个正式组件。槽位可替换通过样例检查的正式组件或辅助图元：按 R07，单页最多 3 类组件、其中最多 2 类主结构组件；实验室还要求至少保留一个组件、不重复使用同一组件。
 
-可切换实稿 / 分区图、放大、搜索组件、勾选收藏、下载示意页或复制 HTML。示例彼此独立，辅助文字仅作占位，不能直接作为业务结论。73 个正式组件的 Playbook 样例都至少在一个实验室槽位通过了检查，但不是每个组件都适合每个槽位。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同；真实素材仍需核验语义、数值、来源、字号及溢出。L32–L43 或其正式 key 可传给流水线 `--layout`；L44–L63 仍只供评审，下载的候选示意页可离线预览。
+可切换实稿 / 分区图、放大、搜索组件、勾选收藏、下载示意页或复制 HTML。示例彼此独立，辅助文字仅作占位，不能直接作为业务结论。76 个正式组件的 Playbook 样例都至少在一个实验室槽位通过了检查，但不是每个组件都适合每个槽位。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同；真实素材仍需核验语义、数值、来源、字号及溢出。L32–L43 或其正式 key 可传给流水线 `--layout`；L44–L63 仍只供评审，下载的候选示意页可离线预览。
 
 重建与测试（需要 review 依赖、Playwright / Chromium）：
 
@@ -80,7 +80,7 @@ python -m tools.test_layout_lab
 
 兼容矩阵保存在 `examples/candidates/layout-compatibility.json`；候选契约在 `examples/candidates/layouts/`，截图与交互数据内嵌于评审页。生成器用 Chromium 和构建环境的系统字体检查 1280×720 渲染、组件示例结构、BF / IP / TC 和 AG 的部分几何，以及短标签、矩阵行和 SF / BF / AG 的部分可读性；不同浏览器或字体可能影响排版，这不是所有视觉细节或业务语义的穷举检查。
 
-运行 `python tools/layout_gallery.py` 可生成已有正式版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：73 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+运行 `python tools/layout_gallery.py` 可生成已有正式版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：76 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
 AG 的回归命令（不调用模型）：
 
