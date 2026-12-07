@@ -1,11 +1,21 @@
 # my-ppt
 
+## [打开正式版式库 · 37 种纯占位版式](formal-layouts.html)
+
+> **只看布局，不填组件。** 默认展示全部 37 种正式版式，可搜索、分类和点击放大。
+>
+> HTML 已放在仓库根目录：**`formal-layouts.html`**。克隆仓库或下载此文件后，用浏览器打开即可离线查看，不需要启动服务。
+> [文档站点副本](docs/site/formal-layouts.html)由同一生成器同步更新，内容完全一致。
+
+---
+
 把「大纲 markdown」转成 1280×720 单页 HTML 幻灯片的资产与工具集。
 **一次一页**生成，生成即校验，校验不过就把错误回喂重试。
 
 ## 目录
 
 ```
+formal-layouts.html     正式版式库：37 种纯占位版式，双击离线打开
 assets/prompt-v2.md      系统提示词（贴进 system message）
 assets/component-playbook.md  素材证据、组件 HTML 骨架及槽位示例
 assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
@@ -81,7 +91,7 @@ python -m tools.test_layout_lab
 
 兼容矩阵保存在 `examples/candidates/layout-compatibility.json`；候选契约在 `examples/candidates/layouts/`，截图与交互数据内嵌于评审页。生成器用 Chromium 和构建环境的系统字体检查 1280×720 渲染、组件示例结构、BF / IP / TC 和 AG 的部分几何，以及短标签、矩阵行和 SF / BF / AG 的部分可读性；不同浏览器或字体可能影响排版，这不是所有视觉细节或业务语义的穷举检查。
 
-运行 `python tools/layout_gallery.py` 可生成已有正式版式预览。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：76 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+运行 `python -m tools.layout_gallery` 可重建根目录的 [37 种正式版式纯占位展示册](formal-layouts.html)，同时更新文档站点副本。默认显示全部正式版式，只有标题、正文分区和槽位名称，不填充组件，离线可用。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：76 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
 AG 的回归命令（不调用模型）：
 
@@ -137,7 +147,9 @@ python -m tools.test_candidate_status_render
 | L42 / two-main-three | 双提示、主图、三项收束 | 前提、主体和后续事项 |
 | L43 / main-three-rail | 宽主图、三级侧栏 | 主体配背景、边界及下一步 |
 
-运行 `.venv\Scripts\python.exe tools\layout_gallery.py` 可重建[版式选型册](out/layout-gallery/index.html)。点击缩略图放大，用左右方向键切换。“版式结构”显示实际分区。可勾选并复制正式版式 key，每个 key 可直接传给 `--layout`；L32–L43 也可作为别名。
+运行 `.venv\Scripts\python.exe -m tools.layout_gallery` 可重建[正式版式纯占位展示册](formal-layouts.html)。**一个 HTML 覆盖全部 37 种正式版式，只显示占位，不填充组件或业务文案**。包含新增的 8 种骨架，不混入 L44–L63 待评候选。支持分类与搜索、点击放大、收藏和复制正式 key；不再提供“内容示例”切换。所有占位结构与样式已内嵌，不携带组件 CSS 或图表运行库，复制此文件即可离线打开。行列、槽位和权重读取正式注册表；内容自适应短带由占位标签自然撑开，实际内容仍会影响高度。占位预览不会更改 4 个签名版式及 briefing 在实际生成时的组件约束。默认发布根目录 `formal-layouts.html`，并同步更新内容完全一致的 `docs/site/formal-layouts.html`，保留文档站入口；加 `--export-pages` 才会额外导出 `out/layout-placeholders/` 的逐版式占位页。
+
+回归：`.venv\Scripts\python.exe -m unittest tools.test_layout_gallery -v`。
 
 `briefing` 适用于有多个指标和分组说明的素材。指标带借鉴 IVS1800 第 4 页的等宽列和共用底线，横向条目借鉴 DME IQ 第 6 页的关键词与说明行，分类栏目借鉴 ICT 人才生态第 4 页的并列服务目录。三种外观分别通过 `ppt-numwall--strip`、`ppt-numlist--rail` 和 `ppt-cards--catalog` 复用，在其他版式中也可独立使用。
 
