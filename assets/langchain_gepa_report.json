@@ -1,8 +1,0 @@
-{
-  "original_prompt_len": 19828,
-  "optimized_prompt_len": 19828,
-  "final_score": 1.0,
-  "method": "GEPA (Tool Calling / Function Calling)",
-  "model": "deepseek/deepseek-chat",
-  "training_cases": 10
-}

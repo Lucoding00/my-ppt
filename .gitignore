@@ -16,3 +16,16 @@ out/
 
 # IDE
 .idea/
+
+# One-off script transfers and temporary review staging
+/tools/*.py.b64
+/.tmp-tray/
+
+# Retired one-off asset transfers and prompt experiments
+/assets/base-shell.css.b64
+/assets/dspy_bootstrap_report.json
+/assets/dspy_mipro_report.json
+/assets/langchain_gepa_report.json
+/assets/prompt-v2-bootstrap.md
+/assets/prompt-v2-mipro.md
+/assets/prompt-v2-gepa-optimized.md
