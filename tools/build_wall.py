@@ -23,13 +23,15 @@ if str(ROOT) not in sys.path:
 from tools import selection_board as board
 
 OUT = ROOT / "examples" / "component-wall.html"
+SITE_OUT = ROOT / "docs" / "site" / "lib" / "component-wall.html"
 PLAYBOOK = ROOT / "assets" / "component-playbook.md"
 BASE = ROOT / "assets" / "base-shell.css"
 COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 # 族分类（与总览墙顶部按钮一致）
 CATEGORY = {
-    "对照与结构": "BQ BR BT BE BI BD BB BC AV AX AY AS AP AL J N P PY QD DC BU ST WT V FW DL GC MT",
+    "对照与结构": "BQ BR BT BE BI BD BB BC AV AX AY AS AP AL J N P PY QD DC BU ST WT V FW DL GC MT SC",
+    "战略分析": "SW PF PE",
     "流程与决策": "I VC FN GT AD GO GS VR GP RD DH LC DF DV PL CH OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO CN PK SF",
     "数据与证据": "A SL QA DN",
     "运营监控": "AG",
@@ -90,7 +92,7 @@ def parse_playbook() -> dict[str, tuple[str, str, str]]:
 
 def build() -> str:
     book = parse_playbook()
-    codes = board.OLD + board.NEW
+    codes = board.formal_codes()
     missing = [c for c in codes if c not in book]
     if missing:
         raise SystemExit(f"playbook 缺少组件：{missing}")
@@ -125,7 +127,7 @@ def build() -> str:
 <style>{comp_css}</style>
 <style>{STAGE_CSS}</style></head><body>
 <h1>正式组件 {count} 个 · 总览墙</h1>
-<p class="lead">36 个原有 + 19 个流程与决策 + 12 个数据与结构 + 1 个对比差异 + 1 个状态机 + 1 个积压账龄 + 3 个因果与反馈组件。部分变体写在说明里（ST 份额条 / RD 波动区间带）；点上方关系族按钮可按族筛选。</p>
+<p class="lead">{len(board.OLD)} 个原有 + {len(board.NEW)} 个后续入库组件，包括 SWOT、波特五力、PEST 和多主体对标。部分变体写在说明里（ST 份额条 / RD 波动区间带）；点上方关系族按钮可按族筛选。示例数据仅用于展示结构，不代表实际业务事实。</p>
 <div class="chips" id="chips"></div>
 <div class="grid">
 {chr(10).join(cards)}
@@ -152,9 +154,11 @@ cats.forEach((name, i) => {{
 
 def main() -> int:
     page = build()
-    OUT.write_text(page, encoding="utf-8")
+    for dest in (OUT, SITE_OUT):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(page, encoding="utf-8")
     n = len(re.findall(r'<article class="c"', page))
-    print(f"{n} 张卡 → {OUT} ({len(page) / 1024:.0f} KB)")
+    print(f"{n} 张卡 → {OUT.relative_to(ROOT)} 和 {SITE_OUT.relative_to(ROOT)} ({len(page) / 1024:.0f} KB)")
     return 0
 
 

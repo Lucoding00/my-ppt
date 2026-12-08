@@ -20,22 +20,14 @@ assets/prompt-v2.md      系统提示词（贴进 system message）
 assets/component-playbook.md  素材证据、组件 HTML 骨架及槽位示例
 assets/components-v2.css 组件 + 图元 + 装饰件样式（注入 <style>）
 assets/deco/             从公司胶片 pptx 提取的图标 / 遮罩 / 折角原始素材
-tools/validate.py        结构与数值校验器 R01~R43
+tools/validate.py        结构与数值校验器 R01~R44
 tools/check_env.py       环境自检（依赖 + 资产齐不齐）
-tools/selection_board.py 组件库选拔台：76 个正式组件按样式分族，供勾选去重
+tools/selection_board.py 组件库选拔台：按样式分族，供勾选去重
 tools/build_wall.py     正式组件总览墙：把每个组件的一张真实样例拼成一页，可按族筛选
-tools/test_r36.py        已注册骨架的 R36 正负回归
-tools/test_queue_aging.py AG 数值与结构回归
-tools/test_queue_aging_render.py AG focus/sidebar 渲染与比例回归
-tools/test_pipeline_queue_aging.py AG 流水线模拟生成与返修回归
-tools/test_formal_catalog.py 正式库注册、候选状态与静态副本一致性回归
-tools/test_candidate_status_render.py 候选总览与评审册状态、勾选交互回归
 tools/sync_site_catalog.py 生成 docs/site 的自包含选型册
 tools/build_information_review.py 用候选截图重建信息组件评审页
 tools/build_selected_review.py 重新渲染 BF / IP / TC 并生成本批结果页
-tools/test_causal_components.py 因果组件的结构、状态与渲染回归
 tools/build_layout_lab.py 生成版式候选及可替换组件的自包含评审页
-tools/test_layout_lab.py 版式契约、适配矩阵与交互回归
 myppt/client.py          DeepSeek 调用接口（骨架，读环境变量）
 examples/body-p01.html   参考样例（body 片段，ERROR 0 / WARN 0）
 inputs/source-10pages.md 输入素材样例（10 页，一整份）
@@ -55,11 +47,12 @@ out/                     生成的页面
 - 信息展示 1 个（2026-12-03 入库）：**AG 积压账龄分布带**（C443）—— 3–5 个队列、3–5 个账龄段，按共同件数刻度比较；SLA 明确时计算超时件数及占比，无阈值时不显示风险列。R42 检查结构、刻度、段宽和风险算术；账龄边界与 SLA 的业务口径仍需人工核对。
 - 数据与结构 12 个（2026-12-03 从第四批候选入库）：**GO** 目标达成条、**GS** 目标分解条、**VR** 数值排名条、**GP** 差距条、**RD** 区间分布条、**MT** 构成树、**DH** 变化率热力格、**LC** 生命周期卡、**DF** 数据流图、**DV** 数据汇聚图、**PL** 数据加工链路、**CH** 渠道伙伴图。
 - 因果与反馈 3 个：**BF 平衡反馈环**（C474）、**IP 直接与间接影响**（C475）、**TC 干预与对照**（C476）。三者使用固定方向的节点与连线；R43 检查拓扑与无障碍标签，关系本身和分组可比性仍需按素材核验。
-- 对照 1 个（2026-12-06 入库）：**SC 多主体对标表** —— 3–5 个对象 × 3–5 个维度逐格对标，本方表头红字、最优格红底（每行至多 1 个）；R44 检查列数、行数、单元数与最优格数量。
+- 战略分析 3 个：**SW** SWOT、**PF** 波特五力、**PE** PEST 宏观环境分析；使用时须按来源核验因素和判断。
+- 对照 1 个：**SC 多主体对标表** —— 3–5 个对象 × 3–5 个维度逐格对标，本方表头红字、最优格红底（每行至多 1 个）；R44 检查列数、行数、单元数与最优格数量。
 
 同一套骨架只留一个代表，其余写成变体：C213 份额条并入 **ST**（段宽写数值、图例写「名称 + 数值」），C236 波动区间带并入 **RD**（去掉最小/最大值点，只留上下限带与均值线）。第三批其余 81 个、第四批其余 158 个候选已删除，根类在 `tools/validate.py` 的 `DEPRECATED` 里登记。
 
-另有一页 [正式组件总览墙](examples/component-wall.html)，76 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
+另有一页 [正式组件总览墙](examples/component-wall.html)，77 个组件按关系族筛选，适合一次看完整个正式库（`python -m tools.build_wall` 重建）。2026-12-03 入库一个表达层组件：**DN 对比差异标注** —— 两端各一个读数、中间一条箭头差异带，直接写出差值和方向，用于目标缺口、同比环比、与同行或基准的差距。
 
 **S1 视觉权重三档（不是组件，是全页规则）**：`ppt-wt` 配 `--primary` / `--secondary` / `--tertiary`，把块分成深底反白、左红条、灰字分隔线三档，一页最多 1 个主块；校验器 R40 会把「主块超过 1 个」和「一个块两个档位」判为错误，规则写在 `assets/prompt-v2.md` §3.6。
 
@@ -73,37 +66,27 @@ C447–C546 这一批按用户选择，**C474、C475、C476 已入库，其余 9
 python -m pip install -e ".[review]"
 python -m playwright install chromium
 python -m tools.build_selected_review
-python -m tools.test_causal_components
 ```
 
 ### 版式组合实验室：可替换组件
 
-[打开版式与组件组合实验室](docs/site/layout-candidates.html)。**L32–L43 已按选择入库**，加上 2026-12-06 补齐的 8 类新骨架（split-contrast 通高对切、timeline-rail 纵向时间轴、data-table 数据表、axis-matrix 带轴矩阵、radial-fan 中心放射、bleed-editorial 杂志式、five-step 五段流程、long-list 长清单），连同原有版式共 37 个正式版式；新增 **20 个待评候选 L44–L63**，默认先展示这一批，覆盖流程、风险、指标、数据、对照和战略等组合。每个新候选默认含至少两个正式组件。槽位可替换通过样例检查的正式组件或辅助图元：按 R07，单页最多 3 类组件、其中最多 2 类主结构组件；实验室还要求至少保留一个组件、不重复使用同一组件。
+[打开版式与组件组合实验室](docs/site/layout-candidates.html)。**L32–L43 已按选择入库**，正式库另包含 8 类新骨架（split-contrast 通高对切、timeline-rail 纵向时间轴、data-table 数据表、axis-matrix 带轴矩阵、radial-fan 中心放射、bleed-editorial 杂志式、five-step 五段流程、long-list 长清单），共 37 个正式版式。**实验室收录 12 个已认可版式 L32–L43 和 20 个待评候选 L44–L63**，不是 37 个正式版式的完整展示；默认先展示候选，覆盖流程、风险、指标、数据、对照和战略等组合。完整正式版式请看[纯占位展示册](formal-layouts.html)。每个新候选默认含至少两个正式组件。槽位可替换通过样例检查的正式组件或辅助图元：按 R07，单页最多 3 类组件、其中最多 2 类主结构组件；实验室还要求至少保留一个组件、不重复使用同一组件。
 
-可切换实稿 / 分区图、放大、搜索组件、勾选收藏、下载示意页或复制 HTML。示例彼此独立，辅助文字仅作占位，不能直接作为业务结论。76 个正式组件的 Playbook 样例都至少在一个实验室槽位通过了检查，但不是每个组件都适合每个槽位。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同；真实素材仍需核验语义、数值、来源、字号及溢出。L32–L43 或其正式 key 可传给流水线 `--layout`；L44–L63 仍只供评审，下载的候选示意页可离线预览。
+可切换实稿 / 分区图、放大、搜索组件、勾选收藏、下载示意页或复制 HTML。示例彼此独立，辅助文字仅作占位，不能直接作为业务结论。实验室中的适配结果仅针对生成快照时的组件样例，不是每个组件都适合每个槽位。单槽测试时其余槽是短占位，没有穷举多个槽位的组合，通过检查也不保证替换后视觉密度相同；真实素材仍需核验语义、数值、来源、字号及溢出。L32–L43 或其正式 key 可传给流水线 `--layout`；L44–L63 仍只供评审，下载的候选示意页可离线预览。
 
-重建与测试（需要 review 依赖、Playwright / Chromium）：
+重建实验室需要 review 依赖、Playwright / Chromium：
 
 ```bash
 python -m tools.build_layout_lab
-python -m tools.test_layout_lab
 ```
+
+当前快照包含 77 个正式组件样例：对 32 个实验室版式进行了 14,399 次单槽检查，9,209 次通过；77 个组件的样例各有至少一个槽位通过。适配结果仅适用于内置样例及本次构建环境，不代表任意多槽组合均通过。
 
 兼容矩阵保存在 `examples/candidates/layout-compatibility.json`；候选契约在 `examples/candidates/layouts/`，截图与交互数据内嵌于评审页。生成器用 Chromium 和构建环境的系统字体检查 1280×720 渲染、组件示例结构、BF / IP / TC 和 AG 的部分几何，以及短标签、矩阵行和 SF / BF / AG 的部分可读性；不同浏览器或字体可能影响排版，这不是所有视觉细节或业务语义的穷举检查。
 
-运行 `python -m tools.layout_gallery` 可重建根目录的 [37 种正式版式纯占位展示册](formal-layouts.html)，同时更新文档站点副本。默认显示全部正式版式，只有标题、正文分区和槽位名称，不填充组件，离线可用。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建）：76 个正式组件按相近关系与骨架分成 24 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
+运行 `python -m tools.layout_gallery` 可重建根目录的 [37 种正式版式纯占位展示册](formal-layouts.html)，同时更新文档站点副本。默认显示全部正式版式，只有标题、正文分区和槽位名称，不填充组件，离线可用。去重与挑选用 [组件库选拔台](examples/component-collection.html)（`python -m tools.selection_board` 重建并同步站点副本）：77 个正式组件按相近关系与骨架分成 26 族，每张卡是 1280×720 的真实渲染，勾选可保留、复制或导出代号清单。
 
-AG 的回归命令（不调用模型）：
-
-```bash
-python -m tools.test_queue_aging
-python -m tools.test_pipeline_queue_aging
-python -m tools.test_formal_catalog
-python tools/test_r36.py
-# 可选：安装 Playwright / Chromium 后检查实际渲染与候选状态交互
-python -m tools.test_queue_aging_render
-python -m tools.test_candidate_status_render
-```
+独立的 `tools/test_*.py` 自动化回归脚本已按清理要求移除；本次同步前已运行上游正式版式画廊的检查。生成流程仍调用 `tools/validate.py` 做结构和数值校验，但不等同于覆盖全项目的自动化回归。
 
 用 `myppt.pipeline` 从单页素材生成可预览的 HTML：
 
@@ -146,10 +129,16 @@ python -m tools.test_candidate_status_render
 | L41 / main-weighted-supports | 主图、非等宽三项支撑 | 三项支撑突出中间重点 |
 | L42 / two-main-three | 双提示、主图、三项收束 | 前提、主体和后续事项 |
 | L43 / main-three-rail | 宽主图、三级侧栏 | 主体配背景、边界及下一步 |
+| split-contrast | 左右通高，各含立场与依据 | 两方案对照 |
+| timeline-rail | 左侧时间轴、右侧六段里程碑 | 演进路线 |
+| data-table | 说明、表头、数据区、脚注 | 指标或事项对照 |
+| axis-matrix | 纵轴、绘图区、图例、横轴 | 两维判断 |
+| radial-fan | 中心主体与八个方向 | 能力和支撑因素 |
+| bleed-editorial | 上方主视觉、下方正文及元信息 | 章节或观点 |
+| five-step | 五个等宽步骤 | 分阶段流程 |
+| long-list | 标题、两段清单、底部结论 | 长清单与复核 |
 
 运行 `.venv\Scripts\python.exe -m tools.layout_gallery` 可重建[正式版式纯占位展示册](formal-layouts.html)。**一个 HTML 覆盖全部 37 种正式版式，只显示占位，不填充组件或业务文案**。包含新增的 8 种骨架，不混入 L44–L63 待评候选。支持分类与搜索、点击放大、收藏和复制正式 key；不再提供“内容示例”切换。所有占位结构与样式已内嵌，不携带组件 CSS 或图表运行库，复制此文件即可离线打开。行列、槽位和权重读取正式注册表；内容自适应短带由占位标签自然撑开，实际内容仍会影响高度。占位预览不会更改 4 个签名版式及 briefing 在实际生成时的组件约束。默认发布根目录 `formal-layouts.html`，并同步更新内容完全一致的 `docs/site/formal-layouts.html`，保留文档站入口；加 `--export-pages` 才会额外导出 `out/layout-placeholders/` 的逐版式占位页。
-
-回归：`.venv\Scripts\python.exe -m unittest tools.test_layout_gallery -v`。
 
 `briefing` 适用于有多个指标和分组说明的素材。指标带借鉴 IVS1800 第 4 页的等宽列和共用底线，横向条目借鉴 DME IQ 第 6 页的关键词与说明行，分类栏目借鉴 ICT 人才生态第 4 页的并列服务目录。三种外观分别通过 `ppt-numwall--strip`、`ppt-numlist--rail` 和 `ppt-cards--catalog` 复用，在其他版式中也可独立使用。
 

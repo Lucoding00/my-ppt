@@ -18,14 +18,12 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 .slide-subtitle {color:#666666}
 /* 企业汇报 · 精选组件、基础图元与图标 */
 /* -------------------------------------------------------------------------
-   A. ppt-metric-ring  指标趋势环（SVG 已内嵌在本 CSS 中，页面只写文字）
-   图形来源：用户提供的 84×84 原始 SVG，几何、颜色、线宽逐项照搬：
-     外层雾晕 r41.3 渐变填充 #A3A3A3 0.1→0（reflect，上下两条）
-     内环 r37.87 渐变填充 + 0.5px #E0E0E0 描边
-     箭头为渐变填充 path（透明→#C00000），整体旋转 90°
-   方向：--up 原始箭头 ↗；--down 同一支箭头上下镜像 ↘（不改数字、不加负号）
-   文字：数值在上（基线 y≈42/84）、指标名在下（基线 y≈58.3/84），配色字号取自原图
-   说明：#A3A3A3 / #E0E0E0 只存在于下方 data URI 内，页面代码仍受 7 色色板约束
+   A. ppt-metric-ring  指标趋势环
+   保留原双层雾晕与内环；上方只承载当前数值及必要的单位 / 约数修饰。
+   数值与趋势箭头同排，箭头在数字右侧留 0.16em 间距；指标名独立居于下方。
+   --up / --down 仅控制小箭头 ↑ / ↓，不旋转圆环、不改数值、不改文字。
+   四行文字骨架保持兼容；箭头由 __value::after 生成，页面不增加 SVG 或图标。
+   下方共享的旧 --ring-arrow 仍供 BC 双条图使用，本次不改变 BC 的外观。
    ------------------------------------------------------------------------- */
 .ppt-metric-ring, .ppt-paired-bars {
   --ring-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id='lg_00c00000_LLc00000_c00000_0_36_3879e'%20x1='11'%20y1='0'%20x2='39'%20y2='0'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23C00000'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23C00000'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23C00000'%20/%3E%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='matrix(-0,%20-1,%201,%200,%20-183.47882,%20682.9008)'%3E%20%3Cpath%20fill='url(%23lg_00c00000_LLc00000_c00000_0_36_3879e)'%20d='M654.68%20250.44L652.95%20250.29%20651.25%20250.03%20649.61%20249.66%20648.03%20249.17%20646.48%20248.61%20645.02%20248%20643.59%20247.3%20642.25%20246.54%20640.96%20245.75%20639.74%20244.94%20638.58%20244.1%20637.48%20243.28%20636.46%20242.47%20636.07%20242.12%20635.66%20241.73%20635.27%20241.33%20634.43%20240.49%20634.08%20240.1%20633.78%20239.72%20633.51%20239.42%20633.3%20239.17%20633.18%20239%20633.09%20238.96%20633.18%20239%20633.33%20239.1%20633.57%20239.26%20633.84%20239.47%20634.17%20239.7%20634.52%20239.96%20635.24%20240.42%20635.51%20240.63%20636.76%20241.47%20638.16%20242.28%20639.65%20243.07%20641.23%20243.79%20642.96%20244.49%20644.78%20245.08%20646.63%20245.63%20648.57%20246.03%20650.6%20246.37%20652.65%20246.58%20654.68%20246.65%20654.68%20244.65%20661.33%20248.51%20654.68%20252.42%20654.68%20250.44z'%20/%3E%20%3C/g%3E%3C/svg%3E");
@@ -33,6 +31,8 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 .ppt-metric-ring {
   --ring-size: 96pt;
   --ring-base: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id='lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_270_3c_a53e7'%20x1='0'%20y1='-37'%20x2='0'%20y2='-119'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23A3A3A3'%20stop-opacity='0.1'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3C/linearGradient%3E%3ClinearGradient%20id='lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_90_68_97842'%20x1='0'%20y1='61'%20x2='0'%20y2='136'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23A3A3A3'%20stop-opacity='0.1'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='matrix(1,%200,%200,%201,%20-585,%20-210)'%3E%20%3Cpath%20fill='url(%23lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_270_3c_a53e7)'%20d='M585.01%20250.67C585.01%20227.87%20603.5%20209.38%20626.31%20209.38L626.31%20209.38C649.11%20209.38%20667.6%20227.87%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67L667.6%20250.67C667.6%20273.48%20649.11%20291.97%20626.31%20291.97L626.31%20291.97C603.5%20291.97%20585.01%20273.48%20585.01%20250.67z'%20/%3E%20%3Cpath%20stroke-width='0.5'%20stroke='%23E0E0E0'%20fill='none'%20d='M585.01%20250.67C585.01%20227.87%20603.5%20209.38%20626.31%20209.38L626.31%20209.38C649.11%20209.38%20667.6%20227.87%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67L667.6%20250.67C667.6%20273.48%20649.11%20291.97%20626.31%20291.97L626.31%20291.97C603.5%20291.97%20585.01%20273.48%20585.01%20250.67z'%20/%3E%20%3C/g%3E%3Cg%20transform='matrix(1,%200,%200,%201,%20-585,%20-210)'%3E%20%3Cpath%20fill='url(%23lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_90_68_97842)'%20d='M588.44%20250.67C588.44%20229.76%20605.39%20212.8%20626.31%20212.8L626.31%20212.8C647.22%20212.8%20664.17%20229.76%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67L664.17%20250.67C664.17%20271.59%20647.22%20288.54%20626.31%20288.54%20605.39%20288.54%20588.44%20271.59%20588.44%20250.67z'%20/%3E%20%3Cpath%20stroke-width='0.5'%20stroke='%23E0E0E0'%20fill='none'%20d='M588.44%20250.67C588.44%20229.76%20605.39%20212.8%20626.31%20212.8L626.31%20212.8C647.22%20212.8%20664.17%20229.76%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67L664.17%20250.67C664.17%20271.59%20647.22%20288.54%20626.31%20288.54%20605.39%20288.54%20588.44%20271.59%20588.44%20250.67z'%20/%3E%20%3C/g%3E%3C/svg%3E");
+  --metric-trend-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2024%22%3E%3Cpath%20d%3D%22M8%2021V3M2.5%208.5%208%203l5.5%205.5%22%20fill%3D%22none%22%20stroke%3D%22%23C00000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --metric-trend-direction: 1;
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
@@ -42,11 +42,8 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
   max-width: 100%;
   min-width: 0;
 }
-/* 上升是默认方向：--up 不覆盖任何变量，仅保留类名以便页面声明与校验 */
 .ppt-metric-ring--up { }
-.ppt-metric-ring--down {
-  --ring-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id=%22lg_00c00000_LLc00000_c00000_0_36_3879e%22%20x1=%2211%22%20y1=%220%22%20x2=%2239%22%20y2=%220%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%22%20stop-color=%22%23C00000%22%20stop-opacity=%220%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220.6%22%20stop-color=%22%23C00000%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%221%22%20stop-color=%22%23C00000%22%20/%3E%0A%20%20%20%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='translate(0%2081.35)%20scale(1%20-1)'%3E%3Cg%20transform=%22matrix(-0,%20-1,%201,%200,%20-183.47882,%20682.9008)%22%3E%0A%20%20%20%20%20%20%3Cpath%20fill=%22url(%23lg_00c00000_LLc00000_c00000_0_36_3879e)%22%20d=%22M654.68%20250.44L652.95%20250.29%20651.25%20250.03%20649.61%20249.66%20648.03%20249.17%20646.48%20248.61%20645.02%20248%20643.59%20247.3%20642.25%20246.54%20640.96%20245.75%20639.74%20244.94%20638.58%20244.1%20637.48%20243.28%20636.46%20242.47%20636.07%20242.12%20635.66%20241.73%20635.27%20241.33%20634.43%20240.49%20634.08%20240.1%20633.78%20239.72%20633.51%20239.42%20633.3%20239.17%20633.18%20239%20633.09%20238.96%20633.18%20239%20633.33%20239.1%20633.57%20239.26%20633.84%20239.47%20634.17%20239.7%20634.52%20239.96%20635.24%20240.42%20635.51%20240.63%20636.76%20241.47%20638.16%20242.28%20639.65%20243.07%20641.23%20243.79%20642.96%20244.49%20644.78%20245.08%20646.63%20245.63%20648.57%20246.03%20650.6%20246.37%20652.65%20246.58%20654.68%20246.65%20654.68%20244.65%20661.33%20248.51%20654.68%20252.42%20654.68%20250.44z%22%20/%3E%0A%20%20%20%20%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
+.ppt-metric-ring--down { --metric-trend-direction: -1; }
 .ppt-metric-ring__dial {
   position: relative;
   display: block;
@@ -54,32 +51,47 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
   width: 100%;
   aspect-ratio: 1 / 1;
   container-type: inline-size;
-  background: var(--ring-arrow) center / 100% 100% no-repeat,
-              var(--ring-base) center / 100% 100% no-repeat;
+  background: var(--ring-base) center / 100% 100% no-repeat;
   font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
 }
-/* 文字按原 SVG 基线定位：数值基线 y≈42/84 = 50%，标签基线 y≈58.3/84 = 69.4% */
 .ppt-metric-ring__label,
 .ppt-metric-ring__value {
   position: absolute;
-  left: 0;
-  right: 0;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
 }
 .ppt-metric-ring__label {
   top: 60.5%;
+  left: 0;
+  right: 0;
   color: #1D1D1A;
-  font-size: 11.905cqw;   /* 7.5pt ÷ 84 */
+  font-size: 11.905cqw;
   font-weight: 400;
 }
 .ppt-metric-ring__value {
   top: 32.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  width: max-content;
   color: #C00000;
-  font-size: 21.414cqw;   /* 13.49pt ÷ 84 */
+  font-size: 21.414cqw;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
+}
+.ppt-metric-ring__value::after {
+  content: "";
+  display: block;
+  flex: 0 0 0.42em;
+  width: 0.42em;
+  height: 0.70em;
+  background: var(--metric-trend-icon) center / contain no-repeat;
+  transform: scaleY(var(--metric-trend-direction));
+  pointer-events: none;
 }
 .ppt-metric-ring__caption {
   width: 100%;
@@ -3452,6 +3464,58 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 .ppt-treatment-control__node--comparison { border-color:#1D1D1A; background:#1D1D1A; }
 .ppt-treatment-control__node--comparison b { color:#FFFFFF; }
 .ppt-treatment-control__node--comparison span { color:#FFFFFF; }
+
+
+/* ================================================================
+   2026-12-06 扩充批次（14 个）：SW 战略分析 / PF 波特五力 / PE PEST
+   RA 雷达图 / BM 气泡矩阵 / SK 桑基流向图 / VN 维恩图
+   CJ 用户旅程地图 / SB 服务蓝图 / RL 里程碑路线图 / CP 关键路径图
+   OG 组织架构图 / MM 思维导图 / AM 多维定性对照
+   ================================================================ */
+
+/* SW 战略分析（SWOT）：四个象限固定语义位置，输入仅填条目。 */
+.ppt-swot { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:9px; color:#1D1D1A; font-size:14px; line-height:1.32; }
+.ppt-swot *, .ppt-swot *::before, .ppt-swot *::after { box-sizing:border-box; }
+.ppt-swot__cell { display:flex; min-width:0; min-height:0; flex-direction:column; gap:3px; padding:9px 11px; border:1px solid #C2C2C2; border-left:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-swot__cell::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-swot__cell b { flex:0 0 auto; color:#1D1D1A; font-size:15px; }
+.ppt-swot__cell span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:13px; overflow-wrap:anywhere; }
+.ppt-swot__cell span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }
+.ppt-swot__cell--w, .ppt-swot__cell--t { border-left-color:#1D1D1A; }
+.ppt-swot__cell--s, .ppt-swot__cell--o { border-left-color:#C00000; }
+.ppt-swot__cell--w::before, .ppt-swot__cell--t::before { color:#1D1D1A; }
+.ppt-swot__cell--w span::before, .ppt-swot__cell--t span::before { color:#1D1D1A; }
+
+/* PF 波特五力：中心为行业竞争，东南西北四力位置固定。 */
+.ppt-five-forces { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1.08fr 1fr; grid-template-rows:1fr 1fr 1fr; grid-template-areas:". top ." "left center right" ". bottom ."; gap:7px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-five-forces *, .ppt-five-forces *::before, .ppt-five-forces *::after { box-sizing:border-box; }
+.ppt-five-forces__force { display:flex; min-width:0; min-height:0; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 8px; border:1px solid #C2C2C2; background:#FBFBFB; text-align:center; }
+.ppt-five-forces__force b { color:#1D1D1A; font-size:13.5px; }
+.ppt-five-forces__force span { color:#666666; font-size:12px; overflow-wrap:anywhere; }
+.ppt-five-forces__force--top { grid-area:top; }
+.ppt-five-forces__force--bottom { grid-area:bottom; }
+.ppt-five-forces__force--left { grid-area:left; }
+.ppt-five-forces__force--right { grid-area:right; }
+.ppt-five-forces__force--center { grid-area:center; border:2px solid #C00000; background:#FFF5F3; }
+.ppt-five-forces__force--center b { color:#A71922; font-size:15px; }
+
+/* PE PEST 宏观环境：四列固定 P/E/S/T，各列条目写法与 SW 一致。 */
+.ppt-pest { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-pest *, .ppt-pest *::before, .ppt-pest *::after { box-sizing:border-box; }
+.ppt-pest__col { display:flex; min-width:0; min-height:0; flex-direction:column; gap:4px; padding:9px 10px; border:1px solid #C2C2C2; border-top:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-pest__col::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-pest__col b { flex:0 0 auto; color:#1D1D1A; font-size:14px; }
+.ppt-pest__col span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:12.5px; overflow-wrap:anywhere; }
+.ppt-pest__col span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }
+/* SC 多主体对标表：3–5 个对象 × 3–5 个维度；最优格红底红字，每行至多 1 个。 */
+.ppt-bench { display:grid; flex:1 1 auto; min-width:0; min-height:0; gap:1px; background:#F2F2F2; grid-template-columns:112px repeat(var(--cols,4),minmax(0,1fr)); grid-auto-rows:1fr; color:#1D1D1A; font-size:12px; line-height:1.4; }
+.ppt-bench *, .ppt-bench *::before, .ppt-bench *::after { box-sizing:border-box; }
+.ppt-bench__h { display:flex; align-items:center; padding:6px 10px; background:#FBFBFB; color:#666666; font-size:12px; font-weight:600; letter-spacing:.3px; }
+.ppt-bench__h--own { color:#C00000; }
+.ppt-bench__k { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; font-weight:600; }
+.ppt-bench__v { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; }
+.ppt-bench__v--best { background:#FFF5F3; color:#C00000; font-weight:700; }
+.ppt-bench__v--weak { color:#666666; }
 </style>
 
 <style>
@@ -3492,7 +3556,7 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
 </style>
 <main>
   <h1>HTML PPT 组件选型册</h1>
-  <p class="description">已选定 73 个正式组件。</p>
+  <p class="description">已选定 77 个正式组件，示例内容仅用于展示结构。<a href="../formal-layouts.html">打开 37 种正式版式占位册</a></p>
   <div class="controls">
     <input id="search" type="search" aria-label="搜索组件" placeholder="搜索名称、代号或用途">
     <select id="category" aria-label="按用途筛选">
@@ -3500,6 +3564,7 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
       <option>数据与证据</option>
       <option>运营监控</option>
       <option>因果与反馈</option>
+      <option>战略分析</option>
       <option>流程与决策</option>
       <option>对照与结构</option>
       <option>辅助说明</option>
@@ -3547,32 +3612,32 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
     <section id="BB" class="entry" data-category="对照与结构" data-stage="new">
       <div class="heading"><h2><b>BB</b> 能力辐射图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 BB 能力辐射图">选中</label></div>
-      <p class="description">从中心看四项并列能力，各节点可以附短说明。</p>
+      <p class="description">从中心看四项并列能力，各节点可以附短说明。 <a href="../layout-candidates.html">在组合实验室试用</a></p>
       <div class="sample"><div class="ppt-hub-spokes"><div class="ppt-hub-spokes__core">数据中台<small>统一数据服务</small></div><div class="ppt-hub-spokes__node"><div class="ppt-icon ppt-icon--catalog ppt-icon--ink" aria-hidden="true"></div><b>数据目录</b><small>检索数据资产</small><small>识别归属与责任人</small></div><div class="ppt-hub-spokes__node"><div class="ppt-icon ppt-icon--share ppt-icon--ink" aria-hidden="true"></div><b>共享服务</b><small>发布标准数据接口</small><small>复用已登记的数据服务</small></div><div class="ppt-hub-spokes__node"><div class="ppt-icon ppt-icon--quality ppt-icon--ink" aria-hidden="true"></div><b>质量规则</b><small>检查异常字段</small><small>定位问题与影响范围</small></div><div class="ppt-hub-spokes__node"><div class="ppt-icon ppt-icon--policy ppt-icon--ink" aria-hidden="true"></div><b>权限管理</b><small>审核数据访问申请</small><small>按授权范围开放资源</small></div></div></div>
     </section>
     <section id="BC" class="entry" data-category="数据与证据" data-stage="new">
       <div class="heading"><h2><b>BC</b> 前后双条图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 BC 前后双条图">选中</label></div>
-      <p class="description">在 0–100% 的统一尺度下逐项比较前后读数。</p>
+      <p class="description">在 0–100% 的统一尺度下逐项比较前后读数。 <a href="../layout-candidates.html">在组合实验室试用</a></p>
       <div class="sample"><div class="ppt-paired-bars" style=""><div class="ppt-paired-bars__scale" style="">统一刻度 0–100%</div><div class="ppt-paired-bars__row" style=""><b><i class="ppt-icon ppt-icon--clock" aria-hidden="true"></i>按时办结率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="62"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="84"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i class="ppt-icon ppt-icon--verified" aria-hidden="true"></i>一次通过率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="71"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="88"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i class="ppt-icon ppt-icon--return" aria-hidden="true"></i>退回率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="18"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="9"><span>试点后</span></div></div></div></div></div>
     </section>
     <section id="AV" class="entry" data-category="对照与结构" data-stage="registered">
       <div class="heading"><h2><b>AV</b> 分层拆解图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 AV 分层拆解图">选中</label></div>
-      <p class="description">按支撑关系拆开技术栈，在每一层旁边直接解释其作用。</p>
+      <p class="description">按支撑关系拆开技术栈，在每一层旁边直接解释其作用。 <a href="../formal-layouts.html">正式版式占位册（搜索 layer-cutaway）</a></p>
       <div class="sample"><div class="ppt-cutaway" style=""><div class="ppt-cutaway__tier" style=""><b>模型应用</b><span>企业级金融大模型进入业务场景，累计调用超 10 亿次。</span></div><div class="ppt-cutaway__tier" style=""><b>数据平台</b><span>企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。</span></div><div class="ppt-cutaway__tier" style=""><b>计算与存储</b><span>千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。</span></div></div></div>
     </section>
 
     <section id="AX" class="entry" data-category="流程与决策" data-stage="registered">
       <div class="heading"><h2><b>AX</b> 双向交换图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 AX 双向交换图">选中</label></div>
-      <p class="description">两个角色共用一张主图，交付与反馈各走一条方向明确的线。</p>
+      <p class="description">两个角色共用一张主图，交付与反馈各走一条方向明确的线。 <a href="../formal-layouts.html">正式版式占位册（搜索 exchange-brief）</a></p>
       <div class="sample"><div class="ppt-exchange" style=""><div class="ppt-exchange__left" data-symbol="data" style="">数据管理方</div><div class="ppt-exchange__outbound" style="">发布数据集与字段说明</div><div class="ppt-exchange__inbound" style="">返回质量反馈与字段需求</div><div class="ppt-exchange__right" data-symbol="code" style="">应用开发方</div></div></div>
     </section>
     <section id="AY" class="entry" data-category="对照与结构" data-stage="registered">
       <div class="heading"><h2><b>AY</b> 嵌套范围图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 AY 嵌套范围图">选中</label></div>
-      <p class="description">左侧逐级索引，右侧嵌套轮廓表达包含关系，页底注明范围。</p>
+      <p class="description">左侧逐级索引，右侧嵌套轮廓表达包含关系，页底注明范围。 <a href="../formal-layouts.html">正式版式占位册（搜索 scope-atlas）</a></p>
       <div class="sample"><div class="ppt-enclosure" style=""><div class="ppt-enclosure__ring" style=""><b>楼宇</b><div class="ppt-enclosure__ring" style=""><b>楼层</b><div class="ppt-enclosure__ring" style=""><b>机房</b></div></div></div></div></div>
     </section>
 
@@ -3581,7 +3646,7 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
         <h2><b>AS</b> 并行依赖图</h2>
         <label class="pick"><input type="checkbox" aria-label="选中 AS 并行依赖图">选中</label>
       </div>
-      <p class="description">从一个起点分流，经并行处理后在共同门槛合流。</p>
+      <p class="description">从一个起点分流，经并行处理后在共同门槛合流。 <a href="../formal-layouts.html">正式版式占位册（搜索 dependency-review）</a></p>
       <div class="sample"><div class="ppt-dependency-map" style=""><div class="ppt-dependency-map__start" style="">发布申请</div><div class="ppt-dependency-map__tracks" style=""><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">接口联调</div><div class="ppt-dependency-map__step" style="">功能验收</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">迁移演练</div><div class="ppt-dependency-map__step" style="">回滚验证</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">巡检配置</div><div class="ppt-dependency-map__step" style="">告警验证</div></div></div><div class="ppt-dependency-map__gate" style="">三路通过后发布</div></div></div>
     </section>
 
@@ -4562,6 +4627,31 @@ document.addEventListener("DOMContentLoaded", updateBarTrends);
   </div>
   <div class="ppt-treatment-control__foot"><b>读法</b><span>同口径比较；组间可比是前提，观察到的差异不等于已证明因果。</span></div>
 </div></div>
+    </section>
+
+
+    <section id="SW" class="entry" data-category="战略分析" data-stage="new">
+      <div class="heading"><h2><b>SW</b> 战略分析（SWOT）</h2><label class="pick"><input type="checkbox" aria-label="选中 SW 战略分析（SWOT）">选中</label></div>
+      <p class="description">四个象限固定为优势 / 劣势 / 机会 / 威胁：S/W 是内部因素，O/T 是外部因素；优势与机会使用红色左边框，劣势与威胁使用深色左边框。</p>
+      <div class="sample sample--flow"><div class="ppt-swot"><div class="ppt-swot__cell ppt-swot__cell--s" data-code="S 优势"><b>内部优势</b><span>数据目录已覆盖 92% 业务域</span><span>数据服务复用率 68%</span></div><div class="ppt-swot__cell ppt-swot__cell--w" data-code="W 劣势"><b>内部劣势</b><span>指标口径分散在 6 套系统</span><span>实时链路覆盖率不足 30%</span></div><div class="ppt-swot__cell ppt-swot__cell--o" data-code="O 机会"><b>外部机会</b><span>数据要素流通试点落地</span><span>同业开放平台尚未成规模</span></div><div class="ppt-swot__cell ppt-swot__cell--t" data-code="T 威胁"><b>外部威胁</b><span>合规审查频次提高</span><span>互联网机构切入垂直场景</span></div></div></div>
+    </section>
+
+    <section id="PF" class="entry" data-category="战略分析" data-stage="new">
+      <div class="heading"><h2><b>PF</b> 波特五力</h2><label class="pick"><input type="checkbox" aria-label="选中 PF 波特五力">选中</label></div>
+      <p class="description">中心固定为行业竞争，四力分别固定在东、南、西、北四个位置。</p>
+      <div class="sample sample--flow"><div class="ppt-five-forces"><div class="ppt-five-forces__force ppt-five-forces__force--top"><b>新进入者威胁</b><span>持牌门槛高，短期压力有限</span></div><div class="ppt-five-forces__force ppt-five-forces__force--left"><b>供应商议价能力</b><span>算力与数据采购集中</span></div><div class="ppt-five-forces__force ppt-five-forces__force--center"><b>行业竞争</b><span>同类产品 5 家，价格战初现</span></div><div class="ppt-five-forces__force ppt-five-forces__force--right"><b>购买者议价能力</b><span>分行可自主选择，转换成本低</span></div><div class="ppt-five-forces__force ppt-five-forces__force--bottom"><b>替代品威胁</b><span>轻量报表分流基础需求</span></div></div></div>
+    </section>
+
+    <section id="PE" class="entry" data-category="战略分析" data-stage="new">
+      <div class="heading"><h2><b>PE</b> PEST 宏观环境</h2><label class="pick"><input type="checkbox" aria-label="选中 PE PEST 宏观环境">选中</label></div>
+      <p class="description">四列固定 P / E / S / T，每列 2–4 条，条目只写有出处的事实。</p>
+      <div class="sample sample--flow"><div class="ppt-pest"><div class="ppt-pest__col" data-code="P"><b>政策</b><span>数据要素市场化配置改革推进</span><span>金融数据安全分级要求明确</span></div><div class="ppt-pest__col" data-code="E"><b>经济</b><span>行业息差收窄，成本管控加强</span><span>示例：成本与收益待核验</span></div><div class="ppt-pest__col" data-code="S"><b>社会</b><span>线上化办理占比升至 87%</span><span>示例：线上使用偏好待核验</span></div><div class="ppt-pest__col" data-code="T"><b>技术</b><span>大模型推理成本一年下降七成</span><span>湖仓一体成为主流架构</span></div></div></div>
+    </section>
+
+    <section id="SC" class="entry" data-category="对照与结构" data-stage="new">
+      <div class="heading"><h2><b>SC</b> 多主体对标表</h2><label class="pick"><input type="checkbox" aria-label="选中 SC 多主体对标表">选中</label></div>
+      <p class="description">3–5 个对象 × 3–5 个维度，逐格写短文本；每行最多 1 个最优格，未披露写「—」。</p>
+      <div class="sample sample--flow"><div class="ppt-bench" style="--cols:3"><div class="ppt-bench__h"></div><div class="ppt-bench__h ppt-bench__h--own">我行</div><div class="ppt-bench__h">A 行</div><div class="ppt-bench__h">B 行</div><div class="ppt-bench__k">数据目录覆盖</div><div class="ppt-bench__v ppt-bench__v--best">92%</div><div class="ppt-bench__v">78%</div><div class="ppt-bench__v">85%</div><div class="ppt-bench__k">实时链路覆盖</div><div class="ppt-bench__v ppt-bench__v--weak">30%</div><div class="ppt-bench__v">45%</div><div class="ppt-bench__v ppt-bench__v--weak">22%</div><div class="ppt-bench__k">已发布口径</div><div class="ppt-bench__v">186 条</div><div class="ppt-bench__v">120 条</div><div class="ppt-bench__v ppt-bench__v--best">210 条</div></div></div>
     </section>
   </div>
 </main>

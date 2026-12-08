@@ -21,13 +21,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 OUT = ROOT / "examples" / "component-collection.html"
+SITE_OUT = ROOT / "docs" / "site" / "lib" / "component-collection.html"
 PLAYBOOK = ROOT / "assets" / "component-playbook.md"
 BASE = ROOT / "assets" / "base-shell.css"
 COMPONENTS = ROOT / "assets" / "components-v2.css"
 
 OLD = ("BQ BR BT BE BI BD BB BC AV AX AY AS AP AL A B I J N P V FW AD PY BU DC ST SL WT QA "
        "FN GC GT VC QD DL").split()
-NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK CN GO GS VR GP RD MT DH LC DF DV PL CH DN SF AG BF IP TC").split()
+NEW = ("OC TT SY IO AH IL TF RM RH SM PM CO PA PD OO AK DS PK CN GO GS VR GP RD MT DH LC DF DV PL CH DN SF AG BF IP TC SW PF PE SC").split()
 
 # 族：key / 批次 / 标题 / 说明 / 建议保留 / 成员（越靠前越通用）
 FAMILIES = [
@@ -126,6 +127,13 @@ FAMILIES = [
          note="DF 一对多流向，DV 多对一汇聚，PL 是「采集 → 清洗 → 加工 → 供数」链路，"
               "CH 是渠道 × 环节的覆盖矩阵。",
          keep=[], members="DF DV PL CH"),
+    dict(key="A1", kind="new", keep_all=True, title="战略分析：SWOT / 波特五力 / PEST",
+         note="SW 区分内部优劣势与外部机会威胁，PF 分析行业竞争压力，PE 扫描宏观环境；"
+              "三者分析对象不同，示例均须以真实资料核验。",
+         keep=[], members="SW PF PE"),
+    dict(key="D7", kind="new", keep_all=True, title="多主体对标：对象 × 维度",
+         note="SC 按统一口径逐维对比 3–5 个主体；最优标记需根据指标方向和来源判定。",
+         keep=[], members="SC"),
 ]
 KICKER = "组件库选拔 · 1280×720 示例页"
 
@@ -196,18 +204,42 @@ def card(code: str, sec: dict, fam: dict) -> str:
         </header>
         <p class="rel">{escape(rel)}</p>
         <div class="shot">{stage(sec['name'], sec['html'])}</div>
-        {meta}
+{('        ' + meta) if meta else ''}
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>{escape(sec['html'])}</code></pre></details>
       </article>"""
 
 
 def board_new() -> list:
-    """2026-12 新增的组件（N / D / S 各批），用于「只看新增」按钮的计数。"""
+    """2026-12 新增的组件，用于「只看新增」按钮的计数。"""
     return [c for c in NEW if c not in OLD]
 
 
+def formal_codes() -> list[str]:
+    """拒绝漏列、重复或未注册的组件，避免静态选型页悄然落后正式库。"""
+    from collections import Counter
+    from tools.validate import COMPONENT_MAP
+
+    codes = OLD + NEW
+    members = [code for family in FAMILIES
+               for code in (family["members"].split() if isinstance(family["members"], str)
+                            else family["members"])]
+    duplicate_codes = [code for code, count in Counter(codes).items() if count != 1]
+    duplicate_members = [code for code, count in Counter(members).items() if count != 1]
+    registered = set(COMPONENT_MAP)
+    playbook = set(parse_playbook())
+    if (duplicate_codes or duplicate_members or set(codes) != registered or
+            set(members) != registered or playbook != registered):
+        raise ValueError(
+            f"正式组件不同步：注册表/选拔台差异 {sorted(registered ^ set(codes))}；"
+            f"注册表/分族差异 {sorted(registered ^ set(members))}；"
+            f"注册表/Playbook 差异 {sorted(registered ^ playbook)}；"
+            f"重复代号 {sorted(set(duplicate_codes + duplicate_members))}")
+    return codes
+
+
 def build() -> str:
+    formal_codes()
     sections = parse_playbook()
     base_css = BASE.read_text(encoding="utf-8-sig")
     comp_css = COMPONENTS.read_text(encoding="utf-8-sig")
@@ -360,7 +392,7 @@ body.only .fam.on { display:block; }
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1；SW / PF / PE 在 A1，SC 在 D7。</li>
   </ul>
   <nav class="idx" aria-label="跳到各族">__INDEX__</nav>
 </div>
@@ -370,10 +402,10 @@ body.only .fam.on { display:block; }
     <h3>确认后我会做的事</h3>
     <ol>
       <li>按你的清单删除未保留的组件：CSS、校验器 <code>COMPONENT_MAP</code> / <code>FLOW_SKELETON</code>、
-        Prompt 白名单行与 <code>.b64</code>、Playbook 段落、选型册与总览条目、README 与路线图。</li>
+        Prompt 白名单行、Playbook 段落、选型册与总览条目、README 与路线图。</li>
       <li>每族只留 1 个的，把其余写成该组件的变体说明（<code>--mod</code>），并在「不适用」里写清
         什么时候用哪个。</li>
-      <li>重跑校验器、R36 骨架回归、两本选型册与渲染检查，把正式组件数同步到 README 与路线图。</li>
+      <li>重新检查校验器、组件骨架、选型册与渲染结果，把正式组件数同步到 README 与路线图。</li>
     </ol>
   </div>
 </main>
@@ -487,11 +519,12 @@ sync();
 
 def main() -> int:
     page = build()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
+    for dest in (OUT, SITE_OUT):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(page, encoding="utf-8")
     total = sum(len(f["members"]) for f in FAMILIES)
     print(f"{len(OLD) + len(NEW)} 个正式组件 → {len(FAMILIES)} 族，共 {total} 张卡")
-    print(f"written {OUT} ({len(page) / 1024:.0f} KB)")
+    print(f"同步 {OUT.relative_to(ROOT)} 和 {SITE_OUT.relative_to(ROOT)} ({len(page) / 1024:.0f} KB)")
     return 0
 
 

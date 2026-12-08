@@ -3494,7 +3494,7 @@
 /* SC 多主体对标表：3–5 个对象 × 3–5 个维度；最优格红底红字，每行至多 1 个。 */
 .ppt-bench { display:grid; flex:1 1 auto; min-width:0; min-height:0; gap:1px; background:#F2F2F2; grid-template-columns:112px repeat(var(--cols,4),minmax(0,1fr)); grid-auto-rows:1fr; color:#1D1D1A; font-size:12px; line-height:1.4; }
 .ppt-bench *, .ppt-bench *::before, .ppt-bench *::after { box-sizing:border-box; }
-.ppt-bench__h { display:flex; align-items:center; padding:6px 10px; background:#FBFBFB; color:#666666; font-size:11.5px; font-weight:600; letter-spacing:.3px; }
+.ppt-bench__h { display:flex; align-items:center; padding:6px 10px; background:#FBFBFB; color:#666666; font-size:12px; font-weight:600; letter-spacing:.3px; }
 .ppt-bench__h--own { color:#C00000; }
 .ppt-bench__k { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; font-weight:600; }
 .ppt-bench__v { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; }

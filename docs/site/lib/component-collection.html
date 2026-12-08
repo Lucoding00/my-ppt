@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>组件库选拔台 · 73 个正式组件按样式去重</title>
+<title>组件库选拔台 · 77 个正式组件按样式去重</title>
 <style>/* ---------- 第 1 段：基础外壳 ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -51,14 +51,12 @@ body {
 .slide-subtitle {color:#666666}
 /* 企业汇报 · 精选组件、基础图元与图标 */
 /* -------------------------------------------------------------------------
-   A. ppt-metric-ring  指标趋势环（SVG 已内嵌在本 CSS 中，页面只写文字）
-   图形来源：用户提供的 84×84 原始 SVG，几何、颜色、线宽逐项照搬：
-     外层雾晕 r41.3 渐变填充 #A3A3A3 0.1→0（reflect，上下两条）
-     内环 r37.87 渐变填充 + 0.5px #E0E0E0 描边
-     箭头为渐变填充 path（透明→#C00000），整体旋转 90°
-   方向：--up 原始箭头 ↗；--down 同一支箭头上下镜像 ↘（不改数字、不加负号）
-   文字：数值在上（基线 y≈42/84）、指标名在下（基线 y≈58.3/84），配色字号取自原图
-   说明：#A3A3A3 / #E0E0E0 只存在于下方 data URI 内，页面代码仍受 7 色色板约束
+   A. ppt-metric-ring  指标趋势环
+   保留原双层雾晕与内环；上方只承载当前数值及必要的单位 / 约数修饰。
+   数值与趋势箭头同排，箭头在数字右侧留 0.16em 间距；指标名独立居于下方。
+   --up / --down 仅控制小箭头 ↑ / ↓，不旋转圆环、不改数值、不改文字。
+   四行文字骨架保持兼容；箭头由 __value::after 生成，页面不增加 SVG 或图标。
+   下方共享的旧 --ring-arrow 仍供 BC 双条图使用，本次不改变 BC 的外观。
    ------------------------------------------------------------------------- */
 .ppt-metric-ring, .ppt-paired-bars {
   --ring-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id='lg_00c00000_LLc00000_c00000_0_36_3879e'%20x1='11'%20y1='0'%20x2='39'%20y2='0'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23C00000'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23C00000'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23C00000'%20/%3E%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='matrix(-0,%20-1,%201,%200,%20-183.47882,%20682.9008)'%3E%20%3Cpath%20fill='url(%23lg_00c00000_LLc00000_c00000_0_36_3879e)'%20d='M654.68%20250.44L652.95%20250.29%20651.25%20250.03%20649.61%20249.66%20648.03%20249.17%20646.48%20248.61%20645.02%20248%20643.59%20247.3%20642.25%20246.54%20640.96%20245.75%20639.74%20244.94%20638.58%20244.1%20637.48%20243.28%20636.46%20242.47%20636.07%20242.12%20635.66%20241.73%20635.27%20241.33%20634.43%20240.49%20634.08%20240.1%20633.78%20239.72%20633.51%20239.42%20633.3%20239.17%20633.18%20239%20633.09%20238.96%20633.18%20239%20633.33%20239.1%20633.57%20239.26%20633.84%20239.47%20634.17%20239.7%20634.52%20239.96%20635.24%20240.42%20635.51%20240.63%20636.76%20241.47%20638.16%20242.28%20639.65%20243.07%20641.23%20243.79%20642.96%20244.49%20644.78%20245.08%20646.63%20245.63%20648.57%20246.03%20650.6%20246.37%20652.65%20246.58%20654.68%20246.65%20654.68%20244.65%20661.33%20248.51%20654.68%20252.42%20654.68%20250.44z'%20/%3E%20%3C/g%3E%3C/svg%3E");
@@ -66,6 +64,8 @@ body {
 .ppt-metric-ring {
   --ring-size: 96pt;
   --ring-base: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id='lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_270_3c_a53e7'%20x1='0'%20y1='-37'%20x2='0'%20y2='-119'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23A3A3A3'%20stop-opacity='0.1'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3C/linearGradient%3E%3ClinearGradient%20id='lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_90_68_97842'%20x1='0'%20y1='61'%20x2='0'%20y2='136'%20spreadMethod='reflect'%20gradientUnits='userSpaceOnUse'%3E%20%3Cstop%20offset='0'%20stop-color='%23A3A3A3'%20stop-opacity='0.1'%20/%3E%20%3Cstop%20offset='0.6'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3Cstop%20offset='1'%20stop-color='%23A3A3A3'%20stop-opacity='0'%20/%3E%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='matrix(1,%200,%200,%201,%20-585,%20-210)'%3E%20%3Cpath%20fill='url(%23lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_270_3c_a53e7)'%20d='M585.01%20250.67C585.01%20227.87%20603.5%20209.38%20626.31%20209.38L626.31%20209.38C649.11%20209.38%20667.6%20227.87%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67L667.6%20250.67C667.6%20273.48%20649.11%20291.97%20626.31%20291.97L626.31%20291.97C603.5%20291.97%20585.01%20273.48%20585.01%20250.67z'%20/%3E%20%3Cpath%20stroke-width='0.5'%20stroke='%23E0E0E0'%20fill='none'%20d='M585.01%20250.67C585.01%20227.87%20603.5%20209.38%20626.31%20209.38L626.31%20209.38C649.11%20209.38%20667.6%20227.87%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67%20667.6%20250.67L667.6%20250.67C667.6%20273.48%20649.11%20291.97%20626.31%20291.97L626.31%20291.97C603.5%20291.97%20585.01%20273.48%20585.01%20250.67z'%20/%3E%20%3C/g%3E%3Cg%20transform='matrix(1,%200,%200,%201,%20-585,%20-210)'%3E%20%3Cpath%20fill='url(%23lg_1aa3a3a3_LL00a3a3a3_00a3a3a3_90_68_97842)'%20d='M588.44%20250.67C588.44%20229.76%20605.39%20212.8%20626.31%20212.8L626.31%20212.8C647.22%20212.8%20664.17%20229.76%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67L664.17%20250.67C664.17%20271.59%20647.22%20288.54%20626.31%20288.54%20605.39%20288.54%20588.44%20271.59%20588.44%20250.67z'%20/%3E%20%3Cpath%20stroke-width='0.5'%20stroke='%23E0E0E0'%20fill='none'%20d='M588.44%20250.67C588.44%20229.76%20605.39%20212.8%20626.31%20212.8L626.31%20212.8C647.22%20212.8%20664.17%20229.76%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67%20664.17%20250.67L664.17%20250.67C664.17%20271.59%20647.22%20288.54%20626.31%20288.54%20605.39%20288.54%20588.44%20271.59%20588.44%20250.67z'%20/%3E%20%3C/g%3E%3C/svg%3E");
+  --metric-trend-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2024%22%3E%3Cpath%20d%3D%22M8%2021V3M2.5%208.5%208%203l5.5%205.5%22%20fill%3D%22none%22%20stroke%3D%22%23C00000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --metric-trend-direction: 1;
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
@@ -75,11 +75,8 @@ body {
   max-width: 100%;
   min-width: 0;
 }
-/* 上升是默认方向：--up 不覆盖任何变量，仅保留类名以便页面声明与校验 */
 .ppt-metric-ring--up { }
-.ppt-metric-ring--down {
-  --ring-arrow: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2084'%3E%3Cdefs%3E%3ClinearGradient%20id=%22lg_00c00000_LLc00000_c00000_0_36_3879e%22%20x1=%2211%22%20y1=%220%22%20x2=%2239%22%20y2=%220%22%20spreadMethod=%22reflect%22%20gradientUnits=%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220%22%20stop-color=%22%23C00000%22%20stop-opacity=%220%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%220.6%22%20stop-color=%22%23C00000%22%20/%3E%0A%20%20%20%20%20%20%3Cstop%20offset=%221%22%20stop-color=%22%23C00000%22%20/%3E%0A%20%20%20%20%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform='translate(0%2081.35)%20scale(1%20-1)'%3E%3Cg%20transform=%22matrix(-0,%20-1,%201,%200,%20-183.47882,%20682.9008)%22%3E%0A%20%20%20%20%20%20%3Cpath%20fill=%22url(%23lg_00c00000_LLc00000_c00000_0_36_3879e)%22%20d=%22M654.68%20250.44L652.95%20250.29%20651.25%20250.03%20649.61%20249.66%20648.03%20249.17%20646.48%20248.61%20645.02%20248%20643.59%20247.3%20642.25%20246.54%20640.96%20245.75%20639.74%20244.94%20638.58%20244.1%20637.48%20243.28%20636.46%20242.47%20636.07%20242.12%20635.66%20241.73%20635.27%20241.33%20634.43%20240.49%20634.08%20240.1%20633.78%20239.72%20633.51%20239.42%20633.3%20239.17%20633.18%20239%20633.09%20238.96%20633.18%20239%20633.33%20239.1%20633.57%20239.26%20633.84%20239.47%20634.17%20239.7%20634.52%20239.96%20635.24%20240.42%20635.51%20240.63%20636.76%20241.47%20638.16%20242.28%20639.65%20243.07%20641.23%20243.79%20642.96%20244.49%20644.78%20245.08%20646.63%20245.63%20648.57%20246.03%20650.6%20246.37%20652.65%20246.58%20654.68%20246.65%20654.68%20244.65%20661.33%20248.51%20654.68%20252.42%20654.68%20250.44z%22%20/%3E%0A%20%20%20%20%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
+.ppt-metric-ring--down { --metric-trend-direction: -1; }
 .ppt-metric-ring__dial {
   position: relative;
   display: block;
@@ -87,32 +84,47 @@ body {
   width: 100%;
   aspect-ratio: 1 / 1;
   container-type: inline-size;
-  background: var(--ring-arrow) center / 100% 100% no-repeat,
-              var(--ring-base) center / 100% 100% no-repeat;
+  background: var(--ring-base) center / 100% 100% no-repeat;
   font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
 }
-/* 文字按原 SVG 基线定位：数值基线 y≈42/84 = 50%，标签基线 y≈58.3/84 = 69.4% */
 .ppt-metric-ring__label,
 .ppt-metric-ring__value {
   position: absolute;
-  left: 0;
-  right: 0;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
 }
 .ppt-metric-ring__label {
   top: 60.5%;
+  left: 0;
+  right: 0;
   color: #1D1D1A;
-  font-size: 11.905cqw;   /* 7.5pt ÷ 84 */
+  font-size: 11.905cqw;
   font-weight: 400;
 }
 .ppt-metric-ring__value {
   top: 32.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16em;
+  width: max-content;
   color: #C00000;
-  font-size: 21.414cqw;   /* 13.49pt ÷ 84 */
+  font-size: 21.414cqw;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
+}
+.ppt-metric-ring__value::after {
+  content: "";
+  display: block;
+  flex: 0 0 0.42em;
+  width: 0.42em;
+  height: 0.70em;
+  background: var(--metric-trend-icon) center / contain no-repeat;
+  transform: scaleY(var(--metric-trend-direction));
+  pointer-events: none;
 }
 .ppt-metric-ring__caption {
   width: 100%;
@@ -3485,6 +3497,58 @@ body {
 .ppt-treatment-control__node--comparison { border-color:#1D1D1A; background:#1D1D1A; }
 .ppt-treatment-control__node--comparison b { color:#FFFFFF; }
 .ppt-treatment-control__node--comparison span { color:#FFFFFF; }
+
+
+/* ================================================================
+   2026-12-06 扩充批次（14 个）：SW 战略分析 / PF 波特五力 / PE PEST
+   RA 雷达图 / BM 气泡矩阵 / SK 桑基流向图 / VN 维恩图
+   CJ 用户旅程地图 / SB 服务蓝图 / RL 里程碑路线图 / CP 关键路径图
+   OG 组织架构图 / MM 思维导图 / AM 多维定性对照
+   ================================================================ */
+
+/* SW 战略分析（SWOT）：四个象限固定语义位置，输入仅填条目。 */
+.ppt-swot { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:9px; color:#1D1D1A; font-size:14px; line-height:1.32; }
+.ppt-swot *, .ppt-swot *::before, .ppt-swot *::after { box-sizing:border-box; }
+.ppt-swot__cell { display:flex; min-width:0; min-height:0; flex-direction:column; gap:3px; padding:9px 11px; border:1px solid #C2C2C2; border-left:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-swot__cell::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-swot__cell b { flex:0 0 auto; color:#1D1D1A; font-size:15px; }
+.ppt-swot__cell span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:13px; overflow-wrap:anywhere; }
+.ppt-swot__cell span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }
+.ppt-swot__cell--w, .ppt-swot__cell--t { border-left-color:#1D1D1A; }
+.ppt-swot__cell--s, .ppt-swot__cell--o { border-left-color:#C00000; }
+.ppt-swot__cell--w::before, .ppt-swot__cell--t::before { color:#1D1D1A; }
+.ppt-swot__cell--w span::before, .ppt-swot__cell--t span::before { color:#1D1D1A; }
+
+/* PF 波特五力：中心为行业竞争，东南西北四力位置固定。 */
+.ppt-five-forces { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:1fr 1.08fr 1fr; grid-template-rows:1fr 1fr 1fr; grid-template-areas:". top ." "left center right" ". bottom ."; gap:7px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-five-forces *, .ppt-five-forces *::before, .ppt-five-forces *::after { box-sizing:border-box; }
+.ppt-five-forces__force { display:flex; min-width:0; min-height:0; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:6px 8px; border:1px solid #C2C2C2; background:#FBFBFB; text-align:center; }
+.ppt-five-forces__force b { color:#1D1D1A; font-size:13.5px; }
+.ppt-five-forces__force span { color:#666666; font-size:12px; overflow-wrap:anywhere; }
+.ppt-five-forces__force--top { grid-area:top; }
+.ppt-five-forces__force--bottom { grid-area:bottom; }
+.ppt-five-forces__force--left { grid-area:left; }
+.ppt-five-forces__force--right { grid-area:right; }
+.ppt-five-forces__force--center { grid-area:center; border:2px solid #C00000; background:#FFF5F3; }
+.ppt-five-forces__force--center b { color:#A71922; font-size:15px; }
+
+/* PE PEST 宏观环境：四列固定 P/E/S/T，各列条目写法与 SW 一致。 */
+.ppt-pest { display:grid; flex:1 1 auto; min-width:0; min-height:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; color:#1D1D1A; font-size:13px; line-height:1.3; }
+.ppt-pest *, .ppt-pest *::before, .ppt-pest *::after { box-sizing:border-box; }
+.ppt-pest__col { display:flex; min-width:0; min-height:0; flex-direction:column; gap:4px; padding:9px 10px; border:1px solid #C2C2C2; border-top:3px solid #C00000; background:#FFFFFF; overflow:hidden; }
+.ppt-pest__col::before { content:attr(data-code); flex:0 0 auto; color:#A71922; font-size:12px; font-weight:700; letter-spacing:.14em; }
+.ppt-pest__col b { flex:0 0 auto; color:#1D1D1A; font-size:14px; }
+.ppt-pest__col span { position:relative; flex:0 0 auto; padding-left:11px; color:#333333; font-size:12.5px; overflow-wrap:anywhere; }
+.ppt-pest__col span::before { content:"·"; position:absolute; left:2px; color:#C00000; font-weight:700; }
+/* SC 多主体对标表：3–5 个对象 × 3–5 个维度；最优格红底红字，每行至多 1 个。 */
+.ppt-bench { display:grid; flex:1 1 auto; min-width:0; min-height:0; gap:1px; background:#F2F2F2; grid-template-columns:112px repeat(var(--cols,4),minmax(0,1fr)); grid-auto-rows:1fr; color:#1D1D1A; font-size:12px; line-height:1.4; }
+.ppt-bench *, .ppt-bench *::before, .ppt-bench *::after { box-sizing:border-box; }
+.ppt-bench__h { display:flex; align-items:center; padding:6px 10px; background:#FBFBFB; color:#666666; font-size:12px; font-weight:600; letter-spacing:.3px; }
+.ppt-bench__h--own { color:#C00000; }
+.ppt-bench__k { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; font-weight:600; }
+.ppt-bench__v { display:flex; align-items:center; padding:8px 10px; background:#FFFFFF; }
+.ppt-bench__v--best { background:#FFF5F3; color:#C00000; font-weight:700; }
+.ppt-bench__v--weak { color:#666666; }
 </style>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -3578,25 +3642,25 @@ body.only .fam.on { display:block; }
 </head>
 <body>
 <div class="bar">
-  <h1>组件库选拔台 · 73 个正式组件</h1>
-  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">73</span> 总数</span>
+  <h1>组件库选拔台 · 77 个正式组件</h1>
+  <span class="stat">勾选 = 保留；不勾 = 可删。<b id="kept">0</b> 保留 / <span id="total">77</span> 总数</span>
   <input class="picked" id="picked" readonly aria-label="保留的组件代号" placeholder="勾选后这里汇总代号">
   <button type="button" class="main" id="copy">复制代号</button>
   <button type="button" id="exportBtn">导出 .txt</button>
   <button type="button" id="sugBtn">只看建议保留</button>
-  <button type="button" id="batchBtn">只看 2026-12 新增 37 个</button>
+  <button type="button" id="batchBtn">只看 2026-12 新增 41 个</button>
   <button type="button" id="clearBtn">全部清空</button>
 </div>
 <div class="lead">
-  <p><b>怎么用</b>：这里把正式库里的 73 个组件按「同一套骨架 / 肉眼难分」分成
-  24 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
+  <p><b>怎么用</b>：这里把正式库里的 77 个组件按「同一套骨架 / 肉眼难分」分成
+  26 族。勾选你想留下的，取消勾选的就是同意删除；改完点「复制代号」把清单发给我，
   我按清单删除组件，并把留下的族写成「适用 / 不适用」，避免以后再撞。</p>
   <ul>
     <li>带<b>红框</b>的是我建议保留的代表（每族 1–3 个）——只是建议，可以改。</li>
     <li>每张卡下面是 1280×720 的真实渲染，缩到 50% 显示；「HTML 骨架」可以展开看结构。</li>
-    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1。</li>
+    <li>原有 36 个在 O1–O4，流程与决策 19 个在 N1–N12，第四批 12 个在 D1–D4，DN 在 D5，SF 在 S1，AG 在 D6，BF / IP / TC 在 C1；SW / PF / PE 在 A1，SC 在 D7。</li>
   </ul>
-  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D6">D6 信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</a><a href="#C1">C1 因果与反馈：平衡回路 / 影响路径 / 干预对照</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a></nav>
+  <nav class="idx" aria-label="跳到各族"><a href="#O1">O1 结构图：屋 / 冰 / 画布 / 分层 / 树 / 辐射 / 嵌套 / 对比</a><a href="#O2">O2 循环：闭环 / 飞轮 / 双循环 / 黄金圈</a><a href="#O3">O3 流程与时间：流程 / 价值链 / 并行 / 漏斗 / 时间轴 / 甘特</a><a href="#O4">O4 量化：指标环 / 双条 / 组成条 / 构成条 / 瀑布 / 量表 / 问答</a><a href="#N1">N1 状态清单：一行一条，名字 + 2–3 列文字 + 右侧状态章</a><a href="#N2">N2 决策记录：一行一条，四列文字，无状态章</a><a href="#N3">N3 执行链：横向一排，每一步一列</a><a href="#N4">N4 矩阵：行 × 列，交叉格里放符号或等级</a><a href="#N5">N5 带进度或计时的清单：行内多一条进度条 / 时长</a><a href="#N6">N6 三列流程：每步三个字段的轻量横排</a><a href="#N7">N7 两步链：每步只有「动作 + 一句说明」</a><a href="#N8">N8 分支路由：一个判断分出几条路</a><a href="#N9">N9 阶段格：几列并列，每格一段动作与产出</a><a href="#N10">N10 评分矩阵：行 × 标准，格内打分数或等级</a><a href="#N11">N11 周期回环：步骤 + 一条回到起点的回路</a><a href="#N12">N12 阶段带：横排若干段，带批次、节点或周期</a><a href="#D1">D1 第四批 · 目标与排名：条 + 目标线 / 名次</a><a href="#D2">D2 第四批 · 分布与构成：五数 / 总量树</a><a href="#D3">D3 第四批 · 变化与阶段：热力格 / 生命周期卡</a><a href="#D5">D5 第五批 · 对比差异：两端读数 + 中间差异带</a><a href="#S1">S1 第六批 · 状态机：状态框 + 正向箭头 + 回退带</a><a href="#D6">D6 信息展示 · 多队列积压账龄：同刻度分段 + 超时风险</a><a href="#C1">C1 因果与反馈：平衡回路 / 影响路径 / 干预对照</a><a href="#D4">D4 第四批 · 数据与渠道：流向 / 汇聚 / 链路 / 覆盖</a><a href="#A1">A1 战略分析：SWOT / 波特五力 / PEST</a><a href="#D7">D7 多主体对标：对象 × 维度</a></nav>
 </div>
 <main>
 
@@ -3625,7 +3689,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">屋顶写愿景，中间 `__pillars` 容器里放 2–4 根支柱，各写 1–4 条举措；底座写 1–3 项支撑体系</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">战略屋</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-house"><div class="ppt-house__roof"><b>成为区域领先的综合金融服务商</b><small>愿景 · 2026</small></div><div class="ppt-house__pillars"><div class="ppt-house__pillar"><b>客户经营</b><span>分层经营与名单制</span><span>对公 + 零售联动</span></div><div class="ppt-house__pillar"><b>产品创新</b><span>场景化产品组合</span><span>线上化审批</span></div><div class="ppt-house__pillar"><b>渠道协同</b><span>网点 + 线上双入口</span><span>跨渠道一致体验</span></div></div><div class="ppt-house__base"><b>支撑体系</b><span>科技与数据</span><span>组织与机制</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-house&quot;&gt;&lt;div class=&quot;ppt-house__roof&quot;&gt;&lt;b&gt;成为区域领先的综合金融服务商&lt;/b&gt;&lt;small&gt;愿景 · 2026&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-house__pillars&quot;&gt;&lt;div class=&quot;ppt-house__pillar&quot;&gt;&lt;b&gt;客户经营&lt;/b&gt;&lt;span&gt;分层经营与名单制&lt;/span&gt;&lt;span&gt;对公 + 零售联动&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-house__pillar&quot;&gt;&lt;b&gt;产品创新&lt;/b&gt;&lt;span&gt;场景化产品组合&lt;/span&gt;&lt;span&gt;线上化审批&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-house__pillar&quot;&gt;&lt;b&gt;渠道协同&lt;/b&gt;&lt;span&gt;网点 + 线上双入口&lt;/span&gt;&lt;span&gt;跨渠道一致体验&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-house__base&quot;&gt;&lt;b&gt;支撑体系&lt;/b&gt;&lt;span&gt;科技与数据&lt;/span&gt;&lt;span&gt;组织与机制&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3639,7 +3703,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">水面上写显性内容（2–4 项），水面下写隐性成因（2–6 项）</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">冰山图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-iceberg"><div class="ppt-iceberg__above"><b>水面之上 · 看得见</b><div class="ppt-iceberg__items"><span>流程制度</span><span>数据报表</span></div></div><div class="ppt-iceberg__water"><span>水面</span></div><div class="ppt-iceberg__below"><b>水面之下 · 看不见</b><div class="ppt-iceberg__items"><span>协作习惯</span><span>激励导向</span><span>心智模式</span><span>隐性规则</span></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-iceberg&quot;&gt;&lt;div class=&quot;ppt-iceberg__above&quot;&gt;&lt;b&gt;水面之上 · 看得见&lt;/b&gt;&lt;div class=&quot;ppt-iceberg__items&quot;&gt;&lt;span&gt;流程制度&lt;/span&gt;&lt;span&gt;数据报表&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-iceberg__water&quot;&gt;&lt;span&gt;水面&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-iceberg__below&quot;&gt;&lt;b&gt;水面之下 · 看不见&lt;/b&gt;&lt;div class=&quot;ppt-iceberg__items&quot;&gt;&lt;span&gt;协作习惯&lt;/span&gt;&lt;span&gt;激励导向&lt;/span&gt;&lt;span&gt;心智模式&lt;/span&gt;&lt;span&gt;隐性规则&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3653,7 +3717,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">固定九格，格子位置由修饰类决定，九个修饰类缺一不可</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">商业模式画布</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-canvas"><div class="ppt-canvas__cell ppt-canvas__cell--partners"><b>重要伙伴</b><span>科技厂商</span><span>区域分行</span></div><div class="ppt-canvas__cell ppt-canvas__cell--activities"><b>关键业务</b><span>客户拓展</span><span>产品运营</span></div><div class="ppt-canvas__cell ppt-canvas__cell--resources"><b>核心资源</b><span>数据资产</span><span>网点网络</span></div><div class="ppt-canvas__cell ppt-canvas__cell--value"><b>价值主张</b><span>一站式融资</span><span>快速响应</span></div><div class="ppt-canvas__cell ppt-canvas__cell--relations"><b>客户关系</b><span>专属经理</span><span>线上自助</span></div><div class="ppt-canvas__cell ppt-canvas__cell--channels"><b>渠道通路</b><span>营业网点</span><span>手机银行</span></div><div class="ppt-canvas__cell ppt-canvas__cell--segments"><b>客户细分</b><span>大中型企业</span><span>小微与零售</span></div><div class="ppt-canvas__cell ppt-canvas__cell--cost"><b>成本结构</b><span>人力与科技投入</span></div><div class="ppt-canvas__cell ppt-canvas__cell--revenue"><b>收入来源</b><span>利息 + 中间业务</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-canvas&quot;&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--partners&quot;&gt;&lt;b&gt;重要伙伴&lt;/b&gt;&lt;span&gt;科技厂商&lt;/span&gt;&lt;span&gt;区域分行&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--activities&quot;&gt;&lt;b&gt;关键业务&lt;/b&gt;&lt;span&gt;客户拓展&lt;/span&gt;&lt;span&gt;产品运营&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--resources&quot;&gt;&lt;b&gt;核心资源&lt;/b&gt;&lt;span&gt;数据资产&lt;/span&gt;&lt;span&gt;网点网络&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--value&quot;&gt;&lt;b&gt;价值主张&lt;/b&gt;&lt;span&gt;一站式融资&lt;/span&gt;&lt;span&gt;快速响应&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--relations&quot;&gt;&lt;b&gt;客户关系&lt;/b&gt;&lt;span&gt;专属经理&lt;/span&gt;&lt;span&gt;线上自助&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--channels&quot;&gt;&lt;b&gt;渠道通路&lt;/b&gt;&lt;span&gt;营业网点&lt;/span&gt;&lt;span&gt;手机银行&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--segments&quot;&gt;&lt;b&gt;客户细分&lt;/b&gt;&lt;span&gt;大中型企业&lt;/span&gt;&lt;span&gt;小微与零售&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--cost&quot;&gt;&lt;b&gt;成本结构&lt;/b&gt;&lt;span&gt;人力与科技投入&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-canvas__cell ppt-canvas__cell--revenue&quot;&gt;&lt;b&gt;收入来源&lt;/b&gt;&lt;span&gt;利息 + 中间业务&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3667,7 +3731,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">横向是环节，纵向是团队</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">泳道图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-swimlane" style="--swim-stages: 4"><div class="ppt-swimlane__head"><b>环节</b><span>提出</span><span>复核</span><span>审批</span><span>放款</span></div><div class="ppt-swimlane__lane"><b>业务团队</b><span class="ppt-swimlane__task" style="--at:1">提交申请<small>线上表单 + 材料清单</small></span><span class="ppt-swimlane__task" style="--at:2">补充材料</span><span class="ppt-swimlane__task" style="--at:4">确认放款</span></div><div class="ppt-swimlane__lane"><b>审批部门</b><span class="ppt-swimlane__task" style="--at:2">合规复核</span><span class="ppt-swimlane__task" style="--at:3">额度审批</span></div><div class="ppt-swimlane__lane"><b>科技团队</b><span class="ppt-swimlane__task" style="--at:3">系统校验</span><span class="ppt-swimlane__task" style="--at:4">放款记账</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-swimlane&quot; style=&quot;--swim-stages: 4&quot;&gt;&lt;div class=&quot;ppt-swimlane__head&quot;&gt;&lt;b&gt;环节&lt;/b&gt;&lt;span&gt;提出&lt;/span&gt;&lt;span&gt;复核&lt;/span&gt;&lt;span&gt;审批&lt;/span&gt;&lt;span&gt;放款&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swimlane__lane&quot;&gt;&lt;b&gt;业务团队&lt;/b&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:1&quot;&gt;提交申请&lt;small&gt;线上表单 + 材料清单&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:2&quot;&gt;补充材料&lt;/span&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:4&quot;&gt;确认放款&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swimlane__lane&quot;&gt;&lt;b&gt;审批部门&lt;/b&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:2&quot;&gt;合规复核&lt;/span&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:3&quot;&gt;额度审批&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swimlane__lane&quot;&gt;&lt;b&gt;科技团队&lt;/b&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:3&quot;&gt;系统校验&lt;/span&gt;&lt;span class=&quot;ppt-swimlane__task&quot; style=&quot;--at:4&quot;&gt;放款记账&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3681,7 +3745,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">按列填写原因，最后写共同结果</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">鱼骨归因图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-fishbone"><div><b>材料</b><small>缺件反复补交</small></div><div><b>人员</b><small>高峰人手不足</small></div><div><b>流程</b><small>复核节点排队</small></div><div><b>规则</b><small>例外口径待定</small></div><div><b>系统</b><small>状态同步滞后</small></div><div><b>协作</b><small>跨组交接超时</small></div><strong>审批周期拉长</strong></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-fishbone&quot;&gt;&lt;div&gt;&lt;b&gt;材料&lt;/b&gt;&lt;small&gt;缺件反复补交&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;人员&lt;/b&gt;&lt;small&gt;高峰人手不足&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;流程&lt;/b&gt;&lt;small&gt;复核节点排队&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;规则&lt;/b&gt;&lt;small&gt;例外口径待定&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;系统&lt;/b&gt;&lt;small&gt;状态同步滞后&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;协作&lt;/b&gt;&lt;small&gt;跨组交接超时&lt;/small&gt;&lt;/div&gt;&lt;strong&gt;审批周期拉长&lt;/strong&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3695,7 +3759,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">两侧各放一个主体和一句说明，中间放双方共同承担的任务</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">重叠关系图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-overlap"><b>业务团队<small>定义业务目标</small></b><strong>共同制定<br>验收口径</strong><b>科技团队<small>实现与验证</small></b></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-overlap&quot;&gt;&lt;b&gt;业务团队&lt;small&gt;定义业务目标&lt;/small&gt;&lt;/b&gt;&lt;strong&gt;共同制定&lt;br&gt;验收口径&lt;/strong&gt;&lt;b&gt;科技团队&lt;small&gt;实现与验证&lt;/small&gt;&lt;/b&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3709,7 +3773,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">从中心看四项并列能力，各节点可以附短说明</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">能力辐射图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-hub-spokes"><div class="ppt-hub-spokes__core">数据中台<small>统一数据服务</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--catalog ppt-icon--ink"></div><b>数据目录</b><small>检索数据资产</small><small>识别归属与责任人</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--share ppt-icon--ink"></div><b>共享服务</b><small>发布标准数据接口</small><small>复用已登记的数据服务</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--quality ppt-icon--ink"></div><b>质量规则</b><small>检查异常字段</small><small>定位问题与影响范围</small></div><div class="ppt-hub-spokes__node"><div aria-hidden="true" class="ppt-icon ppt-icon--policy ppt-icon--ink"></div><b>权限管理</b><small>审核数据访问申请</small><small>按授权范围开放资源</small></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-hub-spokes&quot;&gt;&lt;div class=&quot;ppt-hub-spokes__core&quot;&gt;数据中台&lt;small&gt;统一数据服务&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-hub-spokes__node&quot;&gt;&lt;div aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--catalog ppt-icon--ink&quot;&gt;&lt;/div&gt;&lt;b&gt;数据目录&lt;/b&gt;&lt;small&gt;检索数据资产&lt;/small&gt;&lt;small&gt;识别归属与责任人&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-hub-spokes__node&quot;&gt;&lt;div aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--share ppt-icon--ink&quot;&gt;&lt;/div&gt;&lt;b&gt;共享服务&lt;/b&gt;&lt;small&gt;发布标准数据接口&lt;/small&gt;&lt;small&gt;复用已登记的数据服务&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-hub-spokes__node&quot;&gt;&lt;div aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--quality ppt-icon--ink&quot;&gt;&lt;/div&gt;&lt;b&gt;质量规则&lt;/b&gt;&lt;small&gt;检查异常字段&lt;/small&gt;&lt;small&gt;定位问题与影响范围&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-hub-spokes__node&quot;&gt;&lt;div aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--policy ppt-icon--ink&quot;&gt;&lt;/div&gt;&lt;b&gt;权限管理&lt;/b&gt;&lt;small&gt;审核数据访问申请&lt;/small&gt;&lt;small&gt;按授权范围开放资源&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3723,7 +3787,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">按支撑关系拆开技术栈，在每一层旁边直接解释其作用</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">分层拆解图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-cutaway" style=""><div class="ppt-cutaway__tier" style=""><b>模型应用</b><span>企业级金融大模型进入业务场景，累计调用超 10 亿次。</span></div><div class="ppt-cutaway__tier" style=""><b>数据平台</b><span>企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。</span></div><div class="ppt-cutaway__tier" style=""><b>计算与存储</b><span>千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-cutaway&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-cutaway__tier&quot; style=&quot;&quot;&gt;&lt;b&gt;模型应用&lt;/b&gt;&lt;span&gt;企业级金融大模型进入业务场景，累计调用超 10 亿次。&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cutaway__tier&quot; style=&quot;&quot;&gt;&lt;b&gt;数据平台&lt;/b&gt;&lt;span&gt;企业级数据中台与大数据平台提供数据，多地多中心架构支持日内供给。&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-cutaway__tier&quot; style=&quot;&quot;&gt;&lt;b&gt;计算与存储&lt;/b&gt;&lt;span&gt;千卡规模的自主可控 AI 算力云，配套数百 PB 级存储。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3737,7 +3801,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">两个角色共用一张主图，交付与反馈各走一条方向明确的线</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">双向交换图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-exchange" style=""><div class="ppt-exchange__left" data-symbol="data" style="">数据管理方</div><div class="ppt-exchange__outbound" style="">发布数据集与字段说明</div><div class="ppt-exchange__inbound" style="">返回质量反馈与字段需求</div><div class="ppt-exchange__right" data-symbol="code" style="">应用开发方</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-exchange&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-exchange__left&quot; data-symbol=&quot;data&quot; style=&quot;&quot;&gt;数据管理方&lt;/div&gt;&lt;div class=&quot;ppt-exchange__outbound&quot; style=&quot;&quot;&gt;发布数据集与字段说明&lt;/div&gt;&lt;div class=&quot;ppt-exchange__inbound&quot; style=&quot;&quot;&gt;返回质量反馈与字段需求&lt;/div&gt;&lt;div class=&quot;ppt-exchange__right&quot; data-symbol=&quot;code&quot; style=&quot;&quot;&gt;应用开发方&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3751,7 +3815,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">左侧逐级索引，右侧嵌套轮廓表达包含关系，页底注明范围</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">嵌套范围图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-enclosure" style=""><div class="ppt-enclosure__ring" style=""><b>楼宇</b><div class="ppt-enclosure__ring" style=""><b>楼层</b><div class="ppt-enclosure__ring" style=""><b>机房</b></div></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-enclosure&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-enclosure__ring&quot; style=&quot;&quot;&gt;&lt;b&gt;楼宇&lt;/b&gt;&lt;div class=&quot;ppt-enclosure__ring&quot; style=&quot;&quot;&gt;&lt;b&gt;楼层&lt;/b&gt;&lt;div class=&quot;ppt-enclosure__ring&quot; style=&quot;&quot;&gt;&lt;b&gt;机房&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -3778,7 +3842,7 @@ body.only .fam.on { display:block; }
 <span class="ppt-capability-steps__gain">建设企业级千亿金融大模型</span>
 </li>
 </ol></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;ol class=&quot;ppt-capability-steps&quot;&gt;
 &lt;li class=&quot;ppt-capability-steps__step&quot;&gt;
@@ -3811,7 +3875,7 @@ body.only .fam.on { display:block; }
 <li class="ppt-figure-notes__note" data-ref="2">设备较多，或包含服务器、虚拟化环境时，可使用网关代理。</li>
 </ol>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-figure-notes&quot;&gt;
 &lt;div class=&quot;ppt-figure-notes__diagram&quot;&gt;
@@ -3877,7 +3941,7 @@ body.only .fam.on { display:block; }
 </div>
 </div>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-arch&quot; style=&quot;--arch-label-w: 58pt;&quot;&gt;
 &lt;div class=&quot;ppt-arch__main&quot;&gt;
@@ -3957,7 +4021,7 @@ body.only .fam.on { display:block; }
 </div>
 </div>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-tree&quot;&gt;
 &lt;div class=&quot;ppt-tree__root&quot;&gt;总行&lt;/div&gt;
@@ -4007,7 +4071,7 @@ body.only .fam.on { display:block; }
 </div>
 </div>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-compare&quot;&gt;
 &lt;div class=&quot;ppt-compare__side&quot;&gt;
@@ -4037,7 +4101,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">从愿景到执行逐层加宽，3–4 层，`--1` 至 `--n` 由窄到宽；每层 b 层级名 + span 说明</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">层级金字塔</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-pyramid"><div class="ppt-pyramid__level ppt-pyramid__level--1"><b>愿景与目标</b><span>三年再造一个线上分行</span></div><div class="ppt-pyramid__level ppt-pyramid__level--2"><b>战略支柱</b><span>客户、渠道、数据、组织</span></div><div class="ppt-pyramid__level ppt-pyramid__level--3"><b>能力体系</b><span>平台、名单、风控、队伍</span></div><div class="ppt-pyramid__level ppt-pyramid__level--4"><b>执行基础</b><span>系统、数据、流程、考核</span></div><div class="ppt-pyramid__note">越往下越接近执行，越往上越聚焦方向</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-pyramid&quot;&gt;&lt;div class=&quot;ppt-pyramid__level ppt-pyramid__level--1&quot;&gt;&lt;b&gt;愿景与目标&lt;/b&gt;&lt;span&gt;三年再造一个线上分行&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pyramid__level ppt-pyramid__level--2&quot;&gt;&lt;b&gt;战略支柱&lt;/b&gt;&lt;span&gt;客户、渠道、数据、组织&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pyramid__level ppt-pyramid__level--3&quot;&gt;&lt;b&gt;能力体系&lt;/b&gt;&lt;span&gt;平台、名单、风控、队伍&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pyramid__level ppt-pyramid__level--4&quot;&gt;&lt;b&gt;执行基础&lt;/b&gt;&lt;span&gt;系统、数据、流程、考核&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pyramid__note&quot;&gt;越往下越接近执行，越往上越聚焦方向&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4051,7 +4115,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">两条轴把对象分成四个象限，标出优先象限</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">象限定位图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-quadrant"> <div class="ppt-quadrant__body"> <div class="ppt-quadrant__y"><span>高</span><b>客户影响</b><span>低</span></div> <div class="ppt-quadrant__grid"> <div class="ppt-quadrant__row"> <div class="ppt-quadrant__cell ppt-quadrant__cell--hi"><b>优先推进</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">分批改造</span><span class="ppt-quadrant__item">线上替代</span></div></div> <div class="ppt-quadrant__cell"><b>重点投入</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">集中改造</span></div></div> </div> <div class="ppt-quadrant__row"> <div class="ppt-quadrant__cell"><b>暂缓</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">维持现状</span></div></div> <div class="ppt-quadrant__cell"><b>谨慎评估</b><div class="ppt-quadrant__items"><span class="ppt-quadrant__item">全面升级</span></div></div> </div> </div> </div> <div class="ppt-quadrant__x"><span>低</span><b>投入强度</b><span>高</span></div> </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-quadrant&quot;&gt; &lt;div class=&quot;ppt-quadrant__body&quot;&gt; &lt;div class=&quot;ppt-quadrant__y&quot;&gt;&lt;span&gt;高&lt;/span&gt;&lt;b&gt;客户影响&lt;/b&gt;&lt;span&gt;低&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-quadrant__grid&quot;&gt; &lt;div class=&quot;ppt-quadrant__row&quot;&gt; &lt;div class=&quot;ppt-quadrant__cell ppt-quadrant__cell--hi&quot;&gt;&lt;b&gt;优先推进&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;分批改造&lt;/span&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;线上替代&lt;/span&gt;&lt;/div&gt;&lt;/div&gt; &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;重点投入&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;集中改造&lt;/span&gt;&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-quadrant__row&quot;&gt; &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;暂缓&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;维持现状&lt;/span&gt;&lt;/div&gt;&lt;/div&gt; &lt;div class=&quot;ppt-quadrant__cell&quot;&gt;&lt;b&gt;谨慎评估&lt;/b&gt;&lt;div class=&quot;ppt-quadrant__items&quot;&gt;&lt;span class=&quot;ppt-quadrant__item&quot;&gt;全面升级&lt;/span&gt;&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-quadrant__x&quot;&gt;&lt;span&gt;低&lt;/span&gt;&lt;b&gt;投入强度&lt;/b&gt;&lt;span&gt;高&lt;/span&gt;&lt;/div&gt; &lt;/div&gt;</code></pre></details>
       </article>
@@ -4065,7 +4129,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">一个判断分出 2–4 条路径，每条一个 `__cond` 条件和一个 `__outcome` 结果；连线由 CSS 绘制</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">决策树</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-decision-tree"><div class="ppt-decision-tree__root">客户是否已持有我行账户？</div><div class="ppt-decision-tree__branches"><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">已持有</div><div class="ppt-decision-tree__outcome"><b>推荐升级</b><span>理财 + 信贷，名单优先</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">未持有</div><div class="ppt-decision-tree__outcome"><b>先开户</b><span>手机银行一键开户，柜面兜底</span></div></div><div class="ppt-decision-tree__branch"><div class="ppt-decision-tree__cond">不确定</div><div class="ppt-decision-tree__outcome"><b>先识别</b><span>外部数据 + 行内画像补标签</span></div></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-decision-tree&quot;&gt;&lt;div class=&quot;ppt-decision-tree__root&quot;&gt;客户是否已持有我行账户？&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__branches&quot;&gt;&lt;div class=&quot;ppt-decision-tree__branch&quot;&gt;&lt;div class=&quot;ppt-decision-tree__cond&quot;&gt;已持有&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__outcome&quot;&gt;&lt;b&gt;推荐升级&lt;/b&gt;&lt;span&gt;理财 + 信贷，名单优先&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__branch&quot;&gt;&lt;div class=&quot;ppt-decision-tree__cond&quot;&gt;未持有&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__outcome&quot;&gt;&lt;b&gt;先开户&lt;/b&gt;&lt;span&gt;手机银行一键开户，柜面兜底&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__branch&quot;&gt;&lt;div class=&quot;ppt-decision-tree__cond&quot;&gt;不确定&lt;/div&gt;&lt;div class=&quot;ppt-decision-tree__outcome&quot;&gt;&lt;b&gt;先识别&lt;/b&gt;&lt;span&gt;外部数据 + 行内画像补标签&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4118,7 +4182,7 @@ body.only .fam.on { display:block; }
 <span class="ppt-cycle__arrow ppt-cycle__arrow--bl"></span>
 <span class="ppt-cycle__arrow ppt-cycle__arrow--tl"></span>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-cycle&quot; style=&quot;--cycle-size: 300pt;&quot;&gt;
 &lt;div class=&quot;ppt-cycle__hub&quot;&gt;经营闭环&lt;/div&gt;
@@ -4154,7 +4218,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">五个环节沿环推进，每一转让下一环更容易，适合增长机制与客户经营</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">飞轮图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-flywheel"><div class="ppt-flywheel__ring"></div><div class="ppt-flywheel__center"><b>增长飞轮</b><span>每转一圈，优势叠加</span></div><div class="ppt-flywheel__node ppt-flywheel__node--1"><b>客户更多</b><span>触达面扩大</span></div><div class="ppt-flywheel__node ppt-flywheel__node--2"><b>数据更全</b><span>画像更完整</span></div><div class="ppt-flywheel__node ppt-flywheel__node--3"><b>服务更准</b><span>推荐命中提升</span></div><div class="ppt-flywheel__node ppt-flywheel__node--4"><b>体验更好</b><span>满意度上升</span></div><div class="ppt-flywheel__node ppt-flywheel__node--5"><b>口碑更强</b><span>转介绍增加</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-flywheel&quot;&gt;&lt;div class=&quot;ppt-flywheel__ring&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__center&quot;&gt;&lt;b&gt;增长飞轮&lt;/b&gt;&lt;span&gt;每转一圈，优势叠加&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__node ppt-flywheel__node--1&quot;&gt;&lt;b&gt;客户更多&lt;/b&gt;&lt;span&gt;触达面扩大&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__node ppt-flywheel__node--2&quot;&gt;&lt;b&gt;数据更全&lt;/b&gt;&lt;span&gt;画像更完整&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__node ppt-flywheel__node--3&quot;&gt;&lt;b&gt;服务更准&lt;/b&gt;&lt;span&gt;推荐命中提升&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__node ppt-flywheel__node--4&quot;&gt;&lt;b&gt;体验更好&lt;/b&gt;&lt;span&gt;满意度上升&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-flywheel__node ppt-flywheel__node--5&quot;&gt;&lt;b&gt;口碑更强&lt;/b&gt;&lt;span&gt;转介绍增加&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4168,7 +4232,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">两条循环各自运转，靠两次交接咬合</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">双循环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-dual-loop"> <div class="ppt-dual-loop__body"> <div class="ppt-dual-loop__loop"> <div class="ppt-dual-loop__title"><b>业务循环</b><span>从需求到复盘</span></div> <div class="ppt-dual-loop__nodes"> <div class="ppt-dual-loop__node"><b>提出需求</b><span>场景与口径</span></div> <div class="ppt-dual-loop__node"><b>验收上线</b><span>确认效果</span></div> <div class="ppt-dual-loop__node"><b>运营复盘</b><span>看转化与反馈</span></div> </div> <div class="ppt-dual-loop__return"><span>复盘结论进入下一轮需求</span></div> </div> <div class="ppt-dual-loop__link"> <div class="ppt-dual-loop__handoff"><b>需求输入</b><span>场景 · 口径 · 优先级</span></div> <div class="ppt-dual-loop__handoff"><b>能力输出</b><span>系统 · 数据 · 工具</span></div> </div> <div class="ppt-dual-loop__loop ppt-dual-loop__loop--tech"> <div class="ppt-dual-loop__title"><b>科技循环</b><span>从评审到优化</span></div> <div class="ppt-dual-loop__nodes"> <div class="ppt-dual-loop__node"><b>需求评审</b><span>排期与方案</span></div> <div class="ppt-dual-loop__node"><b>开发上线</b><span>交付可用能力</span></div> <div class="ppt-dual-loop__node"><b>运行优化</b><span>监控与迭代</span></div> </div> <div class="ppt-dual-loop__return"><span>运行数据反哺需求评审</span></div> </div> </div> </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-dual-loop&quot;&gt; &lt;div class=&quot;ppt-dual-loop__body&quot;&gt; &lt;div class=&quot;ppt-dual-loop__loop&quot;&gt; &lt;div class=&quot;ppt-dual-loop__title&quot;&gt;&lt;b&gt;业务循环&lt;/b&gt;&lt;span&gt;从需求到复盘&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__nodes&quot;&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;提出需求&lt;/b&gt;&lt;span&gt;场景与口径&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;验收上线&lt;/b&gt;&lt;span&gt;确认效果&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;运营复盘&lt;/b&gt;&lt;span&gt;看转化与反馈&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__return&quot;&gt;&lt;span&gt;复盘结论进入下一轮需求&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__link&quot;&gt; &lt;div class=&quot;ppt-dual-loop__handoff&quot;&gt;&lt;b&gt;需求输入&lt;/b&gt;&lt;span&gt;场景 · 口径 · 优先级&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__handoff&quot;&gt;&lt;b&gt;能力输出&lt;/b&gt;&lt;span&gt;系统 · 数据 · 工具&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__loop ppt-dual-loop__loop--tech&quot;&gt; &lt;div class=&quot;ppt-dual-loop__title&quot;&gt;&lt;b&gt;科技循环&lt;/b&gt;&lt;span&gt;从评审到优化&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__nodes&quot;&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;需求评审&lt;/b&gt;&lt;span&gt;排期与方案&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;开发上线&lt;/b&gt;&lt;span&gt;交付可用能力&lt;/span&gt;&lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__node&quot;&gt;&lt;b&gt;运行优化&lt;/b&gt;&lt;span&gt;监控与迭代&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;div class=&quot;ppt-dual-loop__return&quot;&gt;&lt;span&gt;运行数据反哺需求评审&lt;/span&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</code></pre></details>
       </article>
@@ -4182,7 +4246,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合先讲为什么、再讲怎么做</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">黄金圈</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-golden-circle"><div class="ppt-golden-circle__canvas"><div class="ppt-golden-circle__ring ppt-golden-circle__ring--what"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--how"></div><div class="ppt-golden-circle__ring ppt-golden-circle__ring--why"></div><div class="ppt-golden-circle__label ppt-golden-circle__label--what"><b>WHAT</b><span>产品、功能与参数</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--how"><b>HOW</b><span>方法、路径与差异</span></div><div class="ppt-golden-circle__label ppt-golden-circle__label--why"><b>WHY</b><span>为什么值得相信</span></div></div><div class="ppt-golden-circle__note">先讲 Why，再讲 How，最后落到 What</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-golden-circle&quot;&gt;&lt;div class=&quot;ppt-golden-circle__canvas&quot;&gt;&lt;div class=&quot;ppt-golden-circle__ring ppt-golden-circle__ring--what&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__ring ppt-golden-circle__ring--how&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__ring ppt-golden-circle__ring--why&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__label ppt-golden-circle__label--what&quot;&gt;&lt;b&gt;WHAT&lt;/b&gt;&lt;span&gt;产品、功能与参数&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__label ppt-golden-circle__label--how&quot;&gt;&lt;b&gt;HOW&lt;/b&gt;&lt;span&gt;方法、路径与差异&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__label ppt-golden-circle__label--why&quot;&gt;&lt;b&gt;WHY&lt;/b&gt;&lt;span&gt;为什么值得相信&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-golden-circle__note&quot;&gt;先讲 Why，再讲 How，最后落到 What&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4229,7 +4293,7 @@ body.only .fam.on { display:block; }
 <div class="ppt-flow__desc">支撑业务拓展</div>
 </div>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-flow&quot; style=&quot;--flow-gap: 10pt;&quot;&gt;
 &lt;div class=&quot;ppt-flow__node&quot;&gt;
@@ -4259,7 +4323,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">4–6 个环节连成箭头链，最后一个加 `--end`，关键环节可加 `--key`；上方 `__support` 写 2–4 条支撑活动</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">价值链</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-valuechain"><div class="ppt-valuechain__head"><b>零售信贷价值链</b><span>主活动逐环增值，支撑活动贯穿全程</span></div><div class="ppt-valuechain__support"><span>科技与数据</span><span>风险与合规</span><span>组织与人才</span></div><div class="ppt-valuechain__chain"><div class="ppt-valuechain__link"><small>01</small><b>获客</b><span>名单与渠道</span></div><div class="ppt-valuechain__link ppt-valuechain__link--key"><small>02</small><b>授信</b><span>评分与定额</span></div><div class="ppt-valuechain__link"><small>03</small><b>用信</b><span>支用与放款</span></div><div class="ppt-valuechain__link"><small>04</small><b>留存</b><span>权益与频控</span></div><div class="ppt-valuechain__link ppt-valuechain__link--end"><small>05</small><b>增值</b><span>交叉销售</span></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-valuechain&quot;&gt;&lt;div class=&quot;ppt-valuechain__head&quot;&gt;&lt;b&gt;零售信贷价值链&lt;/b&gt;&lt;span&gt;主活动逐环增值，支撑活动贯穿全程&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__support&quot;&gt;&lt;span&gt;科技与数据&lt;/span&gt;&lt;span&gt;风险与合规&lt;/span&gt;&lt;span&gt;组织与人才&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__chain&quot;&gt;&lt;div class=&quot;ppt-valuechain__link&quot;&gt;&lt;small&gt;01&lt;/small&gt;&lt;b&gt;获客&lt;/b&gt;&lt;span&gt;名单与渠道&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__link ppt-valuechain__link--key&quot;&gt;&lt;small&gt;02&lt;/small&gt;&lt;b&gt;授信&lt;/b&gt;&lt;span&gt;评分与定额&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__link&quot;&gt;&lt;small&gt;03&lt;/small&gt;&lt;b&gt;用信&lt;/b&gt;&lt;span&gt;支用与放款&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__link&quot;&gt;&lt;small&gt;04&lt;/small&gt;&lt;b&gt;留存&lt;/b&gt;&lt;span&gt;权益与频控&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-valuechain__link ppt-valuechain__link--end&quot;&gt;&lt;small&gt;05&lt;/small&gt;&lt;b&gt;增值&lt;/b&gt;&lt;span&gt;交叉销售&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4273,7 +4337,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">从一个起点分流，经并行处理后在共同门槛合流</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">并行依赖图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-dependency-map" style=""><div class="ppt-dependency-map__start" style="">发布申请</div><div class="ppt-dependency-map__tracks" style=""><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">接口联调</div><div class="ppt-dependency-map__step" style="">功能验收</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">迁移演练</div><div class="ppt-dependency-map__step" style="">回滚验证</div></div><div class="ppt-dependency-map__branch" style=""><div class="ppt-dependency-map__step" style="">巡检配置</div><div class="ppt-dependency-map__step" style="">告警验证</div></div></div><div class="ppt-dependency-map__gate" style="">三路通过后发布</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-dependency-map&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-dependency-map__start&quot; style=&quot;&quot;&gt;发布申请&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__tracks&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-dependency-map__branch&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;接口联调&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;功能验收&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__branch&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;迁移演练&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;回滚验证&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__branch&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;巡检配置&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__step&quot; style=&quot;&quot;&gt;告警验证&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-dependency-map__gate&quot; style=&quot;&quot;&gt;三路通过后发布&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4287,7 +4351,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">2–5 层逐层收窄，每层 b 环节名 + span 数值 + em 占比；层间可加 `__step` 写转化率</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">漏斗</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-funnel"><div class="ppt-funnel__layer ppt-funnel__layer--1" style="--w:100%"><b>触达客户</b><span>120,000 人</span><em>100%</em></div><div class="ppt-funnel__step">62% 进入访问</div><div class="ppt-funnel__layer ppt-funnel__layer--2" style="--w:82%"><b>访问产品</b><span>74,400 人</span><em>62%</em></div><div class="ppt-funnel__step">30% 留下资料</div><div class="ppt-funnel__layer ppt-funnel__layer--3" style="--w:64%"><b>留下资料</b><span>22,300 人</span><em>18.6%</em></div><div class="ppt-funnel__step">21.5% 完成成交</div><div class="ppt-funnel__layer ppt-funnel__layer--4" style="--w:46%"><b>完成成交</b><span>4,800 人</span><em>4.0%</em></div><div class="ppt-funnel__note">条形右侧为占总量比例，层间标注为逐层转化</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-funnel&quot;&gt;&lt;div class=&quot;ppt-funnel__layer ppt-funnel__layer--1&quot; style=&quot;--w:100%&quot;&gt;&lt;b&gt;触达客户&lt;/b&gt;&lt;span&gt;120,000 人&lt;/span&gt;&lt;em&gt;100%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-funnel__step&quot;&gt;62% 进入访问&lt;/div&gt;&lt;div class=&quot;ppt-funnel__layer ppt-funnel__layer--2&quot; style=&quot;--w:82%&quot;&gt;&lt;b&gt;访问产品&lt;/b&gt;&lt;span&gt;74,400 人&lt;/span&gt;&lt;em&gt;62%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-funnel__step&quot;&gt;30% 留下资料&lt;/div&gt;&lt;div class=&quot;ppt-funnel__layer ppt-funnel__layer--3&quot; style=&quot;--w:64%&quot;&gt;&lt;b&gt;留下资料&lt;/b&gt;&lt;span&gt;22,300 人&lt;/span&gt;&lt;em&gt;18.6%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-funnel__step&quot;&gt;21.5% 完成成交&lt;/div&gt;&lt;div class=&quot;ppt-funnel__layer ppt-funnel__layer--4&quot; style=&quot;--w:46%&quot;&gt;&lt;b&gt;完成成交&lt;/b&gt;&lt;span&gt;4,800 人&lt;/span&gt;&lt;em&gt;4.0%&lt;/em&gt;&lt;/div&gt;&lt;div class=&quot;ppt-funnel__note&quot;&gt;条形右侧为占总量比例，层间标注为逐层转化&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4301,7 +4365,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">按时间或明确的先后顺序展示阶段与里程碑</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">时间轴</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-data-timeline ppt-data-timeline--h" style="flex:1;min-height:0;min-width:0;--tl-node:32px;--tl-gap:18px;"><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">1</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">1984.01</div><div class="ppt-data-timeline__title" style="font-size:22px;">成立</div><div class="ppt-data-timeline__desc" style="font-size:16px;">国有大型商业银行起步</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">2</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2005.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">股份制改制</div><div class="ppt-data-timeline__desc" style="font-size:16px;">整体改制为股份有限公司</div></div></div><div class="ppt-data-timeline__item" style="flex:1;min-height:0;"><span class="ppt-data-timeline__node">3</span><div class="ppt-data-timeline__body" style=""><div class="ppt-data-timeline__time" style="font-size:18px;">2006.10</div><div class="ppt-data-timeline__title" style="font-size:22px;">两地上市</div><div class="ppt-data-timeline__desc" style="font-size:16px;">A 股与 H 股同日挂牌</div></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-data-timeline ppt-data-timeline--h&quot; style=&quot;flex:1;min-height:0;min-width:0;--tl-node:32px;--tl-gap:18px;&quot;&gt;&lt;div class=&quot;ppt-data-timeline__item&quot; style=&quot;flex:1;min-height:0;&quot;&gt;&lt;span class=&quot;ppt-data-timeline__node&quot;&gt;1&lt;/span&gt;&lt;div class=&quot;ppt-data-timeline__body&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-data-timeline__time&quot; style=&quot;font-size:18px;&quot;&gt;1984.01&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__title&quot; style=&quot;font-size:22px;&quot;&gt;成立&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__desc&quot; style=&quot;font-size:16px;&quot;&gt;国有大型商业银行起步&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__item&quot; style=&quot;flex:1;min-height:0;&quot;&gt;&lt;span class=&quot;ppt-data-timeline__node&quot;&gt;2&lt;/span&gt;&lt;div class=&quot;ppt-data-timeline__body&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-data-timeline__time&quot; style=&quot;font-size:18px;&quot;&gt;2005.10&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__title&quot; style=&quot;font-size:22px;&quot;&gt;股份制改制&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__desc&quot; style=&quot;font-size:16px;&quot;&gt;整体改制为股份有限公司&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__item&quot; style=&quot;flex:1;min-height:0;&quot;&gt;&lt;span class=&quot;ppt-data-timeline__node&quot;&gt;3&lt;/span&gt;&lt;div class=&quot;ppt-data-timeline__body&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-data-timeline__time&quot; style=&quot;font-size:18px;&quot;&gt;2006.10&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__title&quot; style=&quot;font-size:22px;&quot;&gt;两地上市&lt;/div&gt;&lt;div class=&quot;ppt-data-timeline__desc&quot; style=&quot;font-size:16px;&quot;&gt;A 股与 H 股同日挂牌&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4315,7 +4379,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">按月份排任务，`__bar` 用 `--l` / `--w` 标起止，`__now` 用同一个 `--l` 标当前时点；支撑任务加 `--soft`</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">甘特排期</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-gantt"><div class="ppt-gantt__head"><b>手机银行贷款项目排期</b><span>2026 年 10 月 — 2027 年 3 月</span></div><div class="ppt-gantt__scale"><span class="ppt-gantt__spacer">工作流</span><span>10月</span><span>11月</span><span>12月</span><span>1月</span><span>2月</span><span>3月</span></div><div class="ppt-gantt__rows"><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>方案设计</b><span>产品部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:4%;--w:28%">10/08–11/05</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>名单与模型</b><span>科技部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar ppt-gantt__bar--soft" style="--l:22%;--w:30%">11/01–12/31</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div><div class="ppt-gantt__row"><div class="ppt-gantt__label"><b>客户触达</b><span>零售部</span></div><div class="ppt-gantt__track"><div class="ppt-gantt__bar" style="--l:44%;--w:30%">12/15–02/20</div><div class="ppt-gantt__now" style="--l:33%"></div></div></div></div><div class="ppt-gantt__legend"><span><i></i>关键路径</span><span><i class="ppt-gantt__legend-dash"></i>当前时点</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-gantt&quot;&gt;&lt;div class=&quot;ppt-gantt__head&quot;&gt;&lt;b&gt;手机银行贷款项目排期&lt;/b&gt;&lt;span&gt;2026 年 10 月 — 2027 年 3 月&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__scale&quot;&gt;&lt;span class=&quot;ppt-gantt__spacer&quot;&gt;工作流&lt;/span&gt;&lt;span&gt;10月&lt;/span&gt;&lt;span&gt;11月&lt;/span&gt;&lt;span&gt;12月&lt;/span&gt;&lt;span&gt;1月&lt;/span&gt;&lt;span&gt;2月&lt;/span&gt;&lt;span&gt;3月&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__rows&quot;&gt;&lt;div class=&quot;ppt-gantt__row&quot;&gt;&lt;div class=&quot;ppt-gantt__label&quot;&gt;&lt;b&gt;方案设计&lt;/b&gt;&lt;span&gt;产品部&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__track&quot;&gt;&lt;div class=&quot;ppt-gantt__bar&quot; style=&quot;--l:4%;--w:28%&quot;&gt;10/08–11/05&lt;/div&gt;&lt;div class=&quot;ppt-gantt__now&quot; style=&quot;--l:33%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__row&quot;&gt;&lt;div class=&quot;ppt-gantt__label&quot;&gt;&lt;b&gt;名单与模型&lt;/b&gt;&lt;span&gt;科技部&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__track&quot;&gt;&lt;div class=&quot;ppt-gantt__bar ppt-gantt__bar--soft&quot; style=&quot;--l:22%;--w:30%&quot;&gt;11/01–12/31&lt;/div&gt;&lt;div class=&quot;ppt-gantt__now&quot; style=&quot;--l:33%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__row&quot;&gt;&lt;div class=&quot;ppt-gantt__label&quot;&gt;&lt;b&gt;客户触达&lt;/b&gt;&lt;span&gt;零售部&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__track&quot;&gt;&lt;div class=&quot;ppt-gantt__bar&quot; style=&quot;--l:44%;--w:30%&quot;&gt;12/15–02/20&lt;/div&gt;&lt;div class=&quot;ppt-gantt__now&quot; style=&quot;--l:33%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-gantt__legend&quot;&gt;&lt;span&gt;&lt;i&gt;&lt;/i&gt;关键路径&lt;/span&gt;&lt;span&gt;&lt;i class=&quot;ppt-gantt__legend-dash&quot;&gt;&lt;/i&gt;当前时点&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4329,7 +4393,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">展示问题如何进入分析引擎，借助知识库形成处置动作</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">诊断推理链</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-diagnosis"><div class="ppt-diagnosis__inputs"><span>配置与性能问题</span><span>其他局点已知问题</span><span>第三方未知问题</span></div><div class="ppt-diagnosis__engine"><strong>分析引擎</strong><span>规则分析 · 故障树分析</span><div class="ppt-diagnosis__library">案例库 · 专家经验 · 故障树模型库</div></div><div class="ppt-diagnosis__action"><strong>问题处理</strong><span>工程师执行方案</span><span>远程热补丁升级</span></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-diagnosis&quot;&gt;&lt;div class=&quot;ppt-diagnosis__inputs&quot;&gt;&lt;span&gt;配置与性能问题&lt;/span&gt;&lt;span&gt;其他局点已知问题&lt;/span&gt;&lt;span&gt;第三方未知问题&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-diagnosis__engine&quot;&gt;&lt;strong&gt;分析引擎&lt;/strong&gt;&lt;span&gt;规则分析 · 故障树分析&lt;/span&gt;&lt;div class=&quot;ppt-diagnosis__library&quot;&gt;案例库 · 专家经验 · 故障树模型库&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-diagnosis__action&quot;&gt;&lt;strong&gt;问题处理&lt;/strong&gt;&lt;span&gt;工程师执行方案&lt;/span&gt;&lt;span&gt;远程热补丁升级&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4358,22 +4422,22 @@ body.only .fam.on { display:block; }
             <span class="name">指标趋势环</span></label>
           <span class="kind">正式·原有 36</span>
         </header>
-        <p class="rel">突出一个指标的当前值及有依据的涨跌方向</p>
-        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">指标趋势环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-metric-ring ppt-metric-ring--up">
+        <p class="rel">突出一个指标的当前数值及有依据的涨跌方向</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">指标趋势环</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-metric-ring ppt-metric-ring--down">
 <div class="ppt-metric-ring__dial">
-<span class="ppt-metric-ring__label">对公客户</span>
-<span class="ppt-metric-ring__value">1,560 万户</span>
+<span class="ppt-metric-ring__label">不良贷款率</span>
+<span class="ppt-metric-ring__value">约1.3%</span>
 </div>
-<div class="ppt-metric-ring__caption">较上年末增加 60 万户</div>
+<div class="ppt-metric-ring__caption">不良贷款率稳步下降</div>
 </div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
-          <pre><code>&lt;div class=&quot;ppt-metric-ring ppt-metric-ring--up&quot;&gt;
+          <pre><code>&lt;div class=&quot;ppt-metric-ring ppt-metric-ring--down&quot;&gt;
 &lt;div class=&quot;ppt-metric-ring__dial&quot;&gt;
-&lt;span class=&quot;ppt-metric-ring__label&quot;&gt;对公客户&lt;/span&gt;
-&lt;span class=&quot;ppt-metric-ring__value&quot;&gt;1,560 万户&lt;/span&gt;
+&lt;span class=&quot;ppt-metric-ring__label&quot;&gt;不良贷款率&lt;/span&gt;
+&lt;span class=&quot;ppt-metric-ring__value&quot;&gt;约1.3%&lt;/span&gt;
 &lt;/div&gt;
-&lt;div class=&quot;ppt-metric-ring__caption&quot;&gt;较上年末增加 60 万户&lt;/div&gt;
+&lt;div class=&quot;ppt-metric-ring__caption&quot;&gt;不良贷款率稳步下降&lt;/div&gt;
 &lt;/div&gt;</code></pre></details>
       </article>
       <article class="card keep" id="c-BC" data-code="BC"
@@ -4386,7 +4450,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">在 0–100% 的统一尺度下逐项比较前后读数</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">前后双条图</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-paired-bars" style=""><div class="ppt-paired-bars__scale" style="">统一刻度 0–100%</div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--clock"></i>按时办结率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="62"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="84"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--verified"></i>一次通过率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="71"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="88"><span>试点后</span></div></div></div><div class="ppt-paired-bars__row" style=""><b><i aria-hidden="true" class="ppt-icon ppt-icon--return"></i>退回率</b><div class="ppt-paired-bars__series" style=""><div class="ppt-paired-bars__value" data-value="18"><span>试点前</span></div><div class="ppt-paired-bars__value" data-value="9"><span>试点后</span></div></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-paired-bars&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-paired-bars__scale&quot; style=&quot;&quot;&gt;统一刻度 0–100%&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__row&quot; style=&quot;&quot;&gt;&lt;b&gt;&lt;i aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--clock&quot;&gt;&lt;/i&gt;按时办结率&lt;/b&gt;&lt;div class=&quot;ppt-paired-bars__series&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;62&quot;&gt;&lt;span&gt;试点前&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;84&quot;&gt;&lt;span&gt;试点后&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__row&quot; style=&quot;&quot;&gt;&lt;b&gt;&lt;i aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--verified&quot;&gt;&lt;/i&gt;一次通过率&lt;/b&gt;&lt;div class=&quot;ppt-paired-bars__series&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;71&quot;&gt;&lt;span&gt;试点前&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;88&quot;&gt;&lt;span&gt;试点后&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__row&quot; style=&quot;&quot;&gt;&lt;b&gt;&lt;i aria-hidden=&quot;true&quot; class=&quot;ppt-icon ppt-icon--return&quot;&gt;&lt;/i&gt;退回率&lt;/b&gt;&lt;div class=&quot;ppt-paired-bars__series&quot; style=&quot;&quot;&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;18&quot;&gt;&lt;span&gt;试点前&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-paired-bars__value&quot; data-value=&quot;9&quot;&gt;&lt;span&gt;试点后&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4400,7 +4464,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">目标拆成几块已有来源，缺口单独用虚线块标出；`--w` 写各块占比，缺口块加 `--gap`</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">组成条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-buildbar"><div class="ppt-buildbar__head"><b>目标 1,200 万户</b><span>现有 860 万 + 缺口 340 万</span></div><div class="ppt-buildbar__row"><div class="ppt-buildbar__block" style="--w:43%"><b>存量经营</b><span>520 万</span></div><div class="ppt-buildbar__block" style="--w:18%"><b>今年新客</b><span>210 万</span></div><div class="ppt-buildbar__block" style="--w:11%"><b>场景转化</b><span>130 万</span></div><div class="ppt-buildbar__block ppt-buildbar__block--gap" style="--w:28%"><b>缺口</b><span>340 万</span></div></div><div class="ppt-buildbar__note">缺口主要来自县域客群，需在 Q3 前补渠道与名单</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-buildbar&quot;&gt;&lt;div class=&quot;ppt-buildbar__head&quot;&gt;&lt;b&gt;目标 1,200 万户&lt;/b&gt;&lt;span&gt;现有 860 万 + 缺口 340 万&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-buildbar__row&quot;&gt;&lt;div class=&quot;ppt-buildbar__block&quot; style=&quot;--w:43%&quot;&gt;&lt;b&gt;存量经营&lt;/b&gt;&lt;span&gt;520 万&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-buildbar__block&quot; style=&quot;--w:18%&quot;&gt;&lt;b&gt;今年新客&lt;/b&gt;&lt;span&gt;210 万&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-buildbar__block&quot; style=&quot;--w:11%&quot;&gt;&lt;b&gt;场景转化&lt;/b&gt;&lt;span&gt;130 万&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-buildbar__block ppt-buildbar__block--gap&quot; style=&quot;--w:28%&quot;&gt;&lt;b&gt;缺口&lt;/b&gt;&lt;span&gt;340 万&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-buildbar__note&quot;&gt;缺口主要来自县域客群，需在 Q3 前补渠道与名单&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4414,7 +4478,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">一条 100% 横条讲清占比，`--w` 合计 100%；图例条目数与色段一致，口径写在 `__note`</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">构成条</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-stackbar"><div class="ppt-stackbar__head"><b>对公收入构成</b><span>2026 年上半年</span></div><div class="ppt-stackbar__bar"><div class="ppt-stackbar__seg ppt-stackbar__seg--1" style="--w:44%">44%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--2" style="--w:26%">26%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--3" style="--w:18%">18%</div><div class="ppt-stackbar__seg ppt-stackbar__seg--4" style="--w:12%">12%</div></div><div class="ppt-stackbar__legend"><span>利息净收入 44%</span><span>中间业务 26%</span><span>投资收益 18%</span><span>其他 12%</span></div><div class="ppt-stackbar__note">口径：集团口径，未剔除内部交易</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-stackbar&quot;&gt;&lt;div class=&quot;ppt-stackbar__head&quot;&gt;&lt;b&gt;对公收入构成&lt;/b&gt;&lt;span&gt;2026 年上半年&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__bar&quot;&gt;&lt;div class=&quot;ppt-stackbar__seg ppt-stackbar__seg--1&quot; style=&quot;--w:44%&quot;&gt;44%&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__seg ppt-stackbar__seg--2&quot; style=&quot;--w:26%&quot;&gt;26%&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__seg ppt-stackbar__seg--3&quot; style=&quot;--w:18%&quot;&gt;18%&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__seg ppt-stackbar__seg--4&quot; style=&quot;--w:12%&quot;&gt;12%&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__legend&quot;&gt;&lt;span&gt;利息净收入 44%&lt;/span&gt;&lt;span&gt;中间业务 26%&lt;/span&gt;&lt;span&gt;投资收益 18%&lt;/span&gt;&lt;span&gt;其他 12%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-stackbar__note&quot;&gt;口径：集团口径，未剔除内部交易&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4428,7 +4492,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">从期初到期末逐项拆增减，3–7 列；首尾 `--edge`，中间按方向用 `--up` / `--down`，`--top` / `--h` 用同一基线换算</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">瀑布分解</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-waterfall"><div class="ppt-waterfall__plot"><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:23%;--h:77%"><b>100</b><span>期初</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:8%;--h:15%"><b>+20</b><span>新客</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--up" style="--top:0;--h:8%"><b>+10</b><span>提额</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--down" style="--top:0;--h:12%"><b>-15</b><span>流失</span></div></div><div class="ppt-waterfall__col"><div class="ppt-waterfall__bar ppt-waterfall__bar--edge" style="--top:12%;--h:88%"><b>115</b><span>期末</span></div></div></div><div class="ppt-waterfall__note">单位：万户；2026 年上半年对公客户净增</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-waterfall&quot;&gt;&lt;div class=&quot;ppt-waterfall__plot&quot;&gt;&lt;div class=&quot;ppt-waterfall__col&quot;&gt;&lt;div class=&quot;ppt-waterfall__bar ppt-waterfall__bar--edge&quot; style=&quot;--top:23%;--h:77%&quot;&gt;&lt;b&gt;100&lt;/b&gt;&lt;span&gt;期初&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-waterfall__col&quot;&gt;&lt;div class=&quot;ppt-waterfall__bar ppt-waterfall__bar--up&quot; style=&quot;--top:8%;--h:15%&quot;&gt;&lt;b&gt;+20&lt;/b&gt;&lt;span&gt;新客&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-waterfall__col&quot;&gt;&lt;div class=&quot;ppt-waterfall__bar ppt-waterfall__bar--up&quot; style=&quot;--top:0;--h:8%&quot;&gt;&lt;b&gt;+10&lt;/b&gt;&lt;span&gt;提额&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-waterfall__col&quot;&gt;&lt;div class=&quot;ppt-waterfall__bar ppt-waterfall__bar--down&quot; style=&quot;--top:0;--h:12%&quot;&gt;&lt;b&gt;-15&lt;/b&gt;&lt;span&gt;流失&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-waterfall__col&quot;&gt;&lt;div class=&quot;ppt-waterfall__bar ppt-waterfall__bar--edge&quot; style=&quot;--top:12%;--h:88%&quot;&gt;&lt;b&gt;115&lt;/b&gt;&lt;span&gt;期末&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-waterfall__note&quot;&gt;单位：万户；2026 年上半年对公客户净增&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4442,7 +4506,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">把定性判断放到 3–5 级轨道上，正好 1 个 `__zone--on`；`__marker` 用 `--x` 标当前位置</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">量表</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-scale"><div class="ppt-scale__head"><b>数字化成熟度</b><span>2026 年评估</span></div><div class="ppt-scale__zones"><div class="ppt-scale__zone"><b>L1 起步</b><small>单点试点</small></div><div class="ppt-scale__zone"><b>L2 规范</b><small>流程统一</small></div><div class="ppt-scale__zone ppt-scale__zone--on"><b>L3 优化</b><small>数据驱动</small></div><div class="ppt-scale__zone"><b>L4 引领</b><small>生态输出</small></div></div><div class="ppt-scale__marker" style="--x:68%"><b>当前 L3</b></div><div class="ppt-scale__note">评估口径：渠道、数据、组织、风控四项加权</div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-scale&quot;&gt;&lt;div class=&quot;ppt-scale__head&quot;&gt;&lt;b&gt;数字化成熟度&lt;/b&gt;&lt;span&gt;2026 年评估&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__zones&quot;&gt;&lt;div class=&quot;ppt-scale__zone&quot;&gt;&lt;b&gt;L1 起步&lt;/b&gt;&lt;small&gt;单点试点&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__zone&quot;&gt;&lt;b&gt;L2 规范&lt;/b&gt;&lt;small&gt;流程统一&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__zone ppt-scale__zone--on&quot;&gt;&lt;b&gt;L3 优化&lt;/b&gt;&lt;small&gt;数据驱动&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__zone&quot;&gt;&lt;b&gt;L4 引领&lt;/b&gt;&lt;small&gt;生态输出&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__marker&quot; style=&quot;--x:68%&quot;&gt;&lt;b&gt;当前 L3&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;ppt-scale__note&quot;&gt;评估口径：渠道、数据、组织、风控四项加权&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -4456,7 +4520,7 @@ body.only .fam.on { display:block; }
         </header>
         <p class="rel">1–4 组问答，每组 `__q` 写问题、`__a` 写一句回答；Q / A 标记放在 b 里</p>
         <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">问答卡</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-qa"><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>客户数据会不会被用于营销？</span></div><div class="ppt-qa__a"><b>A</b><span>不会。数据按最小必要授权，营销需单独同意。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>老年客户怎么办？</span></div><div class="ppt-qa__a"><b>A</b><span>保留柜面与电话渠道，提供大字版和人工协助。</span></div></div><div class="ppt-qa__item"><div class="ppt-qa__q"><b>Q</b><span>系统切换会不会中断？</span></div><div class="ppt-qa__a"><b>A</b><span>灰度切换，保留回滚，窗口安排在夜间。</span></div></div></div></div></div></div></div></div></div></div></div></div>
-        
+
         <details class="code"><summary>HTML 骨架</summary>
           <pre><code>&lt;div class=&quot;ppt-qa&quot;&gt;&lt;div class=&quot;ppt-qa__item&quot;&gt;&lt;div class=&quot;ppt-qa__q&quot;&gt;&lt;b&gt;Q&lt;/b&gt;&lt;span&gt;客户数据会不会被用于营销？&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-qa__a&quot;&gt;&lt;b&gt;A&lt;/b&gt;&lt;span&gt;不会。数据按最小必要授权，营销需单独同意。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-qa__item&quot;&gt;&lt;div class=&quot;ppt-qa__q&quot;&gt;&lt;b&gt;Q&lt;/b&gt;&lt;span&gt;老年客户怎么办？&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-qa__a&quot;&gt;&lt;b&gt;A&lt;/b&gt;&lt;span&gt;保留柜面与电话渠道，提供大字版和人工协助。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;ppt-qa__item&quot;&gt;&lt;div class=&quot;ppt-qa__q&quot;&gt;&lt;b&gt;Q&lt;/b&gt;&lt;span&gt;系统切换会不会中断？&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-qa__a&quot;&gt;&lt;b&gt;A&lt;/b&gt;&lt;span&gt;灰度切换，保留回滚，窗口安排在夜间。&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
       </article>
@@ -5506,14 +5570,104 @@ body.only .fam.on { display:block; }
       </article>
     </div>
   </section>
+  <section class="fam" id="A1" data-fam="A1" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">A1</span>战略分析：SWOT / 波特五力 / PEST</h2>
+        <p class="note">SW 区分内部优劣势与外部机会威胁，PF 分析行业竞争压力，PE 扫描宏观环境；三者分析对象不同，示例均须以真实资料核验。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>3</b> 个</span>
+        <button type="button" data-fam-all="A1">本族全选</button>
+        <button type="button" data-fam-none="A1">本族清空</button>
+        <button type="button" data-fam-open="A1" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：整族保留（形状互不重复）</p>
+    <div class="grid">
+      <article class="card keep" id="c-SW" data-code="SW"
+        data-fam="A1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 SW 战略分析"
+            checked><span class="code">SW</span>
+            <span class="name">战略分析</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">四个象限固定为优势 / 劣势 / 机会 / 威胁：S/W 是内部因素，O/T 是外部因素；优势与机会使用红色左边框，劣势与威胁使用深色左边框</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">战略分析</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-swot"><div class="ppt-swot__cell ppt-swot__cell--s" data-code="S 优势"><b>内部优势</b><span>数据目录已覆盖 92% 业务域</span><span>数据服务复用率 68%</span></div><div class="ppt-swot__cell ppt-swot__cell--w" data-code="W 劣势"><b>内部劣势</b><span>指标口径分散在 6 套系统</span><span>实时链路覆盖率不足 30%</span></div><div class="ppt-swot__cell ppt-swot__cell--o" data-code="O 机会"><b>外部机会</b><span>数据要素流通试点落地</span><span>同业开放平台尚未成规模</span></div><div class="ppt-swot__cell ppt-swot__cell--t" data-code="T 威胁"><b>外部威胁</b><span>合规审查频次提高</span><span>互联网机构切入垂直场景</span></div></div></div></div></div></div></div></div></div></div></div>
+
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-swot&quot;&gt;&lt;div class=&quot;ppt-swot__cell ppt-swot__cell--s&quot; data-code=&quot;S 优势&quot;&gt;&lt;b&gt;内部优势&lt;/b&gt;&lt;span&gt;数据目录已覆盖 92% 业务域&lt;/span&gt;&lt;span&gt;数据服务复用率 68%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swot__cell ppt-swot__cell--w&quot; data-code=&quot;W 劣势&quot;&gt;&lt;b&gt;内部劣势&lt;/b&gt;&lt;span&gt;指标口径分散在 6 套系统&lt;/span&gt;&lt;span&gt;实时链路覆盖率不足 30%&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swot__cell ppt-swot__cell--o&quot; data-code=&quot;O 机会&quot;&gt;&lt;b&gt;外部机会&lt;/b&gt;&lt;span&gt;数据要素流通试点落地&lt;/span&gt;&lt;span&gt;同业开放平台尚未成规模&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-swot__cell ppt-swot__cell--t&quot; data-code=&quot;T 威胁&quot;&gt;&lt;b&gt;外部威胁&lt;/b&gt;&lt;span&gt;合规审查频次提高&lt;/span&gt;&lt;span&gt;互联网机构切入垂直场景&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+      <article class="card keep" id="c-PF" data-code="PF"
+        data-fam="A1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 PF 波特五力"
+            checked><span class="code">PF</span>
+            <span class="name">波特五力</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">中心固定为行业竞争，四力分别固定在东、南、西、北四个位置</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">波特五力</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-five-forces"><div class="ppt-five-forces__force ppt-five-forces__force--top"><b>新进入者威胁</b><span>持牌门槛高，短期压力有限</span></div><div class="ppt-five-forces__force ppt-five-forces__force--left"><b>供应商议价能力</b><span>算力与数据采购集中</span></div><div class="ppt-five-forces__force ppt-five-forces__force--center"><b>行业竞争</b><span>同类产品 5 家，价格战初现</span></div><div class="ppt-five-forces__force ppt-five-forces__force--right"><b>购买者议价能力</b><span>分行可自主选择，转换成本低</span></div><div class="ppt-five-forces__force ppt-five-forces__force--bottom"><b>替代品威胁</b><span>轻量报表分流基础需求</span></div></div></div></div></div></div></div></div></div></div></div>
+
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-five-forces&quot;&gt;&lt;div class=&quot;ppt-five-forces__force ppt-five-forces__force--top&quot;&gt;&lt;b&gt;新进入者威胁&lt;/b&gt;&lt;span&gt;持牌门槛高，短期压力有限&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-five-forces__force ppt-five-forces__force--left&quot;&gt;&lt;b&gt;供应商议价能力&lt;/b&gt;&lt;span&gt;算力与数据采购集中&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-five-forces__force ppt-five-forces__force--center&quot;&gt;&lt;b&gt;行业竞争&lt;/b&gt;&lt;span&gt;同类产品 5 家，价格战初现&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-five-forces__force ppt-five-forces__force--right&quot;&gt;&lt;b&gt;购买者议价能力&lt;/b&gt;&lt;span&gt;分行可自主选择，转换成本低&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-five-forces__force ppt-five-forces__force--bottom&quot;&gt;&lt;b&gt;替代品威胁&lt;/b&gt;&lt;span&gt;轻量报表分流基础需求&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+      <article class="card keep" id="c-PE" data-code="PE"
+        data-fam="A1" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 PE PEST 宏观环境"
+            checked><span class="code">PE</span>
+            <span class="name">PEST 宏观环境</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">四列固定 P / E / S / T，每列 2–4 条，条目只写有出处的事实</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">PEST 宏观环境</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-pest"><div class="ppt-pest__col" data-code="P"><b>政策</b><span>数据要素市场化配置改革推进</span><span>金融数据安全分级要求明确</span></div><div class="ppt-pest__col" data-code="E"><b>经济</b><span>行业息差收窄，成本管控加强</span><span>示例：成本与收益待核验</span></div><div class="ppt-pest__col" data-code="S"><b>社会</b><span>线上化办理占比升至 87%</span><span>示例：线上使用偏好待核验</span></div><div class="ppt-pest__col" data-code="T"><b>技术</b><span>大模型推理成本一年下降七成</span><span>湖仓一体成为主流架构</span></div></div></div></div></div></div></div></div></div></div></div>
+
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-pest&quot;&gt;&lt;div class=&quot;ppt-pest__col&quot; data-code=&quot;P&quot;&gt;&lt;b&gt;政策&lt;/b&gt;&lt;span&gt;数据要素市场化配置改革推进&lt;/span&gt;&lt;span&gt;金融数据安全分级要求明确&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pest__col&quot; data-code=&quot;E&quot;&gt;&lt;b&gt;经济&lt;/b&gt;&lt;span&gt;行业息差收窄，成本管控加强&lt;/span&gt;&lt;span&gt;示例：成本与收益待核验&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pest__col&quot; data-code=&quot;S&quot;&gt;&lt;b&gt;社会&lt;/b&gt;&lt;span&gt;线上化办理占比升至 87%&lt;/span&gt;&lt;span&gt;示例：线上使用偏好待核验&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ppt-pest__col&quot; data-code=&quot;T&quot;&gt;&lt;b&gt;技术&lt;/b&gt;&lt;span&gt;大模型推理成本一年下降七成&lt;/span&gt;&lt;span&gt;湖仓一体成为主流架构&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
+  <section class="fam" id="D7" data-fam="D7" data-kind="new">
+    <div class="fam-h">
+      <div>
+        <h2><span class="fk">D7</span>多主体对标：对象 × 维度</h2>
+        <p class="note">SC 按统一口径逐维对比 3–5 个主体；最优标记需根据指标方向和来源判定。</p>
+      </div>
+      <div class="fam-tools">
+        <span class="cnt"><b>1</b> 个</span>
+        <button type="button" data-fam-all="D7">本族全选</button>
+        <button type="button" data-fam-none="D7">本族清空</button>
+        <button type="button" data-fam-open="D7" aria-pressed="false">只看本族</button>
+      </div>
+    </div>
+    <p class="sug">建议保留：整族保留（形状互不重复）</p>
+    <div class="grid">
+      <article class="card keep" id="c-SC" data-code="SC"
+        data-fam="D7" data-keep="1" data-batch="new">
+        <header class="card-h">
+          <label class="pick"><input type="checkbox" aria-label="保留 SC 多主体对标表"
+            checked><span class="code">SC</span>
+            <span class="name">多主体对标表</span></label>
+          <span class="kind">正式·2026-12 新增</span>
+        </header>
+        <p class="rel">3–5 个对象 × 3–5 个维度，逐格写短文本；每行最多 1 个最优格，未披露写「—」</p>
+        <div class="shot"><div class="sl"><div class="inner"><div class="slide-container"><div class="content-wrapper"><div class="slide-header"><div class="slide-kicker">组件库选拔 · 1280×720 示例页</div><div class="main-title">多主体对标表</div></div><div class="row row-main" data-layout="focus" style="flex:1;min-height:0;gap:14px;"><div class="row" style="flex:1;min-height:0;gap:14px;"><div class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div data-slot="main" class="col" style="flex:1;min-height:0;min-width:0;gap:12px;"><div class="ppt-bench" style="--cols:3"><div class="ppt-bench__h"></div><div class="ppt-bench__h ppt-bench__h--own">我行</div><div class="ppt-bench__h">A 行</div><div class="ppt-bench__h">B 行</div><div class="ppt-bench__k">数据目录覆盖</div><div class="ppt-bench__v ppt-bench__v--best">92%</div><div class="ppt-bench__v">78%</div><div class="ppt-bench__v">85%</div><div class="ppt-bench__k">实时链路覆盖</div><div class="ppt-bench__v ppt-bench__v--weak">30%</div><div class="ppt-bench__v">45%</div><div class="ppt-bench__v ppt-bench__v--weak">22%</div><div class="ppt-bench__k">已发布口径</div><div class="ppt-bench__v">186 条</div><div class="ppt-bench__v">120 条</div><div class="ppt-bench__v ppt-bench__v--best">210 条</div></div></div></div></div></div></div></div></div></div></div>
+
+        <details class="code"><summary>HTML 骨架</summary>
+          <pre><code>&lt;div class=&quot;ppt-bench&quot; style=&quot;--cols:3&quot;&gt;&lt;div class=&quot;ppt-bench__h&quot;&gt;&lt;/div&gt;&lt;div class=&quot;ppt-bench__h ppt-bench__h--own&quot;&gt;我行&lt;/div&gt;&lt;div class=&quot;ppt-bench__h&quot;&gt;A 行&lt;/div&gt;&lt;div class=&quot;ppt-bench__h&quot;&gt;B 行&lt;/div&gt;&lt;div class=&quot;ppt-bench__k&quot;&gt;数据目录覆盖&lt;/div&gt;&lt;div class=&quot;ppt-bench__v ppt-bench__v--best&quot;&gt;92%&lt;/div&gt;&lt;div class=&quot;ppt-bench__v&quot;&gt;78%&lt;/div&gt;&lt;div class=&quot;ppt-bench__v&quot;&gt;85%&lt;/div&gt;&lt;div class=&quot;ppt-bench__k&quot;&gt;实时链路覆盖&lt;/div&gt;&lt;div class=&quot;ppt-bench__v ppt-bench__v--weak&quot;&gt;30%&lt;/div&gt;&lt;div class=&quot;ppt-bench__v&quot;&gt;45%&lt;/div&gt;&lt;div class=&quot;ppt-bench__v ppt-bench__v--weak&quot;&gt;22%&lt;/div&gt;&lt;div class=&quot;ppt-bench__k&quot;&gt;已发布口径&lt;/div&gt;&lt;div class=&quot;ppt-bench__v&quot;&gt;186 条&lt;/div&gt;&lt;div class=&quot;ppt-bench__v&quot;&gt;120 条&lt;/div&gt;&lt;div class=&quot;ppt-bench__v ppt-bench__v--best&quot;&gt;210 条&lt;/div&gt;&lt;/div&gt;</code></pre></details>
+      </article>
+    </div>
+  </section>
   <div class="print">
     <h3>确认后我会做的事</h3>
     <ol>
       <li>按你的清单删除未保留的组件：CSS、校验器 <code>COMPONENT_MAP</code> / <code>FLOW_SKELETON</code>、
-        Prompt 白名单行与 <code>.b64</code>、Playbook 段落、选型册与总览条目、README 与路线图。</li>
+        Prompt 白名单行、Playbook 段落、选型册与总览条目、README 与路线图。</li>
       <li>每族只留 1 个的，把其余写成该组件的变体说明（<code>--mod</code>），并在「不适用」里写清
         什么时候用哪个。</li>
-      <li>重跑校验器、R36 骨架回归、两本选型册与渲染检查，把正式组件数同步到 README 与路线图。</li>
+      <li>重新检查校验器、组件骨架、选型册与渲染结果，把正式组件数同步到 README 与路线图。</li>
     </ol>
   </div>
 </main>
@@ -5592,7 +5746,7 @@ document.getElementById('sugBtn').onclick = e => {
 document.getElementById('batchBtn').onclick = e => {
   onlyNew = !onlyNew;
   e.currentTarget.setAttribute('aria-pressed', onlyNew);
-  e.currentTarget.textContent = onlyNew ? '显示全部 73 个' : `只看 2026-12 新增 ${37} 个`;
+  e.currentTarget.textContent = onlyNew ? '显示全部 77 个' : `只看 2026-12 新增 ${41} 个`;
   sync();
 };
 for (const btn of document.querySelectorAll('[data-fam-all]')) {

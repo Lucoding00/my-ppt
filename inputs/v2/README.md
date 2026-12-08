@@ -59,11 +59,13 @@
 
 第 4 页通过 ECharts 绘制定性序位示意，等宽区域不代表金额或占比；不同单位的指标分别展示，不画虚假的共同进度条。统计时点、近似值和量级沿用输入，未做外部事实核验。
 
-回归检查：
+生成流程会逐页调用 `tools.validate.check()` 校验；也可对重新生成的正文单独运行：
 
 ```powershell
-.venv\Scripts\python.exe -m unittest tools.test_plain_deck -v
+.venv\Scripts\python.exe tools\validate.py out\composed\body-p01.html
 ```
+
+本批成稿的独立自动化回归脚本已按清理要求移除；生成时的规则校验不替代完整回归测试。
 
 旧版结构化输入仍可通过原入口读取备份目录，但不会作为本批 V2 正文的生成来源：
 

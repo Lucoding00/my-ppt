@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source_fingerprint": "f8c4e7e21baf32087a151f08008c772ab865b6f2b0c019c9fc0a88d30fe4cef9",
+  "source_fingerprint": "b5937e181d3449f4b7e640d602c7d08997128b3b8a37b89c64eff58926510ed3",
   "viewport": [
     1280,
     720
@@ -12,9 +12,9 @@
   "layouts": 32,
   "approved_layouts": 12,
   "candidate_layouts": 20,
-  "formal_components": 73,
-  "tested_single_slots": 13915,
-  "passed_single_slots": 8864,
+  "formal_components": 77,
+  "tested_single_slots": 14399,
+  "passed_single_slots": 9209,
   "covered_components": [
     "A",
     "AD",
@@ -68,6 +68,8 @@
     "P",
     "PA",
     "PD",
+    "PE",
+    "PF",
     "PK",
     "PL",
     "PM",
@@ -77,10 +79,12 @@
     "RD",
     "RH",
     "RM",
+    "SC",
     "SF",
     "SL",
     "SM",
     "ST",
+    "SW",
     "SY",
     "TC",
     "TF",
@@ -113,7 +117,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "main": {
         "size": [
@@ -214,6 +218,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -223,10 +229,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -306,20 +314,23 @@
           "OO",
           "P",
           "PD",
+          "PF",
           "PM",
           "PY",
           "QA",
           "QD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 40
+        "excluded": 41
       },
       "action": {
         "size": [
@@ -341,7 +352,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       }
     },
     "L33": {
@@ -404,15 +415,17 @@
           "MT",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "VR",
           "WT"
         ],
-        "excluded": 55
+        "excluded": 57
       },
       "criteria": {
         "size": [
@@ -473,15 +486,17 @@
           "MT",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "VR",
           "WT"
         ],
-        "excluded": 55
+        "excluded": 57
       },
       "main": {
         "size": [
@@ -583,6 +598,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -592,10 +609,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -653,10 +672,11 @@
           "I",
           "N",
           "P",
+          "SC",
           "ST",
           "WT"
         ],
-        "excluded": 75
+        "excluded": 78
       },
       "proof2": {
         "size": [
@@ -702,10 +722,11 @@
           "I",
           "N",
           "P",
+          "SC",
           "ST",
           "WT"
         ],
-        "excluded": 75
+        "excluded": 78
       },
       "proof3": {
         "size": [
@@ -751,10 +772,11 @@
           "I",
           "N",
           "P",
+          "SC",
           "ST",
           "WT"
         ],
-        "excluded": 75
+        "excluded": 78
       },
       "main": {
         "size": [
@@ -853,6 +875,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -862,10 +886,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -966,6 +992,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -974,10 +1002,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -1062,6 +1092,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PL",
           "PM",
           "QA",
@@ -1069,9 +1101,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -1157,6 +1191,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PL",
           "PM",
           "QA",
@@ -1164,9 +1200,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -1266,6 +1304,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -1274,10 +1314,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -1388,6 +1430,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -1397,10 +1441,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -1480,6 +1526,8 @@
           "LC",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -1487,8 +1535,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "TC",
           "TF",
           "VC",
@@ -1565,6 +1615,8 @@
           "LC",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -1572,8 +1624,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "TC",
           "TF",
           "VC",
@@ -1605,7 +1659,7 @@
           "I",
           "WT"
         ],
-        "excluded": 99
+        "excluded": 103
       }
     },
     "L37": {
@@ -1664,16 +1718,18 @@
           "FW",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 58
+        "excluded": 60
       },
       "left2": {
         "size": [
@@ -1730,16 +1786,18 @@
           "FW",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 58
+        "excluded": 60
       },
       "main": {
         "size": [
@@ -1841,6 +1899,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -1850,10 +1910,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -1920,16 +1982,18 @@
           "FW",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 58
+        "excluded": 60
       },
       "right2": {
         "size": [
@@ -1986,16 +2050,18 @@
           "FW",
           "N",
           "P",
+          "PF",
           "PM",
           "QD",
           "RM",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 58
+        "excluded": 60
       }
     },
     "L38": {
@@ -2097,6 +2163,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -2106,10 +2174,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -2188,20 +2258,23 @@
           "N",
           "P",
           "PD",
+          "PF",
           "PM",
           "PY",
           "QA",
           "QD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 41
+        "excluded": 42
       },
       "proof1": {
         "size": [
@@ -2254,12 +2327,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       },
       "proof2": {
         "size": [
@@ -2312,12 +2388,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       }
     },
     "L39": {
@@ -2372,11 +2451,14 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 67
+        "excluded": 68
       },
       "proof2": {
         "size": [
@@ -2429,11 +2511,14 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 67
+        "excluded": 68
       },
       "main": {
         "size": [
@@ -2532,6 +2617,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -2541,10 +2628,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -2576,7 +2665,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "first": {
         "size": [
@@ -2665,6 +2754,8 @@
           "OO",
           "P",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -2674,9 +2765,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -2774,6 +2867,8 @@
           "OO",
           "P",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -2783,9 +2878,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -2883,6 +2980,8 @@
           "OO",
           "P",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -2892,9 +2991,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -2925,7 +3026,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       }
     },
     "L41": {
@@ -3024,6 +3125,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -3033,10 +3136,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -3086,11 +3191,12 @@
           "BD",
           "N",
           "P",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 78
+        "excluded": 81
       },
       "middle": {
         "size": [
@@ -3150,15 +3256,18 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
           "RD",
+          "SC",
           "SL",
           "ST",
           "TF",
           "VC",
           "WT"
         ],
-        "excluded": 56
+        "excluded": 57
       },
       "third": {
         "size": [
@@ -3200,11 +3309,12 @@
           "BD",
           "N",
           "P",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 78
+        "excluded": 81
       }
     },
     "L42": {
@@ -3228,7 +3338,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "pre2": {
         "size": [
@@ -3250,7 +3360,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "main": {
         "size": [
@@ -3349,6 +3459,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -3358,10 +3470,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -3388,7 +3502,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 105
+        "excluded": 109
       },
       "post2": {
         "size": [
@@ -3407,7 +3521,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 105
+        "excluded": 109
       },
       "post3": {
         "size": [
@@ -3426,7 +3540,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 105
+        "excluded": 109
       }
     },
     "L43": {
@@ -3530,6 +3644,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -3539,10 +3655,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -3603,11 +3721,12 @@
           "I",
           "N",
           "P",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 69
+        "excluded": 72
       },
       "boundary": {
         "size": [
@@ -3658,11 +3777,12 @@
           "I",
           "N",
           "P",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 69
+        "excluded": 72
       },
       "next": {
         "size": [
@@ -3713,11 +3833,12 @@
           "I",
           "N",
           "P",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 69
+        "excluded": 72
       }
     },
     "L44": {
@@ -3806,6 +3927,8 @@
           "OC",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -3814,9 +3937,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -3917,6 +4042,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -3925,10 +4052,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -4018,6 +4147,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4026,9 +4157,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -4061,7 +4194,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "issues": {
         "size": [
@@ -4162,6 +4295,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4171,10 +4306,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -4284,6 +4421,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4293,10 +4432,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -4327,7 +4468,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       }
     },
     "L46": {
@@ -4421,6 +4562,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4429,10 +4572,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -4532,6 +4677,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4540,10 +4687,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -4639,6 +4788,8 @@
           "OC",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4647,9 +4798,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -4718,18 +4871,21 @@
           "I",
           "N",
           "P",
+          "PE",
+          "PF",
           "PM",
           "QA",
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
           "VC",
           "VR",
           "WT"
         ],
-        "excluded": 52
+        "excluded": 53
       },
       "issues": {
         "size": [
@@ -4823,6 +4979,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4831,10 +4989,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -4940,6 +5100,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -4948,10 +5110,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -5042,6 +5206,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5050,9 +5216,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -5128,11 +5296,14 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PM",
           "QA",
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
           "TC",
@@ -5140,7 +5311,7 @@
           "VR",
           "WT"
         ],
-        "excluded": 44
+        "excluded": 45
       }
     },
     "L49": {
@@ -5164,7 +5335,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "route": {
         "size": [
@@ -5265,6 +5436,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5274,10 +5447,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -5386,6 +5561,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5395,10 +5572,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -5429,7 +5608,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       }
     },
     "L50": {
@@ -5522,6 +5701,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5530,10 +5711,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -5627,6 +5810,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5635,9 +5820,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -5732,6 +5919,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5740,9 +5929,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -5842,6 +6033,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5850,10 +6043,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -5887,7 +6082,7 @@
           "$quote",
           "WT"
         ],
-        "excluded": 100
+        "excluded": 104
       },
       "risk": {
         "size": [
@@ -5988,6 +6183,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -5997,10 +6194,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6084,6 +6283,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6092,8 +6293,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6175,6 +6378,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6183,8 +6388,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6218,7 +6425,7 @@
           "$quote",
           "WT"
         ],
-        "excluded": 100
+        "excluded": 104
       },
       "split": {
         "size": [
@@ -6320,6 +6527,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6329,10 +6538,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6444,6 +6655,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6453,10 +6666,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6559,6 +6774,8 @@
           "OC",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6567,10 +6784,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -6669,6 +6888,8 @@
           "OO",
           "P",
           "PA",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6677,10 +6898,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -6767,6 +6990,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PL",
           "PM",
           "QA",
@@ -6774,9 +6999,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -6886,6 +7113,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -6895,10 +7124,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7004,6 +7235,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7013,10 +7246,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7078,12 +7313,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       },
       "basis": {
         "size": [
@@ -7136,12 +7374,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       }
     },
     "L55": {
@@ -7167,7 +7408,7 @@
           "$quote",
           "WT"
         ],
-        "excluded": 100
+        "excluded": 104
       },
       "compare": {
         "size": [
@@ -7268,6 +7509,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7277,10 +7520,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7364,6 +7609,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7372,8 +7619,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7455,6 +7704,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7463,8 +7714,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7573,6 +7826,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7582,10 +7837,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7691,6 +7948,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7700,10 +7959,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -7765,12 +8026,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       },
       "scope": {
         "size": [
@@ -7823,12 +8087,15 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
+          "SC",
           "SL",
           "ST",
           "WT"
         ],
-        "excluded": 66
+        "excluded": 67
       }
     },
     "L57": {
@@ -7916,6 +8183,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -7924,9 +8193,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -8021,6 +8292,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8029,9 +8302,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -8142,6 +8417,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8151,10 +8428,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -8265,6 +8544,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8274,10 +8555,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -8385,6 +8668,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8394,10 +8679,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -8457,10 +8744,13 @@
           "I",
           "N",
           "P",
+          "PE",
+          "PF",
+          "SC",
           "ST",
           "WT"
         ],
-        "excluded": 70
+        "excluded": 71
       },
       "check": {
         "size": [
@@ -8511,10 +8801,13 @@
           "I",
           "N",
           "P",
+          "PE",
+          "PF",
+          "SC",
           "ST",
           "WT"
         ],
-        "excluded": 70
+        "excluded": 71
       }
     },
     "L59": {
@@ -8538,7 +8831,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "pre2": {
         "size": [
@@ -8560,7 +8853,7 @@
           "$status",
           "$numbers"
         ],
-        "excluded": 102
+        "excluded": 106
       },
       "channel": {
         "size": [
@@ -8633,13 +8926,17 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "QD",
           "RD",
           "RH",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "VC",
@@ -8733,6 +9030,8 @@
           "OC",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8741,10 +9040,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -8824,6 +9125,8 @@
           "MT",
           "N",
           "P",
+          "PE",
+          "PF",
           "PL",
           "PM",
           "QA",
@@ -8831,8 +9134,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "TC",
           "VC",
           "VR",
@@ -8927,6 +9232,8 @@
           "OC",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -8935,9 +9242,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -9039,6 +9348,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9047,10 +9358,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -9145,6 +9458,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9153,9 +9468,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -9226,15 +9543,18 @@
           "IO",
           "N",
           "P",
+          "PE",
+          "PF",
           "PL",
           "QD",
           "RD",
+          "SC",
           "SL",
           "ST",
           "TF",
           "WT"
         ],
-        "excluded": 56
+        "excluded": 57
       },
       "check": {
         "size": [
@@ -9287,14 +9607,17 @@
           "IL",
           "N",
           "P",
+          "PE",
+          "PF",
           "QD",
           "RD",
+          "SC",
           "SL",
           "ST",
           "TF",
           "WT"
         ],
-        "excluded": 64
+        "excluded": 65
       },
       "capability": {
         "size": [
@@ -9393,6 +9716,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9402,10 +9727,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -9489,6 +9816,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9496,8 +9825,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -9579,6 +9910,8 @@
           "N",
           "OO",
           "P",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9586,8 +9919,10 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "ST",
+          "SW",
           "SY",
           "TF",
           "TT",
@@ -9695,6 +10030,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9704,10 +10041,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -9742,7 +10081,7 @@
           "I",
           "WT"
         ],
-        "excluded": 99
+        "excluded": 103
       }
     },
     "L63": {
@@ -9802,13 +10141,14 @@
           "N",
           "P",
           "QD",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 60
+        "excluded": 63
       },
       "guide": {
         "size": [
@@ -9866,13 +10206,14 @@
           "N",
           "P",
           "QD",
+          "SC",
           "SL",
           "ST",
           "V",
           "VR",
           "WT"
         ],
-        "excluded": 60
+        "excluded": 63
       },
       "strategy": {
         "size": [
@@ -9974,6 +10315,8 @@
           "P",
           "PA",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -9983,10 +10326,12 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SF",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",
@@ -10085,6 +10430,8 @@
           "OO",
           "P",
           "PD",
+          "PE",
+          "PF",
           "PK",
           "PL",
           "PM",
@@ -10094,9 +10441,11 @@
           "RD",
           "RH",
           "RM",
+          "SC",
           "SL",
           "SM",
           "ST",
+          "SW",
           "SY",
           "TC",
           "TF",

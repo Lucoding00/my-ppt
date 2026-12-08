@@ -852,7 +852,7 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 
 ## SW 战略分析
 
-四个象限固定为优势 / 劣势 / 机会 / 威胁，内部因素用红色左边框，外部因素用深色左边框。
+四个象限固定为优势 / 劣势 / 机会 / 威胁：S/W 是内部因素，O/T 是外部因素；优势与机会使用红色左边框，劣势与威胁使用深色左边框。
 
 ```html
 <div class="ppt-swot"><div class="ppt-swot__cell ppt-swot__cell--s" data-code="S 优势"><b>内部优势</b><span>数据目录已覆盖 92% 业务域</span><span>数据服务复用率 68%</span></div><div class="ppt-swot__cell ppt-swot__cell--w" data-code="W 劣势"><b>内部劣势</b><span>指标口径分散在 6 套系统</span><span>实时链路覆盖率不足 30%</span></div><div class="ppt-swot__cell ppt-swot__cell--o" data-code="O 机会"><b>外部机会</b><span>数据要素流通试点落地</span><span>同业开放平台尚未成规模</span></div><div class="ppt-swot__cell ppt-swot__cell--t" data-code="T 威胁"><b>外部威胁</b><span>合规审查频次提高</span><span>互联网机构切入垂直场景</span></div></div>
@@ -885,5 +885,5 @@ Why → How → What 三层同心，3 个环与 3 个标签一一对应；适合
 四列固定 P / E / S / T，每列 2–4 条，条目只写有出处的事实。
 
 ```html
-<div class="ppt-pest"><div class="ppt-pest__col" data-code="P"><b>政策</b><span>数据要素市场化配置改革推进</span><span>金融数据安全分级要求明确</span></div><div class="ppt-pest__col" data-code="E"><b>经济</b><span>行业息差收窄，成本管控加强</span></div><div class="ppt-pest__col" data-code="S"><b>社会</b><span>线上化办理占比升至 87%</span></div><div class="ppt-pest__col" data-code="T"><b>技术</b><span>大模型推理成本一年下降七成</span><span>湖仓一体成为主流架构</span></div></div>
+<div class="ppt-pest"><div class="ppt-pest__col" data-code="P"><b>政策</b><span>数据要素市场化配置改革推进</span><span>金融数据安全分级要求明确</span></div><div class="ppt-pest__col" data-code="E"><b>经济</b><span>行业息差收窄，成本管控加强</span><span>示例：成本与收益待核验</span></div><div class="ppt-pest__col" data-code="S"><b>社会</b><span>线上化办理占比升至 87%</span><span>示例：线上使用偏好待核验</span></div><div class="ppt-pest__col" data-code="T"><b>技术</b><span>大模型推理成本一年下降七成</span><span>湖仓一体成为主流架构</span></div></div>
 ```

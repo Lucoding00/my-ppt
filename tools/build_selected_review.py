@@ -90,7 +90,7 @@ dialog img{display:block;width:100%;min-width:720px;height:auto}dialog .close{di
 </style></head><body><main class="wrap">
 <h1>本批选择结果：3 个组件已入库</h1>
 <p class="lead">以下为正式组件在 focus / sidebar 两种版式中的实际渲染；点击图片可放大。示例情境均为虚构。</p>
-<div class="notice"><b>C474 → BF、C475 → IP、C476 → TC 已入库。</b>本批其余 97 项已删除；既有正式组件及上一批待评项保持不变。正式库现有 73 个组件。<br><a href="lib/component-catalog.html">查看完整正式组件选型册 →</a></div>
+<div class="notice"><b>C474 → BF、C475 → IP、C476 → TC 已入库。</b>本批其余 97 项已删除；既有正式组件及上一批待评项保持不变。最新正式组件以选型册为准。<br><a href="lib/component-catalog.html">查看完整正式组件选型册 →</a></div>
 <div class="grid">''' + '\n'.join(cards) + '''</div>
 <dialog id="viewer" aria-label="组件预览大图"><div class="viewer-bar"><span>可左右滑动查看大图</span><button class="close" type="button">关闭</button></div><div class="viewer-viewport"><img alt=""></div></dialog>
 </main><script>
